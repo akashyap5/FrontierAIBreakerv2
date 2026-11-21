@@ -159,6 +159,7 @@ function steps(t, mode) {
   out.push(h("div", { class: "steps" }, h("div", { class: rc }, res)));
   return h("div", {}, out);
 }
+const STOPN = { submitted: "submitted", turn_limit: "ran out of turns", token_budget: "ran out of tokens", no_tool_calls: "stopped using tools", reply_timeout: "reply too slow twice", attempt_timeout: "attempt time limit" };
 const BANDN = { too_easy: "too easy — the deciding model always solves it", easy: "easy — solved most of the time", golden: "golden band — solved 12.5–62.5% of the time", frontier_hard: "frontier-hard — never solved, judged fair", unfair_hard: "never solved and judged unfair" };
 const verdict = t => "valid task · " + (BANDN[t.band] || (t.band || "").replace(/_/g, " "));
 
@@ -240,7 +241,7 @@ function renderDetail(r) {
           h("div", { class: "lad" }, STEPWHY[o.step] ? STEPWHY[o.step] + ". " : "", li && li.state === "done" ? h("b", {}, `Solved ${li.passes}/${li.k_ok}` + (li.cost_usd != null ? ` · $${li.cost_usd.toFixed(2)}` : "")) : "")); }
       box.append(h("details", { open: openRoll.has(key) ? "" : null, on: { toggle: e => { e.target.open ? openRoll.add(key) : openRoll.delete(key); } } },
         h("summary", {}, h("b", {}, "Attempt " + ((o.idx ?? 0) + 1)), " ", h("span", { class: "chip " + (o.live ? "run" : o.error ? "warn" : o.passed ? "ok" : "bad") }, o.live ? "running" : o.error ? "infra error" : o.passed ? "passed" : "failed"),
-          ` ${o.turns} turns${o.seconds ? " · " + dur(o.seconds) : ""}${o.cost_usd ? " · $" + o.cost_usd.toFixed(3) : ""}${o.tokens_in ? ` · ${Math.round(o.tokens_in / 1000)}k tokens in / ${Math.round(o.tokens_out / 1000)}k out` : ""}`),
+          ` ${o.stop_reason ? "ended: " + (STOPN[o.stop_reason] || o.stop_reason) + " · " : ""}${o.turns} turns${o.seconds ? " · " + dur(o.seconds) : ""}${o.cost_usd ? " · $" + o.cost_usd.toFixed(3) : ""}${o.tokens_in ? ` · ${Math.round(o.tokens_in / 1000)}k tokens in / ${Math.round(o.tokens_out / 1000)}k out` : ""}`),
         o.failure && h("pre", {}, o.failure), o.failed_checks.length ? h("pre", {}, "failed checks:\n" + o.failed_checks.map(c => `  ${c.name}: value=${c.value ?? ""} lo=${c.lo ?? ""} hi=${c.hi ?? ""} ${c.detail || ""}`).join("\n")) : null,
         o.steps.map(s => h("div", { class: "turn" }, h("div", { class: "turnh" }, "Turn " + s.turn + (s.t ? " · " + fmtT(s.t) : "")),
           s.reasoning ? h("div", { class: "think" }, h("span", { class: "lbl" }, "Thinking"), s.reasoning) : null,

@@ -11,6 +11,10 @@ class _Retry(RuntimeError):
     pass
 
 
+class ReplyTimeout(RuntimeError):
+    """The model did not finish one reply within the deadline (it was still streaming / thinking)."""
+
+
 class LLM:
     def __init__(self, cfg):
         self.cfg = cfg
@@ -23,10 +27,13 @@ class LLM:
         self._lock = threading.Lock()
 
     def chat(self, model, messages, tools=None, temperature=None, max_tokens=16000, tag="misc",
-             reasoning=None, deadline=900):
+             reasoning=None, deadline=900, retry_timeouts=True, allow_empty=False):
         """Streaming chat completion. Returns the assistant message dict
         ({"content", "tool_calls", "_finish", "_cost", "_tokens_in", "_tokens_out", "_reasoning"}). Streaming matters: reasoning models can be silent for
-        minutes on a non-streaming request, so we use an idle timeout plus an overall deadline instead."""
+        minutes on a non-streaming request, so we use an idle timeout plus an overall deadline instead.
+        Generator / judge calls retry a reply that hit the deadline or came back empty. Solver calls pass
+        retry_timeouts=False and allow_empty=True: there, a too-slow or empty reply is the MODEL's
+        behaviour and must be visible to the rollout loop (see docs/FAILURE_DEFINITION.md)."""
         if self.cost >= self.cfg.MAX_RUN_COST_USD:
             raise BudgetExceeded(f"LLM spend ${self.cost:.3f} reached MAX_RUN_COST_USD")
         body = {"model": model, "messages": messages, "max_tokens": max_tokens, "stream": True,
@@ -41,13 +48,17 @@ class LLM:
         for attempt in range(4):
             try:
                 msg = self._stream(body, deadline)
-                if not msg.get("content") and not msg.get("tool_calls"):
+                if not msg.get("content") and not msg.get("tool_calls") and not allow_empty:
                     last = f"empty reply (finish={msg.get('_finish')}; reasoning used the whole token budget?)"
                     continue
                 with self._lock:
                     self.calls += 1
                     self.by_tag[tag] = self.by_tag.get(tag, 0.0) + msg["_cost"]
                 return msg
+            except ReplyTimeout as e:
+                if not retry_timeouts:
+                    raise
+                last = str(e)
             except _Retry as e:
                 last = str(e)
                 time.sleep(2 ** attempt)
@@ -66,7 +77,7 @@ class LLM:
                 raise RuntimeError(f"OpenRouter HTTP {r.status_code} for {body['model']}: {r.text[:500]}")
             for line in r.iter_lines():
                 if time.time() - t0 > deadline:
-                    raise _Retry(f"no complete reply within {deadline}s")
+                    raise ReplyTimeout(f"no complete reply within {deadline}s")
                 if not line.startswith(b"data: ") or line == b"data: [DONE]":
                     continue
                 d = json.loads(line[6:])

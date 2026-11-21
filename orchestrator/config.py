@@ -39,7 +39,13 @@ class Cfg:
     MAX_REPAIR_RETRIES: int = 3         # generator repair attempts per task (stage 1 + stage 2 share it)
     MIN_REF_MARGIN: float = 0.03        # reference must clear every numeric limit by this relative margin
     PASS_K: int = 8                     # rollouts per task for pass@k
-    MAX_SOLVER_TURNS: int = 24
+    # --- solver budget per attempt (docs/FAILURE_DEFINITION.md). Turns and tokens are the real budget:
+    # they measure work done and are the same for every model. The two timeouts are safety nets only.
+    MAX_SOLVER_TURNS: int = 30
+    SOLVER_TOKEN_BUDGET: int = 150000   # total output tokens per attempt, thinking included
+    SOLVER_REPLY_MAX_TOKENS: int = 16000  # output tokens for one reply, thinking included
+    SOLVER_REPLY_TIMEOUT_S: int = 900   # one reply; the first timeout costs a turn, the second ends the attempt
+    SOLVER_ATTEMPT_TIMEOUT_S: int = 3600  # whole attempt, wall clock
     SOLVER_CMD_TIMEOUT_S: int = 90
     GRADE_TIMEOUT_S: int = 180
     BAND_LO: float = 0.125              # golden learnable band (inclusive)

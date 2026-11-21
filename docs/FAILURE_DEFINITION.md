@@ -1,0 +1,75 @@
+# Failure definition v1 — when does a solver attempt count as failed?
+
+Status: v1, adopted 2026-11-21. Implemented in `orchestrator/solver_runner.py` (`rollout()`), limits in
+`orchestrator/config.py`. Change this file and the version number together with the code.
+
+## Principle
+
+A budget is fair when it is
+
+1. **the same for every model**,
+2. **independent of how fast a provider happens to serve the model** (the same model can run at 30 or
+   150 tokens per second depending on load), and
+3. **told to the solver before it starts**.
+
+Wall-clock time fails (2). Turns and output tokens pass all three, because they measure how much work
+the model did. So **turns and tokens are the budget; wall-clock limits exist only as safety nets**
+against hangs, and are set far above what the budget would normally take.
+
+## The budget (per attempt)
+
+| Limit | Config key | v1 value | Kind |
+|---|---|---|---|
+| Replies (turns) | `MAX_SOLVER_TURNS` | 30 | budget |
+| Output tokens in total, thinking included | `SOLVER_TOKEN_BUDGET` | 150,000 | budget |
+| Output tokens in one reply, thinking included | `SOLVER_REPLY_MAX_TOKENS` | 16,000 | budget |
+| One shell command | `SOLVER_CMD_TIMEOUT_S` | 90 s | budget (the command is killed, the attempt goes on) |
+| One reply, wall clock | `SOLVER_REPLY_TIMEOUT_S` | 900 s | safety net |
+| Whole attempt, wall clock | `SOLVER_ATTEMPT_TIMEOUT_S` | 3,600 s | safety net |
+
+The solver is told the turn, token and command limits in its system prompt (`budget_text()`), and is
+reminded when 5 turns remain or 80 % of the tokens are used.
+
+900 s per reply: a full 16,000-token reply at a slow 20 tokens/s takes 800 s, so a legitimate reply is
+never cut off by the clock. The 150,000-token total is a starting value; it should be reset to about
+three times what successful attempts use once there is data.
+
+## How an attempt ends
+
+Exactly one `stop_reason` is recorded:
+
+| `stop_reason` | Meaning |
+|---|---|
+| `submitted` | the solver called `submit` |
+| `turn_limit` | all turns used |
+| `token_budget` | all output tokens used |
+| `no_tool_calls` | two replies in a row without a tool call (an empty reply counts: the per-reply token limit was spent on thinking) |
+| `reply_timeout` | a **second** reply exceeded the reply safety net. The first one is discarded, costs one turn, and the solver is told |
+| `attempt_timeout` | the attempt safety net was reached |
+
+## Pass, fail, error
+
+- **In every case above the workspace is pulled and graded exactly as it stands**, in a fresh pod.
+- **Pass** = the grader passes those files. An attempt that ran out of budget still passes if its files
+  are already correct.
+- **Fail** = anything else. Running out of turns or tokens, thinking past the limits, looping, or never
+  submitting is a **solver failure**, and it counts in the pass rate.
+- **Infrastructure error** = a fault outside the model's control: OpenRouter or HTTP errors that persist
+  after 4 retries, or a pod / grading-pod fault. These attempts are marked `error` and **excluded** from
+  the pass rate. If more than half of a step's attempts are errors, the step is void and the task gets no
+  band.
+
+## Loops
+
+A loop needs no kill switch: the turn limit bounds it and a looping attempt simply fails. As a courtesy,
+when the same tool call returns the same result three times in a row the solver gets one message telling
+it so (once per distinct call).
+
+## Known limits of v1
+
+- A provider outage that slows one reply past 900 s twice is counted as a solver failure
+  (`reply_timeout`), not an error. `reply_timeouts` is stored per attempt so these can be audited.
+- Tokens used by a reply that timed out are not counted (the provider reports usage only on completion).
+- Input tokens are logged per attempt but are not budgeted.
+- The generator and judge are not covered here; their calls retry on timeout and are capped only by
+  `MAX_RUN_COST_USD`.

@@ -6,6 +6,28 @@ that receives the oracle + the declared submission files only."""
 import json, time
 from concurrent.futures import ThreadPoolExecutor
 from .gates import grade
+from .llm import ReplyTimeout
+
+# Failure definition v1 (full text: docs/FAILURE_DEFINITION.md).
+# An attempt ENDS for exactly one of these reasons, recorded as out["stop_reason"]:
+#   submitted        the solver called submit
+#   turn_limit       MAX_SOLVER_TURNS replies used
+#   token_budget     SOLVER_TOKEN_BUDGET output tokens used (thinking included)
+#   no_tool_calls    two replies in a row without a tool call
+#   reply_timeout    a second reply exceeded SOLVER_REPLY_TIMEOUT_S (the first one only costs a turn)
+#   attempt_timeout  SOLVER_ATTEMPT_TIMEOUT_S of wall clock used
+# In EVERY one of these cases the workspace is pulled and graded as it stands: the attempt passes iff the
+# grader passes it. Running out of budget is therefore a solver FAILURE (unless the files already pass),
+# never an infrastructure error. Only faults outside the model's control — OpenRouter/HTTP errors after
+# retries, pod or grader-pod faults — set out["error"]; those attempts are excluded from the pass rate.
+
+
+def budget_text(cfg):
+    return (f"\n\nBudget for this attempt: at most {cfg.MAX_SOLVER_TURNS} replies (turns) and "
+            f"{cfg.SOLVER_TOKEN_BUDGET:,} output tokens in total, thinking included; at most "
+            f"{cfg.SOLVER_REPLY_MAX_TOKENS:,} output tokens per reply. A shell command is killed after "
+            f"{cfg.SOLVER_CMD_TIMEOUT_S} s. When the budget runs out the workspace is graded exactly as it "
+            "stands, so keep the deliverable in its best known state and call submit when it is final.")
 
 TOOLS = [
     {"type": "function", "function": {"name": "bash", "description": "Run a shell command in the workspace directory (no network). Returns exit code, stdout, stderr.",
@@ -40,36 +62,64 @@ def rollout(pool, llm, bundle, cfg, system, model, idx, on_turn=None):
     `trace` is the human-readable log: per turn the model's reasoning, message, tool calls and results.
     `on_turn(out)` is called after every turn so the trace can be persisted while the rollout runs."""
     out = {"idx": idx, "model": model, "passed": False, "reward": 0.0, "turns": 0, "failure": None, "grade": None,
-           "trace": [], "live": True, "cost_usd": 0.0, "tokens_in": 0, "tokens_out": 0}
+           "trace": [], "live": True, "cost_usd": 0.0, "tokens_in": 0, "tokens_out": 0, "stop_reason": None,
+           "reply_timeouts": 0}
     t0 = time.time()
-    msgs = [{"role": "system", "content": system},
+    msgs = [{"role": "system", "content": system + budget_text(cfg)},
             {"role": "user", "content": bundle.files["task_prompt.md"] + "\n\nThe workspace files are in the current "
              "directory: " + ", ".join(sorted(bundle.workspace)) + ". Files you must deliver: " +
              ", ".join(bundle.meta["submission_files"]) + "."}]
     try:
         with pool.claim() as sb:
             sb.push(bundle.workspace, "workspace")
-            submitted, nudged = False, False
-            while out["turns"] < cfg.MAX_SOLVER_TURNS and not submitted:
+            nudged, sigs, loop_nudged = False, [], set()
+            while out["stop_reason"] is None:
+                if out["turns"] >= cfg.MAX_SOLVER_TURNS:
+                    out["stop_reason"] = "turn_limit"
+                    break
+                if out["tokens_out"] >= cfg.SOLVER_TOKEN_BUDGET:
+                    out["stop_reason"] = "token_budget"
+                    break
+                if time.time() - t0 > cfg.SOLVER_ATTEMPT_TIMEOUT_S:
+                    out["stop_reason"] = "attempt_timeout"
+                    break
                 out["turns"] += 1
-                m = llm.chat(model, msgs, tools=TOOLS, temperature=0.8, max_tokens=16000, tag="solver",
-                             reasoning=cfg.SOLVER_REASONING, deadline=400)
+                step = {"turn": out["turns"], "t": time.time(), "reasoning": "", "content": "", "calls": []}
+                out["trace"].append(step)
+                try:
+                    m = llm.chat(model, msgs, tools=TOOLS, temperature=0.8, max_tokens=cfg.SOLVER_REPLY_MAX_TOKENS,
+                                 tag="solver", reasoning=cfg.SOLVER_REASONING, deadline=cfg.SOLVER_REPLY_TIMEOUT_S,
+                                 retry_timeouts=False, allow_empty=True)
+                except ReplyTimeout:
+                    out["reply_timeouts"] += 1
+                    step["content"] = f"(no complete reply within {cfg.SOLVER_REPLY_TIMEOUT_S} s — reply discarded)"
+                    if out["reply_timeouts"] >= 2:
+                        out["stop_reason"] = "reply_timeout"
+                    else:
+                        msgs.append({"role": "user", "content": f"Your last reply was not finished within "
+                                     f"{cfg.SOLVER_REPLY_TIMEOUT_S} seconds and was discarded; it still used one turn. "
+                                     "Reply promptly with a tool call."})
+                    if on_turn:
+                        on_turn(out)
+                    continue
                 calls = m.get("tool_calls") or []
                 out["cost_usd"] = round(out["cost_usd"] + m.get("_cost", 0.0), 5)
                 out["tokens_in"] += m.get("_tokens_in", 0)
                 out["tokens_out"] += m.get("_tokens_out", 0)
-                step = {"turn": out["turns"], "t": time.time(), "reasoning": m.get("_reasoning") or "",
-                        "content": m.get("content") or "", "calls": []}
-                out["trace"].append(step)
+                step.update(reasoning=m.get("_reasoning") or "", content=m.get("content") or "")
                 msgs.append({"role": "assistant", "content": m.get("content") or "", **({"tool_calls": calls} if calls else {})})
                 if not calls:
                     if on_turn:
                         on_turn(out)
                     if nudged:
+                        out["stop_reason"] = "no_tool_calls"
                         break
                     nudged = True
-                    msgs.append({"role": "user", "content": "Use the tools. Call submit when the workspace is final."})
+                    msgs.append({"role": "user", "content": "Your reply contained no tool call (if it was empty, the "
+                                 "per-reply token limit was used up by thinking). Use the tools; call submit when the "
+                                 "workspace is final."})
                     continue
+                nudged = False
                 for c in calls:
                     name = c["function"]["name"]
                     try:
@@ -77,13 +127,28 @@ def rollout(pool, llm, bundle, cfg, system, model, idx, on_turn=None):
                     except json.JSONDecodeError:
                         args, name = {}, "bad_json"
                     if name == "submit":
-                        submitted, res = True, "submitted"
+                        out["stop_reason"], res = "submitted", "submitted"
                     elif name == "bad_json":
                         res = "error: tool arguments were not valid JSON"
                     else:
                         res = _tool(sb, name, args, cfg)
                     msgs.append({"role": "tool", "tool_call_id": c["id"], "content": res})
                     step["calls"].append({"tool": name, "args": c["function"].get("arguments") or "", "result": res})
+                    sigs.append((name, c["function"].get("arguments") or "", res))
+                notes = []
+                if len(sigs) >= 3 and sigs[-1] == sigs[-2] == sigs[-3] and sigs[-1] not in loop_nudged:
+                    loop_nudged.add(sigs[-1])       # one nudge per repeated call; the turn limit bounds the rest
+                    notes.append("You have made the same tool call three times and got the same result each time. "
+                                 "Repeating it will not help; change your approach.")
+                left = cfg.MAX_SOLVER_TURNS - out["turns"]
+                if left == 5 or (out["tokens_out"] >= 0.8 * cfg.SOLVER_TOKEN_BUDGET and "tok" not in loop_nudged):
+                    if left != 5:
+                        loop_nudged.add("tok")
+                    notes.append(f"Budget reminder: {left} turns and about "
+                                 f"{max(0, cfg.SOLVER_TOKEN_BUDGET - out['tokens_out']):,} output tokens are left. Make "
+                                 "sure the deliverable is in its best known state.")
+                if notes and out["stop_reason"] is None:
+                    msgs.append({"role": "user", "content": " ".join(notes)})
                 if on_turn:
                     on_turn(out)
             final = sb.pull("workspace")
@@ -99,7 +164,7 @@ def rollout(pool, llm, bundle, cfg, system, model, idx, on_turn=None):
             if not out["passed"]:
                 bad = [c for c in g["grade"].get("checks", []) if not c.get("passed")]
                 out["failure"] = json.dumps({"failed_checks": bad[:8], "errors": g["grade"].get("errors", [])[:3],
-                                             "submitted": submitted})[:2500]
+                                             "stop_reason": out["stop_reason"]})[:2500]
     except Exception as e:  # infra/LLM error: recorded, never counted as a solver pass
         out["failure"] = f"rollout_error: {type(e).__name__}: {e}"
         out["error"] = True

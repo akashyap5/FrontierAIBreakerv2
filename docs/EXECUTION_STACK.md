@@ -104,6 +104,9 @@ A static failure overrides a "fair" verdict.
 | 20 | `_tool()` | Executes one tool call in the pod. |
 | 117 | `classify()` | Pass rate → `too_easy` / `easy` / `golden` / `zero`. |
 
+When an attempt ends, and what counts as a failure versus an infrastructure error, is defined in
+[FAILURE_DEFINITION.md](FAILURE_DEFINITION.md) (v1) and summarised in the comment block at the top of the file.
+
 Isolation to verify by reading: the solver pod receives only `task_prompt.md` text and `bundle.workspace`
 (line ~51); the grader and reference never enter it; grading uses a different pod (line ~91).
 
