@@ -1,0 +1,29 @@
+{
+  "signal_nets": [
+    "D0",
+    "D1",
+    "CLK",
+    "D2",
+    "D3"
+  ],
+  "track_width_mm": 0.2,
+  "min_gap_other_net_mm": 0.4,
+  "min_gap_same_net_mm": 0.4,
+  "plane_voids": [
+    [
+      23.0,
+      0.0,
+      25.0,
+      13.3
+    ],
+    [
+      23.0,
+      16.7,
+      25.0,
+      30.0
+    ]
+  ],
+  "void_margin_mm": 0.2,
+  "length_match_mm": 0.1,
+  "max_length_mm": 44.6
+}

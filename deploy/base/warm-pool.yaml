@@ -1,0 +1,53 @@
+# Pre-warmed sandbox pool. `replicas` = number of idle, Ready sandboxes kept waiting.
+# Claiming = the orchestrator relabels a pod pool=warm -> pool=claimed, which orphans it from the
+# ReplicaSet; the controller immediately starts a replacement, so claims are sub-second and every
+# task gets a never-used pod. Release = delete the claimed pod.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ee-worker-pool
+  namespace: ee-rlvr
+spec:
+  replicas: 2
+  selector:
+    matchLabels: {app: ee-worker, pool: warm}
+  strategy:
+    type: RollingUpdate
+    rollingUpdate: {maxSurge: 100%, maxUnavailable: 0}
+  template:
+    metadata:
+      labels: {app: ee-worker, pool: warm}
+    spec:
+      serviceAccountName: ee-worker
+      automountServiceAccountToken: false
+      enableServiceLinks: false
+      terminationGracePeriodSeconds: 1
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: worker
+          image: ee-worker
+          ports: [{containerPort: 8080, name: sandboxd}]
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: ["ALL"]}
+          resources:
+            requests: {cpu: 100m, memory: 128Mi}
+            limits: {cpu: "1", memory: 1Gi, ephemeral-storage: 1Gi}
+          readinessProbe:
+            httpGet: {path: /health, port: 8080}
+            periodSeconds: 1
+            failureThreshold: 30
+          volumeMounts:
+            - {name: sandbox, mountPath: /sandbox}
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        - name: sandbox
+          emptyDir: {sizeLimit: 512Mi}
+        - name: tmp
+          emptyDir: {sizeLimit: 256Mi}

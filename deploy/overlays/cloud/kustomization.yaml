@@ -1,0 +1,22 @@
+# Cloud Kubernetes (GKE/EKS): registry image, large warm pool, gVisor isolation.
+# Set the registry URL below (or: kustomize edit set image ee-worker=<registry>/ee-worker:<tag>).
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../base
+images:
+  - name: ee-worker
+    newName: REGISTRY_URL/ee-worker   # e.g. us-docker.pkg.dev/<project>/ee-rlvr/ee-worker
+    newTag: full
+replicas:
+  - name: ee-worker-pool
+    count: 128
+patches:
+  - target: {kind: Deployment, name: ee-worker-pool}
+    patch: |-
+      - op: add
+        path: /spec/template/spec/runtimeClassName
+        value: gvisor
+      - op: add
+        path: /spec/template/spec/containers/0/imagePullPolicy
+        value: Always

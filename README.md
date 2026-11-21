@@ -1,0 +1,289 @@
+# EE RLVR Engine — automated parametric EE task generator
+
+Procedurally synthesises Electrical-Engineering tasks `G(θ)`, verifies each one with deterministic
+headless solvers and quality gates, probes frontier models for failure modes, and (in training mode)
+evolves its own generation strategy. No static benchmarks, no proprietary IP: everything is generated
+and verified with open-source tools.
+
+## Status (POC, 2026-11-20, Docker Desktop Kubernetes, arm64)
+
+The pipeline runs end to end in both modes, on three tools (ngspice, openEMS, kicad-cli). Runs in `runs/`:
+
+| Run | What it shows | Result |
+|---|---|---|
+| `20261120-172056-train` | first full training pass | Stage 1 passed first try; judge rejected the task once for leaking the reference values, one repair fixed it; `pass@3 = 0.67`; $0.15 |
+| `20261120-201600-train` | same task after manual review, via `--recheck --feedback` | oracle repaired, Stage 1 + 2 pass, `pass@4 = 0.75` (band `easy`); $0.11 |
+| `20261120-201728-gener` | generation mode, one task | Stage 1, Stage 2 and Gate 4 pass with 0 repairs; $0.08 |
+
+| `20261120-230251-train` | one openEMS task + one kicad-cli task, easy, full image | both passed Stage 1 and Stage 2 first try with 0 repairs; solver 2/2 on each (`too_easy`, as intended); 20 min, $0.07 |
+
+### Tasks ready for an EE to review
+
+Each folder under `runs/<run>/export/` holds `task_prompt.md` (what the solver sees), `workspace/`
+(starter files), `reference_solution/`, and `oracle_grade.py` (the grader).
+
+| Tool | Task | Folder | What was checked by hand |
+|---|---|---|---|
+| openEMS | 75 Ω microstrip: choose trace width on h = 1.27 mm, εr = 4.4; pass window 71.25–78.75 Ω | `runs/20261120-230251-train/export/20261120-230251-train-t000` | Reference w = 1.13 mm simulates to 72.9 Ω (Hammerstad: 75.1 Ω). Widths 0.95–1.13 mm pass; 1.25 mm (69.8 Ω), 1.40 mm and the 50 Ω width fail. Strings, extra keys, booleans, NaN, out-of-range and non-JSON are rejected. Solver answers landed at 74.8 Ω and 75.1 Ω |
+| kicad-cli | Route the unrouted GND net on a 30 × 20 mm single-layer board under width / clearance / power-width rules | `runs/20261120-230251-train/export/20261120-230251-train-t001` | Reference and a direct diagonal both pass. Fails correctly for: 0.2 mm track, one-ended track, short through VOUT, 0.1 mm gap to VOUT, track on B.Cu, moved part, re-netted pad, renamed net, thinned VIN, grown outline, truncated file |
+| ngspice | E12-only RLC low-pass across 8 tolerance corners | `runs/20261120-201600-train/export/20261120-201600-train-t000` | see below |
+
+Questions worth putting to a reviewer:
+- **openEMS task.** The pass/fail truth is the FDTD result for an idealised line (lossless substrate,
+  zero-thickness perfect conductor, no solder mask), which reads 1–4 % below the Hammerstad closed form.
+  Is a ±5 % window around the simulated value the right notion of "correct", or should the window be
+  centred on the closed-form / a field-solver-calibrated target?
+- **KiCad task.** Any connected, rule-clean route passes, including a 45°-less diagonal. Should routing
+  style (orthogonal / 45° only, length budget, keep-outs) be part of the spec to make it realistic?
+- Both are deliberately easy. Harder variants come from `DIFFICULTY=medium|hard` and the second lever
+  per tool (`microstrip_delay_matching`, `pcb_drc_rule_violations`).
+
+**Vetted ngspice task:** `runs/20261120-201600-train/export/20261120-201600-train-t000/` — an E12-only passive RLC
+low-pass that must hold cutoff, passband flatness and 10 kHz attenuation at nominal and at all eight
+R/L/C tolerance corners. Verified by hand: the spec states every graded limit; starter, empty and
+direct-short submissions fail; the reference passes with at least 11 % margin on every limit; formatting
+variants of the reference (continuation lines, upper case, tabs, comments) grade identically; controlled
+sources and garbage are rejected. It sits just above the golden band (3 of 4 solver rollouts pass; the
+failure is a rollout that used all 24 turns without converging), so it is a sound task on the easy side,
+not a frontier-hard one.
+
+**What manual review caught, and what changed because of it.** The first version of that task's oracle
+parsed the netlist with its own `split()` loop, so an element value on a `+` continuation line skipped
+the E12 check and was never scaled at the corners; a non-E12 design passed with reward 1.0. Neither
+Stage 1 nor the judge noticed. Fixes: `eelib.element_values` / `eelib.scaled_netlist`
+(continuation-aware), a generator rule forbidding hand-parsing of submissions, and a parser-mismatch
+check in the judge prompt. The updated judge flags the original bundle unaided, and the next generated
+task used the helpers without being told.
+
+**Not yet demonstrated:** a task in the golden band; `PASS_K=8`; RTL, scikit-rf or FEM tasks; medium or
+hard difficulty on openEMS / KiCad; the cloud overlay; prompt evolution on more than one data point (the single
+evolved prompt produced during testing is parked in `prompts/examples/`, v0 is active).
+
+## Dashboard
+
+```bash
+make dashboard            # http://127.0.0.1:8787
+```
+
+- Lists every run and task with its live pipeline stage (generate → Stage 1 → Stage 2 → probe / Gate 4 →
+  result), repair count, solver pass count and cost. Stage data comes from
+  `runs/<run>/tasks/<task>/status.json`, which the orchestrator rewrites at every step.
+- Click a task for its timeline, prompt, every bundle file (files hidden from the solver are marked),
+  Stage 1 checks with the reference solution's measured values and margins, judge issues, and each solver
+  rollout's tool calls.
+- **Launch a run** picks the tool (ngspice, openEMS, kicad-cli, Icarus/Verilator, scikit-rf), difficulty
+  (easy / medium / hard), mode, task count and rollouts per task, and starts the orchestrator with those
+  as `--set` overrides (wrapped in `caffeinate` on macOS). The list under the selector shows the task
+  themes ("levers") that tool can produce.
+- It binds to 127.0.0.1 only and can start local processes; do not expose it.
+
+## Architecture
+
+```mermaid
+flowchart TD
+    subgraph ORCH["Orchestrator (host / any machine with kube access)"]
+        S0["Stage 0 — lever bandit + Task Generator LLM<br/>generator.py"]
+        S1["Stage 1 — compile / NOP / oracle<br/>gates.py"]
+        S2["Stage 2 — static audit + LLM judge<br/>gates.py"]
+        S3["Stage 3 — pass@k frontier probe<br/>solver_runner.py"]
+        S4["Stage 4 — lever history + prompt evolution<br/>telemetry.py, prompt_evolver.py"]
+        G4["Gate 4 — export re-verification"]
+        S0 -->|task bundle| S1
+        S1 -->|pass| S2
+        S1 -.->|solver stderr + gate reason| REP["repair loop<br/>≤ MAX_REPAIR_RETRIES"]
+        S2 -.->|issues + patch suggestion| REP
+        REP -.-> S1
+        S2 -->|fair, training| S3
+        S2 -->|fair, generation| G4
+        S3 -->|0 % pass: trajectories| S2
+        S3 --> S4
+        S4 -->|lever weights, prompt v k+1| S0
+    end
+
+    subgraph K8S["Kubernetes namespace ee-rlvr (Docker Desktop or cloud)"]
+        POOL["warm pool Deployment<br/>N idle Ready pods"]
+        SP["solver sandbox pod<br/>prompt + workspace only"]
+        GP["grader sandbox pod<br/>oracle + submission only"]
+        POOL -->|claim = relabel| SP
+        POOL -->|claim = relabel| GP
+    end
+
+    OR["OpenRouter<br/>generator / judge / solver"]
+    DB[("SQLite / Postgres<br/>lever history")]
+    FS[("fsspec store<br/>file:// or s3://")]
+
+    S1 <-->|"API-server pod proxy → sandboxd :8080<br/>tar.gz in/out, exec"| GP
+    S3 <-->|tool calls| SP
+    SP -->|pull workspace tar, delete pod| S3
+    S3 -->|push submission| GP
+    S0 & S2 & S3 <--> OR
+    S4 <--> DB
+    S1 & S3 & G4 --> FS
+```
+
+### Pipeline stages
+
+| Stage | What happens | Module |
+|---|---|---|
+| 0 | A Thompson-sampling bandit picks levers from `configs/levers.json`; the generator LLM emits a bundle: `task_prompt.md`, `workspace/`, `reference_solution/`, `oracle_grade.py` (+ `oracle/`), `trivial_baselines/`, `meta.json` | `generator.py`, `bundle.py` |
+| 1 | In a fresh sandbox: starter **and** reference must run through the solver with exit 0; the oracle must **fail** the unmodified starter, an empty submission and every trivial baseline; the oracle must **pass** the reference with ≥ `MIN_REF_MARGIN` on every numeric limit, twice with identical results | `gates.py::stage1` |
+| 2 | Static audit (prompt names every deliverable, oracle has no network/unseeded randomness, no solution leak) plus an LLM judge from a different model family. Verdict `{"fair", "issues", "patch_suggestion"}` | `gates.py::stage2` |
+| repair | Any Stage 1/2 failure is fed back verbatim to the generator, which returns only the files it changes. Up to `MAX_REPAIR_RETRIES` | `main.py::verify` |
+| 3 | *training only.* `PASS_K` multi-turn tool-calling rollouts. 100 % → `too_easy`; 12.5–62.5 % → `golden`; 0 % → re-audited by the judge with the failure trajectories → `frontier_hard` or `unfair_hard` | `solver_runner.py` |
+| 4 | *training only.* Every task is logged; lever credit updates the bandit; every `EVOLVE_EVERY_N_TASKS` the meta-prompt optimizer rewrites the EVOLVABLE block of the generator prompt | `telemetry.py`, `prompt_evolver.py` |
+| Gate 4 | *generation only.* The exported artifact is re-read from the store and re-verified in a fresh sandbox, and its hash must match what was validated | `main.py` |
+
+### Modes
+
+| | `training` | `generation` |
+|---|---|---|
+| Lever selection | Thompson sampling, re-read from history every task | frozen posterior means |
+| Stage 1 + 2 + repair | yes | yes |
+| Frontier `pass@k` | yes | no |
+| History writes, prompt evolution | yes | no |
+| Output | `runs/<run>/export/<task>` + telemetry | `runs/<run>/export/<task>` after Gate 4 |
+
+## Isolation model
+
+- The orchestrator never mounts host paths and never uses `docker exec`. It talks to pods only through
+  the Kubernetes API pod proxy, which forwards to `sandboxd` (`docker/sandboxd.py`): `/upload` (tar.gz),
+  `/download` (tar.gz), `/exec`, `/health`.
+- A solver pod receives only `task_prompt.md` + `workspace/`. When the rollout ends its workspace is
+  pulled out, the pod is deleted, and grading runs in a **different fresh pod** that receives the oracle
+  and only the declared `submission_files` laid over a pristine workspace. The oracle never coexists
+  with solver code, and anything else the solver touched is ignored.
+- Pods run as uid 1000, read-only root filesystem, all capabilities dropped, no service-account token,
+  CPU/RAM/ephemeral-storage limits, single use.
+- Egress is blocked twice: a deny-all-egress `NetworkPolicy` (base), and in the local overlay an
+  `egress-guard` init container that installs an iptables OUTPUT drop inside the pod's own network
+  namespace. The second exists because Docker Desktop's kindnet applies NetworkPolicy to new pods with a
+  lag of a few seconds, which a freshly claimed pod could otherwise slip through.
+
+## Code notes
+
+| Path | Notes |
+|---|---|
+| `docker/Dockerfile.ee-worker` | Debian 13 base. `TIER=core`: ngspice 44, Verilator 5, Icarus, Gmsh, scikit-rf. `TIER=full` adds KiCad 9 (`kicad-cli pcb drc`) and openEMS built from source with Python bindings (about 5.5 GB) |
+| `docker/sandboxd.py` | stdlib-only HTTP daemon; path-confined to `/sandbox`; tar extraction with the `data` filter; process-group kill on timeout |
+| `docker/eelib.py` | Grading helper importable by every oracle: `ngspice()`, `meas()`, `spice_num()`, `audit_netlist()`, `element_values()`, `scaled_netlist()`, `subckt_ports()`, `microstrip()` (openEMS FDTD, validated against Hammerstad), `kicad_board()` / `kicad_drc()`, `Grader`/`guard()`. Standardises the result JSON and records the margin of every numeric check |
+| `deploy/base` | `sandbox-template.yaml` (namespace, service account, NetworkPolicy, LimitRange) and `warm-pool.yaml` (Deployment holding the pod spec) |
+| `deploy/overlays/{local,cloud}` | local: 2 warm pods, pinned local image, egress guard. cloud: 128 warm pods, `runtimeClassName: gvisor`, registry image |
+| `orchestrator/sandbox_client.py` | `SandboxPool.claim()` relabels a Ready pod `pool=warm → claimed` under an optimistic `resourceVersion` lock; the ReplicaSet orphans it and starts a replacement. `release()` deletes the pod |
+| `orchestrator/bundle.py` | Bundle parsing (`<<<FILE path>>> … <<<END>>>`), structural validation, and `submission()` which builds the graded tree |
+| `orchestrator/gates.py` | Stage 1 and Stage 2; `grade()` is shared by Stage 1 and the rollouts |
+| `orchestrator/solver_runner.py` | Tool-calling loop (`bash`, `write_file`, `submit`), probe fan-out, band classification |
+| `orchestrator/generator.py` | Lever bandit, θ sampling, generation and repair calls, prompt version discovery |
+| `orchestrator/prompt_evolver.py` | Rewrites only the EVOLVABLE block; rejects a candidate if the CORE block changes by a byte, grows past `EVOLVE_MAX_GROWTH`, or contains reserved markers |
+| `orchestrator/telemetry.py` | `tasks`, `rollouts`, `prompt_versions` tables; fsspec artifact store |
+| `orchestrator/llm.py` | OpenRouter client with retries, per-role cost accounting and the `MAX_RUN_COST_USD` hard stop |
+| `prompts/domain_notes/` | Hand-verified tool rules per domain (`pcb.md`, `si_pi.md`), injected into the generation request for that domain |
+| `orchestrator/dashboard.py`, `dashboard.html` | Local dashboard and run launcher (stdlib HTTP server, no build step) |
+| `prompts/` | `generator_system.md` is v0; evolved versions are written as `generator_prompt_v{k}.md` and the highest k is active |
+
+### Models (`configs/*.env`)
+
+| Role | Default | Price per M tokens (in / out) |
+|---|---|---|
+| Generator, evolver | `z-ai/glm-5.3` | $0.07 / $1.40 |
+| Judge | `google/gemini-3.8-flash` | $0.83 / $4.13 |
+| Solver | `deepseek/deepseek-v4.1-flash-1017` | $0.036 / $0.50 |
+| Ceiling check (optional) | `CEILING_MODEL`, off locally | — |
+
+### Knobs worth knowing
+
+| Key | Local default | Meaning |
+|---|---|---|
+| `MAX_REPAIR_RETRIES` | 3 | generator repair iterations per task |
+| `EVOLVE_EVERY_N_TASKS` | 50 | prompt-evolution cadence, 0 disables |
+| `PASS_K` | 4 | rollouts per task (cloud: 8) |
+| `STOP_AFTER_VALID` | 1 | stop after this many validated tasks, 0 = run all `MAX_TASKS` |
+| `MAX_TASKS` | 4 | candidate tasks per invocation |
+| `DOMAINS` | `analog_spice` | which lever domains may be sampled |
+| `TOOLS` | empty | comma list of worker tools; when set, task *i* uses a lever needing `TOOLS[i % n]` and `DOMAINS` is ignored |
+| `DIFFICULTY` | medium | easy / medium / hard target given to the generator |
+| `MIN_REF_MARGIN` | 0.03 | margin the reference must hold on every numeric limit |
+| `MAX_RUN_COST_USD` | 3.0 | LLM spend cap per invocation |
+| `GENERATOR_REASONING`, `JUDGE_REASONING`, `SOLVER_REASONING` | medium | reasoning effort per role. Leave these set: with no explicit value `z-ai/glm-5.3` can reason for minutes and return nothing |
+
+Any key can be overridden per run with `--set KEY=VALUE` or a real environment variable.
+
+## Commands
+
+```bash
+make venv                 # Python deps into .venv
+make image TIER=full      # build worker image (core or full), pin a content-addressed tag in the local overlay
+make deploy               # kubectl apply -k deploy/overlays/local, wait for the warm pool
+make smoke                # sandbox self-test: claim, ngspice, tar in/out, egress block
+make poc                  # training mode with configs/local.env (stops at first valid task)
+make generate             # generation mode
+make dashboard            # local UI on http://127.0.0.1:8787
+make status               # pods with pool / run labels
+make clean-pods           # delete claimed pods left by a crashed run
+```
+
+Long runs on a laptop: macOS idle sleep stalls open LLM streams (it turned a few-minute probe into two
+hours during the POC). Prefix runs with `caffeinate -i`, e.g. `caffeinate -i make poc`.
+
+Direct invocation:
+
+```bash
+export OPENROUTER_API_KEY=...
+.venv/bin/python -m orchestrator.main --mode training   --env configs/local.env
+.venv/bin/python -m orchestrator.main --mode generation --env configs/local.env --set MAX_TASKS=20
+.venv/bin/python -m orchestrator.main --mode training   --env configs/local.env --set PASS_K=8 --set STOP_AFTER_VALID=0
+.venv/bin/python -m orchestrator.main --env configs/local.env --evolve-now     # force one prompt evolution
+# one openEMS task and one KiCad task, easy, two rollouts each
+caffeinate -i .venv/bin/python -m orchestrator.main --mode training --env configs/local.env \
+    --set TOOLS=openems,kicad --set DIFFICULTY=easy --set MAX_TASKS=2 --set STOP_AFTER_VALID=0 \
+    --set PASS_K=2 --set LEVERS_PER_TASK=1 --set GRADE_TIMEOUT_S=600 --set SOLVER_CMD_TIMEOUT_S=300
+# re-run an existing bundle through the gates (+ probe); optional reviewer notes go through the repair path
+.venv/bin/python -m orchestrator.main --mode training --env configs/local.env \
+    --recheck runs/<run>/export/<task> --feedback "what is wrong with the task"
+sqlite3 runs/telemetry.db "select id,status,band,pass_rate,repairs,lever_ids from tasks"
+```
+
+Cloud: `make image TIER=full ENV=cloud`, push the tag, set the registry in
+`deploy/overlays/cloud/kustomization.yaml`, `make deploy ENV=cloud CTX=prod-cluster`, then run with
+`--env configs/cloud.env`. No Python changes.
+
+## Run artifacts
+
+```text
+runs/telemetry.db
+runs/<run_id>/tasks/<task_id>/generator_raw/     raw generator replies (initial + repairs)
+runs/<run_id>/tasks/<task_id>/gates/             Stage 1/2 report per attempt, zero-pass re-audit
+runs/<run_id>/tasks/<task_id>/bundle/            final bundle
+runs/<run_id>/tasks/<task_id>/rollouts/          full solver transcripts + grades
+runs/<run_id>/export/<task_id>/                  validated task + task.json
+```
+
+## Deviations from the spec, and limits
+
+- **Warm pool** is a plain Deployment with claim-by-relabel rather than the agent-sandbox
+  `SandboxClaim` CRDs, so nothing has to be installed into the cluster. `SandboxPool` is the only class
+  that would change to adopt the CRDs.
+- **"Grade strictly outside the container"** is implemented as *outside the solver's container*, in a
+  separate fresh pod. The oracle needs the solvers and is itself LLM-written code, so it does not run on
+  the host.
+- **"Gate 4"** in generation mode is not defined by the spec; it is implemented as export
+  re-verification (see above).
+- **Tool coverage.** Exercised by generated tasks: ngspice, openEMS, kicad-cli. In the image but not yet
+  exercised by a task: Icarus, Verilator, scikit-rf, Gmsh. Not in any tier: Elmer FEM and Xyce (neither
+  is packaged for Debian 13 arm64), so the `fem` levers are never sampled.
+- **openEMS tasks go through one verified helper**, `eelib.microstrip` (straight microstrip, lossless
+  substrate). It returns impedance, effective permittivity and return loss; it does not report insertion
+  loss, and the `reference_plane_void` lever is disabled until a verified geometry helper exists for it.
+- **KiCad tasks** are hand-written KiCad-7-format boards that KiCad 9 loads; rules come from a locked
+  `.kicad_dru`. Only DRC errors and unconnected nets are graded, not warnings.
+- **Reference margin** is measured relative to `|limit|` for one-sided limits and to the window width
+  for two-sided windows; `MIN_REF_MARGIN` applies to both.
+- **Generator latency:** `z-ai/glm-5.3` takes about 5 minutes per bundle. It is cheap ($0.04–0.07 per
+  task) but is the throughput bottleneck; `GENERATOR_MODEL` is a one-line swap.
+- **ngspice batch quirk** (found on v42, the rule is kept on v44) (baked into the generator prompt): dot-directive `.meas` lines silently drop
+  AC results when the deck also has a `.tran`, and exit 0. All testbenches use a `.control` block instead.
+- **Local image tags:** the cluster node caches images by tag, so `make image` pins a content-addressed
+  tag; rebuilding under a fixed tag silently keeps the old image.
+- `eelib` is a convenience the generator is told to use; an oracle that ignores it still works as long as
+  it prints the result JSON, but Stage 1 rejects oracles that report no numeric margins.
+- Rollouts that die from infrastructure or API errors are excluded from `pass@k`; if more than half fail
+  that way the task is recorded as `error` and gives no lever credit.

@@ -1,0 +1,171 @@
+{
+  "_doc": "Engineering mutation-lever catalog. 'requires' lists worker tools (see GET /health) a lever needs; levers whose domain is not in DOMAINS or whose tools are missing are never sampled.",
+  "levers": [
+    {
+      "id": "esr_esl_antiresonance",
+      "domain": "analog_spice",
+      "requires": [
+        "ngspice"
+      ],
+      "description": "Decoupling / filter capacitors are non-ideal (series ESR + ESL given in the spec). Parallel capacitor banks create anti-resonance impedance peaks that must stay under a target-impedance or attenuation mask across a frequency range."
+    },
+    {
+      "id": "coupled_parasitic_injection",
+      "domain": "analog_spice",
+      "requires": [
+        "ngspice"
+      ],
+      "description": "The starter circuit contains fixed parasitics (source/load impedance, winding resistance, stray or coupling capacitance, trace inductance) that make the textbook ideal design miss the spec; the solver must compensate for them."
+    },
+    {
+      "id": "tolerance_corner_tightening",
+      "domain": "analog_spice",
+      "requires": [
+        "ngspice"
+      ],
+      "description": "The design must meet spec at every listed corner (component tolerance extremes, load range, or temperature points), not only nominal. The oracle simulates each corner explicitly and deterministically (enumerated corners, no random Monte Carlo)."
+    },
+    {
+      "id": "multi_constraint_packing",
+      "domain": "analog_spice",
+      "requires": [
+        "ngspice"
+      ],
+      "description": "Several interacting constraints must hold at once (e.g. cutoff frequency, passband ripple/peaking, stopband attenuation, step overshoot, settling time, input impedance, component-count budget), with mixed unit prefixes that must be handled exactly."
+    },
+    {
+      "id": "eseries_value_restriction",
+      "domain": "analog_spice",
+      "requires": [
+        "ngspice"
+      ],
+      "description": "Component values are restricted to a standard preferred-number series (E12 or E24) within stated decade ranges, so ideal computed values must be rounded/co-optimised; the oracle statically checks every value against the series."
+    },
+    {
+      "id": "loop_stability_compensation",
+      "domain": "analog_spice",
+      "requires": [
+        "ngspice"
+      ],
+      "description": "A feedback loop (regulator, op-amp stage with capacitive load, etc.) built from a provided locked behavioural plant must be compensated to meet phase-margin, crossover-frequency and/or step-response limits."
+    },
+    {
+      "id": "damping_network_design",
+      "domain": "analog_spice",
+      "requires": [
+        "ngspice"
+      ],
+      "description": "An under-damped LC network (input filter, snubber, resonant tank) must be damped with a constrained RC/RL network to limit peaking / ringing while preserving attenuation and bounding dissipation."
+    },
+    {
+      "id": "fsm_protocol_corner_cases",
+      "domain": "rtl",
+      "requires": [
+        "iverilog"
+      ],
+      "description": "A small synthesizable Verilog module (FSM / handshake / serializer) whose locked self-checking testbench exercises back-pressure, reset mid-transaction and back-to-back corner cases."
+    },
+    {
+      "id": "fixed_point_datapath",
+      "domain": "rtl",
+      "requires": [
+        "iverilog"
+      ],
+      "description": "A fixed-point arithmetic datapath (filter, accumulator, CORDIC step, saturating scaler) with exact bit-width, rounding and saturation rules verified bit-exactly against golden vectors."
+    },
+    {
+      "id": "latency_resource_budget",
+      "domain": "rtl",
+      "requires": [
+        "iverilog",
+        "verilator"
+      ],
+      "description": "Functional spec plus an exact pipeline-latency requirement and a structural budget (e.g. Verilator-lint clean, no multipliers, bounded register count) checked statically."
+    },
+    {
+      "id": "sparam_matching_network",
+      "domain": "si_pi",
+      "requires": [
+        "skrf"
+      ],
+      "description": "Design a lumped matching / filter network evaluated with scikit-rf against return-loss and insertion-loss masks over a band, with finite-Q components."
+    },
+    {
+      "id": "microstrip_impedance_control",
+      "domain": "si_pi",
+      "requires": [
+        "openems"
+      ],
+      "description": "Controlled-impedance microstrip: choose the trace width (and, if required, length) on a given substrate so the full-wave-simulated characteristic impedance hits a target window (e.g. 50, 75, 90 or 100 ohm)."
+    },
+    {
+      "id": "microstrip_delay_matching",
+      "domain": "si_pi",
+      "requires": [
+        "openems"
+      ],
+      "description": "In addition to the impedance target, the line must realise a specified propagation delay or electrical length at a given frequency, which constrains the physical length through the simulated effective permittivity."
+    },
+    {
+      "id": "reference_plane_void",
+      "domain": "si_pi",
+      "requires": [
+        "openems"
+      ],
+      "description": "A transmission line crosses a reference-plane void; the solver must add stitching / re-route to meet an impedance-discontinuity or insertion-loss limit verified by openEMS.",
+      "enabled": false,
+      "note": "needs generator-written FDTD geometry; enable once a verified helper exists"
+    },
+    {
+      "id": "pdn_target_impedance",
+      "domain": "si_pi",
+      "requires": [
+        "skrf"
+      ],
+      "description": "Select a decoupling-capacitor set (with ESR/ESL/mounting inductance) to keep a PDN below a target-impedance mask, evaluated from cascaded network models."
+    },
+    {
+      "id": "nonlinear_bh_saturation",
+      "domain": "fem",
+      "requires": [
+        "elmer",
+        "gmsh"
+      ],
+      "description": "Magnetostatic design with a nonlinear B-H core: geometry / air gap must keep peak flux density below saturation while meeting an inductance target (Elmer + Gmsh)."
+    },
+    {
+      "id": "electro_thermal_derating",
+      "domain": "fem",
+      "requires": [
+        "elmer",
+        "gmsh"
+      ],
+      "description": "Coupled electro-thermal problem: conductor / heatsink geometry must keep temperature rise under a limit at a given current (Elmer + Gmsh)."
+    },
+    {
+      "id": "pcb_drc_rule_violations",
+      "domain": "pcb",
+      "requires": [
+        "kicad"
+      ],
+      "description": "A small .kicad_pcb contains planted design-rule violations (track width below the minimum, insufficient clearance to another net, a net-specific width rule) that the solver must fix so kicad-cli DRC reports zero errors, without moving parts."
+    },
+    {
+      "id": "pcb_unrouted_net_completion",
+      "domain": "pcb",
+      "requires": [
+        "kicad"
+      ],
+      "description": "One net of the board is only partly routed; the solver must complete the routing on the allowed layer without creating clearance violations or shorts to neighbouring nets."
+    },
+    {
+      "id": "hs_bus_length_match_plane_bridge",
+      "domain": "pcb",
+      "requires": [
+        "kicad"
+      ],
+      "enabled": false,
+      "description": "Hand-authored seed family (tasks/hs_route): route a length-matched high-speed bus on one layer across a ground-plane moat via its bridge, with crosstalk and meander spacing, 45-degree routing and a tight length budget. Disabled for LLM generation until the seed is proven."
+    }
+  ]
+}

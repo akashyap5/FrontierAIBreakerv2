@@ -1,0 +1,5 @@
+kubernetes>=30
+requests>=2.31
+sqlalchemy>=2.0
+fsspec>=2024.2
+# cloud extras: s3fs / gcsfs (artifact store), psycopg[binary] (Postgres telemetry)

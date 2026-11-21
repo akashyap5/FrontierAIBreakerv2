@@ -1,0 +1,49 @@
+# Docker Desktop Kubernetes: locally built image, small warm pool.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../base
+images:
+  - name: ee-worker
+    newName: ee-worker
+    newTag: local-a0d93d551266
+replicas:
+  - name: ee-worker-pool
+    count: 2
+patches:
+  - target: {kind: Deployment, name: ee-worker-pool}
+    patch: |-
+      - op: add
+        path: /spec/template/spec/containers/0/imagePullPolicy
+        value: IfNotPresent
+      # FDTD (openEMS) and KiCad DRC want more headroom than SPICE.
+      - op: replace
+        path: /spec/template/spec/containers/0/resources/limits
+        value: {cpu: "2", memory: 2Gi, ephemeral-storage: 2Gi}
+      # Docker Desktop's CNI (kindnet) does not enforce NetworkPolicy, so the egress block is ALSO
+      # installed inside the pod's own network namespace before the worker starts. Only replies to
+      # inbound connections (API-server proxy -> sandbox daemon, kubelet probes) may leave the pod.
+      - op: add
+        path: /spec/template/spec/initContainers
+        value:
+          - name: egress-guard
+            image: ee-worker
+            imagePullPolicy: IfNotPresent
+            command: ["sh", "-c"]
+            args:
+              - |
+                set -e
+                for t in iptables ip6tables; do
+                  $t -A OUTPUT -o lo -j ACCEPT
+                  $t -A OUTPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+                  $t -P OUTPUT DROP
+                done
+            securityContext:
+              runAsUser: 0
+              runAsGroup: 0
+              runAsNonRoot: false
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities: {drop: ["ALL"], add: ["NET_ADMIN", "NET_RAW"]}
+            volumeMounts:
+              - {name: tmp, mountPath: /run}

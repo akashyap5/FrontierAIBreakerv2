@@ -1,0 +1,50 @@
+{
+  "title": "Route a length-matched 5-bit bus across a split-plane bridge",
+  "domain": "pcb",
+  "lever_ids": [
+    "hs_bus_length_match_plane_bridge"
+  ],
+  "summary": "Five high-speed nets must be routed on one layer from a driver to a connector, crossing a ground-plane moat only over its bridge, with crosstalk and meander spacing, 45-degree routing, a 0.1 mm length match and a tight total-length budget.",
+  "sanity_cmd": "python3 check.py",
+  "submission_files": [
+    "board.kicad_pcb"
+  ],
+  "parameters": {
+    "board": [
+      50.0,
+      30.0
+    ],
+    "nets": [
+      "D0",
+      "D1",
+      "CLK",
+      "D2",
+      "D3"
+    ],
+    "u1_x": 5.0,
+    "u1_y0": 11.0,
+    "u1_pitch": 1.0,
+    "j1_x": 45.0,
+    "j1_y0": 7.0,
+    "j1_pitch": 4.0,
+    "width": 0.2,
+    "gap_other": 0.4,
+    "gap_same": 0.4,
+    "moat_x": [
+      23.0,
+      25.0
+    ],
+    "bridge_y": [
+      13.3,
+      16.7
+    ],
+    "void_margin": 0.2,
+    "hole": [
+      38.0,
+      13.0,
+      2.2
+    ],
+    "match": 0.1,
+    "cap": 44.6
+  }
+}

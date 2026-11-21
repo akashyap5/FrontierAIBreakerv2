@@ -1,0 +1,38 @@
+# Sandbox environment shared by every worker pod: namespace, identity, default limits, egress block.
+# The pod spec itself lives in warm-pool.yaml (a Deployment template is the pod template).
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ee-rlvr
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: ee-worker
+  namespace: ee-rlvr
+automountServiceAccountToken: false
+---
+# Deny ALL egress from sandboxes (no DNS, no internet, no in-cluster traffic).
+# Ingress stays open so the API server pod-proxy can reach the sandbox daemon on :8080.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: ee-worker-deny-egress
+  namespace: ee-rlvr
+spec:
+  podSelector:
+    matchLabels:
+      app: ee-worker
+  policyTypes: ["Egress"]
+  egress: []
+---
+apiVersion: v1
+kind: LimitRange
+metadata:
+  name: ee-worker-defaults
+  namespace: ee-rlvr
+spec:
+  limits:
+    - type: Container
+      default: {cpu: "1", memory: 1Gi}
+      defaultRequest: {cpu: 100m, memory: 128Mi}

@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EE RLVR Engine</title>
+<style>
+:root {
+  --bg: #f6f7f9; --panel: #ffffff; --ink: #16202b; --muted: #5d6b7a; --line: #dfe4ea; --soft: #eef1f5;
+  --accent: #1f5fbf; --ok: #1a7f4b; --okbg: #e3f4ea; --bad: #b3261e; --badbg: #fbe9e7; --warn: #8a5a00; --warnbg: #fff1d6;
+  --run: #1f5fbf; --runbg: #e4edfb; --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #11161c; --panel: #19212a; --ink: #e6ebf0; --muted: #94a3b3; --line: #2b3742; --soft: #212b36;
+    --accent: #7fb0ff; --ok: #5fd49a; --okbg: #153526; --bad: #ff8a80; --badbg: #40201d; --warn: #f2c063; --warnbg: #3d2f12;
+    --run: #7fb0ff; --runbg: #1b2c47; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.5 -apple-system, "Segoe UI", Roboto, sans-serif; }
+header { padding: 14px 20px; border-bottom: 1px solid var(--line); background: var(--panel); display: flex; gap: 16px; align-items: baseline; flex-wrap: wrap; }
+header h1 { font-size: 17px; margin: 0; letter-spacing: -.01em; }
+header span { color: var(--muted); font-size: 13px; }
+.wrap { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 16px; padding: 16px 20px; max-width: 1500px; margin: 0 auto; }
+@media (max-width: 900px) { .wrap { grid-template-columns: minmax(0, 1fr); padding: 12px 16px; } }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; margin-bottom: 16px; }
+.panel h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 10px; }
+label { display: block; font-size: 12px; color: var(--muted); margin: 10px 0 4px; }
+select, input, button { font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 7px; padding: 7px 9px; width: 100%; }
+button { cursor: pointer; background: var(--accent); color: #fff; border-color: transparent; font-weight: 600; margin-top: 14px; }
+@media (prefers-color-scheme: dark) { button { color: #0d1520; } }
+button.ghost { background: transparent; color: var(--bad); border-color: var(--line); font-weight: 500; }
+button:disabled { opacity: .5; cursor: not-allowed; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.hint { font-size: 12px; color: var(--muted); margin-top: 6px; }
+.levers { font-size: 12px; color: var(--muted); margin: 8px 0 0; padding-left: 16px; }
+.levers b { color: var(--ink); font-weight: 600; }
+pre { font: 12px/1.45 var(--mono); background: var(--soft); border-radius: 8px; padding: 10px; overflow: auto; margin: 0; white-space: pre-wrap; word-break: break-word; }
+#log { max-height: 220px; }
+.run { margin-bottom: 18px; }
+.runhead { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 8px; }
+.runhead .rtitle { font-weight: 650; font-size: 15px; } .runhead .rid { font: 11px var(--mono); color: var(--muted); margin-left: auto; }
+.chip { display: inline-block; font-size: 11.5px; padding: 1px 8px; border-radius: 999px; background: var(--soft); color: var(--muted); white-space: nowrap; }
+.chip.ok { background: var(--okbg); color: var(--ok); } .chip.bad { background: var(--badbg); color: var(--bad); }
+.chip.run { background: var(--runbg); color: var(--run); } .chip.warn { background: var(--warnbg); color: var(--warn); }
+.task { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin-bottom: 8px; cursor: pointer; }
+.task:hover, .task.sel { border-color: var(--accent); }
+.task .top { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.tool { font: 600 11.5px var(--mono); padding: 2px 8px; border-radius: 6px; background: var(--ink); color: var(--panel); white-space: nowrap; }
+.task .title { font-weight: 600; flex: 1 1 260px; min-width: 0; }
+.task .sub { color: var(--muted); font-size: 12px; margin-top: 2px; }
+.steps { display: flex; gap: 4px; margin-top: 10px; flex-wrap: wrap; }
+.step { flex: 1 1 90px; font-size: 11.5px; padding: 4px 8px; border-radius: 6px; background: var(--soft); color: var(--muted); text-align: center; white-space: nowrap; }
+.step.done { background: var(--okbg); color: var(--ok); } .step.fail { background: var(--badbg); color: var(--bad); }
+.step.active { background: var(--runbg); color: var(--run); font-weight: 600; animation: pulse 1.6s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .55; } }
+@media (prefers-reduced-motion: reduce) { .step.active { animation: none; } }
+.phase { font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 10px 0 -6px; }
+.step.skip { background: transparent; border: 1px dashed var(--line); }
+.step.solved { background: var(--warnbg); color: var(--warn); } .step small { display: block; font-size: 10.5px; opacity: .85; font-weight: 400; }
+.step { white-space: normal; }
+.lad { font-size: 12.5px; margin: 6px 0 2px; } .lad b { font-weight: 600; }
+.detail { background: var(--panel); border: 1px solid var(--accent); border-radius: 10px; padding: 14px; margin: -2px 0 12px; }
+.tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 12px; flex-wrap: wrap; }
+.tab { padding: 6px 12px; cursor: pointer; border-radius: 7px 7px 0 0; color: var(--muted); font-size: 13px; }
+.tab.on { color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--accent); }
+table { border-collapse: collapse; width: 100%; font-size: 12.5px; }
+th, td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--muted); font-weight: 500; }
+td.num { font-family: var(--mono); white-space: nowrap; }
+.files { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 12px; }
+@media (max-width: 900px) { .files { grid-template-columns: minmax(0, 1fr); } }
+.flist div { font: 12px var(--mono); padding: 4px 8px; border-radius: 6px; cursor: pointer; word-break: break-all; }
+.flist div.on { background: var(--runbg); color: var(--run); } .flist .hid { opacity: .75; }
+.turn { border-left: 2px solid var(--line); margin: 10px 0 10px 6px; padding: 2px 0 2px 12px; }
+.turnh { font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+.lbl { display: inline-block; font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-right: 8px; min-width: 62px; }
+.think { font-size: 12.5px; color: var(--muted); font-style: italic; white-space: pre-wrap; background: var(--soft); border-radius: 8px; padding: 8px 10px; margin: 4px 0; max-height: 260px; overflow: auto; }
+.say { font-size: 13px; white-space: pre-wrap; margin: 4px 0; } .call { margin: 6px 0; } .call pre { margin-top: 3px; max-height: 240px; }
+.call pre.res { background: transparent; border: 1px solid var(--line); color: var(--muted); }
+.sec { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 14px 0 6px; }
+.empty { color: var(--muted); padding: 30px; text-align: center; }
+details { margin: 4px 0; } summary { cursor: pointer; }
+ul.tl { list-style: none; margin: 0; padding: 0; font-size: 12.5px; } ul.tl li { padding: 2px 0; } ul.tl time { font-family: var(--mono); color: var(--muted); margin-right: 8px; }
+</style>
+</head>
+<body>
+<header><h1>EE RLVR Engine</h1><span id="sub">loading…</span></header>
+<div class="wrap">
+  <aside>
+    <div class="panel">
+      <h2>Launch a run</h2>
+      <label for="tool">Tool / solver</label><select id="tool"></select>
+      <details open><summary class="hint">Kinds of task this tool will generate</summary><div class="hint">Each task is built around one or two of these themes ("levers"), chosen automatically.</div><ul class="levers" id="levers"></ul></details>
+      <div class="row2">
+        <div><label for="diff">Difficulty</label><select id="diff"><option>easy</option><option>medium</option><option>hard</option></select></div>
+        <div><label for="mode">Mode</label><select id="mode"><option value="training">training (probe)</option><option value="generation">generation</option></select></div>
+      </div>
+      <div class="row2">
+        <div><label for="count">Tasks</label><input id="count" type="number" min="1" max="20" value="1"></div>
+        <div><label for="k">Attempts (screen only)</label><input id="k" type="number" min="1" max="8" value="2"></div>
+      </div>
+      <label for="solvers">Solver models</label><select id="solvers"><option value="ladder">Full ladder (screen → pilot → confirm)</option><option value="screen">Screen only (one cheap model)</option></select>
+      <div class="hint" id="ladhint"></div>
+      <button id="go">Start run</button>
+      <button id="stop" class="ghost" hidden>Stop run</button>
+      <div class="hint" id="lhint"></div>
+    </div>
+    <div class="panel"><h2>Launcher log</h2><pre id="log">(no run started from this page yet)</pre></div>
+  </aside>
+  <main id="main"><div class="empty">loading…</div></main>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const h = (tag, attrs, ...kids) => { const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) { if (k === "on") for (const [ev, fn] of Object.entries(v)) e.addEventListener(ev, fn); else if (v !== null && v !== undefined && v !== false) e.setAttribute(k, v); }
+  for (const k of kids.flat()) if (k !== null && k !== undefined && k !== false) e.append(k.nodeType ? k : document.createTextNode(String(k)));
+  return e; };
+const openRoll = new Set();
+let S = null, sel = null, detail = null, tab = "overview", file = null, toolsFilled = false;
+const fmtT = t => t ? new Date(t * 1000).toLocaleTimeString() : "";
+const dur = s => s == null ? "" : s < 90 ? Math.round(s) + "s" : s < 5400 ? Math.round(s / 60) + "m" : (s / 3600).toFixed(1) + "h";
+const runWhen = r => { if (r.started) return new Date(r.started * 1000); const m = /^(\d{4})(\d\d)(\d\d)-(\d\d)(\d\d)(\d\d)/.exec(r.run_id || ""); return m ? new Date(+m[1], m[2] - 1, +m[3], +m[4], +m[5], +m[6]) : null; };
+const runTitle = r => { const d = runWhen(r); return (r.mode === "generation" ? "Generation run" : "Training run") + (d ? " · " + d.toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : ""); };
+const nice = id => { const t = id.replace(/_/g, " "); return t.charAt(0).toUpperCase() + t.slice(1); };
+const TOOLN = { ngspice: "ngspice", openems: "openEMS", kicad: "kicad-cli", iverilog: "Icarus Verilog", verilator: "Verilator", skrf: "scikit-rf", elmer: "Elmer FEM", gmsh: "Gmsh" };
+const DOMN = { analog_spice: "Analog / power circuit", si_pi: "Signal / power integrity", pcb: "PCB layout", rtl: "Digital RTL", fem: "Field / thermal FEM" };
+const stateChip = t => { const s = t.state || "unknown";
+  const cls = s === "valid" ? "ok" : s === "running" ? "run" : s.startsWith("rejected") || s === "error" ? "bad" : "warn";
+  return h("span", { class: "chip " + cls }, s.replace(/_/g, " ")); };
+
+const short = m => (m || "").split("/").pop();
+const STEPN = { screen: "Screen", pilot: "Pilot", confirm: "Confirm", rollout: "Solver probe" };
+const STEPWHY = { screen: "cheap model — if it solves the task, the task is too easy", pilot: "strong mid-priced model — failures here mean something", confirm: "frontier model — only tasks that survive the pilot", rollout: "single solver model" };
+function steps(t, mode) {
+  const st = t.state || "", done = t.stage === "done";
+  const defs = [["generate", "Stage 0 · write task"], ["stage1", "Stage 1 · compile / NOP / oracle"], ["stage2", "Stage 2 · fairness judge"]];
+  const order = ["generate", "stage1", "stage2", mode === "generation" ? "gate4" : "probe", "done"];
+  let idx = order.indexOf(t.stage === "repair" ? "generate" : t.stage); if (idx < 0) idx = 0;
+  const failAt = st === "rejected_stage1" ? 1 : st === "rejected_stage2" ? 2 : 99;
+  const cell = (i, label) => { let cls = "step";
+    if (done) cls += i < failAt ? " done" : i === failAt ? " fail" : "";
+    else if (i < idx) cls += " done"; else if (i === idx) cls += st === "running" ? " active" : " fail";
+    return h("div", { class: cls }, label); };
+  const build = h("div", { class: "steps" }, defs.map(([id, label], i) => cell(i, id === "generate" && t.stage === "repair" ? "Repair " + (t.repairs || "") + " · rewrite task" : label)));
+  const out = [h("div", { class: "phase" }, "1 · Build and verify the task"), build];
+  if (mode === "generation") { out.push(h("div", { class: "phase" }, "2 · Export"), h("div", { class: "steps" }, cell(3, "Gate 4 · re-verify exported copy"))); }
+  else {
+    const lad = t.ladder && t.ladder.length ? t.ladder : (S.ladder && S.ladder.length && !done ? S.ladder.map(x => ({ ...x, state: "pending" })) : null);
+    out.push(h("div", { class: "phase" }, "2 · Can models solve it?  (cheapest first; stops as soon as a model passes more than 62.5%)"));
+    if (lad && failAt === 99) out.push(h("div", { class: "steps" }, lad.map(x => { let cls = "step", note = `${x.k} attempts`;
+        if (x.state === "running") { cls += st === "running" ? " active" : " fail"; note = `running ${x.k} attempts…`; }
+        else if (x.state === "done") { cls += x.pass_rate > 0.625 ? " solved" : " done"; note = `solved ${x.passes}/${x.k_ok}` + (x.advanced ? " → next" : x.pass_rate > 0.625 ? " → too easy, stop" : " → final"); }
+        else if (x.state === "skipped") { cls += " skip"; note = "not needed"; } else if (x.state === "error") { cls += " fail"; note = "infra errors"; }
+        return h("div", { class: cls, title: STEPWHY[x.name] || "" }, (STEPN[x.name] || x.name) + " · " + short(x.model), h("small", {}, note)); })));
+    else out.push(h("div", { class: "steps" }, cell(3, t.pass_rate != null ? `Solver probe · solved ${Math.round(t.pass_rate * (t.k || 0))}/${t.k}` : "Solver probe")));
+  }
+  let res = "Result: pending", rc = "step";
+  if (done) { rc += st === "valid" ? " done" : " fail"; res = "Result: " + (st === "valid" ? verdict(t) : st.replace(/_/g, " ")); }
+  out.push(h("div", { class: "steps" }, h("div", { class: rc }, res)));
+  return h("div", {}, out);
+}
+const BANDN = { too_easy: "too easy — the deciding model always solves it", easy: "easy — solved most of the time", golden: "golden band — solved 12.5–62.5% of the time", frontier_hard: "frontier-hard — never solved, judged fair", unfair_hard: "never solved and judged unfair" };
+const verdict = t => "valid task · " + (BANDN[t.band] || (t.band || "").replace(/_/g, " "));
+
+function render() {
+  if (!S) return;
+  const live = S.runs.filter(r => r.live).length, nt = S.runs.reduce((a, r) => a + r.tasks.length, 0);
+  $("sub").textContent = `${S.runs.length} runs · ${nt} tasks · ${live ? live + " running" : "idle"}`;
+  if (!toolsFilled) { toolsFilled = true;
+    for (const t of S.tools) $("tool").append(h("option", { value: t.id }, t.label + (t.available === false ? "  (not in worker image)" : "")));
+    $("tool").addEventListener("change", lev); lev(); }
+  $("ladhint").textContent = (S.ladder || []).map(x => `${STEPN[x.name] || x.name}: ${short(x.model)} ×${x.k}`).join("  →  ");
+  $("go").disabled = S.launcher.running; $("stop").hidden = !S.launcher.running;
+  $("lhint").textContent = !S.launcher.has_key ? "OPENROUTER_API_KEY is not set for the dashboard process." : S.launcher.running ? "Run in progress since " + fmtT(S.launcher.started) + "." : "Runs use configs/local.env; the selections above override the tool, difficulty, task count and solver models.";
+  const main = $("main"); main.replaceChildren();
+  if (!S.runs.length) main.append(h("div", { class: "empty" }, "No runs yet. Start one on the left."));
+  for (const r of S.runs) {
+    const el = h("section", { class: "run" }, h("div", { class: "runhead" },
+      h("span", { class: "rtitle" }, runTitle(r)), h("span", { class: "chip " + (r.live ? "run" : "") }, r.live ? "running" : r.finished ? "finished" : "ended"),
+      r.tools && h("span", { class: "chip" }, "tools: " + r.tools.split(",").map(x => TOOLN[x] || x).join(", ")), r.difficulty && h("span", { class: "chip" }, r.difficulty),
+      r.cost_usd != null && h("span", { class: "chip" }, "$" + r.cost_usd.toFixed(2)), r.started && r.finished && h("span", { class: "chip" }, "took " + dur(r.finished - r.started)),
+      h("span", { class: "rid", title: "run folder under runs/" }, r.run_id)));
+    for (const t of r.tasks) {
+      const key = r.run_id + "/" + t.task_id, on = sel === key;
+      el.append(h("div", { class: "task" + (on ? " sel" : ""), on: { click: () => pick(r.run_id, t.task_id) } },
+        h("div", { class: "top" }, (t.tools || []).map(x => h("span", { class: "tool", title: "EE tool this task is solved and graded with" }, TOOLN[x] || x)),
+          h("div", { class: "title" }, t.title || "(generating — no title yet)"), stateChip(t),
+          t.repairs ? h("span", { class: "chip warn" }, t.repairs + " repair" + (t.repairs > 1 ? "s" : "")) : null,
+          t.cost_usd != null && h("span", { class: "chip" }, "$" + t.cost_usd.toFixed(2))),
+        h("div", { class: "sub" }, [DOMN[t.domain] || t.domain, (t.lever_ids || []).map(nice).join(" + "), t.difficulty].filter(Boolean).join(" · ")),
+        steps(t, r.mode)));
+      if (on) el.append(renderDetail(r));
+    }
+    main.append(el);
+  }
+}
+function lev() { const t = S.tools.find(x => x.id === $("tool").value); $("levers").replaceChildren(...(t ? t.levers.map(l => h("li", {}, h("b", {}, nice(l.id)), " — " + l.description)) : [])); }
+async function pick(run, task) { const key = run + "/" + task; if (sel === key) { sel = null; detail = null; return render(); } sel = key; detail = null; file = null; render(); await loadDetail(); }
+async function loadDetail() { if (!sel) return; const [run, task] = sel.split("/"); const d = await (await fetch(`/api/task?run=${run}&task=${task}`)).json(); if (sel === run + "/" + task) { detail = d; render(); } }
+
+function renderDetail(r) {
+  const box = h("div", { class: "detail", on: { click: e => e.stopPropagation() } });
+  if (!detail) { box.append("loading…"); return box; }
+  const tabs = [["overview", "Overview"], ["prompt", "Task prompt"], ["files", `Files (${Object.keys(detail.files).length})`], ["gates", `Gates (${detail.gates.length})`], ["rollouts", `Solver attempts (${detail.rollouts.length})`]];
+  box.append(h("div", { class: "tabs" }, tabs.map(([id, l]) => h("div", { class: "tab" + (tab === id ? " on" : ""), on: { click: () => { tab = id; render(); } } }, l))));
+  const st = detail.status || {}, sm = detail.summary || {};
+  if (tab === "overview") {
+    const meta = (() => { try { return JSON.parse(detail.files["meta.json"] || "{}"); } catch { return {}; } })();
+    if (meta.summary) box.append(h("p", {}, meta.summary));
+    box.append(h("div", { class: "sec" }, "Timeline"), h("ul", { class: "tl" }, (st.events || []).map(e => h("li", {}, h("time", {}, fmtT(e.t)), h("b", {}, e.stage), " — " + e.msg))));
+    if (!(st.events || []).length) box.append(h("div", { class: "hint" }, "No live timeline (run predates stage tracking)."));
+    if (meta.parameters) box.append(h("div", { class: "sec" }, "Parameters G(θ)"), h("pre", {}, JSON.stringify(meta.parameters, null, 2)));
+    if (sm.failure_modes && Object.keys(sm.failure_modes).length) box.append(h("div", { class: "sec" }, "Solver failure modes"), h("pre", {}, JSON.stringify(sm.failure_modes, null, 2)));
+  } else if (tab === "prompt") {
+    box.append(h("pre", {}, detail.files["task_prompt.md"] || "(no prompt yet)"));
+  } else if (tab === "files") {
+    const names = Object.keys(detail.files).sort(); if (!file || !(file in detail.files)) file = names.includes("oracle_grade.py") ? "oracle_grade.py" : names[0];
+    const vis = n => n === "task_prompt.md" || n.startsWith("workspace/");
+    box.append(h("div", { class: "files" }, h("div", { class: "flist" }, names.map(n => h("div", { class: (n === file ? "on " : "") + (vis(n) ? "" : "hid"), on: { click: () => { file = n; render(); } } }, (vis(n) ? "" : "🔒 ") + n)),
+      h("div", { class: "hint" }, "🔒 = hidden from the solver")), h("pre", {}, names.length ? detail.files[file] : "(bundle not written yet)")));
+  } else if (tab === "gates") {
+    if (!detail.gates.length) box.append(h("div", { class: "hint" }, "No gate reports yet."));
+    for (const g of detail.gates) {
+      box.append(h("div", { class: "sec" }, g.name.replace(/_/g, " ")));
+      if (g.checks) box.append(h("table", {}, h("tr", {}, h("th", {}, "Stage 1 check"), h("th", {}, "Result"), h("th", {}, "Detail")),
+        g.checks.map(c => h("tr", {}, h("td", {}, c.name), h("td", {}, h("span", { class: "chip " + (c.ok ? "ok" : "bad") }, c.ok ? "pass" : "fail")), h("td", {}, c.detail ? h("details", {}, h("summary", {}, c.detail.slice(0, 90)), h("pre", {}, c.detail)) : "")))));
+      if (g.reference_checks) box.append(h("details", {}, h("summary", {}, "Reference solution — oracle measurements"), h("table", {}, h("tr", {}, ["Check", "Value", "Low", "High", "Unit", "Margin"].map(x => h("th", {}, x))),
+        g.reference_checks.map(c => h("tr", {}, h("td", {}, c.name), h("td", { class: "num" }, c.value ?? (c.passed ? "ok" : "fail")), h("td", { class: "num" }, c.lo ?? ""), h("td", { class: "num" }, c.hi ?? ""), h("td", {}, c.unit || ""), h("td", { class: "num" }, c.margin != null ? (c.margin * 100).toFixed(1) + "%" : ""))))));
+      if (g.stage2) box.append(h("p", {}, "Stage 2 judge: ", h("span", { class: "chip " + (g.stage2.fair ? "ok" : "bad") }, g.stage2.fair ? "fair" : "unfair")),
+        (g.stage2.issues || []).length ? h("ul", {}, g.stage2.issues.map(i => h("li", {}, i))) : null, g.stage2.patch ? h("div", { class: "hint" }, "Suggested patch: " + g.stage2.patch) : null);
+    }
+  } else if (tab === "rollouts") {
+    if (!detail.rollouts.length) box.append(h("div", { class: "hint" }, r.mode === "generation" ? "Generation mode does not run solver rollouts." : "No rollouts yet."));
+    if (detail.rollouts.length) box.append(h("div", { class: "hint" }, "Each attempt is one independent try by a solver model, grouped by ladder step. Open one to read it turn by turn: what the model was thinking, what it said, the command it ran or file it wrote, and what came back."));
+    let lastStep = null; const ladInfo = Object.fromEntries(((st.ladder || sm.ladder) || []).map(x => [x.name, x]));
+    for (const o of detail.rollouts) { const key = sel + "/" + o.name;
+      o.step = o.step || o.name.replace(/_\d+$/, "");
+      if (o.step !== lastStep) { lastStep = o.step; const li = ladInfo[o.step];
+        box.append(h("div", { class: "sec" }, (STEPN[o.step] || o.step) + " step · " + (o.model || "")),
+          h("div", { class: "lad" }, STEPWHY[o.step] ? STEPWHY[o.step] + ". " : "", li && li.state === "done" ? h("b", {}, `Solved ${li.passes}/${li.k_ok}` + (li.cost_usd != null ? ` · $${li.cost_usd.toFixed(2)}` : "")) : "")); }
+      box.append(h("details", { open: openRoll.has(key) ? "" : null, on: { toggle: e => { e.target.open ? openRoll.add(key) : openRoll.delete(key); } } },
+        h("summary", {}, h("b", {}, "Attempt " + ((o.idx ?? 0) + 1)), " ", h("span", { class: "chip " + (o.live ? "run" : o.error ? "warn" : o.passed ? "ok" : "bad") }, o.live ? "running" : o.error ? "infra error" : o.passed ? "passed" : "failed"),
+          ` ${o.turns} turns${o.seconds ? " · " + dur(o.seconds) : ""}${o.cost_usd ? " · $" + o.cost_usd.toFixed(3) : ""}${o.tokens_in ? ` · ${Math.round(o.tokens_in / 1000)}k tokens in / ${Math.round(o.tokens_out / 1000)}k out` : ""}`),
+        o.failure && h("pre", {}, o.failure), o.failed_checks.length ? h("pre", {}, "failed checks:\n" + o.failed_checks.map(c => `  ${c.name}: value=${c.value ?? ""} lo=${c.lo ?? ""} hi=${c.hi ?? ""} ${c.detail || ""}`).join("\n")) : null,
+        o.steps.map(s => h("div", { class: "turn" }, h("div", { class: "turnh" }, "Turn " + s.turn + (s.t ? " · " + fmtT(s.t) : "")),
+          s.reasoning ? h("div", { class: "think" }, h("span", { class: "lbl" }, "Thinking"), s.reasoning) : null,
+          s.content ? h("div", { class: "say" }, h("span", { class: "lbl" }, "Says"), s.content) : null,
+          s.calls.map(c => h("div", { class: "call" }, h("span", { class: "lbl" }, c.tool === "bash" ? "Runs" : c.tool === "write_file" ? "Writes file" : c.tool === "submit" ? "Submits" : c.tool), h("pre", {}, c.args),
+            c.result && c.tool !== "submit" ? h("pre", { class: "res" }, c.result) : null)),
+          !s.reasoning && !s.content && !s.calls.length ? h("div", { class: "hint" }, "(empty turn)") : null)),
+        !o.steps.some(s => s.reasoning) && o.steps.length ? h("div", { class: "hint" }, "No thinking text recorded for this attempt (the model did not return any, or the run predates reasoning capture).") : null)); }
+  }
+  return box;
+}
+async function tick() {
+  try { S = await (await fetch("/api/state")).json(); const y = scrollY, open = document.querySelector("main details[open]:not(.keep)"); if (!open || tab === "rollouts") { render(); scrollTo(0, y); }
+    if (S.launcher.started) $("log").textContent = (await (await fetch("/api/log")).json()).log || "(starting…)";
+    if (sel && tab !== "files" && tab !== "prompt" && (!open || tab === "rollouts")) { await loadDetail(); scrollTo(0, y); }
+  } catch (e) { $("sub").textContent = "dashboard server not reachable"; }
+}
+$("go").addEventListener("click", async () => { $("go").disabled = true;
+  const r = await fetch("/api/launch", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ tool: $("tool").value, difficulty: $("diff").value, mode: $("mode").value, count: $("count").value, pass_k: $("k").value, solvers: $("solvers").value }) });
+  const j = await r.json(); if (!r.ok) { $("lhint").textContent = j.error; $("go").disabled = false; } tick(); });
+$("stop").addEventListener("click", async () => { await fetch("/api/stop", { method: "POST" }); tick(); });
+tick(); setInterval(tick, 3000);
+</script>
+</body>
+</html>

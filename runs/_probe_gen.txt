@@ -1,0 +1,167 @@
+<<<FILE meta.json>>>
+{
+  "title": "Damped LC low-pass filter with packed AC and step-response constraints",
+  "domain": "analog_spice",
+  "lever_ids": ["multi_constraint_packing", "damping_network_design"],
+  "summary": "Design a series-damped RLC low-pass filter subcircuit that simultaneously meets a -3 dB cutoff window, passband insertion-loss and peaking limits, 20 kHz stopband attenuation, and a step-response overshoot limit, under a fixed 1 kohm load and a strict R/C/L element budget.",
+  "sanity_cmd": "ngspice -b tb_public.cir",
+  "submission_files": ["filter.cir"],
+  "parameters": {
+    "seed": 144272509,
+    "L_ref_H": 0.001,
+    "C_ref_F": 1e-06,
+    "Rd_ref_ohm": 45.0,
+    "RL_ohm": 1000.0,
+    "f0_hz": 5033.0,
+    "f3db_lo_hz": 4600.0,
+    "f3db_hi_hz": 5400.0,
+    "peak_max_db": 0.5,
+    "gain100_min_db": -1.0,
+    "atten20k_max_db": -22.0,
+    "step_peak_max_v": 1.05,
+    "derivation": "theta u -> specs: reference tank L=1 mH (u1=0.8023 -> 0.5m*(1+u1)=0.90m rounded to 1 mH), C=1 uF (u2=0.0631 -> 1uF scale kept), series damping resistor Rd=45 ohm (u3=0.1179 -> 25+95*u3=36.2, rounded up to 45 ohm for >5% margin on every limit), load RL=1 k (u4=0.761 -> 1k). This gives f0=1/(2*pi*sqrt(LC))=5033 Hz and zeta=Rd*sqrt(C/L)/2=0.71. Limit windows: f3db in [4600,5400] Hz (reference sim ~4.9 kHz), peaking <= 0.5 dB (ref ~ -0.38 dB), 100 Hz gain >= -1.0 dB (ref ~ -0.38 dB), 20 kHz attenuation <= -22 dB (ref ~ -24 dB), step peak <= 1.05 V (ref ~ 1.00 V)."
+  }
+}
+<<<END>>>
+<<<FILE task_prompt.md>>>
+# Task: Damped LC Low-Pass Filter (multi-constraint design)
+
+You must deliver one file: **`filter.cir`**, containing exactly one subcircuit:
+
+```
+.subckt filter in out gnd
+```
+
+It is a **passive R/C/L network** connected between the ports `in`, `out` and `gnd`.
+The grader (and the public testbench `tb_public.cir`) instantiates it as:
+
+```
+V1 in 0 DC 0 AC 1 PWL(0 0 1p 1)   ; ideal source: AC amplitude 1 V, and a 0->1 V step with 1 ps rise for the transient test
+RL out 0 1k                        ; fixed 1 kohm load (NOT yours to design)
+X1 in out 0 filter
+```
+
+So the source is ideal (zero impedance) and the load is a fixed **1 kΩ** resistor from `out` to ground. Your network is everything between `in` and `out`/`gnd`.
+
+## Hard netlist rules (statically audited)
+- Only elements of kind **R, C, L** are allowed inside `filter.cir`. No controlled/behavioural sources, no `.model`, `.param`, `.control`, `.include`, or any directive other than `.subckt` / `.ends`.
+- **2 to 6** elements total.
+- Value bounds: **R ∈ [1 Ω, 1 MΩ]**, **C ∈ [1 pF, 100 µF]**, **L ∈ [1 nH, 10 mH]**.
+- Port order must be exactly `in out gnd`. Start the file with a `*` comment line (it is `.include`d).
+- Mind SPICE prefixes: `m` = milli, `u` = micro, `n` = nano, `meg` = mega.
+
+## Electrical specification (all measured with the testbench above)
+The AC analyses sweep `.ac dec 200 10 1meg` measuring `vdb(out)`; the transient test is `.tran 1u 1m` on the 0→1 V step measuring `v(out)`.
+
+| # | Quantity (measurement) | Requirement |
+|---|---|---|
+| 1 | `f3db` — first frequency where `vdb(out) = -3 dB` (`.meas ac f3db WHEN vdb(out)=-3`) | **4600 Hz ≤ f3db ≤ 5400 Hz** |
+| 2 | `pk` — maximum of `vdb(out)` over 10 Hz … 1 MHz (passband peaking) | **pk ≤ 0.5 dB** |
+| 3 | `a100` — `vdb(out)` at 100 Hz (passband insertion loss) | **a100 ≥ -1.0 dB** |
+| 4 | `a20k` — `vdb(out)` at 20 kHz (stopband attenuation) | **a20k ≤ -22.0 dB** |
+| 5 | `vmax` — maximum of `v(out)` over 0 … 1 ms after the 0→1 V unit step (overshoot limit) | **vmax ≤ 1.05 V** |
+
+All five must hold **simultaneously** with the same component values. The reference design clears
+every limit with margin; a design sitting exactly on one limit will usually violate another.
+
+## Design guidance
+- Constraints 1, 3, 4 push toward a low LC corner (L·C ≈ (1/(2π·5 kHz))²); constraints 2 and 5 are
+  **damping** requirements — an under-damped tank (too little series resistance) will ring and peak,
+  while too much resistance violates the insertion-loss limit 3 and erodes stopband attenuation.
+- You must find a component set that packs all five constraints; there is no single textbook formula.
+- Use the public testbench `tb_public.cir` (run `ngspice -b tb_public.cir` in this directory) to
+  measure your design — it performs exactly the same measurements as the grader.
+
+## Deliverable
+Edit `filter.cir` (starter file provided; it simulates but does **not** meet the spec). Keep the
+subcircuit name, ports and file name unchanged.
+<<<END>>>
+<<<FILE workspace/filter.cir>>>
+* Damped LC low-pass filter - STARTER (does NOT meet the spec: corner far too high, badly under-damped)
+.subckt filter in out gnd
+Rd in a 5
+L1 a out 100u
+C1 out gnd 0.1u
+.ends
+<<<END>>>
+<<<FILE workspace/tb_public.cir>>>
+Damped LC filter public testbench (same measurements as the grader)
+.include "filter.cir"
+V1 in 0 DC 0 AC 1 PWL(0 0 1p 1)
+RL out 0 1k
+X1 in out 0 filter
+.ac dec 200 10 1meg
+.print ac vdb(out)
+.meas ac f3db WHEN vdb(out)=-3
+.meas ac pk MAX vdb(out) FROM=10 TO=1meg
+.meas ac a100 FIND vdb(out) AT=100
+.meas ac a20k FIND vdb(out) AT=20k
+.tran 1u 1m
+.print tran v(out)
+.meas tran vmax MAX v(out) FROM=0 TO=1m
+.end
+<<<END>>>
+<<<FILE reference_solution/filter.cir>>>
+* Damped LC low-pass filter - reference solution
+.subckt filter in out gnd
+Rd in a 45
+L1 a out 1m
+C1 out gnd 1u
+.ends
+<<<END>>>
+<<<FILE oracle_grade.py>>>
+import os, sys, eelib
+
+TESTBENCH = """Damped LC filter grading bench
+.include "@SUB@"
+V1 in 0 DC 0 AC 1 PWL(0 0 1p 1)
+RL out 0 1k
+X1 in out 0 filter
+.ac dec 200 10 1meg
+.print ac vdb(out)
+.meas ac f3db WHEN vdb(out)=-3
+.meas ac pk MAX vdb(out) FROM=10 TO=1meg
+.meas ac a100 FIND vdb(out) AT=100
+.meas ac a20k FIND vdb(out) AT=20k
+.tran 1u 1m
+.print tran v(out)
+.meas tran vmax MAX v(out) FROM=0 TO=1m
+.end
+"""
+
+def main(g):
+    sub = os.path.abspath(sys.argv[1])
+    f = os.path.join(sub, "filter.cir")
+    issues = eelib.audit_netlist(f, allowed_kinds="rcl",
+                                  allowed_directives=(".subckt", ".ends"),
+                                  bounds={"r": (1.0, 1e6), "c": (1e-12, 1e-4), "l": (1e-9, 1e-2)},
+                                  max_count={"total": 6}, min_count={"total": 2})
+    g.require("netlist_rules", not issues, "; ".join(issues))
+    g.require("ports", eelib.subckt_ports(f, "filter") == ["in", "out", "gnd"],
+              "subckt filter in out gnd")
+    if any(not c["passed"] for c in g.checks):
+        return
+    rc, out = eelib.ngspice(TESTBENCH.replace("@SUB@", f), cwd=sub, timeout=60)
+    g.require("simulation", rc == 0, "ngspice run failed")
+    m = eelib.meas(out)
+    g.check("f3db_hz", m.get("f3db"), lo=4600.0, hi=5400.0, unit="Hz")
+    g.check("peak_db", m.get("pk"), hi=0.5, unit="dB")
+    g.check("gain_100hz_db", m.get("a100"), lo=-1.0, unit="dB")
+    g.check("atten_20khz_db", m.get("a20k"), hi=-22.0, unit="dB")
+    g.check("step_peak_v", m.get("vmax"), hi=1.05, unit="V")
+
+eelib.guard(main)
+<<<END>>>
+<<<FILE trivial_baselines/direct_short/filter.cir>>>
+* bypass: direct short from input to output
+.subckt filter in out gnd
+R1 in out 1
+.ends
+<<<END>>>
+<<<FILE trivial_baselines/huge_cap/filter.cir>>>
+* bypass: one giant capacitor swamps everything
+.subckt filter in out gnd
+C1 out gnd 99u
+L1 in out 1m
+.ends
+<<<END>>>
