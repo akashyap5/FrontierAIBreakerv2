@@ -59,6 +59,31 @@ task used the helpers without being told.
 hard difficulty on openEMS / KiCad; the cloud overlay; prompt evolution on more than one data point (the single
 evolved prompt produced during testing is parked in `prompts/examples/`, v0 is active).
 
+## Frontier probe (2026-11-21): hand-written high-speed routing task
+
+Task: `tasks/hs_route/` (built by `tasks/hs_route/build.py`; exported copy in
+`runs/20261121-141552-train/export/`). Route a 5-bit bus on one layer across a ground-plane moat via its
+bridge, with crosstalk and meander spacing, 45-degree routing, a 0.1 mm length match and a 44.6 mm length
+budget. Stage 1 and the Stage 2 judge passed with no repairs. The grader passes the reference and two
+alternative routes and fails 23 adversarial boards (`tasks/hs_route/make_cases.py`).
+
+Solver ladder under failure definition v1 (`docs/FAILURE_DEFINITION.md`: 30 turns, 150k output tokens):
+
+| Step | Model | Solved | How the failures ended | Cost |
+|---|---|---|---|---|
+| screen | `deepseek/deepseek-v4.1-flash-1017` | 0/2 | read the files, then spent two whole replies thinking and never acted | $0.05 |
+| pilot | `google/gemini-3.8-flash` | 0/4 | understood the problem but used all 30 turns on small planning steps; 3 never wrote a track, 1 left unmatched routes | $0.58 |
+| confirm | `z-ai/glm-5.3` | 2/4 | one ran out of tokens on a plan with an impossible target length, one ran out of turns with a broken board | $0.87 |
+
+Band: `golden` (decided by the confirm step). Total $1.51, 38 minutes. The two passing routes are
+different from each other and from the reference (44.3 mm and 44.46 mm common length).
+
+Caveats: the passing attempts used 112k and 129k of the 150k output tokens, so the token budget is binding
+and the 50 % pass rate depends on it; the screen and pilot failures are pacing failures (never produced a
+candidate), not wrong engineering. `google/gemini-4-argon` (Google's flagship) has not been tried.
+
+Docs: `docs/EXECUTION_STACK.md` (reading guide for code review), `docs/FAILURE_DEFINITION.md`.
+
 ## Dashboard
 
 ```bash
