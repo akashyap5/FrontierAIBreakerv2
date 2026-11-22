@@ -6,7 +6,7 @@ resources:
 images:
   - name: ee-worker
     newName: ee-worker
-    newTag: local-a0d93d551266
+    newTag: local-9ef74bb46764
 replicas:
   - name: ee-worker-pool
     count: 2

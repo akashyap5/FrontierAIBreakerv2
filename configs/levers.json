@@ -96,7 +96,8 @@
       "requires": [
         "openems"
       ],
-      "description": "Controlled-impedance microstrip: choose the trace width (and, if required, length) on a given substrate so the full-wave-simulated characteristic impedance hits a target window (e.g. 50, 75, 90 or 100 ohm)."
+      "description": "Controlled-impedance microstrip: choose the trace width (and, if required, length) on a given substrate so the full-wave-simulated characteristic impedance hits a target window (e.g. 50, 75, 90 or 100 ohm). (Disabled 2026-11-21: the eelib.microstrip helper moved out of the worker image to tasks/_shared/em_microstrip.py; re-enable once tasks ship it in oracle/.)",
+      "enabled": false
     },
     {
       "id": "microstrip_delay_matching",
@@ -104,7 +105,8 @@
       "requires": [
         "openems"
       ],
-      "description": "In addition to the impedance target, the line must realise a specified propagation delay or electrical length at a given frequency, which constrains the physical length through the simulated effective permittivity."
+      "description": "In addition to the impedance target, the line must realise a specified propagation delay or electrical length at a given frequency, which constrains the physical length through the simulated effective permittivity. (Disabled 2026-11-21: the eelib.microstrip helper moved out of the worker image to tasks/_shared/em_microstrip.py; re-enable once tasks ship it in oracle/.)",
+      "enabled": false
     },
     {
       "id": "reference_plane_void",

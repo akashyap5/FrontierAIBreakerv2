@@ -1,6 +1,8 @@
 import json, os, sys, eelib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "oracle"))
+import hs_geom
 RULES = os.path.join(HERE, "oracle", "board.kicad_dru")
 ORIG = os.path.join(HERE, "oracle", "board_original.kicad_pcb")
 C = json.load(open(os.path.join(HERE, "oracle", "constraints.json")))
@@ -26,7 +28,7 @@ def main(g):
         return
     g.count("drc_errors", drc["n_errors"], max=0)
     g.count("unconnected_nets", drc["n_unconnected"], max=0)
-    rep = eelib.route_report(f, NETS, gap_other=C["min_gap_other_net_mm"], gap_same=C["min_gap_same_net_mm"],
+    rep = hs_geom.route_report(f, NETS, gap_other=C["min_gap_other_net_mm"], gap_same=C["min_gap_same_net_mm"],
                              voids=C["plane_voids"], void_margin=C["void_margin_mm"])
     if not g.require("geometry_report", rep["ok"], rep["error"]):
         return

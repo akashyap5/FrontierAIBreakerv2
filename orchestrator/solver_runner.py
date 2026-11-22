@@ -63,13 +63,71 @@ def _tool(sb, name, args, cfg):
     return f"error: unknown tool {name}"
 
 
+_COLLECT = r"""
+import os, shutil, sys
+keep, out, n = set(sys.argv[2:]), sys.argv[1], 0
+for d, _, fs in os.walk('.'):
+    for f in sorted(fs):
+        p = os.path.join(d, f)[2:]
+        small = os.path.getsize(p) < 200000 and not f.endswith(('.h5', '.vtr', '.vtp', '.vtk', '.bin', '.pyc'))
+        if p in keep or (out.endswith('_out') and small and n < 80):
+            dst = os.path.join(out, p)
+            os.makedirs(os.path.dirname(dst) or '.', exist_ok=True)
+            shutil.copy(p, dst)
+            n += p not in keep
+"""
+
+
+def _collect(sb, subs, dest):
+    """Copy the deliverable files (and, for dest '_out', the solver's own small text files such as its
+    scripts) out of the workspace into a side directory and pull only that. A simulation workspace can hold
+    hundreds of MB of field dumps, so the workspace itself is never downloaded."""
+    sb.push({"_collect.py": _COLLECT}, "")
+    q = " ".join("'" + f.replace("'", "") + "'" for f in subs)
+    sb.exec(f"rm -rf ../{dest}; mkdir -p ../{dest}; python3 ../_collect.py ../{dest} {q}", cwd="workspace", timeout=60)
+    return sb.pull(dest)
+
+
+def _progress(gsb, bundle, cfg, snaps, final_grade):
+    """Deterministic progress curve: grade up to 12 evenly spaced workspace snapshots with the task's own
+    grader (in the grading pod, after the solver pod is gone; never shown to the solver, never part of
+    pass/fail). Returns (curve, label). Label rule:
+      no_candidate  no snapshot ever differed from the starter
+      converging    best score in the last third of the snapshots > best score in the first third
+      regressing    final score < best score seen earlier
+      stuck         otherwise (a candidate exists, score did not improve)
+    score = checks passed / most checks reported by any snapshot (graders stop early on broken files)."""
+    if not snaps:
+        return [], "no_candidate"
+    step = max(1, -(-len(snaps) // 12))
+    picked = snaps[::step] if snaps[-1] in snaps[::step] else snaps[::step] + [snaps[-1]]
+    curve = []
+    for turn, files in picked:
+        g = grade(gsb, bundle, bundle.submission(files), f"snap{turn}", cfg.GRADE_TIMEOUT_S)["grade"] or {}
+        cs = g.get("checks", [])
+        curve.append({"turn": turn, "passed": bool(g.get("passed")), "ok": sum(bool(c.get("passed")) for c in cs),
+                      "n": len(cs), "values": {c["name"]: c["value"] for c in cs
+                                               if isinstance(c.get("value"), (int, float)) and not c.get("passed")}})
+    top = max([c["n"] for c in curve] + [len((final_grade or {}).get("checks", [])), 1])
+    for c in curve:
+        c["score"] = round(c["ok"] / top, 4)
+    sc = [c["score"] for c in curve]
+    third = max(1, len(sc) // 3)
+    label = ("converging" if len(sc) > 1 and max(sc[-third:]) > max(sc[:third]) else
+             "regressing" if sc[-1] < max(sc) else "stuck")
+    if curve[-1]["passed"] and len(sc) == 1:
+        label = "converging"
+    return curve, label
+
+
 def rollout(pool, llm, bundle, cfg, system, model, idx, on_turn=None):
     """One solver attempt -> {"idx","passed","reward","turns","failure","grade","trace","transcript"}.
     `trace` is the human-readable log: per turn the model's reasoning, message, tool calls and results.
     `on_turn(out)` is called after every turn so the trace can be persisted while the rollout runs."""
     out = {"idx": idx, "model": model, "passed": False, "reward": 0.0, "turns": 0, "failure": None, "grade": None,
            "trace": [], "live": True, "cost_usd": 0.0, "tokens_in": 0, "tokens_out": 0, "stop_reason": None,
-           "reply_timeouts": 0, "prompt_version": SOLVER_PROMPT_VERSION, "label": None, "final_files": None}
+           "reply_timeouts": 0, "prompt_version": SOLVER_PROMPT_VERSION, "label": None, "final_files": None,
+           "solver_files": None, "progress": [], "progress_label": None, "solved_within": {}}
     t0, untouched = time.time(), True
     msgs = [{"role": "system", "content": system + budget_text(cfg)},
             {"role": "user", "content": bundle.files["task_prompt.md"] + "\n\nThe workspace files are in the current "
@@ -79,6 +137,9 @@ def rollout(pool, llm, bundle, cfg, system, model, idx, on_turn=None):
         with pool.claim() as sb:
             sb.push(bundle.workspace, "workspace")
             nudged, sigs, loop_nudged = False, [], set()
+            subs, snaps = bundle.meta["submission_files"], []
+            md5 = "md5sum " + " ".join("'" + f.replace("'", "") + "'" for f in subs) + " 2>&1"
+            last_sig = sb.exec(md5, cwd="workspace", timeout=20)["stdout"]
             while out["stop_reason"] is None:
                 if out["turns"] >= cfg.MAX_SOLVER_TURNS:
                     out["stop_reason"] = "turn_limit"
@@ -155,16 +216,27 @@ def rollout(pool, llm, bundle, cfg, system, model, idx, on_turn=None):
                                  "sure the deliverable is in its best known state.")
                 if notes and out["stop_reason"] is None:
                     msgs.append({"role": "user", "content": " ".join(notes)})
+                sig = sb.exec(md5, cwd="workspace", timeout=20)["stdout"]
+                if sig != last_sig:                 # deliverable changed this turn: keep a snapshot
+                    last_sig = sig
+                    snaps.append((out["turns"], _collect(sb, subs, "_snap")))
                 if on_turn:
                     on_turn(out)
-            final = sb.pull("workspace")
-        # keep what was handed in (deliverable files only) so failures can be inspected afterwards
-        out["final_files"] = {f: final.get(f) for f in bundle.meta["submission_files"]}
+            final = _collect(sb, subs, "_out")
+        # keep what was handed in, plus the solver's own small files (scripts), for inspection afterwards
+        out["final_files"] = {f: final[f] for f in bundle.meta["submission_files"] if f in final}
+        out["solver_files"] = {k: v[:60000] for k, v in final.items()
+                               if k not in bundle.workspace and k not in bundle.meta["submission_files"]}
         untouched = all(out["final_files"].get(f) == bundle.workspace.get(f) for f in bundle.meta["submission_files"])
         # solver pod is gone; grade in a fresh pod that never ran solver code
         with pool.claim() as gsb:
-            g = grade(gsb, bundle, bundle.submission(final), "final", cfg.GRADE_TIMEOUT_S)
+            g = grade(gsb, bundle, bundle.submission(out["final_files"]), "final", cfg.GRADE_TIMEOUT_S)
+            out["progress"], out["progress_label"] = _progress(gsb, bundle, cfg, snaps, g["grade"])
         out["grade"] = g["grade"]
+        for n_turns in (15, 30, 60):
+            before = [c for c in out["progress"] if c["turn"] <= n_turns]
+            out["solved_within"][str(n_turns)] = bool((g["grade"] or {}).get("passed")) if out["turns"] <= n_turns \
+                else bool(before and before[-1]["passed"])
         if g["grade"] is None:
             out["failure"] = "oracle produced no result on this submission: " + (g["raw"]["stdout"] + g["raw"]["stderr"])[-600:]
         else:
@@ -179,7 +251,7 @@ def rollout(pool, llm, bundle, cfg, system, model, idx, on_turn=None):
         out["error"] = True
     # coarse automatic label; "candidate_failed" attempts still need a human to name the engineering mistake
     out["label"] = ("infra_error" if out.get("error") else "pass" if out["passed"] else
-                    "no_candidate" if out["final_files"] is None or untouched else "candidate_failed")
+                    "no_candidate" if not out["final_files"] or untouched else "candidate_failed")
     out["live"] = False
     out["seconds"] = round(time.time() - t0, 1)
     out["transcript"] = msgs

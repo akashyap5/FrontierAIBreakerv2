@@ -42,12 +42,13 @@ U1 pad to its J1 pad. This is the only file that is graded.
 Edge-to-edge distance means centre-line distance minus half of each track width.
 
 ## How to check your work
+KiCad's design-rule check is available for rule 4:
 ```
-python3 check.py
+kicad-cli pcb drc --format json --severity-all --units mm --output drc.json board.kicad_pcb
 ```
-prints the DRC result and, per net, the measured length, chain/pad status, angle error and every spacing or
-plane-void violation, using the same helpers as the grader (`eelib.kicad_drc`, `eelib.route_report`;
-`python3 -c "import eelib; help(eelib.route_report)"` documents every field).
+(`board.kicad_dru` next to the board is applied automatically; `eelib.kicad_drc("board.kicad_pcb", "board.kicad_dru")`
+wraps the same command and returns the violations as a dict.) **No checker is provided for rules 5-11.** The
+grader measures them exactly as defined above, so verify them yourself before you submit.
 
 ## Board file notes
 - A track is `(segment (start X Y) (end X Y) (width 0.2) (layer "F.Cu") (net N))` placed before the final

@@ -5,7 +5,8 @@
     "hs_bus_length_match_plane_bridge"
   ],
   "summary": "Five high-speed nets must be routed on one layer from a driver to a connector, crossing a ground-plane moat only over its bridge, with crosstalk and meander spacing, 45-degree routing, a 0.1 mm length match and a tight total-length budget.",
-  "sanity_cmd": "python3 check.py",
+  "sanity_cmd": "kicad-cli pcb drc --format json --severity-all --output /tmp/drc.json board.kicad_pcb",
+  "variant": "no_checker",
   "submission_files": [
     "board.kicad_pcb"
   ],

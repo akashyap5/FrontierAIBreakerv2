@@ -1,0 +1,3 @@
+
+{"cells": 161240, "fine_mm": 0.15, "margin": 1.0, "f_notch1_ghz": 4.74, "depth_notch1_db": -45.7, "f_notch2_ghz": 14.035, "depth_notch2_db": -33.4}
+

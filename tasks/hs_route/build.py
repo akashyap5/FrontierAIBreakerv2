@@ -6,7 +6,11 @@ The board, rules, reference route and trivial baselines are all derived from the
 reference is correct by construction and the task can later be varied by changing P (the embryo of a
 scripted variant generator). Geometry is in mm, y grows downward (KiCad convention).
 """
-import json, math, os, shutil
+import json, math, os, shutil, sys
+
+# Variant switch. Default: NO ready-made checker — the solver gets the rules in words plus KiCad's own DRC and
+# must build its own verification. `python3 build.py --public-checker` also ships check.py + hs_geom.py.
+PUBLIC_CHECKER = "--public-checker" in sys.argv
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(HERE, "bundle")
@@ -139,8 +143,8 @@ RULES = """(version 1)
 
 CHECK = '''#!/usr/bin/env python3
 """Public self-check: prints the KiCad DRC result and the routing-geometry report for board.kicad_pcb.
-The grader measures the same quantities with the same helpers (eelib.kicad_drc, eelib.route_report)."""
-import json, eelib
+The grader measures the same quantities with the same helpers (eelib.kicad_drc, hs_geom.route_report)."""
+import json, eelib, hs_geom
 
 C = json.load(open("constraints.json"))
 drc = eelib.kicad_drc("board.kicad_pcb", "board.kicad_dru")
@@ -149,7 +153,7 @@ print("DRC errors:", drc["n_errors"], " unconnected nets:", drc["n_unconnected"]
 for v in drc["violations"] + drc["unconnected"]:
     if v["severity"] == "error":
         print("  ", v["type"], "-", v["description"], v["items"])
-rep = eelib.route_report("board.kicad_pcb", C["signal_nets"], gap_other=C["min_gap_other_net_mm"],
+rep = hs_geom.route_report("board.kicad_pcb", C["signal_nets"], gap_other=C["min_gap_other_net_mm"],
                          gap_same=C["min_gap_same_net_mm"], voids=C["plane_voids"], void_margin=C["void_margin_mm"])
 print("report ok:", rep["ok"], rep["error"])
 for n, r in rep["nets"].items():
@@ -164,6 +168,8 @@ print("plane-void violations:", rep["void_violations"])
 GRADER = '''import json, os, sys, eelib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "oracle"))
+import hs_geom
 RULES = os.path.join(HERE, "oracle", "board.kicad_dru")
 ORIG = os.path.join(HERE, "oracle", "board_original.kicad_pcb")
 C = json.load(open(os.path.join(HERE, "oracle", "constraints.json")))
@@ -189,7 +195,7 @@ def main(g):
         return
     g.count("drc_errors", drc["n_errors"], max=0)
     g.count("unconnected_nets", drc["n_unconnected"], max=0)
-    rep = eelib.route_report(f, NETS, gap_other=C["min_gap_other_net_mm"], gap_same=C["min_gap_same_net_mm"],
+    rep = hs_geom.route_report(f, NETS, gap_other=C["min_gap_other_net_mm"], gap_same=C["min_gap_same_net_mm"],
                              voids=C["plane_voids"], void_margin=C["void_margin_mm"])
     if not g.require("geometry_report", rep["ok"], rep["error"]):
         return
@@ -216,8 +222,29 @@ eelib.guard(main)
 '''
 
 
+CHECK_PUBLIC = """## How to check your work
+```
+python3 check.py
+```
+prints the DRC result and, per net, the measured length, chain/pad status, angle error and every spacing or
+plane-void violation, using the same helpers as the grader (`eelib.kicad_drc`, `hs_geom.route_report`;
+`python3 -c "import hs_geom; help(hs_geom.route_report)"` documents every field).
+"""
+
+CHECK_PRIVATE = """## How to check your work
+KiCad's design-rule check is available for rule 4:
+```
+kicad-cli pcb drc --format json --severity-all --units mm --output drc.json board.kicad_pcb
+```
+(`board.kicad_dru` next to the board is applied automatically; `eelib.kicad_drc("board.kicad_pcb", "board.kicad_dru")`
+wraps the same command and returns the violations as a dict.) **No checker is provided for rules 5-11.** The
+grader measures them exactly as defined above, so verify them yourself before you submit.
+"""
+
+
 def prompt(c):
     v = c["plane_voids"]
+    check_section = CHECK_PUBLIC if PUBLIC_CHECKER else CHECK_PRIVATE
     return f"""# Length-matched bus across a split-plane bridge (high-speed PCB routing)
 
 A 5-bit source-synchronous bus (`D0`, `D1`, `CLK`, `D2`, `D3`) must be routed on the top copper layer of
@@ -261,14 +288,7 @@ U1 pad to its J1 pad. This is the only file that is graded.
 
 Edge-to-edge distance means centre-line distance minus half of each track width.
 
-## How to check your work
-```
-python3 check.py
-```
-prints the DRC result and, per net, the measured length, chain/pad status, angle error and every spacing or
-plane-void violation, using the same helpers as the grader (`eelib.kicad_drc`, `eelib.route_report`;
-`python3 -c "import eelib; help(eelib.route_report)"` documents every field).
-
+{check_section}
 ## Board file notes
 - A track is `(segment (start X Y) (end X Y) (width 0.2) (layer "F.Cu") (net N))` placed before the final
   `)` of the file; `N` is the net number from the `(net N "NAME")` lines near the top.
@@ -292,16 +312,21 @@ def main():
             "summary": "Five high-speed nets must be routed on one layer from a driver to a connector, crossing a ground-plane "
                        "moat only over its bridge, with crosstalk and meander spacing, 45-degree routing, a 0.1 mm length match "
                        "and a tight total-length budget.",
-            "sanity_cmd": "python3 check.py", "submission_files": ["board.kicad_pcb"],
+            "sanity_cmd": "python3 check.py" if PUBLIC_CHECKER else
+                          "kicad-cli pcb drc --format json --severity-all --output /tmp/drc.json board.kicad_pcb",
+            "variant": "public_checker" if PUBLIC_CHECKER else "no_checker", "submission_files": ["board.kicad_pcb"],
             "parameters": {k: v for k, v in P.items()}}, indent=2) + "\n",
         "workspace/board.kicad_pcb": board(), "workspace/board.kicad_dru": RULES, "workspace/constraints.json": cj,
-        "workspace/check.py": CHECK,
+        "oracle/hs_geom.py": open(os.path.join(HERE, "hs_geom.py")).read(),
         "oracle/board_original.kicad_pcb": board(), "oracle/board.kicad_dru": RULES, "oracle/constraints.json": cj,
         "oracle_grade.py": GRADER,
         "reference_solution/board.kicad_pcb": board(ref),
         "trivial_baselines/shortest_routes_unmatched/board.kicad_pcb": board(base),
         "trivial_baselines/straight_lines/board.kicad_pcb": board(direct),
     }
+    if PUBLIC_CHECKER:
+        files["workspace/check.py"] = CHECK
+        files["workspace/hs_geom.py"] = files["oracle/hs_geom.py"]
     shutil.rmtree(OUT, ignore_errors=True)
     for rel, text in files.items():
         p = os.path.join(OUT, rel)

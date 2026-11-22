@@ -19,13 +19,14 @@ for p in sorted(glob.glob(os.path.join(ROOT, "tasks", "hs_route", "cases", "*.ki
 files = {}
 for name, board in cases.items():
     files[f"{name}/oracle_grade.py"] = rd("oracle_grade.py")
-    for f in os.listdir(os.path.join(B, "oracle")):
+    for f in sorted(os.listdir(os.path.join(B, "oracle"))):
         files[f"{name}/oracle/{f}"] = rd("oracle", f)
     files[f"{name}/submission/board.kicad_pcb"] = board
     if "--image-eelib" not in sys.argv:
         files[f"{name}/eelib.py"] = open(os.path.join(ROOT, "docker", "eelib.py")).read()
 for f in os.listdir(os.path.join(B, "workspace")):
     files[f"chk/{f}"] = rd("workspace", f)
+files["chk/hs_geom.py"] = rd("oracle", "hs_geom.py")
 files["chk/board.kicad_pcb"] = cases["reference"]
 if "--image-eelib" not in sys.argv:
     files["chk/eelib.py"] = open(os.path.join(ROOT, "docker", "eelib.py")).read()
