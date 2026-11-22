@@ -59,6 +59,18 @@ Exactly one `stop_reason` is recorded:
   the pass rate. If more than half of a step's attempts are errors, the step is void and the task gets no
   band.
 
+## Labels and saved submissions
+
+Every attempt stores the deliverable files it handed in (`final_files`) and a coarse `label`:
+`pass`, `infra_error`, `no_candidate` (deliverable identical to the starter) or `candidate_failed`
+(something was handed in and the grader rejected it — a person still has to name the mistake).
+
+## Solver instruction versions
+
+`SOLVER_PROMPT_VERSION` is stored with every attempt; pass rates from different versions must not be pooled.
+v1: original instructions. v2 (2026-11-21): adds one generic hint — "Get a complete first attempt into the
+deliverable early, check it with the tools provided, then improve it."
+
 ## Loops
 
 A loop needs no kill switch: the turn limit bounds it and a looping attempt simply fails. As a courtesy,

@@ -13,7 +13,7 @@ from .gates import stage1, stage2
 from .generator import PROMPTS, LeverSelector, TaskGenerator, sample_theta
 from .llm import LLM, BudgetExceeded
 from .sandbox_client import SandboxPool
-from .solver_runner import classify, probe
+from .solver_runner import SOLVER_PROMPT_VERSION, classify, probe
 from .telemetry import ArtifactStore, Rollout, Task, Telemetry
 
 # lever credit by outcome (the bandit's reward signal)
@@ -198,7 +198,7 @@ def process_task(ctx, idx, preset=None, feedback=None):
                 step["state"] = "error"
                 break
             rate = sum(r["passed"] for r in good) / len(good)
-            more = si + 1 < len(ladder) and rate <= cfg.BAND_HI
+            more = si + 1 < len(ladder) and (rate <= cfg.BAND_HI or bool(cfg.LADDER_RUN_ALL))
             step.update(state="done", passes=sum(r["passed"] for r in good), k_ok=len(good), pass_rate=rate,
                         band=classify(rate, cfg), advanced=more)
             last = step
@@ -291,7 +291,10 @@ def main(argv=None):
     ctx["run"] = dict(run_id=run_id, mode=args.mode, pid=os.getpid(), started=time.time(), finished=None,
                       generator=cfg.GENERATOR_MODEL, judge=cfg.JUDGE_MODEL, solver=cfg.SOLVER_MODEL,
                       tools=cfg.TOOLS, domains=cfg.DOMAINS, difficulty=cfg.DIFFICULTY, max_tasks=cfg.MAX_TASKS,
-                      pass_k=cfg.PASS_K, worker_tools=tools, ladder=cfg.ladder)
+                      pass_k=cfg.PASS_K, worker_tools=tools, ladder=cfg.ladder,
+                      solver_prompt_version=SOLVER_PROMPT_VERSION,
+                      solver_budget=dict(turns=cfg.MAX_SOLVER_TURNS, tokens=cfg.SOLVER_TOKEN_BUDGET,
+                                         reply_tokens=cfg.SOLVER_REPLY_MAX_TOKENS))
     write_run(ctx)
     log(f"run {run_id}: mode={args.mode} generator={cfg.GENERATOR_MODEL} judge={cfg.JUDGE_MODEL} "
         f"solvers={[(s['name'], s['model'], s['k']) for s in cfg.ladder]} prompt=v{ctx['gen'].version} artifacts={store.uri}")

@@ -73,7 +73,7 @@ Solver ladder under failure definition v1 (`docs/FAILURE_DEFINITION.md`: 30 turn
 |---|---|---|---|---|
 | screen | `deepseek/deepseek-v4.1-flash-1017` | 0/2 | read the files, then spent two whole replies thinking and never acted | $0.05 |
 | pilot | `google/gemini-3.8-flash` | 0/4 | understood the problem but used all 30 turns on small planning steps; 3 never wrote a track, 1 left unmatched routes | $0.58 |
-| confirm | `z-ai/glm-5.3` | 2/4 | one ran out of tokens on a plan with an impossible target length, one ran out of turns with a broken board | $0.87 |
+| confirm | `z-ai/glm-5.3` | 2/4 | one ran out of tokens mid-plan, one ran out of turns with a broken board | $0.87 |
 
 Band: `golden` (decided by the confirm step). Total $1.51, 38 minutes. The two passing routes are
 different from each other and from the reference (44.3 mm and 44.46 mm common length).
@@ -81,6 +81,20 @@ different from each other and from the reference (44.3 mm and 44.46 mm common le
 Caveats: the passing attempts used 112k and 129k of the 150k output tokens, so the token budget is binding
 and the 50 % pass rate depends on it; the screen and pilot failures are pacing failures (never produced a
 candidate), not wrong engineering. `google/gemini-4-argon` (Google's flagship) has not been tried.
+
+### Follow-up with a generous budget and the v2 solver hint (run `20261121-160321-train`)
+
+60 turns, 360k output tokens, 32k per reply; solver instructions v2 (adds a generic "get a complete first
+attempt in early" line). Each attempt's submitted board is saved in its rollout file (`final_files`).
+
+| Model | Solved | Notes | Cost |
+|---|---|---|---|
+| `google/gemini-3.8-flash` | 2/4 | both failures used all 60 turns planning and only started writing the board on the last turn (`no_candidate`); both passes also ran to the turn limit | $1.12 |
+| `google/gemini-4-argon` | 2/2 | 14 turns, about 3 minutes and 7-11k output tokens each; a clean, direct solution | $0.38 |
+
+Conclusion: **this instance does not break a top-tier model.** Argon also found a shorter route than the
+reference (43.89 mm vs 43.98 mm, by crossing the bridge 0.1 mm higher), so the length budget was looser than
+intended and plain detours fit everywhere. The task needs to be harder before it is a frontier break.
 
 Docs: `docs/EXECUTION_STACK.md` (reading guide for code review), `docs/FAILURE_DEFINITION.md`.
 

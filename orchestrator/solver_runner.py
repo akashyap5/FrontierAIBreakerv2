@@ -22,6 +22,12 @@ from .llm import ReplyTimeout
 # retries, pod or grader-pod faults — set out["error"]; those attempts are excluded from the pass rate.
 
 
+# Version of the solver instructions (prompts/solver_system.md + budget_text). Stored with every attempt;
+# pass rates from different versions must not be pooled.  v1: original.  v2 (2026-11-21): adds the generic
+# "complete first attempt early" hint.
+SOLVER_PROMPT_VERSION = 2
+
+
 def budget_text(cfg):
     return (f"\n\nBudget for this attempt: at most {cfg.MAX_SOLVER_TURNS} replies (turns) and "
             f"{cfg.SOLVER_TOKEN_BUDGET:,} output tokens in total, thinking included; at most "
@@ -63,8 +69,8 @@ def rollout(pool, llm, bundle, cfg, system, model, idx, on_turn=None):
     `on_turn(out)` is called after every turn so the trace can be persisted while the rollout runs."""
     out = {"idx": idx, "model": model, "passed": False, "reward": 0.0, "turns": 0, "failure": None, "grade": None,
            "trace": [], "live": True, "cost_usd": 0.0, "tokens_in": 0, "tokens_out": 0, "stop_reason": None,
-           "reply_timeouts": 0}
-    t0 = time.time()
+           "reply_timeouts": 0, "prompt_version": SOLVER_PROMPT_VERSION, "label": None, "final_files": None}
+    t0, untouched = time.time(), True
     msgs = [{"role": "system", "content": system + budget_text(cfg)},
             {"role": "user", "content": bundle.files["task_prompt.md"] + "\n\nThe workspace files are in the current "
              "directory: " + ", ".join(sorted(bundle.workspace)) + ". Files you must deliver: " +
@@ -152,6 +158,9 @@ def rollout(pool, llm, bundle, cfg, system, model, idx, on_turn=None):
                 if on_turn:
                     on_turn(out)
             final = sb.pull("workspace")
+        # keep what was handed in (deliverable files only) so failures can be inspected afterwards
+        out["final_files"] = {f: final.get(f) for f in bundle.meta["submission_files"]}
+        untouched = all(out["final_files"].get(f) == bundle.workspace.get(f) for f in bundle.meta["submission_files"])
         # solver pod is gone; grade in a fresh pod that never ran solver code
         with pool.claim() as gsb:
             g = grade(gsb, bundle, bundle.submission(final), "final", cfg.GRADE_TIMEOUT_S)
@@ -168,6 +177,9 @@ def rollout(pool, llm, bundle, cfg, system, model, idx, on_turn=None):
     except Exception as e:  # infra/LLM error: recorded, never counted as a solver pass
         out["failure"] = f"rollout_error: {type(e).__name__}: {e}"
         out["error"] = True
+    # coarse automatic label; "candidate_failed" attempts still need a human to name the engineering mistake
+    out["label"] = ("infra_error" if out.get("error") else "pass" if out["passed"] else
+                    "no_candidate" if out["final_files"] is None or untouched else "candidate_failed")
     out["live"] = False
     out["seconds"] = round(time.time() - t0, 1)
     out["transcript"] = msgs

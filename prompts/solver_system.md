@@ -11,3 +11,5 @@ deliverable file(s) in the workspace.
 - Verify your design by simulation before finishing; iterate until every limit is met with some margin.
 - Do not rename deliverable files or change locked interfaces.
 - When the workspace is final, call `submit`. You have a limited number of turns.
+- Get a complete first attempt into the deliverable early, check it with the tools provided, then improve
+  it. An imperfect attempt that exists is worth more than a plan.

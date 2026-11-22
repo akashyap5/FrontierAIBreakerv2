@@ -149,7 +149,7 @@ def task_detail(run, task):
                             for c in s.get("calls", [])]} for s in turns]
         failed = [c for c in (r.get("grade") or {}).get("checks", []) if not c.get("passed")]
         out["rollouts"].append({"name": f[:-5], "step": r.get("step") or f[:-5].rsplit("_", 1)[0], "idx": r.get("idx"),
-                                "stop_reason": r.get("stop_reason"), "cost_usd": r.get("cost_usd"), "tokens_in": r.get("tokens_in"), "tokens_out": r.get("tokens_out"),
+                                "stop_reason": r.get("stop_reason"), "label": r.get("label"), "cost_usd": r.get("cost_usd"), "tokens_in": r.get("tokens_in"), "tokens_out": r.get("tokens_out"),
                                 "model": r.get("model"), "passed": r.get("passed"), "turns": r.get("turns"), "live": bool(r.get("live")),
                                 "seconds": r.get("seconds"), "error": r.get("error"), "failure": (r.get("failure") or "")[:800] if r.get("error") else None,
                                 "failed_checks": failed[:10], "steps": steps})

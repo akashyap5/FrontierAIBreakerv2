@@ -23,6 +23,7 @@ class Cfg:
     # step only runs if the pass rate is <= BAND_HI (so cheap models filter out easy tasks before any
     # money is spent on expensive ones). Empty = one step: SOLVER_MODEL with PASS_K rollouts.
     SOLVER_LADDER: str = ""
+    LADDER_RUN_ALL: int = 0             # 1 = run every ladder step regardless of pass rate (comparison runs)
     EVOLVER_MODEL: str = "z-ai/glm-5.3"
     # reasoning effort per role (low|medium|high, "" = provider default). An explicit value keeps
     # reasoning models from spending minutes / the whole token budget before the first output token.
