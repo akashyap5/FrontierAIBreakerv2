@@ -112,6 +112,28 @@ class ArtifactStore:
         self.root = f"{root.rstrip('/')}/{run_id}"
         self.uri = f"{cfg.STORAGE_URI.rstrip('/')}/{run_id}"
 
+    def prune_resume_data(self, keep_runs):
+        """Resume data (the per-attempt transcript and checkpoint, about half of a rollout file) is kept only
+        for the newest `keep_runs` runs; older runs keep everything else (trace, grades, submitted files).
+        Returns the number of rollout files slimmed. Run folders sort by their timestamp name."""
+        base = os.path.dirname(self.root)
+        runs = sorted(d for d in self.fs.ls(base, detail=False) if self.fs.isdir(d) and os.path.basename(d)[:1].isdigit())
+        n = 0
+        for run in runs[:-keep_runs] if keep_runs > 0 else []:
+            for f in self.fs.glob(f"{run}/tasks/*/rollouts/*.json"):
+                try:
+                    with self.fs.open(f, "rb") as h:
+                        r = json.loads(h.read())
+                except (OSError, ValueError):
+                    continue
+                if isinstance(r, dict) and ("transcript" in r or "checkpoint" in r):
+                    r.pop("transcript", None), r.pop("checkpoint", None)
+                    r["resume_pruned"] = True
+                    with self.fs.open(f, "wb") as h:
+                        h.write(json.dumps(r, indent=2, default=str).encode())
+                    n += 1
+        return n
+
     def write(self, rel, data):
         path = f"{self.root}/{rel}"
         self.fs.makedirs(os.path.dirname(path), exist_ok=True)

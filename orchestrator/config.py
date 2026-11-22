@@ -49,6 +49,7 @@ class Cfg:
     SOLVER_ATTEMPT_TIMEOUT_S: int = 3600  # whole attempt, wall clock
     NET_OUTAGE_WAIT_S: int = 3600         # wait this long for our own network to come back before failing a call
     RESUME_FROM: str = ""                 # rollouts directory of an interrupted run to keep / continue attempts from
+    KEEP_RESUME_RUNS: int = 20            # resume data (transcript + checkpoint) is kept for this many newest runs
     SOLVER_WRAPUP_TURNS: int = 3          # hand-in replies after the budget is spent (0 = off)
     SOLVER_CMD_TIMEOUT_S: int = 90
     GRADE_TIMEOUT_S: int = 180

@@ -91,6 +91,9 @@ version 3 carries this sentence; do not pool with v2.
   pod while the model sees the original results. Commands that are random or depend on timing may rebuild
   slightly different files; `resumed_at_turn` marks such attempts for audit. No tokens are spent on the replay.
 - Attempts saved before this date have no checkpoint and cannot be resumed.
+- Resume data is kept for the newest `KEEP_RESUME_RUNS` runs (default 20). At the start of each run, older runs
+  have the transcript and checkpoint removed from their attempt files (about half the file); the turn-by-turn
+  trace, grades and submitted files stay. Pruned attempts are marked `resume_pruned` and cannot be resumed.
 
 ## Loops
 

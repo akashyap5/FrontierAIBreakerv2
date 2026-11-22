@@ -289,6 +289,9 @@ def main(argv=None):
         prompt_evolver.evolve(cfg, llm, tel, log)
         return 0
     store = ArtifactStore(cfg, run_id)
+    pruned = store.prune_resume_data(cfg.KEEP_RESUME_RUNS - 1)      # -1: this run is about to be added
+    if pruned:
+        log(f"resume data dropped from {pruned} attempt files of runs older than the last {cfg.KEEP_RESUME_RUNS}")
     rng = random.Random(args.seed)
     with pool.claim() as sb:
         tools = sb.health()["tools"]
