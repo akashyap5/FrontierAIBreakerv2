@@ -1,0 +1,39 @@
+{
+  "title": "Determine the fiber-weave skew of a differential pair at two positions",
+  "domain": "si_pi",
+  "lever_ids": [
+    "em_fiber_weave_skew"
+  ],
+  "summary": "A differential microstrip pair sits on a laminate modelled as glass and resin stripes. The solver must determine the intra-pair skew at two pair positions by field simulation; the answer is graded against a hidden converged reference. No helper or checker is given.",
+  "sanity_cmd": "python3 -c \"import json; json.load(open('answer.json'))\"",
+  "submission_files": [
+    "answer.json"
+  ],
+  "parameters": {
+    "h_mm": 0.2,
+    "trace_width_mm": 0.3,
+    "pair_pitch_mm": 0.8,
+    "weave_pitch_mm": 0.5,
+    "bundle_width_mm": 0.3,
+    "er_glass": 5.4,
+    "er_resin": 3.2,
+    "f0_ghz": 5.0,
+    "skew_length_mm": 100.0,
+    "pair_offset_a_mm": 0.4,
+    "pair_offset_b_mm": 0.3,
+    "reference_windows": {
+      "skew_a_ps": [
+        15.35,
+        24.01
+      ],
+      "skew_b_ps": [
+        6.43,
+        11.43
+      ]
+    },
+    "formula_baseline_ps": [
+      88.21,
+      45.84
+    ]
+  }
+}

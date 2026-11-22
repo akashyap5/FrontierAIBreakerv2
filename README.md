@@ -96,6 +96,32 @@ Conclusion: **this instance does not break a top-tier model.** Argon also found 
 reference (43.89 mm vs 43.98 mm, by crossing the bridge 0.1 mm higher), so the length budget was looser than
 intended and plain detours fit everywhere. The task needs to be harder before it is a frontier break.
 
+### Candidate round, 2026-11-21 evening to 11-22 (failure definition v1, solver prompt v2, 60 turns / 360k tokens)
+
+| Candidate | Folder | GLM 5.3 | Gemini 4 Argon | Verdict |
+|---|---|---|---|---|
+| Routing task with no ready-made checker | `tasks/hs_route` | 2/2 (21 and 43 turns) | not run | not a break |
+| Fiber-weave skew, hidden reference, no helper | `tasks/em_weave` | stopped early: one attempt had in-tolerance numbers from its own 2D solver, the other had caught its own wrong shortcut | not run | unlikely to break; reference uncertainty about 10-15 % (see `tasks/em_weave/REFERENCE.md`) |
+| Blackout: real KiCad demo board, all routing removed (33 nets, 86 connections) | `tasks/blackout` | 0/2, both ran out of 60 turns while still writing a router | **1/1 after a grader correction**, 34 turns, $0.52; second attempt lost to an OpenRouter credit error | breaks GLM on turns, not Argon |
+
+Grader correction: the blackout grader refilled the copper pour without the rule file beside the board, which
+gives a different pour than the procedure stated in the prompt and left two GND pads unconnected. Argon's
+board passes under the stated procedure; the grader now follows it (`tasks/blackout/blackout_lib.py`). The
+run's stored summary (`runs/20261121-235802-train`) still shows the uncorrected fail. This was only caught
+because every attempt's submitted files are saved.
+
+Dropped before testing: a folded-stub notch filter (`tasks/em_notch`), because a transmission-line formula
+with standard corrections lands within 1-2 % of the simulation. Not finished: trace over a ground-plane slot
+(`tasks/em_slot`; first simulation gives a 6.95 GHz notch vs 6.1 GHz from the slot formula, stability not
+yet confirmed).
+
+Related published benchmarks found by search (summaries only, not read in full): PCB Gym, PCB-Bench,
+PCBWorld, PCBInnoBench and PCBRouteAgent report low success for frontier agents on placement and routing of
+larger boards. No dedicated signal- or power-integrity benchmark turned up.
+
+Third-party file: `tasks/blackout/src/*.kicad_pcb` are KiCad demo boards from
+https://gitlab.com/kicad/code/kicad (branch 9.0, `demos/`), under KiCad's licence.
+
 Docs: `docs/EXECUTION_STACK.md` (reading guide for code review), `docs/FAILURE_DEFINITION.md`.
 
 ## Dashboard

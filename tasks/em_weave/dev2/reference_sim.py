@@ -62,19 +62,21 @@ def simulate(g, pair_offset_mm, fine=0.025, margin=1.0, threads=2, sim_dir=None)
         for i, (a, b, e) in enumerate(st):
             csx.AddMaterial(f"d{i}", epsilon=e).AddBox([-half, a, 0], [half, b, h])
         pec = csx.AddMetal("PEC")
-        # feed close to the port end; first measurement plane >= 20 substrate heights further on, where the
-        # quasi-TEM mode has formed (a feed beyond the measurement plane silently corrupts the phase)
-        feed = 0.08 * L
-        assert 0.25 * L - feed >= 20 * h
-        kw = dict(MeasPlaneShift=0.25 * L, priority=10, FeedShift=feed)
+        # The outer 8 cells in x ARE the PML absorber, so the feed and both measurement planes must sit
+        # inside the physical region: feed just past the absorber, first plane >= 25 substrate heights
+        # further on, where the quasi-TEM mode has formed.
+        feed = 11 * res
+        plane = feed + max(25 * h, 4 * res)
+        assert plane < 0.4 * L, "line too short for this frequency / mesh"
+        kw = dict(MeasPlaneShift=plane, priority=10, FeedShift=feed)
         ports = {}
         for n, (yc, sign) in enumerate(((yp, -1), (yn, 1))):         # differential drive: opposite polarity
             ports[n, 0] = fdtd.AddMSLPort(2 * n + 1, pec, [-half, yc - w / 2, h], [0, yc + w / 2, 0], "x", "z", excite=sign, **kw)
             ports[n, 1] = fdtd.AddMSLPort(2 * n + 2, pec, [half, yc - w / 2, h], [0, yc + w / 2, 0], "x", "z",
-                                          MeasPlaneShift=0.25 * L, priority=10)
+                                          MeasPlaneShift=plane, priority=10)
         fdtd.Run(sim_dir, cleanup=True, verbose=0, numThreads=threads)
         f = np.linspace(0.5 * f0, 1.5 * f0, 41)
-        d = L - 2 * 0.25 * L                                          # distance between the measurement planes (mm)
+        d = L - 2 * plane                                          # distance between the measurement planes (mm)
         tau, tau_ph = [], []
         for n in (0, 1):
             for q in (0, 1):

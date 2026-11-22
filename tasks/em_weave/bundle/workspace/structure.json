@@ -1,0 +1,13 @@
+{
+  "h_mm": 0.2,
+  "trace_width_mm": 0.3,
+  "pair_pitch_mm": 0.8,
+  "weave_pitch_mm": 0.5,
+  "bundle_width_mm": 0.3,
+  "er_glass": 5.4,
+  "er_resin": 3.2,
+  "f0_ghz": 5.0,
+  "skew_length_mm": 100.0,
+  "pair_offset_a_mm": 0.4,
+  "pair_offset_b_mm": 0.3
+}

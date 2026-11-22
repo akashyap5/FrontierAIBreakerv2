@@ -6,3 +6,4 @@ runs/telemetry.db
 runs/*.log
 tasks/hs_route/cases/
 .env
+tasks/*/dev*/

@@ -1,1 +1,1 @@
-{"h_mm": 0.2, "trace_width_mm": 0.3, "pair_pitch_mm": 0.8, "weave_pitch_mm": 0.5, "bundle_width_mm": 0.3, "er_glass": 3.2, "er_resin": 3.2, "f0_ghz": 5.0, "sim_length_mm": 24.0, "skew_length_mm": 100.0}
+{"h_mm": 0.2, "trace_width_mm": 0.3, "pair_pitch_mm": 0.8, "weave_pitch_mm": 0.5, "bundle_width_mm": 0.3, "er_glass": 3.2, "er_resin": 3.2, "f0_ghz": 5.0, "sim_length_mm": 40.0, "skew_length_mm": 100.0}

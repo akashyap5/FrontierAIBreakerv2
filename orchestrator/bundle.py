@@ -125,5 +125,8 @@ class Bundle:
         for k in sorted(self.files):
             if not include_hidden and not (k == "task_prompt.md" or k.startswith("workspace/")):
                 continue
-            parts.append(f"<<<FILE {k}>>>\n{self.files[k].rstrip()}\n<<<END>>>")
+            body = self.files[k].rstrip()
+            if len(body) > 30000:       # real design files can be megabytes; the judge needs the shape, not the bulk
+                body = (body[:6000] + f"\n...[{len(body) - 9000} characters of this file omitted]...\n" + body[-3000:])
+            parts.append(f"<<<FILE {k}>>>\n{body}\n<<<END>>>")
         return "\n\n".join(parts)
