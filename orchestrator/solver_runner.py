@@ -122,25 +122,59 @@ def _progress(gsb, bundle, cfg, snaps, final_grade):
     return curve, label
 
 
-def rollout(pool, llm, bundle, cfg, system, model, idx, on_turn=None):
+def rollout(pool, llm, bundle, cfg, system, model, idx, on_turn=None, prior=None):
     """One solver attempt -> {"idx","passed","reward","turns","failure","grade","trace","transcript"}.
     `trace` is the human-readable log: per turn the model's reasoning, message, tool calls and results.
-    `on_turn(out)` is called after every turn so the trace can be persisted while the rollout runs."""
+    `on_turn(out)` is called after every turn so the trace can be persisted while the rollout runs.
+
+    Resume: every turn end stores a checkpoint (message count + counters) and the transcript in `out`, which
+    on_turn persists. Given `prior` (a saved attempt): one that ended properly is returned unchanged; one that
+    was cut off (process killed, outage, infra error) is continued from its last checkpoint. The pod is gone, so
+    the workspace is rebuilt by re-running the logged tool calls in a fresh pod, while the model is shown the
+    ORIGINAL results. Limits: commands that are random or depend on timing (background jobs) may rebuild
+    slightly different files; `resumed_at_turn` marks such attempts so they can be audited."""
+    if prior and prior.get("stop_reason") and not prior.get("error") and not prior.get("live"):
+        return prior
+    ck = (prior or {}).get("checkpoint") if (prior or {}).get("transcript") else None
     out = {"idx": idx, "model": model, "passed": False, "reward": 0.0, "turns": 0, "failure": None, "grade": None,
            "trace": [], "live": True, "cost_usd": 0.0, "tokens_in": 0, "tokens_out": 0, "stop_reason": None,
            "reply_timeouts": 0, "prompt_version": SOLVER_PROMPT_VERSION, "label": None, "final_files": None,
            "solver_files": None, "progress": [], "progress_label": None, "solved_within": {},
            "wrapup_from_turn": None}
     t0, untouched = time.time(), True
-    msgs = [{"role": "system", "content": system + budget_text(cfg)},
+    if ck:
+        out.update({k: prior[k] for k in ("reply_timeouts",) if k in prior})
+        out.update(turns=ck["turns"], cost_usd=ck["cost_usd"], tokens_in=ck["tokens_in"], tokens_out=ck["tokens_out"],
+                   trace=prior["trace"][:ck["turns"]], resumed_at_turn=ck["turns"], wrapup_from_turn=ck.get("wrapup_from_turn"))
+    msgs = prior["transcript"][:ck["n_msgs"]] if ck else [{"role": "system", "content": system + budget_text(cfg)},
             {"role": "user", "content": bundle.files["task_prompt.md"] + "\n\nThe workspace files are in the current "
              "directory: " + ", ".join(sorted(bundle.workspace)) + ". Files you must deliver: " +
              ", ".join(bundle.meta["submission_files"]) + "."}]
+    out["transcript"] = msgs                # same list object: persisted live by on_turn, needed to resume
+
+    def tick():                             # end of a turn: messages are consistent here, so this is a resume point
+        out["checkpoint"] = {"n_msgs": len(msgs), "turns": out["turns"], "cost_usd": out["cost_usd"],
+                             "tokens_in": out["tokens_in"], "tokens_out": out["tokens_out"],
+                             "wrapup_from_turn": out["wrapup_from_turn"]}
+        if on_turn:
+            on_turn(out)
     try:
         with pool.claim() as sb:
             sb.push(bundle.workspace, "workspace")
             nudged, sigs, loop_nudged = False, [], set()
             turn_cap, tok_cap, wrap = cfg.MAX_SOLVER_TURNS, cfg.SOLVER_TOKEN_BUDGET, None
+            if ck:                          # rebuild the workspace: replay the logged tool calls, discard their output
+                for st in out["trace"]:
+                    for c in st.get("calls", []):
+                        if c["tool"] in ("bash", "write_file"):
+                            try:
+                                _tool(sb, c["tool"], json.loads(c["args"] or "{}"), cfg)
+                            except json.JSONDecodeError:
+                                pass
+                if ck.get("wrapup_from_turn") is not None:
+                    wrap = ("turn_limit" if ck["wrapup_from_turn"] >= cfg.MAX_SOLVER_TURNS else "token_budget", ck["wrapup_from_turn"])
+                    turn_cap = ck["wrapup_from_turn"] + cfg.SOLVER_WRAPUP_TURNS
+                    tok_cap = out["tokens_out"] + cfg.SOLVER_WRAPUP_TURNS * cfg.SOLVER_REPLY_MAX_TOKENS
             subs, snaps = bundle.meta["submission_files"], []
             md5 = "md5sum " + " ".join("'" + f.replace("'", "") + "'" for f in subs) + " 2>&1"
             last_sig = sb.exec(md5, cwd="workspace", timeout=20)["stdout"]
@@ -180,8 +214,7 @@ def rollout(pool, llm, bundle, cfg, system, model, idx, on_turn=None):
                         msgs.append({"role": "user", "content": f"Your last reply was not finished within "
                                      f"{cfg.SOLVER_REPLY_TIMEOUT_S} seconds and was discarded; it still used one turn. "
                                      "Reply promptly with a tool call."})
-                    if on_turn:
-                        on_turn(out)
+                    tick()
                     continue
                 calls = m.get("tool_calls") or []
                 out["cost_usd"] = round(out["cost_usd"] + m.get("_cost", 0.0), 5)
@@ -190,8 +223,7 @@ def rollout(pool, llm, bundle, cfg, system, model, idx, on_turn=None):
                 step.update(reasoning=m.get("_reasoning") or "", content=m.get("content") or "")
                 msgs.append({"role": "assistant", "content": m.get("content") or "", **({"tool_calls": calls} if calls else {})})
                 if not calls:
-                    if on_turn:
-                        on_turn(out)
+                    tick()
                     if nudged:
                         out["stop_reason"] = "no_tool_calls"
                         break
@@ -234,8 +266,7 @@ def rollout(pool, llm, bundle, cfg, system, model, idx, on_turn=None):
                 if sig != last_sig:                 # deliverable changed this turn: keep a snapshot
                     last_sig = sig
                     snaps.append((out["turns"], _collect(sb, subs, "_snap")))
-                if on_turn:
-                    on_turn(out)
+                tick()
             final = _collect(sb, subs, "_out")
         # keep what was handed in, plus the solver's own small files (scripts), for inspection afterwards
         out["final_files"] = {f: final[f] for f in bundle.meta["submission_files"] if f in final}
@@ -272,9 +303,10 @@ def rollout(pool, llm, bundle, cfg, system, model, idx, on_turn=None):
     return out
 
 
-def probe(pool, llm, bundle, cfg, system, model, k, on_turn=None):
+def probe(pool, llm, bundle, cfg, system, model, k, on_turn=None, prior=None):
+    """k attempts in a small thread pool. `prior` = {idx: saved attempt} to keep or resume (see rollout)."""
     with ThreadPoolExecutor(max_workers=max(1, min(cfg.MAX_CONCURRENCY // 2, k))) as ex:
-        return list(ex.map(lambda i: rollout(pool, llm, bundle, cfg, system, model, i, on_turn), range(k)))
+        return list(ex.map(lambda i: rollout(pool, llm, bundle, cfg, system, model, i, on_turn, (prior or {}).get(i)), range(k)))
 
 
 def classify(pass_rate, cfg):

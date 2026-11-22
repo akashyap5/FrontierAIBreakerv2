@@ -47,6 +47,8 @@ class Cfg:
     SOLVER_REPLY_MAX_TOKENS: int = 16000  # output tokens for one reply, thinking included
     SOLVER_REPLY_TIMEOUT_S: int = 900   # one reply; the first timeout costs a turn, the second ends the attempt
     SOLVER_ATTEMPT_TIMEOUT_S: int = 3600  # whole attempt, wall clock
+    NET_OUTAGE_WAIT_S: int = 3600         # wait this long for our own network to come back before failing a call
+    RESUME_FROM: str = ""                 # rollouts directory of an interrupted run to keep / continue attempts from
     SOLVER_WRAPUP_TURNS: int = 3          # hand-in replies after the budget is spent (0 = off)
     SOLVER_CMD_TIMEOUT_S: int = 90
     GRADE_TIMEOUT_S: int = 180

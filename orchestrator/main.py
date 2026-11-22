@@ -186,7 +186,14 @@ def process_task(ctx, idx, preset=None, feedback=None):
             step["state"], c0 = "running", llm.cost
             track(ctx, "probe", f"{step['name']}: {step['k']} rollouts with {step['model']}", ladder=ladder)
             live = lambda r, n=step["name"]: store.write(f"{task_dir}/rollouts/{n}_{r['idx']}.json", dict(r, step=n))
-            results = probe(ctx["pool"], llm, bundle, cfg, ctx["solver_system"], step["model"], step["k"], live)
+            prior = {}                      # RESUME_FROM=<old run>/tasks/<task>/rollouts: keep finished attempts, continue cut-off ones
+            for i in range(step["k"] if cfg.RESUME_FROM else 0):
+                f = os.path.join(cfg.RESUME_FROM, f"{step['name']}_{i}.json")
+                if os.path.isfile(f):
+                    prior[i] = json.load(open(f))
+                    if prior[i].get("model") != step["model"]:
+                        prior.pop(i)
+            results = probe(ctx["pool"], llm, bundle, cfg, ctx["solver_system"], step["model"], step["k"], live, prior)
             for r in results:
                 r["step"] = step["name"]
                 store.write(f"{task_dir}/rollouts/{step['name']}_{r['idx']}.json", r)

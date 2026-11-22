@@ -80,6 +80,18 @@ about these replies in advance. Purpose: a failed attempt then shows how far it 
 still missing) instead of an untouched file. `wrapup_from_turn` records where the hand-in began. Solver prompt
 version 3 carries this sentence; do not pool with v2.
 
+## Outages and resume (2026-11-22)
+
+- **Our network drops:** a model call waits up to `NET_OUTAGE_WAIT_S` (default 1 h) for the connection to return
+  before it fails, so a short outage pauses an attempt and does not end it.
+- **The process dies (reboot, kill, long outage):** every turn end is a checkpoint saved in the attempt's
+  rollout file. Start the same command again with `--set RESUME_FROM=runs/<run>/tasks/<task>/rollouts`:
+  attempts that ended properly are kept unchanged, attempts that were cut off continue from their last
+  checkpoint. The old pod is gone, so the workspace is rebuilt by re-running the logged tool calls in a fresh
+  pod while the model sees the original results. Commands that are random or depend on timing may rebuild
+  slightly different files; `resumed_at_turn` marks such attempts for audit. No tokens are spent on the replay.
+- Attempts saved before this date have no checkpoint and cannot be resumed.
+
 ## Loops
 
 A loop needs no kill switch: the turn limit bounds it and a looping attempt simply fails. As a courtesy,

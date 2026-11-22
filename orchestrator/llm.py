@@ -47,7 +47,7 @@ class LLM:
         last = None
         for attempt in range(4):
             try:
-                msg = self._stream(body, deadline)
+                msg = self._stream_net(body, deadline)
                 if not msg.get("content") and not msg.get("tool_calls") and not allow_empty:
                     last = f"empty reply (finish={msg.get('_finish')}; reasoning used the whole token budget?)"
                     continue
@@ -66,6 +66,18 @@ class LLM:
                 last = f"{type(e).__name__}: {e}"
                 time.sleep(2 ** attempt)
         raise RuntimeError(f"OpenRouter call failed after retries ({model}): {last}")
+
+    def _stream_net(self, body, deadline):
+        """_stream, but a network outage on OUR side (cannot connect / resolve the host) is waited out for up to
+        NET_OUTAGE_WAIT_S instead of using up the 4 retries in a few seconds and killing a long attempt."""
+        t0 = time.time()
+        while True:
+            try:
+                return self._stream(body, deadline)
+            except requests.ConnectionError:
+                if time.time() - t0 > self.cfg.NET_OUTAGE_WAIT_S:
+                    raise
+                time.sleep(30)
 
     def _stream(self, body, deadline):
         t0, content, thinking, calls, finish, cost, usage = time.time(), [], [], {}, None, 0.0, {}
