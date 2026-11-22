@@ -71,6 +71,15 @@ Every attempt stores the deliverable files it handed in (`final_files`) and a co
 v1: original instructions. v2 (2026-11-21): adds one generic hint — "Get a complete first attempt into the
 deliverable early, check it with the tools provided, then improve it."
 
+## Hand-in turns (v1.1, 2026-11-22)
+
+When the turn or token budget runs out, the solver gets `SOLVER_WRAPUP_TURNS` (default 3) further replies with one
+instruction: write the best current result into the deliverable, even if incomplete. The stop reason stays
+`turn_limit` / `token_budget`, pass/fail is unchanged (the files are graded as they stand), and the solver is told
+about these replies in advance. Purpose: a failed attempt then shows how far it got (for example connections
+still missing) instead of an untouched file. `wrapup_from_turn` records where the hand-in began. Solver prompt
+version 3 carries this sentence; do not pool with v2.
+
 ## Loops
 
 A loop needs no kill switch: the turn limit bounds it and a looping attempt simply fails. As a courtesy,

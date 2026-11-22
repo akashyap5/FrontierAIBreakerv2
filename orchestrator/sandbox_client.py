@@ -27,7 +27,7 @@ def make_tar(files):
     return buf.getvalue()
 
 
-def read_tar(blob, max_file=2_000_000):
+def read_tar(blob, max_file=16_000_000):      # real board files run to several MB
     """tar.gz bytes -> {relative_path: str} (regular files only, oversized/binary files skipped)."""
     out = {}
     with tarfile.open(fileobj=io.BytesIO(blob), mode="r:gz") as t:

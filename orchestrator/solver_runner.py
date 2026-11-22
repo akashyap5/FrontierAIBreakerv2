@@ -25,7 +25,7 @@ from .llm import ReplyTimeout
 # Version of the solver instructions (prompts/solver_system.md + budget_text). Stored with every attempt;
 # pass rates from different versions must not be pooled.  v1: original.  v2 (2026-11-21): adds the generic
 # "complete first attempt early" hint.
-SOLVER_PROMPT_VERSION = 2
+SOLVER_PROMPT_VERSION = 3
 
 
 def budget_text(cfg):
@@ -33,7 +33,9 @@ def budget_text(cfg):
             f"{cfg.SOLVER_TOKEN_BUDGET:,} output tokens in total, thinking included; at most "
             f"{cfg.SOLVER_REPLY_MAX_TOKENS:,} output tokens per reply. A shell command is killed after "
             f"{cfg.SOLVER_CMD_TIMEOUT_S} s. When the budget runs out the workspace is graded exactly as it "
-            "stands, so keep the deliverable in its best known state and call submit when it is final.")
+            "stands, so keep the deliverable in its best known state and call submit when it is final."
+            + (f" After the budget you get {cfg.SOLVER_WRAPUP_TURNS} extra replies only to write down your current result."
+               if cfg.SOLVER_WRAPUP_TURNS else ""))
 
 TOOLS = [
     {"type": "function", "function": {"name": "bash", "description": "Run a shell command in the workspace directory (no network). Returns exit code, stdout, stderr.",
@@ -127,7 +129,8 @@ def rollout(pool, llm, bundle, cfg, system, model, idx, on_turn=None):
     out = {"idx": idx, "model": model, "passed": False, "reward": 0.0, "turns": 0, "failure": None, "grade": None,
            "trace": [], "live": True, "cost_usd": 0.0, "tokens_in": 0, "tokens_out": 0, "stop_reason": None,
            "reply_timeouts": 0, "prompt_version": SOLVER_PROMPT_VERSION, "label": None, "final_files": None,
-           "solver_files": None, "progress": [], "progress_label": None, "solved_within": {}}
+           "solver_files": None, "progress": [], "progress_label": None, "solved_within": {},
+           "wrapup_from_turn": None}
     t0, untouched = time.time(), True
     msgs = [{"role": "system", "content": system + budget_text(cfg)},
             {"role": "user", "content": bundle.files["task_prompt.md"] + "\n\nThe workspace files are in the current "
@@ -137,15 +140,26 @@ def rollout(pool, llm, bundle, cfg, system, model, idx, on_turn=None):
         with pool.claim() as sb:
             sb.push(bundle.workspace, "workspace")
             nudged, sigs, loop_nudged = False, [], set()
+            turn_cap, tok_cap, wrap = cfg.MAX_SOLVER_TURNS, cfg.SOLVER_TOKEN_BUDGET, None
             subs, snaps = bundle.meta["submission_files"], []
             md5 = "md5sum " + " ".join("'" + f.replace("'", "") + "'" for f in subs) + " 2>&1"
             last_sig = sb.exec(md5, cwd="workspace", timeout=20)["stdout"]
             while out["stop_reason"] is None:
-                if out["turns"] >= cfg.MAX_SOLVER_TURNS:
-                    out["stop_reason"] = "turn_limit"
-                    break
-                if out["tokens_out"] >= cfg.SOLVER_TOKEN_BUDGET:
-                    out["stop_reason"] = "token_budget"
+                reason = "turn_limit" if out["turns"] >= turn_cap else \
+                    "token_budget" if out["tokens_out"] >= tok_cap else None
+                if reason and wrap is None and cfg.SOLVER_WRAPUP_TURNS > 0:
+                    # Hand-in turns (failure definition v1.1): the budget is spent, the stop reason is fixed, but the
+                    # solver gets a few replies to write down whatever it has, so a failure shows how far it got.
+                    wrap = (reason, out["turns"])
+                    out["wrapup_from_turn"] = out["turns"]
+                    turn_cap = out["turns"] + cfg.SOLVER_WRAPUP_TURNS
+                    tok_cap = out["tokens_out"] + cfg.SOLVER_WRAPUP_TURNS * cfg.SOLVER_REPLY_MAX_TOKENS
+                    msgs.append({"role": "user", "content": f"Your budget is used up. You have {cfg.SOLVER_WRAPUP_TURNS} "
+                                 "final replies for one purpose only: write your best current result into the deliverable "
+                                 "now, even if it is incomplete or imperfect. Partial work is graded for progress; an "
+                                 "untouched deliverable shows none."})
+                elif reason:
+                    out["stop_reason"] = wrap[0] if wrap else reason
                     break
                 if time.time() - t0 > cfg.SOLVER_ATTEMPT_TIMEOUT_S:
                     out["stop_reason"] = "attempt_timeout"
