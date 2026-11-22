@@ -122,6 +122,54 @@ larger boards. No dedicated signal- or power-integrity benchmark turned up.
 Third-party file: `tasks/blackout/src/*.kicad_pcb` are KiCad demo boards from
 https://gitlab.com/kicad/code/kicad (branch 9.0, `demos/`), under KiCad's licence.
 
+### Four-layer blackout, 2026-11-22 (100 turns / 600k tokens, hand-in turns on for Argon)
+
+Task: `tasks/blackout/bundle_coldfire` (KiCad demo `kit-dev-coldfire-xilinx_5213`: 4 layers, 160 parts, all
+routing removed, 478 connections over 209 nets). Reference passes, blank board and one-net-missing baseline fail.
+
+| Model | Run | Result | Final board |
+|---|---|---|---|
+| GLM 5.3 | `20261122-074117-train` (void, see below) | 0/2: one attempt never wrote a board, the other wrote one at turn 96 | not recoverable |
+| Gemini 4 Argon | `20261122-100223-train` | 0/2, both near misses, $8.93 | attempt 0: 52 rule errors, 1 missing connection; attempt 1: 7 rule errors, 29 missing connections |
+
+What the two Argon boards got wrong (re-checked in a fresh pod, same numbers as the grader):
+
+- Attempt 0: 31 crossing tracks and 5 shorts (diagonal moves of its grid router crossing each other), 16
+  clearance errors 0.03-0.08 mm short of the 0.127 mm limit. 34,360 track segments and 847 vias against about
+  2,900 segments and 253 vias in the original: connected, but a staircase no engineer would accept.
+- Attempt 1: 6 clearance errors, four of them only 0.01 mm short, 1 short against text on the copper layer;
+  it lost 20 power connections in its last rework (9 missing at turn 101, 29 at the end).
+
+Reading: both attempts were still improving steeply when the budget ended (605 -> 52 and 502 -> 7 errors in
+the last few turns). By the rule in `docs/FAILURE_DEFINITION.md` this is a budget-limited failure, not a
+demonstrated capability gap. The pipeline's automatic label for this task is `frontier_hard`; that overstates
+it, and a 200-turn rerun was deliberately not done. The real observation is that Argon routed everything
+first and only compared its geometry with KiCad's in the last tenth of the attempt.
+
+Runs that do not count: `20261122-074117-train` (the sandbox dropped files over 2 MB, so the 2.3 MB board was
+graded as missing; fixed in `orchestrator/sandbox_client.py`) and `20261122-081855-train` (network outage
+killed both Argon attempts; calls now wait out an outage and attempts can be resumed, see
+`docs/FAILURE_DEFINITION.md`).
+
+### Diagnosis, 2026-11-22: why nothing has broken, and what the published benchmarks do differently
+
+Every task above starts from a finished design with a piece removed, lists every graded rule in the prompt
+and hands the solver the grader's own check. With an exact check to loop on, a model that can program
+converges if it has the turns, so the only failures are budget failures. The benchmarks with low scores that
+survive a full shell do the opposite: the model starts from a brief and the test is hidden and functional.
+
+| Benchmark | Setup | Reported best | Read |
+|---|---|---|---|
+| PCBWorld (arXiv 2607.05915) | route through six fixed actions, no code | 0 % on medium boards, autorouter 78 % | agent report on full text |
+| PCBRouteAgent (arXiv 2611.08175) | model plans, KiCad's router executes | 95-100 % small/medium, 40 % large; a USB pair routed as two unequal paths, unseen by the rule check | agent report on full text |
+| EDA Bench (github.com/EDA-bench/eda-bench) | full project from a brief, shell + KiCad + ngspice + web, hidden test at the connectors | 1.5-4.6 %; in 99 audited boards: wrong pin mapping 76, split connections 73, shorts 70, missing circuits 70 | paper read directly |
+| HWE-Bench (arXiv 2603.18102) | netlist from requirements and datasheets, one shot, older models | 8 % | agent report on full text |
+| PCBInnoBench, PCB Gym (NeurIPS 2026) | objective-only edits with hidden validators; joint placement and routing | 7.3 % (22 % with an expert's step list); 32 % legal and complete | abstracts only |
+
+Caveats: EDA Bench's author documents false rejections in its grader; the models in these papers are older
+than Gemini 4 Argon; the stage-2 fairness gate here rejects tasks whose prompt does not spell out every graded
+rule, which filters out tasks where the expertise is knowing the rule.
+
 Docs: `docs/EXECUTION_STACK.md` (reading guide for code review), `docs/FAILURE_DEFINITION.md`.
 
 ## Dashboard
