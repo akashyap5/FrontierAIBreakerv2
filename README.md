@@ -183,7 +183,7 @@ boards behave as intended.
 | GLM 5.3, default reasoning, brief only | 8 (60 and 150 turns) | 0/8. Five wrote nothing, two were partial, one near-complete layout broke both hidden rules and was still illegal |
 | GLM 5.3, review rules spelled out | 2 | 0/2, nothing written |
 | GLM 5.3, low reasoning, brief only | 4 (100 turns) | 0/4. Three wrote nothing (one of them with the full budget and hand-in replies), one handed in a wreck |
-| Gemini 4 Argon, brief only | 1 (run `20261122-191820-train`) | **fail, by its own choice**: submitted at turn 58 of 100, $2.52 |
+| Gemini 4 Argon, brief only | 2 (runs `20261122-191820-train`, `20261122-195813-train`) | **0/2, both by its own choice**: submitted at turns 58 and 44 of 100, $2.52 and $1.67 |
 
 Argon's board is legal (zero DRC errors, zero unconnected) and passes the current-capacity rule comfortably
 (2.2 mm motor tracks with four vias each: 19 K; supply 26 K). It fails the isolation rule: it routed motor
@@ -194,10 +194,14 @@ submit message nevertheless claims the layout follows best practice for "galvani
 Pictures of the back copper layer: `docs/img/review_original_back.png`, `docs/img/review_argon_back.png`,
 `docs/img/review_glm_back.png`.
 
-Caveats: one Argon attempt, so no pass rate; the fairness of the two rules is judged by me and the judge model
+The second attempt failed the same way at the same place: legal board, wide tracks (16 to 29 K), and motor
+output 1 as a 2.4 mm track along y = 74 mm through the controller side, 0.20 mm from its ground pour. Its submit
+message says the layout is "strictly maintaining the galvanic isolation barrier". Neither attempt had an empty reply.
+
+Caveats: two Argon attempts, both failing, so the task has not yet been solved by any model; the fairness of the two rules is judged by me and the judge model
 and not yet confirmed by an engineer; Argon has not been run on the control with the rules spelled out, so it is
 not yet shown that it avoids the barrier when told. GLM's results are dominated by pacing (see the next section)
-and three of its attempts were stopped by the operator. Spend for this round: $11.9 (GLM $9.3, Argon $2.6).
+and three of its attempts were stopped by the operator. Spend for this round: $13.6 (GLM $9.3, Argon $4.3).
 
 Also found: EDA Bench's hidden contract expects specific connector pin numbers that its brief does not state
 (for example header ground on pin 4, terminal ground on pin 2), so much of its "wrong pin mapping" failure class

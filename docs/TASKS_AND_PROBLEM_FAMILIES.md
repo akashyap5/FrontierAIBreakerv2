@@ -5,8 +5,9 @@ task. Add new entries at the bottom.
 
 ## 1. Finish the layout of a 5 A motor driver board (six nets, engineering review not spelled out)
 
-Noted 2026-11-22. Status: **to explore**. Broke GLM 5.3 (0 passes in 14 attempts) and Gemini 4 Argon (1 attempt:
-legal layout, submitted at turn 58, motor track through the isolated side at 0.20 mm; run `20261122-191820-train`,
+Noted 2026-11-22. Status: **to explore**. Broke GLM 5.3 (0 passes in 14 attempts) and Gemini 4 Argon (2 attempts,
+both: legal layout, submitted by choice at turns 58 and 44, motor output 1 through the isolated side at 0.20 mm;
+runs `20261122-191820-train` and `20261122-195813-train`,
 picture `docs/img/review_argon_back.png`). Argon passed the current-capacity rule, so for Argon this task is
 evidence for the unspoken-review family, and for GLM mostly for the act-and-check family.
 
@@ -67,7 +68,7 @@ connection). Pictures: `docs/img/review_glm_back.png` against `docs/img/review_o
   (`docs/FAILURE_DEFINITION.md`, "Open bug"). Part of GLM's result is this rule, not the model. Fix it, then rerun.
 - At low reasoning effort GLM thought less but still failed 0/4, two of them again on cut-off replies.
 - Gemini 4 Argon did not show the pacing problem (it submitted at turn 58); it failed on the isolation rule instead.
-- One Argon attempt only, and not yet run on the control with the rules spelled out.
+- Two Argon attempts, same failure both times; not yet run on the control with the rules spelled out, and no model has passed the task.
 - The fairness of the two hidden rules has been checked by the judge model and by me, not yet confirmed by an
   engineer.
 
