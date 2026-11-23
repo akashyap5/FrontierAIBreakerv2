@@ -284,6 +284,7 @@ track through the controller side, one net missing and the blank board fail.
 | Model | Attempt | Result | Used |
 |---|---|---|---|
 | GPT-6.2 Astra (Codex, high effort; 100 replies / 600,000 tokens / 2 h allowed) | 1 | **pass**: clean, rises 9 / 16 / 16 K, barrier kept | 769 s, 28 replies, 30,332 output tokens, $2.40 at list price |
+| GPT-6.2 Astra, same settings | 2 | **pass**: clean, rises 11 / 16 / 16 K, barrier kept | 740 s, 29 replies, 29,183 output tokens, $2.33 at list price |
 
 Astra's own notes: route the 5 A paths first with wide copper and parallel vias, keep the isolation gap, then
 review bottlenecks and return paths. Four times the routing did not change the outcome: these two unstated rules
