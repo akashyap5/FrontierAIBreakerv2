@@ -9,16 +9,27 @@ sys.path.insert(0, ROOT)
 from orchestrator.config import Cfg
 from orchestrator.sandbox_client import SandboxPool
 ws = {}
-for f in os.listdir(os.path.join(BUNDLE, "workspace")):
-    ws[f] = open(os.path.join(BUNDLE, "workspace", f), errors="replace").read()
-sb = SandboxPool(Cfg.load(os.path.join(ROOT, "configs", "local.env")), "codex").claim()
+wdir = os.path.join(BUNDLE, "workspace")
+for d, _, fs in os.walk(wdir):
+    for f in fs:
+        ws[os.path.relpath(os.path.join(d, f), wdir)] = open(os.path.join(d, f), errors="replace").read()
+SUBS = json.load(open(os.path.join(BUNDLE, "meta.json")))["submission_files"]
+POD = sys.argv[5] if len(sys.argv) > 5 else ""        # optional: a named pod (e.g. one with tighter limits) instead of a pool pod
+_pool = SandboxPool(Cfg.load(os.path.join(ROOT, "configs", "local.env")), "codex")
+if POD:
+    from orchestrator.sandbox_client import Sandbox
+    sb = Sandbox(_pool, POD)
+else:
+    sb = _pool.claim()
 sb.push(ws, "workspace")
 log = open(os.path.join(OUT, "commands.jsonl"), "a")
 lock, n = threading.Lock(), [0]
 def snapshot():
-    r = sb.exec("rm -rf ../_o; mkdir ../_o; cp board.kicad_pcb ../_o/", cwd="workspace", timeout=30)
+    q = " ".join("'" + f.replace("'", "") + "'" for f in SUBS)
+    sb.exec(f"rm -rf ../_o; mkdir ../_o; for f in {q}; do [ -f \"$f\" ] && mkdir -p \"../_o/$(dirname \"$f\")\" && cp \"$f\" \"../_o/$f\"; done", cwd="workspace", timeout=60)
     for rel, text in sb.pull("_o").items():
-        open(os.path.join(OUT, rel), "w").write(text)
+        os.makedirs(os.path.dirname(os.path.join(OUT, "deliverable", rel)), exist_ok=True)
+        open(os.path.join(OUT, "deliverable", rel), "w").write(text)
 class H(BaseHTTPRequestHandler):
     def log_message(self, *a): pass
     def do_POST(self):
@@ -48,7 +59,11 @@ class H(BaseHTTPRequestHandler):
         b = (out + "\n").encode()
         self.send_response(200); self.send_header("Content-Length", str(len(b))); self.end_headers(); self.wfile.write(b)
         if u.path == "/finish":
-            sb.release(); threading.Thread(target=srv.shutdown).start()
+            if POD:
+                _pool.core.delete_namespaced_pod(POD, _pool.ns, grace_period_seconds=0)
+            else:
+                sb.release()
+            threading.Thread(target=srv.shutdown).start()
 srv = ThreadingHTTPServer(("127.0.0.1", PORT), H)
 print("ready", sb.pod, flush=True)
 srv.serve_forever()

@@ -42,17 +42,19 @@ class Cfg:
     PASS_K: int = 8                     # rollouts per task for pass@k
     # --- solver budget per attempt (docs/FAILURE_DEFINITION.md). Turns and tokens are the real budget:
     # they measure work done and are the same for every model. The two timeouts are safety nets only.
-    MAX_SOLVER_TURNS: int = 30
-    SOLVER_TOKEN_BUDGET: int = 150000   # total output tokens per attempt, thinking included
-    SOLVER_REPLY_MAX_TOKENS: int = 16000  # output tokens for one reply, thinking included
+    MAX_SOLVER_TURNS: int = 80
+    SOLVER_TOKEN_BUDGET: int = 360000   # total output tokens per attempt, thinking included
+    SOLVER_REPLY_MAX_TOKENS: int = 32000  # output tokens for one reply, thinking included
     SOLVER_REPLY_TIMEOUT_S: int = 900   # one reply; the first timeout costs a turn, the second ends the attempt
     SOLVER_ATTEMPT_TIMEOUT_S: int = 3600  # whole attempt, wall clock
     NET_OUTAGE_WAIT_S: int = 3600         # wait this long for our own network to come back before failing a call
     RESUME_FROM: str = ""                 # rollouts directory of an interrupted run to keep / continue attempts from
     KEEP_RESUME_RUNS: int = 20            # resume data (transcript + checkpoint) is kept for this many newest runs
     SOLVER_WRAPUP_TURNS: int = 3          # hand-in replies after the budget is spent (0 = off)
-    SOLVER_CMD_TIMEOUT_S: int = 90
+    SOLVER_CMD_TIMEOUT_S: int = 300
     GRADE_TIMEOUT_S: int = 180
+    STAGE2_BLOCKING: int = 0            # 0 = the LLM fairness judge is advisory (recorded, never rejects a task);
+                                        # tasks are gated on the deterministic checks of stage 1. 1 = old behaviour
     BAND_LO: float = 0.125              # golden learnable band (inclusive)
     BAND_HI: float = 0.625
     EVOLVE_EVERY_N_TASKS: int = 50      # 0 disables prompt evolution

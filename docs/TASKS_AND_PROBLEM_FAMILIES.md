@@ -82,6 +82,14 @@ cache-write tokens and 85,000 output tokens (61,000 of them thinking); $3.22 at 
 - It checked the 5 A paths with its own resistive simulation of the refilled board (voltage drop and per-via
   current) and wrote its own isolation check.
 
+### What Gemini 4 Neon did (our harness, 2026-11-23)
+
+Run `20261123-075757-train`, one attempt at high reasoning effort, 100 turns and 600,000 tokens allowed: **passed**
+at turn 55 for $3.09 (rises 13 / 29 / 29 K, isolation barrier kept). First pass inside our harness.
+
+**Reading of the frontier results.** Neon's pass means the task now separates only Argon at medium effort from the
+newer models. Earlier note, kept for the record:
+
 **Reading of the three frontier results.** Astra and Opus each passed on the first attempt at high effort in
 their makers' own agent tools; Argon failed twice at medium effort in our harness. The task is solvable and fair
 in practice. Whether Argon's failure is the model or the conditions (effort, our system instructions) is open
@@ -123,3 +131,49 @@ until Argon is run at high effort.
 ```
 
 Cost note: a GLM attempt on this task ran $0.3 to $1.5.
+
+## 2. Finish the power stage of a BQ24295 charger board (hot-loop contract)
+
+Noted 2026-11-23. Status: **built, controls pass, not run on any model** (set aside the same day: a finished board
+with a few nets removed was solved in 13 minutes by Astra and Opus on task 1, so this shape is unlikely to break a
+current frontier model).
+
+- Builder `tasks/powerpath_hotloop_direct/build.py`, bundle `tasks/powerpath_hotloop_direct/bundle/`. Board: Soldered
+  "Li-ion charger BQ24295 with 5V USB output", TAPR OHL v1.0 (`src/SOURCE.md`).
+- Removed: all copper of `PMID`, the switch node, `BTST`, `REGN`, `SYS`, `TS` and the ground vias of the power stage.
+- Graded: rule check limited to the new copper; loop inductance of the layout (shortest copper path of the supply
+  leg and the ground return, 0.8 nH/mm + 1.2 nH per layer change, `hotloop_lib.py`) put into an ngspice deck with a
+  stated limit of 11 V on the PMID pin; unlisted review of current capacity (IPC-2221, 80 K at 3 A) and of the
+  distance between `TS` and the switching copper.
+- Controls (`controls_grades.json`): original 1.0 (17.9 nH, 9.1 V); no ground vias near the input capacitor 0
+  (28.7 nH, 11.8 V); switch node on 0.25 mm tracks 0 (146 K); one net unrouted 0; starter 0.
+- Deviations from the written plan: the BQ24295 has no feedback net, so the thermistor sense net stands in for it;
+  the simulation is a plain L x di/dt model (a detailed switch model gave erratic results) and is a proxy.
+
+## 3. EDA Bench `bq24295_power_path_board`, lifted unchanged (full build from a brief)
+
+Noted 2026-11-23. Status: **benchmark score 0.05 for GPT-6.2 Astra, but no objective defect found; not a confirmed
+break.**
+
+- Bundle `tasks/eda_lift/bundle_bq24295_power_path_board/` (not committed). Grader check: reference 1.0, empty
+  project 0.0.
+- Run `runs/20261123-085203-outside-edabench-bq24295-codex-astra/`: Astra through Codex at high effort, under limits
+  agreed with an outside reviewer (80 turns, 300,000 output tokens, 32,000 per reply, $10 at list price, 2,400 s,
+  300 s per command, pod with 1 CPU / 1 GB / no network; `scripts/outside_limiter.py`). Used: 50 turns, 38,600
+  output tokens, largest reply 4,900 tokens, $3.57, 1,058 s. One false watchdog stop at 335 s, resumed, pause not
+  counted. Log audited: no reads outside its folder, no web use.
+- Result: a complete project (64 parts, 444 tracks, 128 vias) with zero DRC errors, zero open connections, zero
+  schematic/board mismatches and no ERC errors. EDA Bench scores it 0.05.
+- Why the score is low: the hidden contract is a profile of the reference design (how many nets of each kind reach
+  which connector pins). Astra chose a different architecture that the brief allows: a separate MCP1640 boost
+  converter for the USB-A output (the reference uses the charger's own output), diode OR-ing of the two inputs, a
+  different set of headers.
+- Physics checks from task 2 applied to its board: switching loop 10.9 nH (better than the original's 17.9 nH).
+  Every two-pin power net narrows to one pin's width (0.23 mm): 15 K rise at 1 A, 74 K at 2 A, 187 K at 3 A. Its own
+  design limits the input to 0.75 A, so this is within its design current; against the reference's 3 A duty it
+  would fail. The brief states no current.
+- Weak points a reviewer could still raise (not graded, brief is silent): USB-A output only 200 mA; input limited
+  to 0.75 A by a fuse and 1 A diodes on a charger capable of 3 A; 10 uF on PMID.
+- Lesson: EDA Bench's low pass rate cannot be taken as a frontier weakness without this check. A real break needs
+  a brief that states the duty (currents, which output feeds what) so that a different-but-valid design cannot be
+  marked wrong and an under-built one can.

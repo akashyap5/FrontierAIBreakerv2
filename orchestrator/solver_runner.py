@@ -25,7 +25,7 @@ from .llm import ReplyTimeout
 # Version of the solver instructions (prompts/solver_system.md + budget_text). Stored with every attempt;
 # pass rates from different versions must not be pooled.  v1: original.  v2 (2026-11-21): adds the generic
 # "complete first attempt early" hint.
-SOLVER_PROMPT_VERSION = 3
+SOLVER_PROMPT_VERSION = 4
 
 
 def budget_text(cfg):
@@ -222,6 +222,17 @@ def rollout(pool, llm, bundle, cfg, system, model, idx, on_turn=None, prior=None
                 out["tokens_out"] += m.get("_tokens_out", 0)
                 step.update(reasoning=m.get("_reasoning") or "", content=m.get("content") or "")
                 msgs.append({"role": "assistant", "content": m.get("content") or "", **({"tool_calls": calls} if calls else {})})
+                if not calls and m.get("_finish") == "length" and not (m.get("content") or "").strip():
+                    # The whole per-reply allowance went to thinking, so the reply arrived empty. That is a pacing
+                    # slip, not "the model stopped working": it costs the turn and the tokens, the solver is told,
+                    # and the attempt goes on until the turn or token budget ends (hand-in replies included).
+                    out["thinking_cutoffs"] = out.get("thinking_cutoffs", 0) + 1
+                    step["content"] = "(reply cut off: the per-reply token limit was used up by thinking)"
+                    msgs.append({"role": "user", "content": f"Your previous reply hit the {cfg.SOLVER_REPLY_MAX_TOKENS:,}-token "
+                                 "thinking limit before emitting a tool call. Keep reasoning brief and emit a tool call "
+                                 "immediately."})
+                    tick()
+                    continue
                 if not calls:
                     tick()
                     if nudged:

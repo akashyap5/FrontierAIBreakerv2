@@ -94,7 +94,7 @@ def verify(ctx, bundle, task_dir):
             log("    stage2: " + ("FAIR" if s2["fair"] else f"UNFAIR ({len(s2['issues'])} issues) {s2['issues'][:2]}"))
         rec["history"].append({"attempt": rec["repairs"], "stage1": s1, "stage2": s2})
         store.write(f"{task_dir}/gates/attempt_{rec['repairs']}.json", rec["history"][-1])
-        if s1["ok"] and s2["fair"]:
+        if s1["ok"] and (s2["fair"] or not cfg.STAGE2_BLOCKING):
             rec["reference_grade"] = s1["reference_grade"]
             return bundle, rec
         if rec["repairs"] >= cfg.MAX_REPAIR_RETRIES:
@@ -163,7 +163,7 @@ def process_task(ctx, idx, preset=None, feedback=None):
 
     summary = {"task_id": task_id, "lever_ids": lever_ids, "theta": theta, "bundle_sha": bundle.sha if bundle.files else None,
                "repairs": rec["repairs"], "stage1_pass": rec["stage1_pass"], "stage2_fair": rec["stage2_fair"]}
-    if not (rec["stage1_pass"] and rec["stage2_fair"]):
+    if not (rec["stage1_pass"] and (rec["stage2_fair"] or not cfg.STAGE2_BLOCKING)):
         row.status = "rejected_stage1" if not rec["stage1_pass"] else "rejected_stage2"
         row.band, row.lever_reward = "rejected", REWARD["rejected"]
     elif mode == "generation":
@@ -238,7 +238,8 @@ def process_task(ctx, idx, preset=None, feedback=None):
                 audit = stage2(llm, bundle, cfg, ctx["judge_system"], rec.get("reference_grade"),
                                trajectories=[failure_summary(r) for r in good])
                 store.write(f"{task_dir}/gates/zero_pass_audit.json", audit)
-                band = "frontier_hard" if audit["fair"] or summary.get("ceiling_pass", 0) > 0 else "unfair_hard"
+                band = "frontier_hard" if audit["fair"] or summary.get("ceiling_pass", 0) > 0 or not cfg.STAGE2_BLOCKING else "unfair_hard"
+                summary["fairness_advisory"] = {"fair": audit["fair"], "issues": audit["issues"][:6]}
                 log(f"    zero-pass fairness re-audit: {band} {audit['issues'][:2]}")
             row.pass_rate, row.k, row.band, row.failure_modes = rate, len(good), band, dict(modes)
             row.lever_reward = REWARD[band]

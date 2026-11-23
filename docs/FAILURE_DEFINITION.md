@@ -101,17 +101,20 @@ A loop needs no kill switch: the turn limit bounds it and a looping attempt simp
 when the same tool call returns the same result three times in a row the solver gets one message telling
 it so (once per distinct call).
 
-## Open bug: empty replies end an attempt with nothing handed in (found 2026-11-22, not fixed)
+## Changes of 2026-11-23 (v1.2, solver prompt version 4; do not pool with earlier versions)
 
-- A reply whose whole per-reply allowance (`SOLVER_REPLY_MAX_TOKENS`) goes to thinking arrives with no text and no
-  tool call. Two in a row end the attempt as `no_tool_calls`.
-- That ending does not trigger the hand-in replies (only `turn_limit` and `token_budget` do), so the deliverable is
-  graded untouched and the attempt is labelled `no_candidate`.
-- Seen in 4 of 10 GLM 5.3 attempts on `tasks/review` (ended at turns 16, 16, 24 and 41 of a 150-turn budget).
-- The rule reads "the model stopped working" when the model was cut off mid-thought. These attempts are pacing
-  failures and must not be counted as engineering failures.
-- Proposed fix: after the first empty reply tell the solver its thinking used the whole reply and it must act; when
-  `no_tool_calls` triggers, give the same hand-in replies before ending.
+- **Default budget:** 80 turns, 360,000 output tokens in total, 32,000 per reply, 300 s per command
+  (`orchestrator/config.py`; the table above shows the v1 values).
+- **A reply cut off by thinking no longer ends the attempt.** When a reply arrives with `finish_reason == "length"`,
+  no text and no tool call, the whole per-reply allowance went to thinking. It costs the turn and the tokens, the
+  solver is told ("Your previous reply hit the 32,000-token thinking limit before emitting a tool call. Keep
+  reasoning brief and emit a tool call immediately."), and the attempt continues until the turn or token budget
+  ends, hand-in replies included. `thinking_cutoffs` counts these per attempt. `no_tool_calls` now only means two
+  replies in a row that had room to act and did not. This closes the bug found on 2026-11-22 (4 of 10 GLM 5.3
+  attempts on `tasks/review` ended that way at turns 16 to 41 of 150).
+- **The LLM fairness judge is advisory** (`STAGE2_BLOCKING=0`, the default): its verdict is recorded and never
+  rejects a task. Tasks are gated on the deterministic checks of stage 1 (the reference passes, the fail controls
+  fail); fairness is signed off by a person after a failure is confirmed.
 
 ## Known limits of v1
 
