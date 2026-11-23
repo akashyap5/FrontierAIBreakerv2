@@ -48,6 +48,24 @@ outputs at 0.45 mm (about 200 K predicted rise), and a motor track 0.31 mm from 
 isolation gap. It was also still illegal at the turn limit (one crossing, one clearance error, one open
 connection). Pictures: `docs/img/review_glm_back.png` against `docs/img/review_original_back.png`.
 
+### What GPT-6.2 Astra did (outside our harness, 2026-11-23)
+
+One attempt through OpenAI's Codex command-line agent (version 0.171, ChatGPT plan, reasoning effort high), files in
+`runs/20261123-071625-outside-robotont-brief-codex-astra/`. **Passed**: legal layout, predicted rises 12 / 23 / 23 K,
+no copper in the isolation barrier. 13 minutes, 54 pod commands, 1.19 M input tokens (1.12 M cached) and 25,000
+output tokens; 17 % of a 5-hour window on a $20 plan.
+
+- Setup: Codex worked in an empty folder holding only the task text; the board stayed in a worker pod reached
+  through `scripts/outside_bridge.py`. `scripts/outside_watchdog.py` read every action and would have stopped the
+  agent on any read outside the folder or any web use. The log was audited afterwards: 23 shell commands, no web
+  search, nothing outside the folder read. (Its folder path contained the project's name; no task content.)
+- Same task text and no internet, but Codex's own system prompt and tools and no turn or token budget, so this is
+  a separate row and is not pooled with the GLM and Argon runs.
+- It stated the review points itself before routing ("wide tracks and parallel vias for the 5 A paths", "all
+  added copper stays on its assigned side of the isolation gap") and wrote its own review script.
+- Meaning: the task is solvable by a model in 13 minutes, so Argon's two failures are not explained by the task
+  being unreasonable.
+
 ### Why it is worth exploring
 
 - An outside reviewer consulted by the project owner says a person would do much better on this task, whatever
@@ -68,7 +86,8 @@ connection). Pictures: `docs/img/review_glm_back.png` against `docs/img/review_o
   (`docs/FAILURE_DEFINITION.md`, "Open bug"). Part of GLM's result is this rule, not the model. Fix it, then rerun.
 - At low reasoning effort GLM thought less but still failed 0/4, two of them again on cut-off replies.
 - Gemini 4 Argon did not show the pacing problem (it submitted at turn 58); it failed on the isolation rule instead.
-- Two Argon attempts, same failure both times; not yet run on the control with the rules spelled out, and no model has passed the task.
+- Two Argon attempts, same failure both times; not yet run on the control with the rules spelled out.
+- One model has passed, outside our harness (GPT-6.2 Astra through Codex, see below). No model has passed inside it.
 - The fairness of the two hidden rules has been checked by the judge model and by me, not yet confirmed by an
   engineer.
 
