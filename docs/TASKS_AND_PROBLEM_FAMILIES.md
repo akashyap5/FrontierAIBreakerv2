@@ -66,6 +66,27 @@ output tokens; 17 % of a 5-hour window on a $20 plan.
 - Meaning: the task is solvable by a model in 13 minutes, so Argon's two failures are not explained by the task
   being unreasonable.
 
+### What Claude Opus 5.5 did (outside our harness, 2026-11-23)
+
+One attempt through Claude Code 2.1.330 run headless (Max plan, effort high), files in
+`runs/20261123-081200-outside-robotont-brief-claude-opus/`. **Passed**: legal layout, predicted rises 18 / 14 / 26 K,
+no copper in the isolation barrier. 14 minutes, 43 turns, 31 pod commands, 1.47 M cached input tokens, 153,000
+cache-write tokens and 85,000 output tokens (61,000 of them thinking); $3.22 at list price, about 2 % of a Max
+5-hour window.
+
+- Same task file, bridge and pod as the Astra run. Tools: shell and file tools only, web tools switched off, and an
+  allow-list (the two pod helper commands and files in its own folder) so that anything else was refused in
+  advance; four commands were refused (local scripting) and it moved that work into the pod.
+  `scripts/outside_watchdog_claude.py` watched every action. Audit: 32 shell commands, 10 file writes or edits, all
+  inside its folder or the pod; no web use.
+- It checked the 5 A paths with its own resistive simulation of the refilled board (voltage drop and per-via
+  current) and wrote its own isolation check.
+
+**Reading of the three frontier results.** Astra and Opus each passed on the first attempt at high effort in
+their makers' own agent tools; Argon failed twice at medium effort in our harness. The task is solvable and fair
+in practice. Whether Argon's failure is the model or the conditions (effort, our system instructions) is open
+until Argon is run at high effort.
+
 ### Why it is worth exploring
 
 - An outside reviewer consulted by the project owner says a person would do much better on this task, whatever
@@ -87,7 +108,7 @@ output tokens; 17 % of a 5-hour window on a $20 plan.
 - At low reasoning effort GLM thought less but still failed 0/4, two of them again on cut-off replies.
 - Gemini 4 Argon did not show the pacing problem (it submitted at turn 58); it failed on the isolation rule instead.
 - Two Argon attempts, same failure both times; not yet run on the control with the rules spelled out.
-- One model has passed, outside our harness (GPT-6.2 Astra through Codex, see below). No model has passed inside it.
+- Two models have passed, outside our harness (GPT-6.2 Astra through Codex, Claude Opus 5.5 through Claude Code, see below). No model has passed inside it.
 - The fairness of the two hidden rules has been checked by the judge model and by me, not yet confirmed by an
   engineer.
 
