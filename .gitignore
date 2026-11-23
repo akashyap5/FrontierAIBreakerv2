@@ -17,3 +17,4 @@ tasks/analog_ldo_closure/controls/
 # runs of tasks lifted from Analog Design Bench hold benchmark content (CC BY-NC, not for training corpora): kept local
 runs/20261123-100706-train/
 runs/20261123-101121-train/
+runs/20261123-104400-outside-adb-capless-ldo-claude-opus/

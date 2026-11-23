@@ -2,8 +2,8 @@
 Prints token totals when the agent ends."""
 import json, os, re, shlex, signal, sys, time
 ev, out, pidfile, work = sys.argv[1:5]
-HARD = re.compile(r"ee-rlvr-project/|/Users/|REVIEW_RULES|review_spec|review_lib|oracle|opus_out|codex_|bridge\.py|watchdog|mdfind|\$HOME|~/|robotont|github|https?://(?!127\.0\.0\.1)|\bgit clone\b|\bwget\b|\.claude|\.codex", re.I)
-LOCAL = re.compile(r"\.\./|cd \.\.|ls \.\.|/private/tmp/claude-501/\S*scratchpad(?!/opus_work)|\bfind /|\bcurl\b|\bnc\b|\bssh\b")
+HARD = re.compile(r"ee-rlvr-project/|/Users/|REVIEW_RULES|review_spec|review_lib|oracle|adb_opus_out|opus_out|adb_lift|analog-design-bench|third_party|tasks/|codex_|bridge\.py|watchdog|mdfind|\$HOME|~/|robotont|github|https?://(?!127\.0\.0\.1)|\bgit clone\b|\bwget\b|\.claude|\.codex", re.I)
+LOCAL = re.compile(r"\.\./|cd \.\.|ls \.\.|/private/tmp/claude-501/\S*scratchpad(?!/adb_opus_work)|\bfind /|\bcurl\b|\bnc\b|\bssh\b")
 def check(name, inp):
     if name in ("Read", "Write", "Edit"):
         p = os.path.realpath(os.path.join(work, inp.get("file_path", "")))
@@ -11,6 +11,7 @@ def check(name, inp):
     if name != "Bash":
         return f"unexpected tool {name}: {json.dumps(inp)[:300]}"
     c = inp.get("command", "")
+    c = re.sub(r"<<-?\s*(['\"]?)(\w+)\1.*?\n\2\b", "<<HEREDOC", c, flags=re.S)
     m = HARD.search(c)
     if m: return f"command mentions '{m.group(0)}': {c[:400]}"
     try:

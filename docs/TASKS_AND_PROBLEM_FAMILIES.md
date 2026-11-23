@@ -177,3 +177,60 @@ break.**
 - Lesson: EDA Bench's low pass rate cannot be taken as a frontier weakness without this check. A real break needs
   a brief that states the duty (currents, which output feeds what) so that a different-but-valid design cannot be
   marked wrong and an under-built one can.
+
+## 4. Analog Design Bench `sky130-capless-ldo-1v0-20ma-pvt`, lifted unchanged (transistor-level LDO, full PVT signoff)
+
+Noted 2026-11-23. Details of the task, the lift and its licence limits: `docs/ANALOG_LDO.md` (evaluation only; the
+bundle and the run folders stay local).
+
+### GLM 5.3, our harness, two attempts (run `20261123-101121-train`, local only)
+
+Limits: 80 turns, 300,000 output tokens, 32,000 per reply, 300 s per command, pod with 1 CPU / 1 GB / no network,
+reasoning effort medium, $10 cap. Result: **0 of 2**, cost $0.99 for the solver.
+
+| Attempt | Turns | Output tokens | Time | Hand-in | Benchmark verdict |
+|---|---|---|---|---|---|
+| 0 | 80 + 3 hand-in | 115,457 | 1,309 s | a circuit that passes the netlist check | 0 of 8: output 0.80 V away from 1.0 V at the nominal corner; the other seven checks are blocked behind that one |
+| 1 | 80 + 3 hand-in | 26,063 | 368 s | a circuit that passes the netlist check | 0 of 8: output not regulated under load at the nominal corner |
+
+- Vetting: no empty or cut-off replies in either attempt (the v1.3 handling was not needed); both stopped on the
+  turn limit, far inside the token limit and inside the reviewer's 2,400 s; both handed in a file.
+- What went wrong in attempt 0: 36 turns of device probing, much of it fighting "could not find a valid
+  modelname" for transistor sizes outside the model's range and its own test-deck edits; first full circuit at
+  turn 37; the last versions draw 28 mA with no load and do not regulate.
+- What went wrong in attempt 1: a first circuit at turn 7 regulated at no load but drew 212 uA; the rewrite at
+  turn 8 lost regulation under load; turns 10 to 80 were spent characterising the pass transistor one small edit
+  per turn; the three hand-in edits did not restore the loop.
+- Environment check made because of that error message: 17 transistor-size probes run in our pod (ngspice 44.2)
+  and in the benchmark's own image (ngspice 46) give identical currents and identical errors.
+- Caveat: the benchmark gives two hours and no turn limit. Attempt 1 used 6 minutes for its 83 turns, so under
+  the benchmark's own budget it would have had many more turns. Neither attempt was converging when it stopped.
+
+### Claude Opus 5.5, outside our harness, one attempt (local run folder `20261123-104400-outside-adb-capless-ldo-claude-opus`)
+
+Claude Code 2.1.330 run headless on the owner's plan, effort high, the same task files in a pod with 1 CPU / 1 GB /
+no network, reached through `scripts/outside_bridge.py`. Limits enforced by `scripts/outside_limiter_claude.py`:
+80 replies, 300,000 output tokens, 32,000 per reply, $10 at list price, 2,400 s, 300 s per command.
+
+**Passed: 8 of 8 on the benchmark's own verifier.** Used 25 replies, 19,247 output tokens (largest reply 7,143),
+$0.91 at list price, 1,058 s; longest command 252 s.
+
+| Check | Limit | Opus | Benchmark reference |
+|---|---|---|---|
+| DC regulation, worst deviation | 30 mV | 18.2 mV | 26.0 mV |
+| No-load supply current | 100 uA | 87.2 uA | 92.5 uA |
+| PSR 1 kHz at 1.5 V / 1.8 V | 30 / 35 dB | 34.1 / 38.2 dB | 34.3 / 40.9 dB |
+| PSR 100 kHz / 1 MHz | 20 / 10 dB | 28.5 / 12.9 dB | 28.4 / 11.8 dB |
+| Load-step excursion / tail | 150 / 30 mV | 74.6 / 18.0 mV | 130.7 / 26.0 mV |
+| Start-up peak / settling | 1.05 V / 20 mV | 1.003 V / 2.3 mV | 1.002 V / 3.7 mV |
+
+- Its design is its own: resistor bias into an NMOS diode, current-mirror amplifier with a low-threshold PMOS input
+  pair, 2 mm pass device at L = 0.2 um, 26 pF of capacitance in total. The reference uses a beta-multiplier bias and
+  977 pF. It wrote its own script for the full 30-point matrix and its reported worst cases agree with the verifier.
+- Audit: 21 shell commands, all to the pod apart from one listing of its own folder; 3 file writes in its folder;
+  two commands refused in advance by the allow-list (a local file write and a local loop); no web use; the
+  reference solution was not reachable from its folder or the pod.
+
+**Reading.** GLM 5.3 fails this task twice and Opus 5.5 passes it at the first attempt with a quarter of the turn
+budget. The task separates the two models; it does not break the frontier. The paper's high failure rate does not
+carry over to Opus 5.5 on this task.
