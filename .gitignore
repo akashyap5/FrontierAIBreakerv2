@@ -18,3 +18,6 @@ tasks/analog_ldo_closure/controls/
 runs/20261123-100706-train/
 runs/20261123-101121-train/
 runs/20261123-104400-outside-adb-capless-ldo-claude-opus/
+runs/20261123-11*-train/
+runs/20261123-12*-train/
+runs/20261123-1[0-9]*-outside-adb-*/

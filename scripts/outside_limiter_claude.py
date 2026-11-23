@@ -4,12 +4,14 @@ Turns = distinct model replies seen in the event stream. Tokens come from the se
 writes under ~/.claude/projects (final usage per reply); cost is computed at list price."""
 import glob, json, os, signal, subprocess, sys, time
 lim, out, ev, pidfile, t0 = json.load(open(sys.argv[1])), sys.argv[2], sys.argv[3], sys.argv[4], float(sys.argv[5])
-PRICE = {"in": 4.0, "cache_write": 5.0, "cache_read": 0.2, "out": 20.0}          # USD per million tokens, Opus 5.5 list
+import re
+KEY = re.sub(r"[^A-Za-z0-9]", "-", os.path.realpath(sys.argv[6]))
+PRICE = lim.get("price") or {"in": 4.0, "cache_write": 5.0, "cache_read": 0.2, "out": 20.0}   # USD per million tokens (default: Opus 5.5 list)
 def alive():
     try: os.kill(int(open(pidfile).read()), 0); return True
     except Exception: return False
 def transcript():
-    fs = [f for f in glob.glob(os.path.expanduser("~/.claude/projects/*/*.jsonl")) if os.path.getmtime(f) >= t0 - 2 and "adb-opus-work" in f.replace("_", "-")]
+    fs = [f for f in glob.glob(os.path.expanduser("~/.claude/projects/*/*.jsonl")) if os.path.getmtime(f) >= t0 - 2 and os.path.basename(os.path.dirname(f)) in (KEY, KEY.replace("-private-tmp", "-tmp"))]
     return max(fs, key=os.path.getmtime) if fs else None
 while True:
     ids, largest = set(), 0

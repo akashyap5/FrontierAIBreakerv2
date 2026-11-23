@@ -78,6 +78,19 @@ Straight tracks of 0.25 to 1.27 mm at six angles read 0.99 to 1.07 times their t
 0.301 mm; a single via reads its barrel exactly; two parallel tracks add up. The reading leans high, so a
 borderline layout is passed rather than failed.
 
+## Second task: the whole board (`build.py brief --all`, 2026-11-23)
+
+Same board, every track and via removed (24 nets, 39 missing connections); the pours stay. Same two review rules,
+same limits. Because the solver now routes everything, the task text adds two facts that follow from the netlist:
+the path of the motor current net by net, and the list of controller-side nets. The limits themselves stay hidden.
+
+Fairness check before the first run: the stated facts were compared with the board's netlist in a pod; all eleven
+control boards grade as for the first task (`controls_all_grades.json`); budget 100 replies and two hours against
+13 minutes that the six-net version took the same model. A fourth rule for the ground return was tried and
+dropped: the minimum-cut measurement on the board-wide ground pour exceeded the pod's memory.
+
+Result: GPT-6.2 Astra passed the first attempt in 13 minutes (rises 9 / 16 / 16 K, barrier kept).
+
 ## How a failed attempt is classified
 
 | Class | Definition | Counts as a real failure |

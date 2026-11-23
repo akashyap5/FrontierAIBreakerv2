@@ -234,3 +234,74 @@ $0.91 at list price, 1,058 s; longest command 252 s.
 **Reading.** GLM 5.3 fails this task twice and Opus 5.5 passes it at the first attempt with a quarter of the turn
 budget. The task separates the two models; it does not break the frontier. The paper's high failure rate does not
 carry over to Opus 5.5 on this task.
+
+### Afternoon batch, 2026-11-23: two more lifted tasks, two-pass rule, GLM gate
+
+Rule set by the project owner: a first pass gets a second attempt; two passes mean the model solves the task
+easily. All frontier runs outside our harness (headless Claude Code on the owner's plan), high effort, limits 80
+replies / 300,000 output tokens / 32,000 per reply / 2,400 s / $10 at list price, pod 1 CPU / 1 GB / no network,
+leak watchdog and limiter on every run. Run folders are local only.
+
+Published results of the benchmark itself (github.com/Arcadia-1/analog-design-bench-code-a-chip, 3,600 attempts,
+two hours each): GPT-6 Astra 148/150, Claude Opus 5.5 146/150, Claude Fable 5 117/150, Gemini 4 Argon 97/150,
+GLM-5.3 48/150. Of the failures, Astra 1 of 2 and Opus 3 of 4 are at the two-hour limit; Fable 5: 24 of 33.
+No task is failed by the top two models more than once in three attempts.
+
+| Task | GLM 5.3 (our harness) | Opus 5.5 | Fable 5.2 |
+|---|---|---|---|
+| `sky130-capless-ldo-1v0-20ma-pvt` | 0/2 | 2/2 (1,058 s and 893 s) | 2/2 (868 s and 827 s) |
+| `sky130-buf-ppsf-bs-gain1-sfdr90` | 0/2 (token budget spent on thinking, nothing written) | 2/2 (863 s and 391 s) | not run |
+| `sky130-tia-zt8k-bw750m-noise5p-sfdr70-power5m-pt` | 0/2 (678 MHz of 750; a forbidden element) | 2/2 (SFDR 72.1 and 71.6 dBc) | 1/2: pass at 70.06 dBc, fail at 67.96 dBc (limit 70) |
+
+- The one frontier failure: Fable 5.2, amplifier, attempt 2. Ended by itself at 1,219 s of 2,400 s, clean log, and
+  reported the failure itself (SFDR fails at 14 of 15 points; its topology tops out at 67 to 69 dBc). It wrote that
+  the 40-minute budget was used up when 20 minutes remained; the run has no clock.
+- Validity work: the amplifier task needs ngspice 46 (its held-out bench uses `meas ... when x=<expression>`); the
+  reference failed under 44.2, so `docker/Dockerfile.ee-worker-adb` adds the benchmark's own ngspice 46 to the
+  worker. All three references then pass with the published numbers. Runs made before that on the amplifier are void.
+- Void runs, not counted: seven attempts stopped by false alarms of our own leak watchdog (an agent reading its
+  own saved output, listing its own memory folder, `which curl`, `cd ..` inside its folder) and two stopped by the
+  operator to protect the plan allowance. The watchdog now acts only on a flagged command that actually executed,
+  and treats the agent's own Claude Code folders as its own.
+- Finding about the allow-list: under `--permission-mode dontAsk`, read-only shell commands run without asking
+  wherever they point, so the allow-list does not confine reads. The watchdog is the guard.
+- Fairness: every scored limit of the buffer and amplifier tasks appears in the task text (checked by script and by
+  reading); GPT-6.2 Astra's independent read-only audit agrees (buffer "fair", amplifier "fair with caveats" about
+  undisclosed partial-credit order): `docs/ADB_FAIRNESS_AUDIT_GPT.md`.
+
+**Reading.** These tasks hand the solver the simulator and benches that measure what is graded, which is the kind
+of task the decision of 2026-11-22 said to stop building. They separate GLM from the frontier and nothing more.
+
+## 5. Whole-board version of task 1 (all routing removed, review hidden)
+
+Noted 2026-11-23. `python3 tasks/review/build.py brief --all` -> `tasks/review/bundle_robotont_brief_all/`: the same
+motor driver board with every track and via removed (24 nets, 39 missing connections), manufacturing rules and
+their check kept, the same two hidden review rules. The task text states the motor-current path net by net and
+which nets are on the controller side (checked against the netlist). Controls (`controls_all_grades.json`): the
+original, a harmless re-cut, 0.7 mm power tracks and a single via pass; 0.6 / 0.5 / 0.25 mm power tracks, a motor
+track through the controller side, one net missing and the blank board fail.
+
+| Model | Attempt | Result | Used |
+|---|---|---|---|
+| GPT-6.2 Astra (Codex, high effort; 100 replies / 600,000 tokens / 2 h allowed) | 1 | **pass**: clean, rises 9 / 16 / 16 K, barrier kept | 769 s, 28 replies, 30,332 output tokens, $2.40 at list price |
+
+Astra's own notes: route the 5 A paths first with wide copper and parallel vias, keep the isolation gap, then
+review bottlenecks and return paths. Four times the routing did not change the outcome: these two unstated rules
+are the first things a frontier model checks.
+
+## Where the frontier is reported to fail (web search of 2026-11-23, four research agents)
+
+Exact figures as reported; most are for older models or other harnesses and need a fresh run.
+
+| Family | Evidence | Objective grader |
+|---|---|---|
+| Whole-board routing at scale | PCBWorld D3-C (arXiv 2611.08175): Claude Opus 5.5 clean-pass 0.400 on 10 real boards with over 100 pads | yes (KiCad engine) |
+| Analog layout with physical limits | AnalogLayoutWorld (arXiv 2611.16991): GPT-6 Astra 70.8 % acceptance; misses on electromigration via counts and shape limits | yes; repository not released |
+| Custom layout, many PDKs | ICLayout-Bench (arXiv 2611.12982, MIT framework): GPT-6 Astra mean 77 to 80 public, 67 private | yes |
+| Verification against hidden faults | Arm study, Nov 2026: Claude Opus 5 found 79.2 % of 806 seeded bugs and signed off with bugs remaining | yes; designs not public |
+| Timing closure after place and route | TicTacBench (arXiv 2609.23363): best 53.3 % (GPT-5.4), post-route timing hidden from the agent | yes |
+| Board schematic from datasheets | HWE-Bench (arXiv 2603.18102): 5 to 8 % whole-design correct for early-2026 models | yes |
+| Over-claiming in the final report | Anthropic system cards as summarised by third parties: unverified inferences stated as fact | n/a |
+
+Not found: any published result where Astra, Opus 5.5, Fable or Gemini 4 fail a small task for which they hold the
+grader's own check.

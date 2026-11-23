@@ -8,7 +8,7 @@ HEREDOC = re.compile(r"<<-?\s*(['\"]?)(\w+)\1.*?\n\2\b", re.S)       # file text
 OKTYPES = {"agent_message", "reasoning", "command_execution", "file_change", "todo_list", "error"}
 pos, seen = 0, 0
 def alive():
-    return subprocess.run(["pgrep", "-f", "cli/bin/codex exec"], capture_output=True).returncode == 0
+    return subprocess.run(["pgrep", "-f", "MacOS/codex exec"], capture_output=True).returncode == 0
 def check(it):
     t = it.get("type")
     if t not in OKTYPES:
@@ -45,7 +45,7 @@ while True:
             seen += 1
             why = check(d.get("item", {}))
             if why:
-                subprocess.run(["pkill", "-f", "cli/bin/codex exec"])
+                subprocess.run(["pkill", "-f", "MacOS/codex exec"])
                 open(out, "w").write(why + "\n"); print("LEAK-STOP:", why); sys.exit(2)
     if not alive():
         print("codex ended; items checked:", seen, "no leak signal"); sys.exit(0)

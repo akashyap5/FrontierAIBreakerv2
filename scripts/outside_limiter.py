@@ -7,7 +7,7 @@ def session():
     fs = [f for f in glob.glob(os.path.expanduser("~/.codex/sessions/*/*/*/*.jsonl")) if os.path.getmtime(f) >= t0 - 5]
     return max(fs, key=os.path.getmtime) if fs else None
 def alive():
-    return subprocess.run(["pgrep", "-f", "cli/bin/codex exec"], capture_output=True).returncode == 0
+    return subprocess.run(["pgrep", "-f", "MacOS/codex exec"], capture_output=True).returncode == 0
 state = {}
 while True:
     f, turns, tot, worst, plan = session(), 0, None, 0, None
@@ -26,7 +26,7 @@ while True:
     why = ("max_turns" if turns >= lim["max_turns"] else "max_output_tokens_total" if state["output_tokens"] >= lim["max_output_tokens_total"] else
            "max_budget_usd" if cost >= lim["max_budget_usd"] else "task_timeout_sec" if el >= lim["task_timeout_sec"] else None)
     if why and alive():
-        subprocess.run(["pkill", "-f", "cli/bin/codex exec"]); state["stopped_by"] = why
+        subprocess.run(["pkill", "-f", "MacOS/codex exec"]); state["stopped_by"] = why
     json.dump(state, open(out, "w"))
     if why or not alive():
         print(json.dumps(state)); sys.exit(0)

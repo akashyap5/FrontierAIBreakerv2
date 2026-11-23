@@ -1,0 +1,10 @@
+# Worker image for tasks lifted from Analog Design Bench: the normal worker plus the benchmark's own ngspice 46
+# (its held-out benches use `meas ... when x=<expression>`, which ngspice 44 rejects).
+# Build:  docker build -f docker/Dockerfile.ee-worker-adb -t ee-worker:local-adb46 docker
+FROM ghcr.io/arcadia-1/analog-arena-sky130-tools@sha256:668783dd8cbcd5ebce5264785803ce73a9466e79dbe4c98cdf4566348a33437a AS adb
+FROM ee-worker:local-9ef74bb46764
+USER root
+COPY --from=adb /opt/ngspice /opt/ngspice
+COPY --from=adb /usr/lib/aarch64-linux-gnu/libfftw3.so.3* /usr/lib/aarch64-linux-gnu/
+ENV PATH=/opt/ngspice/bin:${PATH}
+USER 1000:1000
