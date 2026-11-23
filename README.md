@@ -170,7 +170,59 @@ Caveats: EDA Bench's author documents false rejections in its grader; the models
 than Gemini 4 Argon; the stage-2 fairness gate here rejects tasks whose prompt does not spell out every graded
 rule, which filters out tasks where the expertise is knowing the rule.
 
-Docs: `docs/EXECUTION_STACK.md` (reading guide for code review), `docs/FAILURE_DEFINITION.md`.
+### Hidden design review, 2026-11-22 evening: first task that breaks Gemini 4 Argon for an engineering reason
+
+Task: `tasks/review/bundle_robotont_brief` (method, rules and control boards: `docs/HIDDEN_REVIEW.md`). A real
+5 A motor driver board with six nets unrouted. The manufacturing rules are stated and checkable; an engineering
+review is announced but not spelled out. Hidden review: enough copper on the 5 A paths (IPC-2221, 100 K limit)
+and 0.6 mm between the motor side and the isolated controller side. The original board passes; eleven control
+boards behave as intended.
+
+| Model | Attempts | Result |
+|---|---|---|
+| GLM 5.3, default reasoning, brief only | 8 (60 and 150 turns) | 0/8. Five wrote nothing, two were partial, one near-complete layout broke both hidden rules and was still illegal |
+| GLM 5.3, review rules spelled out | 2 | 0/2, nothing written |
+| GLM 5.3, low reasoning, brief only | 4 (100 turns) | 0/4. Three wrote nothing (one of them with the full budget and hand-in replies), one handed in a wreck |
+| Gemini 4 Argon, brief only | 1 (run `20261122-191820-train`) | **fail, by its own choice**: submitted at turn 58 of 100, $2.52 |
+
+Argon's board is legal (zero DRC errors, zero unconnected) and passes the current-capacity rule comfortably
+(2.2 mm motor tracks with four vias each: 19 K; supply 26 K). It fails the isolation rule: it routed motor
+output 1 as a 2.2 mm track straight through the corner of the controller side, 0.20 mm from the controller's
+ground pour (limit 0.6 mm, original 1.32 mm). By the classification fixed before the run this is a clear
+failure on a legal layout. The barrier is not mentioned anywhere in its visible reasoning or commands; its
+submit message nevertheless claims the layout follows best practice for "galvanic isolation".
+Pictures of the back copper layer: `docs/img/review_original_back.png`, `docs/img/review_argon_back.png`,
+`docs/img/review_glm_back.png`.
+
+Caveats: one Argon attempt, so no pass rate; the fairness of the two rules is judged by me and the judge model
+and not yet confirmed by an engineer; Argon has not been run on the control with the rules spelled out, so it is
+not yet shown that it avoids the barrier when told. GLM's results are dominated by pacing (see the next section)
+and three of its attempts were stopped by the operator. Spend for this round: $11.9 (GLM $9.3, Argon $2.6).
+
+Also found: EDA Bench's hidden contract expects specific connector pin numbers that its brief does not state
+(for example header ground on pin 4, terminal ground on pin 2), so much of its "wrong pin mapping" failure class
+is ambiguity. `tasks/eda_lift/` wraps its tasks and verifier (the verifier runs in our pods and scores its
+references 1.0); a low score there must be confirmed with `tasks/eda_lift/vet.py` before it counts. Not run.
+The StickHub USB hub board was dropped for this round: 0.15 mm tracks and a 0.5 mm pitch chip at 45 degrees.
+
+### Noted 2026-11-22: a harness bug, and a task family to explore ("thinks instead of acts")
+
+Observation, from GLM 5.3 on the hidden-review task (`tasks/review`, `docs/HIDDEN_REVIEW.md`): 0 passes in 10
+attempts, and 6 of the 10 never wrote anything to the board. In the four confirmed cases the model tried to plan
+the whole routing in its head, used a full 32,000-token reply on thinking twice in a row, and the attempt ended.
+
+- **Bug.** The harness ends such an attempt as `no_tool_calls` without the hand-in replies. Details and proposed
+  fix: `docs/FAILURE_DEFINITION.md`, "Open bug". Not fixed yet.
+- **Outside reviewer's judgement (relayed by the project owner, 2026-11-22):** a person would do much better on
+  this task, regardless of the harness issues above. A person places a first track, runs the check, and corrects.
+- **Family to explore.** Tasks on real geometry where planning everything up front is not feasible and the only
+  workable method is to act in small steps and check each one. The measured weakness would be pacing and
+  act-and-verify discipline, separate from engineering knowledge. Open questions before building it: how to grade
+  it so that a harness limit is not what is being measured (the bug above must be fixed first), whether it holds
+  at low reasoning effort (the four low-reasoning GLM attempts acted far sooner; they were not graded), and
+  whether Gemini 4 Argon shows it at all (it has not been run on this task; on earlier tasks it acted early).
+
+Docs: `docs/EXECUTION_STACK.md` (reading guide for code review), `docs/FAILURE_DEFINITION.md`, `docs/HIDDEN_REVIEW.md`.
 
 ## Dashboard
 

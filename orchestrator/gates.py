@@ -1,5 +1,5 @@
 """Stage 1 (compile / NOP / oracle, deterministic, in-sandbox) and Stage 2 (static audit + LLM judge)."""
-import json, re
+import json, os, re
 from .llm import extract_json
 
 ERR_PATTERNS = re.compile(r"(singular matrix|timestep too small|fatal error|%error|no such file|"
@@ -173,6 +173,11 @@ def static_audit(bundle):
 def stage2(llm, bundle, cfg, judge_system, ref_grade=None, trajectories=None):
     """LLM-as-judge fairness audit. Returns {"fair": bool, "issues": [...], "patch_suggestion": str}."""
     hard, hints = static_audit(bundle)
+    if bundle.meta.get("fairness") == "hidden_review":      # unspoken-rule tasks are judged by a second standard
+        with open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "prompts",
+                               "quality_judge_hidden_review.md")) as f:
+            judge_system = judge_system + "\n\n" + f.read()
+        hints = [h for h in hints if not h.startswith("numeric limits used in oracle_grade.py")]
     user = ["Audit this task bundle.", bundle.render()]
     if ref_grade:
         user.append("Grader output on the reference solution (verified in sandbox):\n" + json.dumps(ref_grade)[:3000])
@@ -196,6 +201,10 @@ def stage2(llm, bundle, cfg, judge_system, ref_grade=None, trajectories=None):
     if hard:
         verdict["fair"] = False
         issues = [f"[static] {h}" for h in hard] + issues
+    if bundle.meta.get("fairness") == "external_benchmark" and not hard:
+        # a task lifted unchanged from a published benchmark: the judge's findings are recorded, not enforced.
+        # Its fairness is decided per failed attempt, by hand (README: every failure is checked for objective defects).
+        verdict["advisory_unfair"], verdict["fair"] = not verdict["fair"], True
     verdict["issues"] = issues
     verdict.setdefault("patch_suggestion", "")
     verdict["feedback"] = "" if verdict["fair"] else (

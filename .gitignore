@@ -7,3 +7,5 @@ runs/*.log
 tasks/hs_route/cases/
 .env
 tasks/*/dev*/
+third_party/
+tasks/eda_lift/bundle_*/

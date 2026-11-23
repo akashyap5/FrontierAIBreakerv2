@@ -95,6 +95,13 @@ reference, no network, no unseeded randomness, prompt does not leak the referenc
 whole bundle with `prompts/quality_judge_system.md` and must return `{"fair", "issues", "patch_suggestion"}`.
 A static failure overrides a "fair" verdict.
 
+Two kinds of bundle are judged differently, selected by `"fairness"` in `meta.json`:
+- `hidden_review`: the judge prompt gets `prompts/quality_judge_hidden_review.md` appended, which replaces
+  "every graded rule must be stated" by four tests per unspoken rule (announced, derivable, standard, wide
+  margin). See `docs/HIDDEN_REVIEW.md`.
+- `external_benchmark`: a task lifted unchanged from a published benchmark. The judge's findings are stored but
+  do not block the run; fairness is decided per failed attempt by hand.
+
 ## 7. Stage 3, solver rollouts — `orchestrator/solver_runner.py` (125 lines)
 
 | Line | Function | What it does |
@@ -142,6 +149,18 @@ candidate that changes the CORE section or grows too much.
 
 Read-only over `runs/` except `POST /api/launch` and `/api/stop`, which start/stop a local process.
 Binds to 127.0.0.1 and refuses cross-origin POSTs. Not part of the pipeline's correctness.
+
+## 12. Hand-written task families — `tasks/`
+
+Each family has a `build.py` that writes a bundle directory; `--recheck <bundle>` runs it through the gates.
+
+| Path | What to read |
+|---|---|
+| `tasks/blackout/build.py`, `blackout_lib.py` | real board with routing removed; grader = semantic fingerprint + pour refill + KiCad DRC |
+| `tasks/review/build.py` | hidden design review on a real motor driver board: prompt levels, review spec, control boards |
+| `tasks/review/review_lib.py` | the review measurements: `min_cut()` (narrowest copper cross-section on a raster of the net), `ipc2221_rise()`, `isolation_rules()`; `--selftest` checks the reading on known shapes |
+| `tasks/eda_lift/build.py`, `vet.py` | wraps an EDA Bench task and its own verifier into a bundle; `vet.py` lists objective defects of a submitted project |
+| `scripts/sbx.py`, `scripts/regrade.py` | run a directory in a fresh pod; grade a run's saved submissions again with a bundle's grader |
 
 ## What is on disk after a run
 

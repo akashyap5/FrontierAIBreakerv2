@@ -101,6 +101,18 @@ A loop needs no kill switch: the turn limit bounds it and a looping attempt simp
 when the same tool call returns the same result three times in a row the solver gets one message telling
 it so (once per distinct call).
 
+## Open bug: empty replies end an attempt with nothing handed in (found 2026-11-22, not fixed)
+
+- A reply whose whole per-reply allowance (`SOLVER_REPLY_MAX_TOKENS`) goes to thinking arrives with no text and no
+  tool call. Two in a row end the attempt as `no_tool_calls`.
+- That ending does not trigger the hand-in replies (only `turn_limit` and `token_budget` do), so the deliverable is
+  graded untouched and the attempt is labelled `no_candidate`.
+- Seen in 4 of 10 GLM 5.3 attempts on `tasks/review` (ended at turns 16, 16, 24 and 41 of a 150-turn budget).
+- The rule reads "the model stopped working" when the model was cut off mid-thought. These attempts are pacing
+  failures and must not be counted as engineering failures.
+- Proposed fix: after the first empty reply tell the solver its thinking used the whole reply and it must act; when
+  `no_tool_calls` triggers, give the same hand-in replies before ending.
+
 ## Known limits of v1
 
 - A provider outage that slows one reply past 900 s twice is counted as a solver failure
