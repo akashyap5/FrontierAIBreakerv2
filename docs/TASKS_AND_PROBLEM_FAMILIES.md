@@ -71,8 +71,8 @@ output tokens; 17 % of a 5-hour window on a $20 plan.
 One attempt through Claude Code 2.1.330 run headless (Max plan, effort high), files in
 `runs/20261123-081200-outside-robotont-brief-claude-opus/`. **Passed**: legal layout, predicted rises 18 / 14 / 26 K,
 no copper in the isolation barrier. 14 minutes, 43 turns, 31 pod commands, 1.47 M cached input tokens, 153,000
-cache-write tokens and 85,000 output tokens (61,000 of them thinking); $3.22 at list price, about 2 % of a Max
-5-hour window.
+cache-write tokens and 85,000 output tokens (61,000 of them thinking); $3.22 at list price. The Max plan meter rose from 8 % to 13 % of the
+5-hour window during the run, which includes the supervising session's own use.
 
 - Same task file, bridge and pod as the Astra run. Tools: shell and file tools only, web tools switched off, and an
   allow-list (the two pod helper commands and files in its own folder) so that anything else was refused in
