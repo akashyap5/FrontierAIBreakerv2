@@ -25,7 +25,7 @@ from .llm import ReplyTimeout
 # Version of the solver instructions (prompts/solver_system.md + budget_text). Stored with every attempt;
 # pass rates from different versions must not be pooled.  v1: original.  v2 (2026-11-21): adds the generic
 # "complete first attempt early" hint.
-SOLVER_PROMPT_VERSION = 4
+SOLVER_PROMPT_VERSION = 5
 
 
 def budget_text(cfg):
@@ -155,13 +155,15 @@ def rollout(pool, llm, bundle, cfg, system, model, idx, on_turn=None, prior=None
     def tick():                             # end of a turn: messages are consistent here, so this is a resume point
         out["checkpoint"] = {"n_msgs": len(msgs), "turns": out["turns"], "cost_usd": out["cost_usd"],
                              "tokens_in": out["tokens_in"], "tokens_out": out["tokens_out"],
-                             "wrapup_from_turn": out["wrapup_from_turn"]}
+                             "wrapup_from_turn": out["wrapup_from_turn"], "wrapup_reason": out.get("wrapup_reason")}
         if on_turn:
             on_turn(out)
     try:
         with pool.claim() as sb:
             sb.push(bundle.workspace, "workspace")
-            nudged, sigs, loop_nudged = False, [], set()
+            nudged, sigs, loop_nudged = 0, [], set()
+            ladder = ["high", "medium", "low"]
+            effort = cfg.SOLVER_REASONING            # lowered by one step after an empty reply, restored after a tool call
             turn_cap, tok_cap, wrap = cfg.MAX_SOLVER_TURNS, cfg.SOLVER_TOKEN_BUDGET, None
             if ck:                          # rebuild the workspace: replay the logged tool calls, discard their output
                 for st in out["trace"]:
@@ -172,7 +174,8 @@ def rollout(pool, llm, bundle, cfg, system, model, idx, on_turn=None, prior=None
                             except json.JSONDecodeError:
                                 pass
                 if ck.get("wrapup_from_turn") is not None:
-                    wrap = ("turn_limit" if ck["wrapup_from_turn"] >= cfg.MAX_SOLVER_TURNS else "token_budget", ck["wrapup_from_turn"])
+                    wrap = (ck.get("wrapup_reason") or ("turn_limit" if ck["wrapup_from_turn"] >= cfg.MAX_SOLVER_TURNS else "token_budget"),
+                            ck["wrapup_from_turn"])
                     turn_cap = ck["wrapup_from_turn"] + cfg.SOLVER_WRAPUP_TURNS
                     tok_cap = out["tokens_out"] + cfg.SOLVER_WRAPUP_TURNS * cfg.SOLVER_REPLY_MAX_TOKENS
             subs, snaps = bundle.meta["submission_files"], []
@@ -185,7 +188,7 @@ def rollout(pool, llm, bundle, cfg, system, model, idx, on_turn=None, prior=None
                     # Hand-in turns (failure definition v1.1): the budget is spent, the stop reason is fixed, but the
                     # solver gets a few replies to write down whatever it has, so a failure shows how far it got.
                     wrap = (reason, out["turns"])
-                    out["wrapup_from_turn"] = out["turns"]
+                    out["wrapup_from_turn"], out["wrapup_reason"] = out["turns"], reason
                     turn_cap = out["turns"] + cfg.SOLVER_WRAPUP_TURNS
                     tok_cap = out["tokens_out"] + cfg.SOLVER_WRAPUP_TURNS * cfg.SOLVER_REPLY_MAX_TOKENS
                     msgs.append({"role": "user", "content": f"Your budget is used up. You have {cfg.SOLVER_WRAPUP_TURNS} "
@@ -203,7 +206,7 @@ def rollout(pool, llm, bundle, cfg, system, model, idx, on_turn=None, prior=None
                 out["trace"].append(step)
                 try:
                     m = llm.chat(model, msgs, tools=TOOLS, temperature=0.8, max_tokens=cfg.SOLVER_REPLY_MAX_TOKENS,
-                                 tag="solver", reasoning=cfg.SOLVER_REASONING, deadline=cfg.SOLVER_REPLY_TIMEOUT_S,
+                                 tag="solver", reasoning=effort, deadline=cfg.SOLVER_REPLY_TIMEOUT_S,
                                  retry_timeouts=False, allow_empty=True)
                 except ReplyTimeout:
                     out["reply_timeouts"] += 1
@@ -222,28 +225,52 @@ def rollout(pool, llm, bundle, cfg, system, model, idx, on_turn=None, prior=None
                 out["tokens_out"] += m.get("_tokens_out", 0)
                 step.update(reasoning=m.get("_reasoning") or "", content=m.get("content") or "")
                 msgs.append({"role": "assistant", "content": m.get("content") or "", **({"tool_calls": calls} if calls else {})})
-                if not calls and m.get("_finish") == "length" and not (m.get("content") or "").strip():
-                    # The whole per-reply allowance went to thinking, so the reply arrived empty. That is a pacing
-                    # slip, not "the model stopped working": it costs the turn and the tokens, the solver is told,
-                    # and the attempt goes on until the turn or token budget ends (hand-in replies included).
-                    out["thinking_cutoffs"] = out.get("thinking_cutoffs", 0) + 1
-                    step["content"] = "(reply cut off: the per-reply token limit was used up by thinking)"
-                    msgs.append({"role": "user", "content": f"Your previous reply hit the {cfg.SOLVER_REPLY_MAX_TOKENS:,}-token "
-                                 "thinking limit before emitting a tool call. Keep reasoning brief and emit a tool call "
-                                 "immediately."})
+                if effort != cfg.SOLVER_REASONING:
+                    step["reasoning_effort"] = effort
+                if not calls and not (m.get("content") or "").strip():
+                    # Empty reply: no text and no tool call. With finish_reason "length" the whole per-reply allowance
+                    # went to thinking. Either way this is a pacing slip, not "the model stopped working": it costs
+                    # the turn and the tokens, the solver is told, and the attempt goes on until the turn or token
+                    # budget ends (hand-in replies included). To make the next reply more likely to act, it is asked
+                    # for with the reasoning effort one step lower; the configured effort returns after a tool call.
+                    cut = m.get("_finish") == "length"
+                    out["thinking_cutoffs" if cut else "empty_replies"] = out.get("thinking_cutoffs" if cut else "empty_replies", 0) + 1
+                    step["content"] = ("(reply cut off: the per-reply token limit was used up by thinking)" if cut
+                                       else "(empty reply: no text and no tool call)")
+                    msgs[-1]["content"] = "(no output)"       # some providers reject an empty assistant message
+                    if effort in ladder and effort != "low":
+                        effort = ladder[ladder.index(effort) + 1]
+                    msgs.append({"role": "user", "content": (f"Your previous reply hit the {cfg.SOLVER_REPLY_MAX_TOKENS:,}-token "
+                                 "thinking limit before emitting a tool call." if cut else "Your previous reply was empty.")
+                                 + " Keep reasoning brief and emit a tool call immediately."})
                     tick()
                     continue
                 if not calls:
+                    # Text without a tool call. Three in a row end the work phase; the solver then still gets the
+                    # hand-in replies, so that whatever it has is written down before grading.
                     tick()
-                    if nudged:
+                    nudged += 1
+                    if wrap is not None:                 # already in the hand-in replies: the turn is used up
+                        msgs.append({"role": "user", "content": "No tool call again. Use a tool call to write the deliverable."})
+                        continue
+                    if nudged >= 3:
+                        if cfg.SOLVER_WRAPUP_TURNS > 0:
+                            wrap = ("no_tool_calls", out["turns"])
+                            out["wrapup_from_turn"], out["wrapup_reason"] = out["turns"], "no_tool_calls"
+                            turn_cap = out["turns"] + cfg.SOLVER_WRAPUP_TURNS
+                            tok_cap = out["tokens_out"] + cfg.SOLVER_WRAPUP_TURNS * cfg.SOLVER_REPLY_MAX_TOKENS
+                            msgs.append({"role": "user", "content": "You have replied three times in a row without a tool "
+                                         f"call, so the working phase is over. You have {cfg.SOLVER_WRAPUP_TURNS} final replies for one "
+                                         "purpose only: use a tool call to write your best current result into the "
+                                         "deliverable now, even if it is incomplete or imperfect."})
+                            continue
                         out["stop_reason"] = "no_tool_calls"
                         break
-                    nudged = True
-                    msgs.append({"role": "user", "content": "Your reply contained no tool call (if it was empty, the "
-                                 "per-reply token limit was used up by thinking). Use the tools; call submit when the "
-                                 "workspace is final."})
+                    msgs.append({"role": "user", "content": "Your reply contained no tool call. Nothing happens in the "
+                                 "workspace unless you call a tool: use the tools now, and call submit when the workspace is final."})
                     continue
-                nudged = False
+                effort = cfg.SOLVER_REASONING
+                nudged = 0
                 for c in calls:
                     name = c["function"]["name"]
                     try:

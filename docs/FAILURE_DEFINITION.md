@@ -116,6 +116,20 @@ it so (once per distinct call).
   rejects a task. Tasks are gated on the deterministic checks of stage 1 (the reference passes, the fail controls
   fail); fairness is signed off by a person after a failure is confirmed.
 
+## Changes of 2026-11-23, second part (v1.3, solver prompt version 5)
+
+Replies without a tool call no longer end an attempt early with nothing written down:
+
+- **Empty reply** (no text, no tool call), whatever its finish reason: costs the turn and the tokens, the solver is
+  told, the attempt continues. `thinking_cutoffs` (finish reason `length`) and `empty_replies` count them.
+- **Less thinking after an empty reply:** the next reply is requested with the reasoning effort one step lower
+  (high, medium, low); the configured effort returns after the next tool call. The same rule for every model;
+  the turns affected carry `reasoning_effort` in the trace.
+- **Text without a tool call:** the solver is reminded each time. After three in a row the working phase ends and
+  the solver gets the hand-in replies (`SOLVER_WRAPUP_TURNS`); the stop reason is `no_tool_calls` and
+  `wrapup_reason` records it. Before, two such replies ended the attempt with no hand-in.
+- Checked with a scripted model against a real pod (cut-off, empty, tool call, three text replies, hand-in).
+
 ## Known limits of v1
 
 - A provider outage that slows one reply past 900 s twice is counted as a solver failure

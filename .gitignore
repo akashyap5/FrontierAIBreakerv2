@@ -11,3 +11,9 @@ third_party/
 tasks/eda_lift/bundle_*/
 runs/*/codex_session.jsonl
 tasks/powerpath_hotloop_direct/controls/
+tasks/adb_lift/bundle_*/
+tasks/analog_ldo_closure/bundle/
+tasks/analog_ldo_closure/controls/
+# runs of tasks lifted from Analog Design Bench hold benchmark content (CC BY-NC, not for training corpora): kept local
+runs/20261123-100706-train/
+runs/20261123-101121-train/
