@@ -306,3 +306,36 @@ Exact figures as reported; most are for older models or other harnesses and need
 
 Not found: any published result where Astra, Opus 5.5, Fable or Gemini 4 fail a small task for which they hold the
 grader's own check.
+
+## PCBBench pilot data (pcbbench.org, read 2026-11-24): what its failures are
+
+An outside plan proposed lifting PCBBench's `buck 24v 5v 3a` as a "confirmed GPT-6 Astra failure of the Gate L2
+electrical checks". Checked against the site's own data file (`/data/pilot.json`, 1,579 records, one attempt per
+task, refreshed 2026-11-17) and its board gallery. Not lifted, for three reasons:
+
+- The task's brief, seed and grader are not released ("a released public harness repository ... not available
+  through this site yet"), so there is nothing to lift.
+- The recorded reason for Astra's failure is not electrical: "BOM not orderable: C1 (MPN UPM1H101MPD not in catalog
+  snapshot 2026-10); D3 ...; J1, J2 (MPN KF301-5.08-2P not in catalog snapshot 2026-10)", with ERC and DRC at zero
+  critical. Claude Opus 5.5 on the same task: "attempt reached its budget before submission".
+- Over all 82 published end-to-end boards, every failure is one of two kinds: budget reached before submission
+  (42) or BOM not orderable against the benchmark's catalogue snapshot (27). No recorded failure is an ampacity,
+  derating or switching-loop check.
+
+What the data does show for the two top models (passes of valid attempts):
+
+| Suite | GPT-6 Astra | Claude Opus 5.5 | Note |
+|---|---|---|---|
+| reason, datasheet, select, library, schematic, modify | all passed | all passed | saturated |
+| debug | 5/6 | 6/6 | |
+| review (find defects in a given design; includes clean designs) | 13/16 | 13/16 | `review-tp-s3-io` failed by both, 2/10 over all models; `review-c3-devkit-buses` 2/10 |
+| layout (placement or routing of a given design) | 5/12 | 5/12 | nearly all failures at gate L0 with score 0; reasons not published; `layout-uext-esp32-power` 0/11 over all models |
+| board (end-to-end from a brief) | 1/6 | 3/6 | failures are budget stops and catalogue lookups, see above |
+
+Inside "BOM not orderable" two things are mixed: part numbers that are real but absent from the snapshot (a grader
+artefact unless the solver was given the catalogue), and real inconsistencies such as "LCSC C23193 is 510 ohm, the
+symbol says 5.1k" or "footprint 0603 vs catalog package 0805" (a part number recalled from memory that is a
+different part). The second kind is a real weakness and is a seeded-fault class for a review task.
+
+Reading: the published evidence for a frontier gap is in review (hidden defects, including clean designs that
+must not be flagged) and in layout at scale, not in electrical closure of a specified converter.
