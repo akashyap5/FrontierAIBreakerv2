@@ -647,10 +647,9 @@ function referenceChecksTable(checks) {
     checks.map(check => element("tr", {}, element("td", {}, check.name), element("td", { class: "num" }, check.value ?? (check.passed ? "ok" : "fail")), element("td", { class: "num" }, check.lo ?? ""),
       element("td", { class: "num" }, check.hi ?? ""), element("td", {}, check.unit || ""), element("td", { class: "num" }, marginText(check))))));
 }
-// The old page appended the absent issue list / patch hint as nulls, which the DOM renders as the text "null".
 const judgeVerdictNodes = stage2 => [element("p", {}, "Stage 2 judge: ", element("span", { class: "chip " + (stage2.fair ? "ok" : "bad") }, stage2.fair ? "fair" : "unfair")),
-  (stage2.issues || []).length ? element("ul", {}, stage2.issues.map(issue => element("li", {}, issue))) : "null",
-  stage2.patch ? element("div", { class: "hint" }, "Suggested patch: " + stage2.patch) : "null"];
+  (stage2.issues || []).length ? element("ul", {}, stage2.issues.map(issue => element("li", {}, issue))) : null,
+  stage2.patch ? element("div", { class: "hint" }, "Suggested patch: " + stage2.patch) : null];
 
 // ---- solver attempts tab -----------------------------------------------------------------------------------
 /** Every attempt, grouped by ladder step, each expandable to read turn by turn. */
