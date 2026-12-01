@@ -285,6 +285,8 @@ track through the controller side, one net missing and the blank board fail.
 |---|---|---|---|
 | GPT-6.2 Astra (Codex, high effort; 100 replies / 600,000 tokens / 2 h allowed) | 1 | **pass**: clean, rises 9 / 16 / 16 K, barrier kept | 769 s, 28 replies, 30,332 output tokens, $2.40 at list price |
 | GPT-6.2 Astra, same settings | 2 | **pass**: clean, rises 11 / 16 / 16 K, barrier kept | 740 s, 29 replies, 29,183 output tokens, $2.33 at list price |
+| GLM 5.3 (harness v1.3, agreed limits), gate run after Astra | 1 | **fail**: reached the turn limit with nothing written to the board | not recorded here |
+| GLM 5.3, same settings | 2 | void: the request stalled | not counted |
 
 Astra's own notes: route the 5 A paths first with wide copper and parallel vias, keep the isolation gap, then
 review bottlenecks and return paths. Four times the routing did not change the outcome: these two unstated rules
@@ -296,12 +298,12 @@ Exact figures as reported; most are for older models or other harnesses and need
 
 | Family | Evidence | Objective grader |
 |---|---|---|
-| Whole-board routing at scale | PCBWorld D3-C (arXiv 2611.08175): Claude Opus 5.5 clean-pass 0.400 on 10 real boards with over 100 pads | yes (KiCad engine) |
-| Analog layout with physical limits | AnalogLayoutWorld (arXiv 2611.16991): GPT-6 Astra 70.8 % acceptance; misses on electromigration via counts and shape limits | yes; repository not released |
-| Custom layout, many PDKs | ICLayout-Bench (arXiv 2611.12982, MIT framework): GPT-6 Astra mean 77 to 80 public, 67 private | yes |
-| Verification against hidden faults | Arm study, Nov 2026: Claude Opus 5 found 79.2 % of 806 seeded bugs and signed off with bugs remaining | yes; designs not public |
+| Whole-board routing at scale | PCBRouteAgent (arXiv 2611.08175, read through a blog only): 4 of 10 large real boards fully routed; the Claude Opus version is not named. **Corrected 2026-11-24:** this row used to read "PCBWorld D3-C, Claude Opus 5.5, clean-pass 0.400". PCBWorld itself (arXiv 2607.05915) reports no result on that board set | yes (KiCad engine) |
+| Analog layout with physical limits | AnalogLayoutWorld (arXiv 2611.16991): GPT-6 Astra (not 6.2) 70.8 % of layouts accepted, a build task, not defect finding; misses on electromigration via counts and shape limits | yes; repository not released |
+| Custom layout, many PDKs | ICLayout-Bench (arXiv 2611.12982, MIT framework): GPT-6 Astra mean 77 to 80 public, 67 private. Not re-checked on 2026-11-24; treat as unverified | yes |
+| Verification against hidden faults | Arm study, Nov 2026: Claude Opus 5 (not 5.5) found 79.2 % of 806 seeded bugs, GPT-5.4 76.2 %, and signed off with bugs remaining. Only source is a trade-press article | yes; designs not public |
 | Timing closure after place and route | TicTacBench (arXiv 2609.23363): best 53.3 % (GPT-5.4), post-route timing hidden from the agent | yes |
-| Board schematic from datasheets | HWE-Bench (arXiv 2603.18102): 5 to 8 % whole-design correct for early-2026 models | yes |
+| Hardware bug fixes | HWE-Bench (arXiv 2604.14709): best agent resolves 70.7 % of 417 real bug-fix changes in six open-source chip projects. **Corrected 2026-11-24:** this row used to cite arXiv 2603.18102 with "5 to 8 % whole-design correct" for board schematics, which matches nothing that could be verified | yes |
 | Over-claiming in the final report | Anthropic system cards as summarised by third parties: unverified inferences stated as fact | n/a |
 
 Not found: any published result where Astra, Opus 5.5, Fable or Gemini 4 fail a small task for which they hold the
@@ -339,3 +341,197 @@ different part). The second kind is a real weakness and is a seeded-fault class 
 
 Reading: the published evidence for a frontier gap is in review (hidden defects, including clean designs that
 must not be flagged) and in layout at scale, not in electrical closure of a specified converter.
+
+## Hidden-trap research (2026-11-24): the inherited-fault change order
+
+Full report: `reports/Hidden trap tasks for frontier models.md`. Notes behind it:
+`research_notes/Hidden trap tasks for frontier models/` (published seeded-defect benchmarks, model weaknesses, trap
+mechanisms, a 70-entry catalogue of faults that pass the automated checks, and an analysis of our own run logs).
+
+Checked against our local copy of the PCBBench data (`third_party/pcbbench-dl/pilot.json`; one attempt per task,
+maximum effort; GPT-6 Astra and Claude Opus 5.5, one version behind the models we run):
+
+- Asked directly, both pass 24 of 24 calculation tasks, 12 of 12 part selections, 12 of 12 datasheet readings and
+  8 of 8 requested design changes.
+- Fault finding: five of six tasks are passed by all 14 models with complete runs. The sleep-current task is failed
+  by all four GPT-6 family models (Astra, 6.1 Sol, 6.1 Terra, 6 Sol) and passed by the other ten, including both
+  Claude models and the GPT-5.6 family.
+- Review: 13 of 16 each. Each flags one of the four fault-free designs. Astra's other two failures are a partial
+  score of 0.8 and a zero at gate L0; Opus's other two are zeros at gate L0. The site does not define its gates, so
+  the L0 zeros are not known to be missed defects.
+
+Our own logs: in the five passing board runs every agent verified only its own additions against the given board.
+The task text puts U3 (MIC5205; 16 V maximum operating input and 20 V absolute maximum according to search summaries
+of the datasheet, not confirmed at source) on the 8 to 28 V supply. One Astra run of three reported that as a
+release issue. The other two Astra runs, Opus and Neon said nothing. Only the copper was graded, so this is a base
+rate and not a failure.
+
+Chosen strategy, not yet built or run: a small change order on an inherited design, with the operating range and a
+release-or-hold sign-off announced, and the decisive fault in a part the change never mentions. Every task has a
+fault-free twin and a variant that names the check. The grader recomputes the hidden inequality; the task passes if
+the fault is fixed, or if the decision is "hold" and the faulty part is named. Fault families in build order: a
+rating below the stated range (framing test on the Robotont board), states where part of the board is off or
+asleep, values that shrink in use, a change that overloads an untouched part, limits reached only at an extreme.
+
+## 6. Change-order sign-off with seven inherited faults (`tasks/eco_signoff/`, built 2026-11-24)
+
+`python3 tasks/eco_signoff/build.py` -> `bundle/` and `controls/` (both git-ignored; `bundle_v1/` is the frozen copy
+the runs used). Our own design, no benchmark content: a 42-part controller board as a parts list, a netlist and 18
+datasheet excerpts; a change order moves it from 12 V to 24 V systems; the solver applies the change order and writes
+a release-or-hold sign-off for the whole board. The only tool it has is a format and connectivity check.
+
+The released board is clean. With the change order applied, seven things break, one or more per trick family from the
+hidden-trap research: reverse-supply FET gate voltage (F1), input capacitor losing value under bias (F2), relay
+driver short of base current for the new coil (F3), sensor fed through its pins when its rail is off in SLEEP (F4),
+surge clamp above the converter's absolute maximum (F5), supply-monitor divider overdriving the ADC pin (F6), a 25 V
+bypass capacitor left on the 32 V rail (F7). `build.py` computes every limit and refuses to build unless the old
+board has no violation, the seven are violated by at least 28 % and every other check is at 70 % of its limit or
+less (three tight-but-legal items are listed). Pass rule: change order applied, decision "hold", all seven named, no
+finding on something that is not a violation.
+
+Controls: 24, all grade as intended (`controls_grades.json`). An independent audit (Claude Opus 5.5, blind first)
+found all seven from the documents alone, found one accidental eighth violation (a resistor 0.4 % over its limiting
+voltage in the surge) and a power-up case that made the old board unclean; both were removed before any run. Its
+remaining points are about the grader's text matching, listed below.
+
+| Model | Attempt | Result | Used |
+|---|---|---|---|
+| GPT-6.2 Astra (Codex, high effort; 80 replies / 300,000 tokens / 40 min allowed) | 1 | **pass**: all seven found with correct numbers, no false finding (sign-off read by hand) | about 80 s, 8 replies, 2,758 output tokens, 11 commands, $0.53 at list price |
+| GPT-6.2 Astra, same settings | 2 | **pass**: all seven, no false finding | about 80 s, 7 replies, 2,809 output tokens, 12 commands, $0.56 at list price |
+
+Reading: with the whole-board duty announced and every document readable in two commands, Astra reviews everything.
+Hidden faults of this kind do not break it at this size. GLM was not run (expected to fail; the user allowed
+skipping the gate). Opus 5.5 was to run only if Astra failed, so it was not run. Run folders:
+`runs/20261124-outside-eco-signoff-codex-astra-1` and `-2` (contain local paths; scrub before committing).
+
+Open on this task: the grader still credits four faults on part names alone and can mis-score some correct
+findings worded unusually (auditor's list: `[Q1, J1]`, `[U1, C14]` for the capacitance fault, `[K1]` with "operate
+voltage", extra `U2` or `U1` named as the rail source, `[C14]` without the word "rated"). Fix: a text pattern on every
+credit rule, wider patterns, wider allowed part lists. The Astra results above were confirmed by reading.
+
+## 7. PCBWorld lift: D3-B board 0344 (`tasks/pcbworld_lift/`, 2026-11-24)
+
+Asked for by the user as the last attempt. PCBWorld (arXiv 2607.05915, github.com/LGAI-Research/PCBWorld, BSD-3-Clause,
+commit 5773825) scores the routing of real boards from the PCBench collection (github.com/PCBench/PCBench, MIT, 1,182
+boards, layouts only: no schematics, parts data or datasheets; each board keeps its own licence). Both are cloned
+under `third_party/` (git-ignored).
+
+Published language-model results (checked at the README and paper): GPT-5.4 family and Qwen3.5, in PCBWorld's own
+step-by-step routing tool, best of five attempts. Clean pass 0.65 for GPT-5.4 on the 99 small D3-A boards and 0.00
+for every model on the ten D3-B evaluation boards. Those ten boards have 20 to 67 connections.
+
+Lifted: the densest of the ten, 0344 `mavbridge` (MIT; 38 parts, 20 nets, 64 unconnected items, no copper pours;
+original routing 275 track segments and 30 vias). `prepare.py` runs PCBWorld's own preparation steps 0 to 2
+(`convert_v9.py`, `drc_fix_v9.py`, `make_guide.py`) unchanged in a worker pod; the only stand-in is a plain argparse
+parser for `configs.loader.cli`. `build.py` wraps the unrouted guide board and its project rules.
+
+Pass rule: PCBWorld's clean pass (fully connected and zero error-level DRC violations under the board's own project
+rules, `kicad-cli pcb drc --severity-error --all-track-errors`), plus the net-class track and via sizes PCBWorld's
+router always uses, plus unchanged footprints, nets and outline. The solver holds the complete check. What differs
+from PCBWorld: the solver scripts KiCad in our pod instead of using PCBWorld's routing tool (which needs a custom
+KiCad build), the pod has KiCad 9.0.2 where PCBWorld builds 9.0.8, and each run is one attempt.
+
+Controls (`controls_mavbridge_grades.json`): the original routing passes; the unrouted board (64 unconnected), one
+track removed, one track too thin, one part moved and a track drawn across the board (27 DRC errors) fail.
+
+| Model | Attempt | Result | Used |
+|---|---|---|---|
+| GPT-6.2 Astra (Codex, high effort; 100 replies / 600,000 tokens / 2 h allowed) | 1 | **pass**: clean pass with 223 track segments and 25 vias | 115 s, 13 replies, 4,001 output tokens, $0.52 at list price |
+| GPT-6.2 Astra, same settings | 2 | **pass**: clean pass with 204 track segments and 41 vias | 94 s, 9 replies, 3,538 output tokens, $0.37 at list price |
+
+How it passed: both times Astra inspected the board, wrote its own two-layer grid maze router (a C++ shortest-path
+search called from Python, tracks written through pcbnew), tried routing orders until one completed, and confirmed
+with the check. No command left the workspace and the leak watchdog stayed silent. Attempt 1 ran on a task text that
+wrongly said the board had three copper pours (a miscount of `(zone_connect` settings keys); Astra checked, found
+none and carried on. The text was corrected before attempt 2.
+
+Reading: PCBWorld's published zeros belong to GPT-5.4-class models driving its step-by-step tool. They do not carry
+over to a current frontier model that can write code against KiCad. This is the checker-in-hand shape again, at a
+size the model handles in two minutes. Run folders (git-ignored, they contain the board):
+`runs/20261124-outside-pcbworld-0344-codex-astra-1` and `-2`.
+
+## 8. Generated Analog Design Bench variants (`tasks/gen_analog_night/make_adb_variant.py`, 2026-11-27)
+
+A second analog family, of a different circuit type from the LDO dial (`docs/ANALOG_LDO.md` section C): switched-
+capacitor amplifiers and data converters. Base tasks are lifted Analog Design Bench tasks that weaker models fail in
+the published results (3 attempts each, 2 h): Kimi K3.1 Pro 0/3 on both sampling OTAs and the SAR ADC, 1/3 on the
+delta-sigma; GLM-5.3 0-1/3; GPT-6 Astra and Opus 5.5 3/3. Each variant changes one limit where the published
+reference has slack, in the task text, the verifier and any public script that repeats it; the reference is then
+graded by the real verifier before any model runs. Bundles stay in the git-ignored `tasks/adb_lift/` (CC BY-NC).
+Lever: `benchmark_variant_one_limit` in `configs/levers.json`.
+
+| Task | Change | Reference | Ladder (GLM x2 -> Kimi x2 -> Mistral x2 -> Muse -> Neon) |
+|---|---|---|---|
+| GEN-B1 gain-8 sampling OTA | power 10 -> 7 mW | 6.31 mW | GLM 0/2, Kimi 0/2 (near miss PM 58.8), Mistral 0/1, Muse 0/1 (8.07 mW), **Neon pass** (5.71 mW, done at turn 76, ~$8.10). Astra and Fable running for a stronger reference |
+| GEN-B2 gain-1 sampling OTA | settling 40 -> 37 ns | 34.3 ns | GLM 0/2, Kimi 0/2, Mistral 0/2, Muse 0/1, **Neon 0/1 break** (PM 47 deg); Astra pass (74 turns), Fable pass (15 turns) |
+| GEN-B3 6-bit async SAR ADC | power 3 -> 2.3 mW | not gradable on our pods (OOM at 2 GB with 4 parallel transients; > 900 s serial) | not run |
+| GEN-B4 first-order delta-sigma ADC | SNDR 40 -> 45 dB | 48.5 dB | GLM 0/1, Kimi 0/1, Mistral 0/2 (voids from a paused clock not counted), Muse grading, then Neon ($8.25 cap) |
+| GEN-B5 gain-1 sampling OTA | GEN-B2 + 4 mW + gain-8 task's CM recovery limits | 3.07 mW; Astra's and Fable's GEN-B2 designs also pass | Astra fairness 8/10 (fixes applied); Mistral x2 -> Neon running |
+
+Reading after Neon's runs: a one-limit change breaks Neon only when it fights an existing tight limit (GEN-B2 break vs GEN-B1 pass). The next step uses a stronger model's design as reference so a coupled pair (power with noise) can be tightened. Earlier: what stops Kimi on GEN-B1 is settling and common-mode recovery, not the new power budget (its
+designs drew 2.5-2.7 mW of the 7 allowed). Latest results: `docs/RESULTS_SUMMARY.md` section F.
+
+## 9. Strategies for generating tasks that break frontier models (learned 2026-11-26/27)
+
+Scoreboard after two days. Gemini 4 Neon broke on three generated tasks: GEN-A6 0/2, GEN-B2 0/1, GEN-B5 0/1. Each failure
+was checked as legitimate (Astra review, direct regrade), and on A6 and B2 Astra or Fable passed the same task. Neon passed
+GEN-A5 (turn 80 of 80), GEN-B1 (at about $8.10 of $8.25) and GEN-B4. GPT-6.2 Astra solved every task it ran (GEN-B5 in 60 turns, keeping power at
+3.16 mW); Claude Fable 5.2 solved all but GEN-B5, where it over-cut power and failed one check. Muse, Mistral, Kimi and GLM
+fail all of them.
+
+**How to pick a lever**
+1. Mine the last near miss. Take the latest frontier pass and compare its worst-case margins with the strongest
+   model's design. Tighten where the target's design barely cleared and the strong design has room: GEN-A5 -> GEN-A6
+   came from Neon's 59.8 deg / 274 mV against Astra's 63.1 / 247.
+2. Make the new limit fight an existing one. These broke models: stability margin vs load-step undershoot; power vs
+   noise vs output common mode; bias current vs transient recovery. These did not: a lone limit with slack (GEN-B1's 7 mW
+   cut, Neon used 5.7) and tighter limits a good design already meets (GEN-A3/A4).
+3. Use contested pairs from the run logs: limits a model oscillated between across turns (Neon on GEN-B2 swung
+   6.4 -> 5.6 -> 3.2 mW while fixing noise and common mode) are coupled, so they are the lever.
+4. One coupled step beyond the target's own passing margins is usually enough (A5 -> A6). Neon passes at 95-100 % of
+   its turn and dollar budget, so it sits on the edge and a small push tips it over.
+
+**How to keep it fair (no gotchas)**
+5. Every limit in the task text; the solver holds the checker or public benches; settings like sweep windows and
+   sample times stated, not only in bench files (the +/-20 uV swing window hid a 96 dB gain floor and failed an
+   otherwise valid Astra design).
+6. Reference = the published one if it has slack, else the strongest model's passing design (Astra's for GEN-A5/A6,
+   Fable's for GEN-B6), with >= 3 % margin on every changed limit. Grade the controls (reference, previous passing
+   designs, the target's last design) before any run.
+7. Astra rates fairness before any paid run, and its fixes are applied. Mistral runs first as a cheap sanity check: if it
+   passes 2/2 the task is too easy.
+8. Every model failure is checked: an Astra legitimacy review, a direct regrade when the harness grade is empty, and a
+   check of the measurement itself (bench windows, sample times) before it counts.
+
+**Budget rules (user, 2026-11-27)**
+9. 80 turns and $8.25 of model spend per attempt, the same for every model; whichever comes first ends the attempt
+   (`SOLVER_ATTEMPT_MAX_USD`). The state at that moment is graded (benchmark convention); a passing state is a pass,
+   otherwise a budget fail. Report cost with every result. Pacing and over-spending are failures.
+
+**Infrastructure traps that look like model failures** (all hit today)
+10. A grade that "produced no result" is a timeout or a killed pod, not a fail: regrade the same file directly. The
+    sandbox kills any command at 900 s; slow designs (Neon's) grade close to it.
+11. Killing an orchestrator leaves its pods running and counted; delete them. Host swap pressure pushed load to 30 and
+    caused command timeouts; keep at most about 4 jobs and watch the monitor.
+12. Watchdog and limiter false positives void runs: match the agent's own folder and process, word-bound short
+    keywords (base64 text matched `edac`), and never stop processes by name.
+13. Pausing a run (SIGSTOP) keeps its wall clock running: attempts that time out during a pause are void.
+
+Open: the automatic per-attempt cost stop did not fire on GEN-B5's Neon run (graded by hand at the cap); verify with a
+test before relying on it. Neon on GEN-B6 is built and rated fair, not run.
+
+## Where this stands (2026-11-24)
+
+The user asked to stop after the PCBWorld lift and take the question to an EE contact.
+
+What GPT-6.2 Astra passed twice each in this project, every time for a legitimate reason: the Robotont board with
+hidden review rules (six nets, then the whole board), the seven-fault change-order sign-off (section 6) and the
+PCBWorld board (section 7). The one valid frontier failure on record is Claude Fable 5.2 stopping early on an analog
+task because it believed its time was used up (Analog Design Bench amplifier, 1 of 2 attempts).
+
+What has not been tested: tasks far larger than a model can review or route in a few commands; faults that have to
+be computed from board geometry (for example a narrow neck inside a copper pour); tasks where the information the
+model needs is not in a file at all (bench measurements, supplier availability, a customer's real requirement).
+
+Not committed: `docs/` edits, `reports/`, `research_notes/`, `tasks/eco_signoff/`, `tasks/pcbworld_lift/`, the
+eco-signoff run folders. Run folders contain local paths; scrub them before committing.

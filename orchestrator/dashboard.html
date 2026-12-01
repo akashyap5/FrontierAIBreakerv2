@@ -30,6 +30,7 @@ button { cursor: pointer; background: var(--accent); color: #fff; border-color: 
 @media (prefers-color-scheme: dark) { button { color: #0d1520; } }
 button.ghost { background: transparent; color: var(--bad); border-color: var(--line); font-weight: 500; }
 button:disabled { opacity: .5; cursor: not-allowed; }
+button.copybtn { width: auto; margin: 0 0 8px; padding: 4px 12px; font-size: 12.5px; }
 .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .hint { font-size: 12px; color: var(--muted); margin-top: 6px; }
 .levers { font-size: 12px; color: var(--muted); margin: 8px 0 0; padding-left: 16px; }
@@ -63,6 +64,35 @@ pre { font: 12px/1.45 var(--mono); background: var(--soft); border-radius: 8px; 
 .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 12px; flex-wrap: wrap; }
 .tab { padding: 6px 12px; cursor: pointer; border-radius: 7px 7px 0 0; color: var(--muted); font-size: 13px; }
 .tab.on { color: var(--ink); font-weight: 600; box-shadow: inset 0 -2px 0 var(--accent); }
+.chip.legit { color: var(--accent); border-color: var(--accent); font-weight: 600; }
+.lookup { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 0 0 12px; }
+.lookup select { max-width: 100%; }
+.seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.segb { border: 0; border-right: 1px solid var(--line); background: transparent; color: var(--muted); padding: 5px 11px; font: inherit; font-size: 13px; cursor: pointer; white-space: nowrap; }
+.mtabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+.mtab { width: auto; margin: 0; background: transparent; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; font-size: 13px; font-weight: 500; white-space: nowrap; }
+.mtab.on { background: var(--accent); color: #fff; border-color: transparent; font-weight: 600; }
+.ctabs { display: flex; flex-wrap: wrap; gap: 2px; border-bottom: 1px solid var(--line); margin: 8px 0 4px; }
+.ctab { width: auto; margin: 0 0 -1px; background: transparent; color: var(--muted); border: 1px solid transparent; border-bottom: 0; border-radius: 7px 7px 0 0; padding: 5px 11px; font-size: 13px; font-weight: 500; white-space: nowrap; }
+.ctab.ok { color: var(--ok, #1a7f37); } .ctab.bad { color: var(--bad); } .ctab.mixed { color: var(--warn, #9a6700); }
+.ctab.on { background: var(--bg); border-color: var(--line); font-weight: 700; }
+.segb:last-child { border-right: 0; } .segb.on { background: var(--accent); color: #fff; font-weight: 600; } .tasksel { min-width: 320px; max-width: 760px; }
+.legitnote { font-size: 12.5px; color: var(--muted); margin: 2px 0 8px; }
+.group { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px 2px; margin-bottom: 14px; }
+.grouphead { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 8px; }
+.gtitle { font-weight: 650; font-size: 14px; margin-right: 4px; }
+.chip.tally { font-weight: 600; }
+.chip.tally.ok { color: #1a7f37; border-color: #1a7f37; }
+.chip.tally.mixed { color: #9a6700; border-color: #9a6700; }
+.chip.tally.bad { color: #cf222e; border-color: #cf222e; }
+.group .run { margin-bottom: 8px; }
+.grouphead { cursor: pointer; } .caret { color: var(--muted); width: 12px; }
+table.runs { margin: 0 0 10px; } table.runs td { vertical-align: top; padding: 5px 6px; } .runrow { cursor: pointer; }
+.runrow:hover, .runrow.sel { background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.att { display: inline-block; margin: 0 6px 3px 0; padding: 1px 7px; border-radius: 6px; border: 1px solid var(--line); font-size: 12px; }
+.att.pass { color: #1a7f37; border-color: #1a7f37; } .att.fail { color: #cf222e; border-color: #cf222e; }
+.modelhead td { padding-top: 10px; border-bottom: 1px solid var(--line); } .modelhead .chip { margin-left: 8px; }
+.att.prog { color: var(--muted); } .att.void { color: var(--muted); text-decoration: line-through; }
 table { border-collapse: collapse; width: 100%; font-size: 12.5px; }
 th, td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
 th { color: var(--muted); font-weight: 500; }
@@ -98,6 +128,7 @@ ul.tl { list-style: none; margin: 0; padding: 0; font-size: 12.5px; } ul.tl li {
       <div class="row2">
         <div><label for="count">Tasks</label><input id="count" type="number" min="1" max="20" value="1"></div>
         <div><label for="k">Attempts (screen only)</label><input id="k" type="number" min="1" max="8" value="2"></div>
+        <div><label for="hist" title="Command output of the newest N turns is re-sent to the solver in full; older output is cut to its first and last part. 0 sends everything.">Turns of full output</label><input id="hist" type="number" min="0" max="200" value="10"></div>
       </div>
       <label for="solvers">Solver models</label><select id="solvers"><option value="ladder">Full ladder (screen → pilot → confirm)</option><option value="screen">Screen only (one cheap model)</option></select>
       <div class="hint" id="ladhint"></div>
@@ -116,7 +147,8 @@ const h = (tag, attrs, ...kids) => { const e = document.createElement(tag);
   for (const k of kids.flat()) if (k !== null && k !== undefined && k !== false) e.append(k.nodeType ? k : document.createTextNode(String(k)));
   return e; };
 const openRoll = new Set();
-let S = null, sel = null, detail = null, tab = "overview", file = null, toolsFilled = false;
+let S = null, sel = null, detail = null, tab = "overview", file = null, toolsFilled = false, view = "runs", look = { filter: "all", task: null };
+try { view = localStorage.getItem("view") || "runs"; look = Object.assign(look, JSON.parse(localStorage.getItem("look") || "{}")); } catch (e) {}
 const fmtT = t => t ? new Date(t * 1000).toLocaleTimeString() : "";
 const dur = s => s == null ? "" : s < 90 ? Math.round(s) + "s" : s < 5400 ? Math.round(s / 60) + "m" : (s / 3600).toFixed(1) + "h";
 const runWhen = r => { if (r.started) return new Date(r.started * 1000); const m = /^(\d{4})(\d\d)(\d\d)-(\d\d)(\d\d)(\d\d)/.exec(r.run_id || ""); return m ? new Date(+m[1], m[2] - 1, +m[3], +m[4], +m[5], +m[6]) : null; };
@@ -174,26 +206,150 @@ function render() {
   $("go").disabled = S.launcher.running; $("stop").hidden = !S.launcher.running;
   $("lhint").textContent = !S.launcher.has_key ? "OPENROUTER_API_KEY is not set for the dashboard process." : S.launcher.running ? "Run in progress since " + fmtT(S.launcher.started) + "." : "Runs use configs/local.env; the selections above override the tool, difficulty, task count and solver models.";
   const main = $("main"); main.replaceChildren();
-  if (!S.runs.length) main.append(h("div", { class: "empty" }, "No runs yet. Start one on the left."));
-  for (const r of S.runs) {
-    const el = h("section", { class: "run" }, h("div", { class: "runhead" },
-      h("span", { class: "rtitle" }, runTitle(r)), h("span", { class: "chip " + (r.live ? "run" : "") }, r.live ? "running" : r.finished ? "finished" : "ended"),
-      r.tools && h("span", { class: "chip" }, "tools: " + r.tools.split(",").map(x => TOOLN[x] || x).join(", ")), r.difficulty && h("span", { class: "chip" }, r.difficulty),
-      r.cost_usd != null && h("span", { class: "chip" }, "$" + r.cost_usd.toFixed(2)), r.started && r.finished && h("span", { class: "chip" }, "took " + dur(r.finished - r.started)),
-      h("span", { class: "rid", title: "run folder under runs/" }, r.run_id)));
-    for (const t of r.tasks) {
-      const key = r.run_id + "/" + t.task_id, on = sel === key;
-      el.append(h("div", { class: "task" + (on ? " sel" : ""), on: { click: () => pick(r.run_id, t.task_id) } },
-        h("div", { class: "top" }, (t.tools || []).map(x => h("span", { class: "tool", title: "EE tool this task is solved and graded with" }, TOOLN[x] || x)),
-          h("div", { class: "title" }, t.title || "(generating — no title yet)"), stateChip(t),
-          t.repairs ? h("span", { class: "chip warn" }, t.repairs + " repair" + (t.repairs > 1 ? "s" : "")) : null,
-          t.cost_usd != null && h("span", { class: "chip" }, "$" + t.cost_usd.toFixed(2))),
-        h("div", { class: "sub" }, [DOMN[t.domain] || t.domain, (t.lever_ids || []).map(nice).join(" + "), t.difficulty].filter(Boolean).join(" · ")),
-        steps(t, r.mode)));
-      if (on) el.append(renderDetail(r));
-    }
-    main.append(el);
+  const gl = taskGroups();
+  if (view !== "runs" && view !== "lookup") view = "runs";
+  main.append(h("div", { class: "tabs" }, [["runs", `All runs (${S.runs.length})`], ["lookup", `Task lookup (${gl.length} tasks)`]].map(([id, l]) =>
+    h("div", { class: "tab" + (view === id ? " on" : ""), on: { click: () => { view = id; try { localStorage.setItem("view", id); } catch (e) {} render(); } } }, l))));
+  if (view === "runs") {                                   // every run, newest first: click a task to debug that run
+    if (!S.runs.length) main.append(h("div", { class: "empty" }, "No runs yet. Start one on the left."));
+    for (const r of S.runs) for (const t of r.tasks) main.append(runEl(r, t, true));
+    return;
   }
+  // Task lookup: filter, then pick one task from a dropdown; shows that task's runs grouped by model.
+  const FILT = { all: "All tasks", failed: "Tasks with a failed attempt", passed: "Tasks with a passed attempt", legit: "Legit failures (curated)" };
+  // Model tabs: pick one model to see only the tasks it attempted, and only its runs; the filters then mean "this model failed / passed".
+  const models = [...new Set(gl.flatMap(g => Object.keys(g.tally)))].sort();
+  if (!look.model || (look.model !== "all" && !models.includes(look.model))) look.model = "all";
+  const M = look.model, mf = g => M === "all" ? g : (g.mf[M] || null);
+  const inM = gl.filter(g => mf(g));
+  const keep = g => look.filter === "failed" ? mf(g).failed : look.filter === "passed" ? mf(g).passed : look.filter === "legit" ? g.legit : true;
+  const shown = inM.filter(keep);
+  if (look.task !== "*" && !shown.some(g => g.key === look.task)) look.task = "*";   // "*" = every task that matches the filter
+  const save = () => { try { localStorage.setItem("look", JSON.stringify(look)); } catch (e) {} render(); };
+  main.append(h("div", { class: "mtabs", role: "tablist" }, [["all", `All models (${gl.length})`], ...models.map(m => [m,
+    `${m} · ${gl.filter(g => g.mf[m] && g.mf[m].failed).length} failed / ${gl.filter(g => g.mf[m]).length} tasks`])].map(([v, l]) =>
+    h("button", { type: "button", role: "tab", class: "mtab" + (M === v ? " on" : ""), "aria-selected": String(M === v), on: { click: () => { look.model = v; save(); } } }, l))));
+  const cnt = { all: inM.length, failed: inM.filter(g => mf(g).failed).length, passed: inM.filter(g => mf(g).passed).length, legit: inM.filter(g => g.legit).length };
+  const SHORTF = { all: "All", failed: "Failed", passed: "Passed", legit: "Legit failures" };
+  const fsel = h("div", { class: "seg", role: "group" }, Object.keys(FILT).map(v => h("button", { type: "button", title: FILT[v],
+    class: "segb" + (look.filter === v ? " on" : ""), "aria-pressed": String(look.filter === v), on: { click: () => { look.filter = v; save(); } } }, `${SHORTF[v]} (${cnt[v]})`)));
+  const tsel = h("select", { class: "tasksel", on: { change: e => { look.task = e.target.value; save(); } } },
+    h("option", { value: "*", ...(look.task === "*" ? { selected: "" } : {}) }, `All matching tasks (${shown.length})`),
+    shown.map(g => h("option", { value: g.key, ...(look.task === g.key ? { selected: "" } : {}) },
+      (g.title || g.key).slice(0, 110) + "  —  " + (Object.entries(g.tally).filter(([m]) => M === "all" || m === M).map(([m, [p, n]]) => `${m} ${p}/${n}`).join(", ") || "no attempts"))));
+  main.append(h("div", { class: "lookup" }, fsel, h("label", {}, "Task ", tsel),
+    h("span", { class: "rid" }, `${shown.length} of ${inM.length} tasks` + (M === "all" ? "" : ` attempted by ${M}`))));
+  const pickd = look.task === "*" ? shown : shown.filter(x => x.key === look.task);
+  if (!pickd.length) { main.append(h("div", { class: "empty" }, "No task matches this filter.")); return; }
+  for (const g of pickd) main.append(groupEl(g, M));
+}
+function mkey(model, harness) {
+  // one tab per model family and harness: our API harness runs show as the bare family ("Neon"); runs in a provider's
+  // own agent (curation.json "harness": Antigravity, Codex, Claude Code) are a separate result ("Neon + agy")
+  const s = short(model).toLowerCase();
+  let n = null;
+  for (const [k, v] of [["glm", "GLM"], ["kimi", "Kimi"], ["muse", "Muse"], ["astra", "Astra"], ["mistral", "Mistral"], ["argon", "Argon"],
+    ["neon", "Neon"], ["opus", "Opus"], ["fable", "Fable"], ["sonnet", "Sonnet"], ["deepseek", "DeepSeek"], ["qwen", "Qwen"],
+    ["flash", "Flash"], ["hydrogen", "Hydrogen"], ["carbon", "Carbon"]]) if (s.includes(k)) { n = v; break; }
+  n = n || s.split("-").slice(0, 2).join("-") || "?";
+  return harness ? `${n} + ${harness}` : n;
+}
+function taskGroups() {
+  // Group every task by its title, so reruns of the same task sit together with a per-model tally (passes / attempts).
+  const groups = new Map();
+  for (const r of S.runs) for (const t of r.tasks) {
+    const k = t.title || r.run_id;
+    if (!groups.has(k)) groups.set(k, { key: k, title: t.title, items: [] });
+    groups.get(k).items.push([r, t]);
+  }
+  const gl = [...groups.values()];
+  for (const g of gl) {
+    const tally = {}, mf = {}, ext = (S.external || {})[g.title] || [];
+    let failed = false, passed = false;
+    const count = (m, ok) => {
+      const x = tally[m] || (tally[m] = [0, 0]), f = mf[m] || (mf[m] = { failed: false, passed: false });
+      x[0] += ok ? 1 : 0; x[1] += 1; ok ? (passed = f.passed = true) : (failed = f.failed = true);
+    };
+    for (const [, t] of g.items) for (const a of t.attempts || []) {
+      const m = mkey(a.model);
+      if (!mf[m]) mf[m] = { failed: false, passed: false };   // attempted (even if still running or void): the task shows under this model's tab
+      if (a.done && !a.void) count(m, a.passed);
+    }
+    for (const a of ext) count(mkey(a.model, a.harness), a.passed);   // attempts outside our harness, from runs/curation.json
+    for (const m of Object.keys(mf)) if (!tally[m]) tally[m] = [0, 0];
+    Object.assign(g, { tally, mf, failed, passed, ext, legit: g.items.some(([r]) => r.legit), live: g.items.some(([r]) => r.live) });
+  }
+  return gl;
+}
+const cardSel = {};                                       // per task card: which model tab is open (reset when the global model tab changes)
+let cardSelFor = null;
+function groupEl(g, GM = "all") {
+  if (cardSelFor !== GM) { for (const k in cardSel) delete cardSel[k]; cardSelFor = GM; }
+  const ms = Object.keys(g.tally).sort();
+  // default tab: the globally selected model, else the first model that failed this task, else the first model
+  const M = ms.includes(cardSel[g.key]) || cardSel[g.key] === "all" ? cardSel[g.key]
+    : GM !== "all" && ms.includes(GM) ? GM : (ms.find(m => g.mf[m] && g.mf[m].failed) || ms[0] || "all");
+  const last = runWhen(g.items[0][0]);
+  const box = h("section", { class: "group open" }, h("div", { class: "grouphead" },
+    h("span", { class: "gtitle" }, g.title || "(no title)"),
+    g.live && h("span", { class: "chip run" }, "running"), g.legit && h("span", { class: "chip legit" }, "legit failure"),
+    h("span", { class: "rid" }, `${g.items.length} run${g.items.length > 1 ? "s" : ""}` + (last ? " · last " + when(last) : ""))));
+  box.append(h("div", { class: "ctabs", role: "tablist" }, [["all", "All models"], ...ms.map(m => [m, `${m} ${g.tally[m][0]}/${g.tally[m][1]}`])].map(([v, l]) => {
+    const t = v === "all" ? null : g.tally[v];
+    return h("button", { type: "button", role: "tab", "aria-selected": String(M === v), title: v === "all" ? "every model's runs, one section per model" : "passes / finished attempts",
+      class: "ctab" + (M === v ? " on" : "") + (!t || !t[1] ? "" : t[0] === t[1] ? " ok" : t[0] ? " mixed" : " bad"),
+      on: { click: () => { cardSel[g.key] = v; render(); } } }, l);
+  })));
+  const mine = r => M === "all" || (r.tasks || []).some(t => (t.attempts || []).some(a => mkey(a.model) === M));
+  for (const [r] of g.items) if (r.legit && mine(r)) box.append(h("div", { class: "legitnote" }, r.run_id + ": " + r.legit));
+  // rows grouped by model: one sub-header per model with its tally, then that model's runs (newest first); a model tab shows only that model
+  const byModel = new Map(), add = (m, row) => { if (!byModel.has(m)) byModel.set(m, []); byModel.get(m).push(row); };
+  for (const [r, t] of g.items) {
+    const at = (t.attempts || []).filter(a => M === "all" || mkey(a.model) === M);
+    if (!(t.attempts || []).length && M === "all") add("(no solver attempt yet)", { r, t, a: null });
+    for (const a of at) add(short(a.model), { r, t, a });
+  }
+  for (const a of g.ext) if (M === "all" || mkey(a.model, a.harness) === M) add(a.model + (a.harness ? " + " + a.harness : " (outside harness)"), { ext: a });
+  const tb = h("table", { class: "runs" }, h("tr", {}, ["When", "Status", "Result · turns · cost", "Run"].map(x => h("th", {}, x))));
+  for (const [m, rows] of byModel) {
+    const fin = rows.filter(x => x.ext || (x.a && x.a.done && !x.a.void)), p = fin.filter(x => (x.ext || x.a).passed).length;
+    tb.append(h("tr", { class: "modelhead" }, h("td", { colspan: 4 }, h("b", {}, m),
+      fin.length ? h("span", { class: "chip tally" + (p === fin.length ? " ok" : p ? " mixed" : " bad") }, `${p}/${fin.length}`) : null)));
+    for (const x of rows) {
+      if (x.ext) { tb.append(h("tr", { class: "extrow" }, h("td", {}, ""), h("td", {}, ""),
+        h("td", {}, h("span", { class: "att " + (x.ext.passed ? "pass" : "fail") }, (x.ext.passed ? "pass" : "fail") + (x.ext.note ? " · " + x.ext.note : ""))), h("td", { class: "rid" }, "not in runs/"))); continue; }
+      const { r, t, a } = x, on = sel === r.run_id + "/" + t.task_id, w = runWhen(r);
+      const res = !a ? h("span", { class: "att prog" }, t.stage ? "stage: " + t.stage : "no attempts")
+        : h("span", { class: "att " + (!a.done ? "prog" : a.void ? "void" : a.passed ? "pass" : "fail") },
+            (!a.done ? "in progress" : a.void ? "void" : a.passed ? "pass" : "fail") + (a.done && a.turns != null ? ` · ${a.turns} turns` : "") + (a.done && a.cost_usd != null ? ` · $${a.cost_usd.toFixed(2)}` : ""));
+      tb.append(h("tr", { class: "runrow" + (on ? " sel" : ""), on: { click: () => pick(r.run_id, t.task_id) } },
+        h("td", {}, w ? when(w) : ""), h("td", {}, stateChip(t), r.legit ? h("span", { class: "chip legit", title: r.legit }, "legit") : null),
+        h("td", {}, res), h("td", { class: "rid" }, r.run_id)));
+      if (on) tb.append(h("tr", {}, h("td", { colspan: 4 }, runEl(r, t, false))));
+    }
+  }
+  box.append(tb);
+  return box;
+}
+const when = d => d.toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
+function runEl(r, t, clickable) {
+  const el = h("section", { class: "run" }, h("div", { class: "runhead" },
+    h("span", { class: "rtitle" }, runTitle(r)), h("span", { class: "chip " + (r.live ? "run" : "") }, r.live ? "running" : r.finished ? "finished" : "ended"),
+    r.legit && h("span", { class: "chip legit", title: r.legit }, "legit failure"),
+    r.tools && h("span", { class: "chip" }, "tools: " + r.tools.split(",").map(x => TOOLN[x] || x).join(", ")), r.difficulty && h("span", { class: "chip" }, r.difficulty),
+    r.cost_usd != null && h("span", { class: "chip" }, "$" + r.cost_usd.toFixed(2)), r.started && r.finished && h("span", { class: "chip" }, "took " + dur(r.finished - r.started)),
+    h("span", { class: "rid", title: "run folder under runs/" }, r.run_id)));
+  if (r.legit && clickable) el.append(h("div", { class: "legitnote" }, r.legit));
+  const on = sel === r.run_id + "/" + t.task_id;
+  el.append(h("div", { class: "task" + (on || !clickable ? " sel" : ""), ...(clickable ? { on: { click: () => pick(r.run_id, t.task_id) } } : {}) },
+    h("div", { class: "top" }, (t.tools || []).map(x => h("span", { class: "tool", title: "EE tool this task is solved and graded with" }, TOOLN[x] || x)),
+      h("div", { class: "title" }, t.title || "(generating — no title yet)"), stateChip(t),
+      t.repairs ? h("span", { class: "chip warn" }, t.repairs + " repair" + (t.repairs > 1 ? "s" : "")) : null,
+      t.cost_usd != null && h("span", { class: "chip" }, "$" + t.cost_usd.toFixed(2))),
+    h("div", { class: "sub" }, [DOMN[t.domain] || t.domain, (t.lever_ids || []).map(nice).join(" + "), t.difficulty].filter(Boolean).join(" · ")),
+    steps(t, r.mode)));
+  if (on) el.append(renderDetail(r));
+  return el;
 }
 function lev() { const t = S.tools.find(x => x.id === $("tool").value); $("levers").replaceChildren(...(t ? t.levers.map(l => h("li", {}, h("b", {}, nice(l.id)), " — " + l.description)) : [])); }
 async function pick(run, task) { const key = run + "/" + task; if (sel === key) { sel = null; detail = null; return render(); } sel = key; detail = null; file = null; render(); await loadDetail(); }
@@ -213,7 +369,16 @@ function renderDetail(r) {
     if (meta.parameters) box.append(h("div", { class: "sec" }, "Parameters G(θ)"), h("pre", {}, JSON.stringify(meta.parameters, null, 2)));
     if (sm.failure_modes && Object.keys(sm.failure_modes).length) box.append(h("div", { class: "sec" }, "Solver failure modes"), h("pre", {}, JSON.stringify(sm.failure_modes, null, 2)));
   } else if (tab === "prompt") {
-    box.append(h("pre", {}, detail.files["task_prompt.md"] || "(no prompt yet)"));
+    const txt = detail.files["task_prompt.md"];
+    if (txt) {
+      const b = h("button", { class: "copybtn", on: { click: async () => {
+        try { await navigator.clipboard.writeText(txt); }
+        catch (e) { const t = h("textarea", {}); t.value = txt; document.body.append(t); t.select(); document.execCommand("copy"); t.remove(); }
+        b.textContent = "Copied"; setTimeout(() => { b.textContent = "Copy prompt"; }, 1500);
+      } } }, "Copy prompt");
+      box.append(b);
+    }
+    box.append(h("pre", {}, txt || "(no prompt yet)"));
   } else if (tab === "files") {
     const names = Object.keys(detail.files).sort(); if (!file || !(file in detail.files)) file = names.includes("oracle_grade.py") ? "oracle_grade.py" : names[0];
     const vis = n => n === "task_prompt.md" || n.startsWith("workspace/");
@@ -254,13 +419,14 @@ function renderDetail(r) {
   return box;
 }
 async function tick() {
-  try { S = await (await fetch("/api/state")).json(); const y = scrollY, open = document.querySelector("main details[open]:not(.keep)"); if (!open || tab === "rollouts") { render(); scrollTo(0, y); }
+  try { S = await (await fetch("/api/state")).json(); const y = scrollY, open = document.querySelector("main details[open]:not(.keep)"), picking = document.activeElement && document.activeElement.tagName === "SELECT" && document.activeElement.closest("main");
+    if (!picking && (!open || tab === "rollouts")) { render(); scrollTo(0, y); }
     if (S.launcher.started) $("log").textContent = (await (await fetch("/api/log")).json()).log || "(starting…)";
     if (sel && tab !== "files" && tab !== "prompt" && (!open || tab === "rollouts")) { await loadDetail(); scrollTo(0, y); }
   } catch (e) { $("sub").textContent = "dashboard server not reachable"; }
 }
 $("go").addEventListener("click", async () => { $("go").disabled = true;
-  const r = await fetch("/api/launch", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ tool: $("tool").value, difficulty: $("diff").value, mode: $("mode").value, count: $("count").value, pass_k: $("k").value, solvers: $("solvers").value }) });
+  const r = await fetch("/api/launch", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ tool: $("tool").value, difficulty: $("diff").value, mode: $("mode").value, count: $("count").value, pass_k: $("k").value, history_turns: $("hist").value, solvers: $("solvers").value }) });
   const j = await r.json(); if (!r.ok) { $("lhint").textContent = j.error; $("go").disabled = false; } tick(); });
 $("stop").addEventListener("click", async () => { await fetch("/api/stop", { method: "POST" }); tick(); });
 tick(); setInterval(tick, 3000);

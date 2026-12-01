@@ -6,7 +6,7 @@ Shows every run under ./runs, each task's live pipeline stage (from status.json 
 gate results, the task bundle and solver rollouts — and can launch a new run for a chosen tool,
 difficulty and mode. Binds to 127.0.0.1 only; it starts local processes, so do not expose it.
 """
-import argparse, json, os, re, signal, subprocess, sys, time
+import argparse, glob, json, os, re, signal, subprocess, sys, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
@@ -68,7 +68,7 @@ def default_ladder():
         return []
 
 
-def task_status(run_dir, task_id, run_live):
+def task_status(run_dir, task_id, run_live, closed=False):
     d = os.path.join(run_dir, "tasks", task_id)
     st = _json(os.path.join(d, "status.json"))
     if st is None:                                   # runs made before status tracking existed
@@ -81,24 +81,64 @@ def task_status(run_dir, task_id, run_live):
     if not st.get("tools"):                          # older runs: derive the tool from the lever catalog
         st["tools"] = sorted({t for l in LEVERS() if l["id"] in (st.get("lever_ids") or []) for t in l.get("requires", [])[:1]})
     if st.get("state") == "running" and not run_live:
-        st["state"] = "interrupted"
+        st["state"] = "done" if closed else "interrupted"     # closed: stopped on purpose after its results were recorded
     st.pop("events", None)
+    st["attempts"] = attempts(d)
+    notes = (_json(os.path.join(RUNS, "curation.json"), {}) or {}).get("notes", {})   # hand-marked voids, e.g. a paused clock
+    run_id = os.path.basename(run_dir)
+    st["attempts"] = [dict(a, void=True) if str(notes.get(f"{run_id}/{a.get('name')}", "")).startswith(("VOID", "NOT RUN")) else a
+                      for a in st["attempts"]]
+    if not run_live:                                 # an attempt cut off with its run (killed, crashed) is void, not a fail
+        st["attempts"] = [a if a["done"] else dict(a, void=True) for a in st["attempts"]]
     return st
+
+
+def interrupted(info, tasks):
+    """A run that ended without one graded attempt because it was killed, crashed or hit an infrastructure error
+    (e.g. a pod 503 at the gates) is noise: hidden automatically. Runs rejected by the gates finish normally and stay."""
+    graded = any(a["done"] and not a["void"] for t in tasks for a in t.get("attempts", []))
+    broke = info.get("finished") is None or any(t.get("state") in ("interrupted", "error") for t in tasks)
+    return broke and not graded
+
+
+_ATT = {}
+def attempts(task_dir):
+    """Outcome of every finished solver attempt in a task: [{"model", "passed", "void"}] (cached by file mtime)."""
+    out = []
+    for f in sorted(glob.glob(os.path.join(task_dir, "rollouts", "*_[0-9]*.json"))):
+        m = os.path.getmtime(f)
+        if _ATT.get(f, (None,))[0] != m:
+            d = _json(f, {}) or {}
+            fin = d.get("stop_reason") is not None and not d.get("live")   # in progress, or submitted but still being graded
+            _ATT[f] = (m, {"model": d.get("model"), "passed": bool(d.get("passed")),
+                           "void": bool(d.get("error")) or d.get("label") == "infra_error", "done": bool(fin),
+                           "turns": d.get("turns"), "cost_usd": d.get("cost_usd"), "stop": d.get("stop_reason"),
+                           "name": os.path.basename(f)[:-5]})
+        out.append(_ATT[f][1])
+    return out
 
 
 def state():
     runs = []
+    cur = _json(os.path.join(RUNS, "curation.json"), {})      # hand curation: hidden (bad/void) runs, legit failures
+    hidden, legit, closed = cur.get("hidden", {}), cur.get("legit", {}), cur.get("closed", {})
     for r in sorted(os.listdir(RUNS), reverse=True) if os.path.isdir(RUNS) else []:
         rd = os.path.join(RUNS, r)
         if not os.path.isdir(os.path.join(rd, "tasks")):
             continue
         info = _json(os.path.join(rd, "run.json")) or {"run_id": r, "mode": "training" if r.endswith("train") else "generation"}
         live = info.get("finished") is None and _alive(info.get("pid"))
+        if r in hidden and not live:
+            continue
         info["live"] = live
-        info["tasks"] = [task_status(rd, t, live) for t in sorted(os.listdir(os.path.join(rd, "tasks")))]
+        info["legit"] = legit.get(r)
+        info["tasks"] = [task_status(rd, t, live, r in closed) for t in sorted(os.listdir(os.path.join(rd, "tasks")))]
+        info["closed"] = closed.get(r)
+        if not live and r not in legit and interrupted(info, info["tasks"]):
+            continue
         runs.append(info)
     p = LAUNCH["proc"]
-    return {"runs": runs, "tools": tool_options(), "stages": STAGES, "now": time.time(), "ladder": default_ladder(),
+    return {"runs": runs, "external": cur.get("external", {}), "tools": tool_options(), "stages": STAGES, "now": time.time(), "ladder": default_ladder(),
             "launcher": {"running": bool(p and p.poll() is None), "cmd": LAUNCH["cmd"], "started": LAUNCH["started"],
                          "exit": None if not p else p.poll(), "has_key": bool(os.environ.get("OPENROUTER_API_KEY"))}}
 
@@ -181,6 +221,10 @@ def launch(body):
         count, k = max(1, min(int(body.get("count", 1)), 20)), max(1, min(int(body.get("pass_k", 2)), 8))
     except (TypeError, ValueError):
         return 400, {"error": "count and pass_k must be integers"}
+    try:
+        hist = max(0, min(int(body.get("history_turns", 10)), 200))
+    except (TypeError, ValueError):
+        return 400, {"error": "history_turns must be an integer"}
     solvers = body.get("solvers", "ladder")
     if solvers not in ("ladder", "screen"):
         return 400, {"error": "invalid solvers option"}
@@ -188,7 +232,7 @@ def launch(body):
         return 400, {"error": "OPENROUTER_API_KEY is not set in the dashboard's environment"}
     cmd = [sys.executable, "-m", "orchestrator.main", "--mode", mode, "--env", ENV_FILE,
            "--set", f"TOOLS={tool}", "--set", f"DIFFICULTY={diff}", "--set", f"MAX_TASKS={count}",
-           "--set", "STOP_AFTER_VALID=0", "--set", f"PASS_K={k}"]
+           "--set", "STOP_AFTER_VALID=0", "--set", f"PASS_K={k}", "--set", f"SOLVER_HISTORY_FULL_TURNS={hist}"]
     if solvers == "screen":                          # cheap single-model probe instead of the configured ladder
         cmd += ["--set", "SOLVER_LADDER="]
     if sys.platform == "darwin":

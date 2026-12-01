@@ -260,7 +260,22 @@ def process_task(ctx, idx, preset=None, feedback=None):
     return status
 
 
+def _unique_run_id(mode):
+    """Clock-based run id that no other invocation on this machine can share. Two runs started in the same second
+    used to get the same id: they wrote into one run folder and each deleted the other's worker pods on exit."""
+    d = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "runs", ".ids")
+    os.makedirs(d, exist_ok=True)
+    while True:
+        rid = time.strftime("%Y%m%d-%H%M%S") + "-" + mode[:5]
+        try:
+            os.close(os.open(os.path.join(d, rid), os.O_CREAT | os.O_EXCL | os.O_WRONLY))
+            return rid
+        except FileExistsError:
+            time.sleep(1.05)
+
+
 def main(argv=None):
+    # TODO: these args could be refactored into a function
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--mode", choices=["training", "generation"], default="training")
     ap.add_argument("--env", default="configs/local.env")
@@ -275,7 +290,7 @@ def main(argv=None):
     args = ap.parse_args(argv)
 
     cfg = Cfg.load(args.env, **dict(kv.split("=", 1) for kv in args.set))
-    run_id = time.strftime("%Y%m%d-%H%M%S") + "-" + args.mode[:5]
+    run_id = _unique_run_id(args.mode)
     pool = SandboxPool(cfg, run_id)
     if args.smoke:
         return smoke(pool)

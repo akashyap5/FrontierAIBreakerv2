@@ -2,7 +2,7 @@
 import json, os, re, threading, time
 import requests
 
-
+# TODO: why is this in llm.py? separate files or move these to one file called 'RuintimeErrors.py' or something
 class BudgetExceeded(RuntimeError):
     pass
 
@@ -18,24 +18,29 @@ class ReplyTimeout(RuntimeError):
 class LLM:
     def __init__(self, cfg):
         self.cfg = cfg
+        # TODO: rename to openrouter_api_key?
         self.key = os.environ.get("OPENROUTER_API_KEY")
         if not self.key:
             raise RuntimeError("OPENROUTER_API_KEY is not set")
+        # # TODO: Cost for what? Calls for what? what is by_tag? more descriptive please. i need to be able to tell what it does just by glancing.
         self.cost = 0.0
         self.calls = 0
         self.by_tag = {}
         self._lock = threading.Lock()
 
     def chat(self, model, messages, tools=None, temperature=None, max_tokens=16000, tag="misc",
-             reasoning=None, deadline=900, retry_timeouts=True, allow_empty=False):
+             reasoning=None, deadline=900, retry_timeouts=True, allow_empty=False, provider=None, max_price=None):
         """Streaming chat completion. Returns the assistant message dict
         ({"content", "tool_calls", "_finish", "_cost", "_tokens_in", "_tokens_out", "_reasoning"}). Streaming matters: reasoning models can be silent for
         minutes on a non-streaming request, so we use an idle timeout plus an overall deadline instead.
         Generator / judge calls retry a reply that hit the deadline or came back empty. Solver calls pass
         retry_timeouts=False and allow_empty=True: there, a too-slow or empty reply is the MODEL's
         behaviour and must be visible to the rollout loop (see docs/FAILURE_DEFINITION.md)."""
+        # TODO: Move the if soup setup to another function.
         if self.cost >= self.cfg.MAX_RUN_COST_USD:
             raise BudgetExceeded(f"LLM spend ${self.cost:.3f} reached MAX_RUN_COST_USD")
+        if model.startswith("anthropic/"):  # Anthropic caches only at marked breakpoints (others cache automatically)
+            messages = _cache_marks(messages)
         body = {"model": model, "messages": messages, "max_tokens": max_tokens, "stream": True,
                 "usage": {"include": True}}
         if tools:
@@ -44,10 +49,17 @@ class LLM:
             body["temperature"] = temperature
         if reasoning:
             body["reasoning"] = {"effort": reasoning}
+        if provider:                        # pin the host(s): same weights and cache every turn, no silent fallback
+            body["provider"] = {"order": list(provider), "allow_fallbacks": False}
+        if max_price:                       # default routing, but skip hosts dearer than (input, output) $ per million tokens
+            body.setdefault("provider", {})["max_price"] = {"prompt": max_price[0], "completion": max_price[1]}
+
+        # TODO: Refactor into another function, move magic number into constant.
         last = None
         for attempt in range(4):
             try:
                 msg = self._stream_net(body, deadline)
+                # TODO: move rvalues to constants. including the formatting string.
                 if not msg.get("content") and not msg.get("tool_calls") and not allow_empty:
                     last = f"empty reply (finish={msg.get('_finish')}; reasoning used the whole token budget?)"
                     continue
@@ -70,6 +82,7 @@ class LLM:
     def _stream_net(self, body, deadline):
         """_stream, but a network outage on OUR side (cannot connect / resolve the host) is waited out for up to
         NET_OUTAGE_WAIT_S instead of using up the 4 retries in a few seconds and killing a long attempt."""
+        # TODO: replace with start time? be descriptive.
         t0 = time.time()
         while True:
             try:
@@ -77,10 +90,11 @@ class LLM:
             except requests.ConnectionError:
                 if time.time() - t0 > self.cfg.NET_OUTAGE_WAIT_S:
                     raise
+                # TODO: magic number replacement.
                 time.sleep(30)
 
     def _stream(self, body, deadline):
-        t0, content, thinking, calls, finish, cost, usage = time.time(), [], [], {}, None, 0.0, {}
+        t0, content, thinking, calls, finish, cost, usage, host = time.time(), [], [], {}, None, 0.0, {}, ""
         with requests.post(self.cfg.OPENROUTER_BASE_URL + "/chat/completions", json=body, stream=True,
                            timeout=(15, 120), headers={"Authorization": f"Bearer {self.key}"}) as r:
             if r.status_code in (408, 429) or r.status_code >= 500:
@@ -95,6 +109,7 @@ class LLM:
                 d = json.loads(line[6:])
                 if d.get("error"):
                     raise _Retry(f"provider error: {json.dumps(d['error'])[:300]}")
+                host = d.get("provider") or host
                 if d.get("usage"):
                     usage = d["usage"]
                     cost = float(usage.get("cost") or 0.0)
@@ -116,6 +131,7 @@ class LLM:
             self.cost += cost          # spend counts even if the reply turns out unusable
         msg = {"role": "assistant", "content": "".join(content), "_finish": finish, "_cost": cost,
                "_reasoning": "".join(thinking), "_tokens_in": int(usage.get("prompt_tokens") or 0),
+               "_tokens_cached": int((usage.get("prompt_tokens_details") or {}).get("cached_tokens") or 0), "_provider": host,
                "_tokens_out": int(usage.get("completion_tokens") or 0)}
         if calls:
             msg["tool_calls"] = [calls[i] for i in sorted(calls)]
@@ -126,6 +142,20 @@ class LLM:
     def text(self, model, system, user, **kw):
         m = self.chat(model, [{"role": "system", "content": system}, {"role": "user", "content": user}], **kw)
         return m.get("content") or ""
+
+
+def _cache_marks(messages):
+    """Copy of `messages` with Anthropic cache breakpoints on the system prompt and the newest message, so each turn
+    re-reads the unchanged prefix at the cache price. Messages themselves are not modified (the transcript is saved)."""
+    out = list(messages)
+    for i in {0, len(out) - 1}:
+        m = out[i] if out else None
+        if not m or m.get("role") not in ("system", "user", "tool"):
+            continue
+        c = m.get("content")
+        if isinstance(c, str) and c:
+            out[i] = dict(m, content=[{"type": "text", "text": c, "cache_control": {"type": "ephemeral"}}])
+    return out
 
 
 def extract_json(text):

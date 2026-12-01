@@ -53,10 +53,16 @@ class Sandbox:
         return f"{self.pool.host}/api/v1/namespaces/{self.pool.ns}/pods/{self.pod}:{PORT}/proxy{path}"
 
     def _req(self, method, path, timeout=60, **kw):
-        last = None
-        for attempt in range(4):
+        last, t0 = None, time.time()
+        for attempt in range(40):
             try:
                 r = self.pool.http(method, self._url(path), timeout=timeout, **kw)
+                # The API proxy could not connect to the pod (its container restarting, e.g. a readiness probe that
+                # timed out under host load): the request never reached the pod, so retrying is safe. Wait up to ~90 s.
+                if r.status_code == 503 and "connection refused" in r.text and time.time() - t0 < 90:
+                    last = f"HTTP 503 connection refused"
+                    time.sleep(min(10, 1 + attempt))
+                    continue
                 if r.status_code in (502, 503, 504) and attempt < 3:   # proxy hiccup while pod settles
                     last = f"HTTP {r.status_code}"
                     time.sleep(0.5 * (attempt + 1))
@@ -66,6 +72,8 @@ class Sandbox:
                 return r
             except requests.ConnectionError as e:
                 last = str(e)
+                if attempt >= 3:
+                    break
                 time.sleep(0.5 * (attempt + 1))
         raise SandboxError(f"{method} {path} failed: {last}")
 
@@ -93,9 +101,10 @@ class Sandbox:
     def __exit__(self, *a):
         self.release()
 
-
+# TODO: Quick class description
 class SandboxPool:
     def __init__(self, cfg, run_id="adhoc"):
+        # TODO: expand ns to namespace. confusing.
         self.cfg, self.ns, self.run_id = cfg, cfg.K8S_NAMESPACE, run_id
         self.api_client = config.new_client_from_config(context=cfg.KUBE_CONTEXT)
         self.core = client.CoreV1Api(self.api_client)
@@ -125,6 +134,7 @@ class SandboxPool:
                     pod = self._try_claim()
                 if pod:
                     return Sandbox(self, pod)
+                # TODO: Refactor magic number.
                 time.sleep(0.4)
             raise SandboxError("no warm sandbox became available — is the pool deployed? "
                                "(kubectl apply -k deploy/overlays/local)")
@@ -145,6 +155,7 @@ class SandboxPool:
                 self.core.patch_namespaced_pod(p.metadata.name, self.ns, body)
                 return p.metadata.name
             except ApiException as e:
+                # TODO: Magic nums 2 to refactor get the read names lookup and expand.
                 if e.status not in (404, 409):
                     raise
         return None
@@ -153,6 +164,7 @@ class SandboxPool:
         try:
             self.core.delete_namespaced_pod(pod, self.ns, grace_period_seconds=0)
         except ApiException as e:
+            # TODO: Same as above constant.
             if e.status != 404:
                 raise
         finally:
@@ -160,8 +172,10 @@ class SandboxPool:
 
     def cleanup(self, all_runs=False):
         """Delete claimed pods left behind by crashed runs."""
+        # TODO: expand sel to selector.
         sel = "app=ee-worker,pool=claimed" + ("" if all_runs else f",run={self.run_id}")
         pods = self.core.list_namespaced_pod(self.ns, label_selector=sel).items
+        # TODO: p to pod
         for p in pods:
             try:
                 self.core.delete_namespaced_pod(p.metadata.name, self.ns, grace_period_seconds=0)

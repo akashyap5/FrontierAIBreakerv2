@@ -16,6 +16,8 @@ from .llm import ReplyTimeout
 #   no_tool_calls    two replies in a row without a tool call
 #   reply_timeout    a second reply exceeded SOLVER_REPLY_TIMEOUT_S (the first one only costs a turn)
 #   attempt_timeout  SOLVER_ATTEMPT_TIMEOUT_S of wall clock used
+#   cost_limit       SOLVER_ATTEMPT_MAX_USD of model spend used by this attempt (0 = no cap). No hand-in turns: the
+#                    workspace is graded exactly as it stood when the cap was reached (a passing state counts as a pass)
 # In EVERY one of these cases the workspace is pulled and graded as it stands: the attempt passes iff the
 # grader passes it. Running out of budget is therefore a solver FAILURE (unless the files already pass),
 # never an infrastructure error. Only faults outside the model's control — OpenRouter/HTTP errors after
@@ -25,7 +27,7 @@ from .llm import ReplyTimeout
 # Version of the solver instructions (prompts/solver_system.md + budget_text). Stored with every attempt;
 # pass rates from different versions must not be pooled.  v1: original.  v2 (2026-11-21): adds the generic
 # "complete first attempt early" hint.
-SOLVER_PROMPT_VERSION = 5
+SOLVER_PROMPT_VERSION = 6
 
 
 def budget_text(cfg):
@@ -35,7 +37,31 @@ def budget_text(cfg):
             f"{cfg.SOLVER_CMD_TIMEOUT_S} s. When the budget runs out the workspace is graded exactly as it "
             "stands, so keep the deliverable in its best known state and call submit when it is final."
             + (f" After the budget you get {cfg.SOLVER_WRAPUP_TURNS} extra replies only to write down your current result."
-               if cfg.SOLVER_WRAPUP_TURNS else ""))
+               if cfg.SOLVER_WRAPUP_TURNS else "")
+            + (f" To keep the conversation short, the output of commands older than about {cfg.SOLVER_HISTORY_FULL_TURNS} "
+               "turns is cut to its first and last part; run a command again if you need its full output."
+               if cfg.SOLVER_HISTORY_FULL_TURNS > 0 else ""))
+
+
+def history_view(msgs, cfg):
+    """What is sent to the model this turn; the transcript itself is never changed (failure definition v1.4).
+    Command output of the newest SOLVER_HISTORY_FULL_TURNS turns goes out in full. Output of older turns is cut to
+    its first and last part; the model's own commands and scripts are always kept. The cut moves in steps of
+    SOLVER_HISTORY_TRIM_BATCH turns, so between steps the start of the conversation is byte-identical and a
+    provider's prompt cache can be reused."""
+    keep, batch, chars = cfg.SOLVER_HISTORY_FULL_TURNS, max(1, cfg.SOLVER_HISTORY_TRIM_BATCH), cfg.SOLVER_HISTORY_KEEP_CHARS
+    turns = [i for i, m in enumerate(msgs) if m["role"] == "assistant"]
+    old = (len(turns) - keep) // batch * batch if keep > 0 else 0      # oldest turns whose output is shortened
+    if old <= 0:
+        return msgs
+    cut, view = turns[old], []                                         # first assistant message kept in full
+    for i, m in enumerate(msgs):
+        c = m.get("content") or ""
+        if i < cut and m["role"] == "tool" and len(c) > chars + 200:
+            m = dict(m, content=f"[earlier output shortened by the harness: {len(c):,} characters, first and last part kept]\n"
+                                f"{c[:chars // 3]}\n[...]\n{c[-(chars - chars // 3):]}")
+        view.append(m)
+    return view
 
 TOOLS = [
     {"type": "function", "function": {"name": "bash", "description": "Run a shell command in the workspace directory (no network). Returns exit code, stdout, stderr.",
@@ -90,7 +116,10 @@ def _collect(sb, subs, dest):
     return sb.pull(dest)
 
 
-def _progress(gsb, bundle, cfg, snaps, final_grade):
+PROGRESS_BUDGET_S = 600     # total grading time for the progress curve; slow graders get fewer snapshots
+
+
+def _progress(gsb, bundle, cfg, snaps, final_grade, final_seconds=None):
     """Deterministic progress curve: grade up to 12 evenly spaced workspace snapshots with the task's own
     grader (in the grading pod, after the solver pod is gone; never shown to the solver, never part of
     pass/fail). Returns (curve, label). Label rule:
@@ -101,8 +130,12 @@ def _progress(gsb, bundle, cfg, snaps, final_grade):
     score = checks passed / most checks reported by any snapshot (graders stop early on broken files)."""
     if not snaps:
         return [], "no_candidate"
-    step = max(1, -(-len(snaps) // 12))
+    # A grader that takes minutes (e.g. Analog Design Bench: 5-15 min each) would spend hours on 12 snapshots:
+    # keep the curve inside PROGRESS_BUDGET_S by estimating each grade from the final one.
+    most = 12 if not final_seconds else max(1, min(12, int(PROGRESS_BUDGET_S // max(final_seconds, 1))))
+    step = max(1, -(-len(snaps) // most))
     picked = snaps[::step] if snaps[-1] in snaps[::step] else snaps[::step] + [snaps[-1]]
+    picked = picked[-most:] if len(picked) > most else picked
     curve = []
     for turn, files in picked:
         g = grade(gsb, bundle, bundle.submission(files), f"snap{turn}", cfg.GRADE_TIMEOUT_S)["grade"] or {}
@@ -137,7 +170,7 @@ def rollout(pool, llm, bundle, cfg, system, model, idx, on_turn=None, prior=None
         return prior
     ck = (prior or {}).get("checkpoint") if (prior or {}).get("transcript") else None
     out = {"idx": idx, "model": model, "passed": False, "reward": 0.0, "turns": 0, "failure": None, "grade": None,
-           "trace": [], "live": True, "cost_usd": 0.0, "tokens_in": 0, "tokens_out": 0, "stop_reason": None,
+           "trace": [], "live": True, "cost_usd": 0.0, "tokens_in": 0, "tokens_cached": 0, "tokens_out": 0, "stop_reason": None,
            "reply_timeouts": 0, "prompt_version": SOLVER_PROMPT_VERSION, "label": None, "final_files": None,
            "solver_files": None, "progress": [], "progress_label": None, "solved_within": {},
            "wrapup_from_turn": None}
@@ -162,7 +195,7 @@ def rollout(pool, llm, bundle, cfg, system, model, idx, on_turn=None, prior=None
         with pool.claim() as sb:
             sb.push(bundle.workspace, "workspace")
             nudged, sigs, loop_nudged = 0, [], set()
-            ladder = ["high", "medium", "low"]
+            ladder = ["max", "high", "medium", "low"]
             effort = cfg.SOLVER_REASONING            # lowered by one step after an empty reply, restored after a tool call
             turn_cap, tok_cap, wrap = cfg.MAX_SOLVER_TURNS, cfg.SOLVER_TOKEN_BUDGET, None
             if ck:                          # rebuild the workspace: replay the logged tool calls, discard their output
@@ -183,8 +216,10 @@ def rollout(pool, llm, bundle, cfg, system, model, idx, on_turn=None, prior=None
             last_sig = sb.exec(md5, cwd="workspace", timeout=20)["stdout"]
             while out["stop_reason"] is None:
                 reason = "turn_limit" if out["turns"] >= turn_cap else \
-                    "token_budget" if out["tokens_out"] >= tok_cap else None
-                if reason and wrap is None and cfg.SOLVER_WRAPUP_TURNS > 0:
+                    "token_budget" if out["tokens_out"] >= tok_cap else \
+                    "cost_limit" if (wrap is None and cfg.SOLVER_ATTEMPT_MAX_USD > 0
+                                     and (out.get("cost_usd") or 0) >= cfg.SOLVER_ATTEMPT_MAX_USD) else None
+                if reason and wrap is None and cfg.SOLVER_WRAPUP_TURNS > 0 and reason != "cost_limit":
                     # Hand-in turns (failure definition v1.1): the budget is spent, the stop reason is fixed, but the
                     # solver gets a few replies to write down whatever it has, so a failure shows how far it got.
                     wrap = (reason, out["turns"])
@@ -205,9 +240,11 @@ def rollout(pool, llm, bundle, cfg, system, model, idx, on_turn=None, prior=None
                 step = {"turn": out["turns"], "t": time.time(), "reasoning": "", "content": "", "calls": []}
                 out["trace"].append(step)
                 try:
-                    m = llm.chat(model, msgs, tools=TOOLS, temperature=0.8, max_tokens=cfg.SOLVER_REPLY_MAX_TOKENS,
+                    m = llm.chat(model, history_view(msgs, cfg), tools=TOOLS, temperature=0.8, max_tokens=cfg.SOLVER_REPLY_MAX_TOKENS,
                                  tag="solver", reasoning=effort, deadline=cfg.SOLVER_REPLY_TIMEOUT_S,
-                                 retry_timeouts=False, allow_empty=True)
+                                 retry_timeouts=False, allow_empty=True,
+                                 provider=[p.strip() for p in cfg.SOLVER_PROVIDER.split(",") if p.strip()],
+                                 max_price=[float(x) for x in cfg.SOLVER_MAX_PRICE.split(",")] if cfg.SOLVER_MAX_PRICE.strip() else None)
                 except ReplyTimeout:
                     out["reply_timeouts"] += 1
                     step["content"] = f"(no complete reply within {cfg.SOLVER_REPLY_TIMEOUT_S} s — reply discarded)"
@@ -222,6 +259,9 @@ def rollout(pool, llm, bundle, cfg, system, model, idx, on_turn=None, prior=None
                 calls = m.get("tool_calls") or []
                 out["cost_usd"] = round(out["cost_usd"] + m.get("_cost", 0.0), 5)
                 out["tokens_in"] += m.get("_tokens_in", 0)
+                out["tokens_cached"] += m.get("_tokens_cached", 0)
+                hosts = out.setdefault("providers", {})        # which host served each reply
+                hosts[m.get("_provider") or "?"] = hosts.get(m.get("_provider") or "?", 0) + 1
                 out["tokens_out"] += m.get("_tokens_out", 0)
                 step.update(reasoning=m.get("_reasoning") or "", content=m.get("content") or "")
                 msgs.append({"role": "assistant", "content": m.get("content") or "", **({"tool_calls": calls} if calls else {})})
@@ -314,7 +354,7 @@ def rollout(pool, llm, bundle, cfg, system, model, idx, on_turn=None, prior=None
         # solver pod is gone; grade in a fresh pod that never ran solver code
         with pool.claim() as gsb:
             g = grade(gsb, bundle, bundle.submission(out["final_files"]), "final", cfg.GRADE_TIMEOUT_S)
-            out["progress"], out["progress_label"] = _progress(gsb, bundle, cfg, snaps, g["grade"])
+            out["progress"], out["progress_label"] = _progress(gsb, bundle, cfg, snaps, g["grade"], (g.get("raw") or {}).get("seconds"))
         out["grade"] = g["grade"]
         for n_turns in (15, 30, 60):
             before = [c for c in out["progress"] if c["turn"] <= n_turns]

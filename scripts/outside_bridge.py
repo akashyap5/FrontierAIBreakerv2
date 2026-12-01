@@ -1,7 +1,7 @@
 """Bridge for an outside agent: claims one worker pod, loads the task workspace, and serves
 POST /exec (body = shell command, ?timeout=) and POST /put?path= on 127.0.0.1. Every call is logged.
 POST /finish pulls the deliverable and releases the pod."""
-import json, os, sys, threading, time
+import json, os, shutil, sys, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
 ROOT, BUNDLE, OUT, PORT = sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4])
@@ -26,10 +26,24 @@ log = open(os.path.join(OUT, "commands.jsonl"), "a")
 lock, n = threading.Lock(), [0]
 def snapshot():
     q = " ".join("'" + f.replace("'", "") + "'" for f in SUBS)
-    sb.exec(f"rm -rf ../_o; mkdir ../_o; for f in {q}; do [ -f \"$f\" ] && mkdir -p \"../_o/$(dirname \"$f\")\" && cp \"$f\" \"../_o/$f\"; done", cwd="workspace", timeout=60)
-    for rel, text in sb.pull("_o").items():
-        os.makedirs(os.path.dirname(os.path.join(OUT, "deliverable", rel)), exist_ok=True)
-        open(os.path.join(OUT, "deliverable", rel), "w").write(text)
+    r = sb.exec(f"rm -rf ../_o && mkdir ../_o && for f in {q}; do [ -f \"$f\" ] && mkdir -p \"../_o/$(dirname \"$f\")\" && cp \"$f\" \"../_o/$f\"; done", cwd="workspace", timeout=60)
+    if r.get("exit_code", 1) != 0:
+        return False, f"snapshot copy failed rc={r.get('exit_code')}: {r.get('stderr', '')[:200]}"
+    pulled = sb.pull("_o")
+    stage = os.path.join(OUT, "deliverable.new")
+    dest = os.path.join(OUT, "deliverable")
+    old = os.path.join(OUT, "deliverable.old")
+    shutil.rmtree(stage, ignore_errors=True)
+    os.makedirs(stage, exist_ok=True)
+    for rel, text in pulled.items():
+        os.makedirs(os.path.dirname(os.path.join(stage, rel)), exist_ok=True)
+        open(os.path.join(stage, rel), "w").write(text)
+    shutil.rmtree(old, ignore_errors=True)
+    if os.path.exists(dest):
+        os.rename(dest, old)
+    os.rename(stage, dest)
+    shutil.rmtree(old, ignore_errors=True)
+    return True, f"pulled {len(pulled)} file(s)"
 class H(BaseHTTPRequestHandler):
     def log_message(self, *a): pass
     def do_POST(self):
@@ -49,10 +63,11 @@ class H(BaseHTTPRequestHandler):
                     assert ".." not in p.split("/")
                     sb.push({p: body}, "workspace"); out = f"wrote {p} ({len(body)} bytes)"
                 elif u.path == "/finish":
-                    snapshot(); out = "finished"
+                    ok, msg = snapshot()
+                    out = "finished" if ok else f"snapshot_failed: {msg}"
                 else:
                     out = "unknown path"
-                if n[0] % 15 == 0: snapshot()
+                if n[0] % 15 == 0 and u.path != "/finish": snapshot()
             except Exception as e:
                 out = f"bridge error: {type(e).__name__}: {e}"[:500]
             log.write(json.dumps({"n": n[0], "t": t0, "s": round(time.time() - t0, 1), "path": u.path, "q": u.query, "body": body, "out": out}) + "\n"); log.flush()

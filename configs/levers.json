@@ -1,5 +1,5 @@
 {
-  "_doc": "Engineering mutation-lever catalog. 'requires' lists worker tools (see GET /health) a lever needs; levers whose domain is not in DOMAINS or whose tools are missing are never sampled.",
+  "_doc": "Engineering mutation-lever catalog. 'requires' lists worker tools (see GET /health) a lever needs; levers whose domain is not in DOMAINS or whose tools are missing are never sampled. 'enabled': false keeps a lever out of sampling; such levers are documented findings (with 'evidence' and 'tasks') not yet wired into the generator. Non-lever found 2026-11-27: tightening limits that do not interact with the hard constraint (GEN-A3, GEN-A4) made tasks easier for Neon, not harder.",
   "levers": [
     {
       "id": "esr_esl_antiresonance",
@@ -168,6 +168,78 @@
       ],
       "enabled": false,
       "description": "Hand-authored seed family (tasks/hs_route): route a length-matched high-speed bus on one layer across a ground-plane moat via its bridge, with crosstalk and meander spacing, 45-degree routing and a tight length budget. Disabled for LLM generation until the seed is proven."
+    },
+    {
+      "id": "output_cap_stability_range",
+      "domain": "analog_spice",
+      "requires": [
+        "ngspice"
+      ],
+      "enabled": false,
+      "description": "A transistor-level regulator or amplifier must stay stable and settle across a wide load-capacitance range (e.g. 10 pF to 330 pF on an LDO output): the large capacitor moves the output pole, so compensation, phase margin, gain margin and settling all couple.",
+      "evidence": "GEN-A2 (2026-11-26): the original reference failed 10/18 corners; Muse 0/1 and Mistral 0/2 fail every task with the 330 pF load, Muse passed GEN-A3 without it; Astra 17 turns, Neon passed at turns 78-79. The cleanest separator found between the US frontier and Muse/Mistral.",
+      "tasks": [
+        "tasks/gen_analog_night/bundle_gen_a2",
+        "bundle_gen_a4",
+        "bundle_gen_a5",
+        "bundle_gen_a6"
+      ]
+    },
+    {
+      "id": "bias_budget_vs_transient",
+      "domain": "analog_spice",
+      "requires": [
+        "ngspice"
+      ],
+      "enabled": false,
+      "description": "Cut the quiescent current or power budget while keeping the load-step and settling limits: less bias slows gate slewing exactly where the transient needs it, so the design must be recompensated, not just scaled down.",
+      "evidence": "GEN-A5 (2026-11-27): 60 uA ground current on top of GEN-A2; a bias cut alone failed settling, the reference needed recompensation. Astra 17 -> 48 turns; Neon passed at turn 80 of 80. GEN-B1 (power 10 -> 7 mW alone on a sampling OTA): caught only Muse (8.07 mW); Neon passed with 5.71 mW (15/15, design done at turn 76, ~$8.10 of the $8.25 budget). A power cut with slack is a narrower search, not a coupled lever, unless the reference is strong enough to also tighten noise.",
+      "tasks": [
+        "tasks/gen_analog_night/bundle_gen_a5",
+        "tasks/adb_lift/bundle_gen-b1-fd-ota-gain8-power7mw"
+      ]
+    },
+    {
+      "id": "stability_margin_vs_transient",
+      "domain": "analog_spice",
+      "requires": [
+        "ngspice"
+      ],
+      "enabled": false,
+      "description": "Require a phase-margin floor together with a cap on load-step deviation: more phase margin slows the loop and deepens the undershoot, so the two limits pull against each other. Pick the values from the latest frontier run's own margins.",
+      "evidence": "GEN-A6 (2026-11-27): PM >= 60 deg and undershoot <= 260 mV on top of GEN-A5, chosen from Neon's GEN-A5 pass margins (59.8 deg / 274 mV) vs Astra's (63.1 / 247). Result: Neon 0/2 (undershoot 284-287 mV; one held PM 63.5 deg but undershot), Astra 1/1 (57 turns), Fable 5.2 1/1 (14 turns, PM 68.9 deg, undershoot 242 mV). A clean break on the intended trade-off.",
+      "tasks": [
+        "tasks/gen_analog_night/bundle_gen_a6"
+      ]
+    },
+    {
+      "id": "benchmark_variant_one_limit",
+      "domain": "analog_spice",
+      "requires": [
+        "ngspice"
+      ],
+      "enabled": false,
+      "description": "Take a lifted benchmark task that weaker models fail and change one limit where the published reference has slack (power, settling time, SNDR), in the task text, the verifier and any public script that repeats it; confirm the reference on the real verifier before any model runs.",
+      "evidence": "GEN-B1..B5 (2026-11-27). GEN-B2 (settling 40 -> 37 ns): Neon 0/1 break (PM 47 deg at nominal after a final edit fixed power and CM), Astra 1/1 (74 turns), Fable 1/1 (15 turns); the break came from the benchmark's own coupled power/noise/CM limits, not from the 37 ns change. GEN-B1 (7 mW): Neon passed. Lesson: a one-limit change only adds difficulty when it fights an existing tight limit; the published reference often sits near its own limits (GEN-B1: settling 9.75/10 ns, CM 24.5/25 mV), so the next step needs a stronger model's design as reference. GEN-B3 not gradable here (pod memory). GEN-B4 (SNDR 45 dB): Neon passed, Astra passed. GEN-B5 (GEN-B2 + 4 mW + gain-8 CM-recovery limits): Neon budget fail; Fable 5.2 failed (static error 0.0146 % at sf/1.98 V/80 C after cutting power to 2.49 mW); Astra void x2 (its design 14/15 with the same miss). Both frontier models over-cut power and lost loop gain at the hot corner.",
+      "tasks": [
+        "tasks/adb_lift/bundle_gen-b1-fd-ota-gain8-power7mw",
+        "bundle_gen-b2-fd-ota-gain1-settle37ns",
+        "bundle_gen-b3-sar-adc-6bit-2p3mw",
+        "bundle_gen-b4-delta-sigma-sndr45"
+      ]
+    },
+    {
+      "id": "power_noise_coupled",
+      "domain": "analog_spice",
+      "requires": [
+        "ngspice"
+      ],
+      "enabled": false,
+      "description": "Tighten a power budget and the noise limit together on an amplifier: less bias current means less transconductance and more noise, so neither can be met by trading the other. Needs a reference design stronger than the published one (use the best model's passing design).",
+      "evidence": "GEN-B6 (2026-11-27): gain-8 sampling OTA at <= 5 mW and <= 850 uV, reference = Fable 5.2's GEN-B1 design (4.62 mW, 755 uV). Neon's, Astra's and the published GEN-B1 designs all fail it; Mistral 0/2; Astra fairness 8/10. Neon not yet run.",
+      "tasks": [
+        "tasks/adb_lift/bundle_gen-b6-fd-ota-gain8-5mw-850uv"
+      ]
     }
   ]
 }

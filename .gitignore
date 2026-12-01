@@ -21,3 +21,9 @@ runs/20261123-104400-outside-adb-capless-ldo-claude-opus/
 runs/20261123-11*-train/
 runs/20261123-12*-train/
 runs/20261123-1[0-9]*-outside-adb-*/
+tasks/eco_signoff/bundle/
+tasks/eco_signoff/bundle_v1/
+tasks/eco_signoff/controls/
+tasks/pcbworld_lift/bundle_*/
+tasks/pcbworld_lift/controls_*/
+runs/20261124-outside-pcbworld-*/
