@@ -7,29 +7,91 @@ gate results, the task bundle and solver rollouts — and can launch a new run f
 difficulty and mode. Binds to 127.0.0.1 only; it starts local processes, so do not expose it.
 """
 import argparse, glob, json, os, re, signal, subprocess, sys, time
+from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-RUNS = os.path.join(ROOT, "runs")
-SAFE = re.compile(r"^[\w.-]+$")
-STAGES = ["generate", "stage1", "stage2", "probe", "gate4", "done"]
+# ---- paths -------------------------------------------------------------------------------------------------
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+RUNS_DIR = os.path.join(PROJECT_ROOT, "runs")
+CURATION_PATH = os.path.join(RUNS_DIR, "curation.json")       # hand curation: hidden runs, legit failures, voids
+LEVERS_PATH = os.path.join(PROJECT_ROOT, "configs", "levers.json")
+PAGE_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "dashboard.html")
+DEFAULT_ENV_FILE = "configs/local.env"
+RUN_INFO_FILE = "run.json"
+TASK_STATUS_FILE = "status.json"
+TASK_SUMMARY_FILE = "summary.json"
+BUNDLE_META_FILE = os.path.join("bundle", "meta.json")
+ROLLOUT_FILE_GLOB = os.path.join("rollouts", "*_[0-9]*.json")  # <ladder step>_<attempt index>.json
+JSON_SUFFIX = ".json"
+LAUNCH_LOG_NAME_FORMAT = "ui_%Y%m%d-%H%M%S.log"                # time.strftime format, under runs/
+
+# ---- pipeline and curation vocabulary ----------------------------------------------------------------------
+PIPELINE_STAGES = ["generate", "stage1", "stage2", "probe", "gate4", "done"]
 TOOL_LABELS = {"ngspice": "ngspice — analog / power SPICE", "openems": "openEMS — FDTD field solver (SI/PI)",
                "kicad": "kicad-cli — PCB DRC", "iverilog": "Icarus / Verilator — RTL",
                "skrf": "scikit-rf — S-parameter networks", "elmer": "Elmer FEM — electro-thermal / magnetics"}
-LAUNCH = {"proc": None, "log": None, "cmd": None, "started": None}
-ENV_FILE = "configs/local.env"
+TRAINING_RUN_SUFFIX = "train"               # run folders made before run.json existed: <timestamp>-train
+VOID_NOTE_PREFIXES = ("VOID", "NOT RUN")    # curation.json notes that void an attempt (e.g. a paused clock)
+INFRA_ERROR_LABEL = "infra_error"
+BROKEN_TASK_STATES = ("interrupted", "error")
+LEGACY_TRANSCRIPT_PREAMBLE = 2              # old transcripts start with the system prompt and the task prompt
+
+# ---- size limits on what is sent to the browser ------------------------------------------------------------
+BUNDLE_FILE_MAX_CHARS = 200_000
+CHECK_DETAIL_MAX_CHARS = 1500
+REASONING_MAX_CHARS = 8000
+TURN_TEXT_MAX_CHARS = 4000                  # a turn's reply, a tool call's arguments or its result
+FAILURE_MAX_CHARS = 800
+FAILED_CHECKS_MAX = 10
+LAUNCH_LOG_TAIL_CHARS = 6000
+
+# ---- launcher ----------------------------------------------------------------------------------------------
+DIFFICULTIES = ("easy", "medium", "hard")
+RUN_MODES = ("training", "generation")
+SOLVER_CHOICES = ("ladder", "screen")       # screen: a cheap single-model probe instead of the configured ladder
+TASK_COUNT_DEFAULT, TASK_COUNT_MIN, TASK_COUNT_MAX = 1, 1, 20
+PASS_K_DEFAULT, PASS_K_MIN, PASS_K_MAX = 2, 1, 8
+HISTORY_TURNS_DEFAULT, HISTORY_TURNS_MIN, HISTORY_TURNS_MAX = 10, 0, 200
+API_KEY_ENV = "OPENROUTER_API_KEY"
+KEEP_AWAKE_PREFIX = ["caffeinate", "-i"]    # macOS: keep the Mac awake for the duration of the run
+
+# ---- HTTP --------------------------------------------------------------------------------------------------
+BIND_HOST = "127.0.0.1"
+DEFAULT_PORT = 8787
+LOCAL_ORIGIN_HOSTS = ("127.0.0.1", "localhost")
+SAFE_ID_PATTERN = re.compile(r"^[\w.-]+$")  # run and task ids: no slashes, so no path traversal
+JSON_CONTENT_TYPE = "application/json"
+HTML_CONTENT_TYPE = "text/html; charset=utf-8"
+
+env_file = DEFAULT_ENV_FILE                 # the env file dashboard-launched runs use; set once from --env
 
 
-def _json(path, default=None):
+class LaunchedRun:
+    """The one run started from the dashboard (at most one at a time)."""
+    process = None
+    log_path = None
+    command_text = None
+    started_at = None
+
+    @classmethod
+    def is_running(cls):
+        """Whether the dashboard-launched run is still going."""
+        return bool(cls.process and cls.process.poll() is None)
+
+
+# ---- small readers -----------------------------------------------------------------------------------------
+def read_json(path, default=None):
+    """The parsed JSON file at `path`, or `default` when it is missing or unreadable."""
     try:
-        with open(path) as f:
-            return json.load(f)
+        with open(path) as handle:
+            return json.load(handle)
     except (OSError, ValueError):
         return default
 
 
-def _alive(pid):
+def is_process_alive(pid):
+    """Whether a process with this id exists (signal 0 only checks)."""
     try:
         os.kill(int(pid), 0)
         return True
@@ -37,278 +99,464 @@ def _alive(pid):
         return False
 
 
-def LEVERS():
-    return _json(os.path.join(ROOT, "configs", "levers.json"), {}).get("levers", [])
+def strip_json_suffix(file_name):
+    """'pilot_0.json' -> 'pilot_0'."""
+    return file_name[:-len(JSON_SUFFIX)]
 
 
+def list_run_names():
+    """Run folder names under runs/, newest first."""
+    return sorted(os.listdir(RUNS_DIR), reverse=True) if os.path.isdir(RUNS_DIR) else []
+
+
+def load_curation():
+    """runs/curation.json: hand-marked hidden runs, legit failures, closed runs, void notes, external attempts."""
+    return read_json(CURATION_PATH, {}) or {}
+
+
+def load_levers():
+    """The lever catalog from configs/levers.json."""
+    return read_json(LEVERS_PATH, {}).get("levers", [])
+
+
+def primary_tool(lever):
+    """The tool a lever is solved with (its first requirement), as a 0- or 1-item list."""
+    return lever.get("requires", [])[:1]
+
+
+# ---- launcher options --------------------------------------------------------------------------------------
 def tool_options():
-    levers = _json(os.path.join(ROOT, "configs", "levers.json"), {}).get("levers", [])
-    worker = {}
-    for r in sorted(os.listdir(RUNS), reverse=True) if os.path.isdir(RUNS) else []:
-        worker = (_json(os.path.join(RUNS, r, "run.json")) or {}).get("worker_tools") or {}
-        if worker:
-            break
-    out = {}
-    for l in levers:
-        if not l.get("enabled", True):
+    """Tools a run can be launched for, each with its levers and whether the worker image has it."""
+    worker_tools = newest_worker_tools()
+    options_by_tool = {}
+    for lever in load_levers():
+        if not lever.get("enabled", True):
             continue
-        for t in l.get("requires", [])[:1]:
-            o = out.setdefault(t, {"id": t, "label": TOOL_LABELS.get(t, t), "levers": [], "domain": l["domain"],
-                                   "available": worker.get(t) if worker else None})
-            o["levers"].append({"id": l["id"], "description": l["description"]})
-    return list(out.values())
+        for tool in primary_tool(lever):
+            option = options_by_tool.setdefault(tool, {
+                "id": tool, "label": TOOL_LABELS.get(tool, tool), "levers": [], "domain": lever["domain"],
+                "available": worker_tools.get(tool) if worker_tools else None})
+            option["levers"].append({"id": lever["id"], "description": lever["description"]})
+    return list(options_by_tool.values())
+
+
+def newest_worker_tools():
+    """{tool: installed?} from the newest run that recorded its worker image's tools, else {}."""
+    for run_name in list_run_names():
+        worker_tools = (read_json(os.path.join(RUNS_DIR, run_name, RUN_INFO_FILE)) or {}).get("worker_tools") or {}
+        if worker_tools:
+            return worker_tools
+    return {}
 
 
 def default_ladder():
     """The solver ladder a dashboard-launched run would use (from the env file)."""
     try:
         from .config import Cfg
-        return Cfg.load(os.path.join(ROOT, ENV_FILE)).ladder
-    except Exception:
+        return Cfg.load(os.path.join(PROJECT_ROOT, env_file)).ladder
+    except Exception:                       # a broken env file must not take the dashboard down
         return []
 
 
-def task_status(run_dir, task_id, run_live, closed=False):
-    d = os.path.join(run_dir, "tasks", task_id)
-    st = _json(os.path.join(d, "status.json"))
-    if st is None:                                   # runs made before status tracking existed
-        sm = _json(os.path.join(d, "summary.json"), {})
-        meta = _json(os.path.join(d, "bundle", "meta.json"), {})
-        st = {"task_id": task_id, "stage": "done" if sm else "generate", "state": sm.get("status", "interrupted"),
-              "lever_ids": sm.get("lever_ids", []), "title": meta.get("title"), "domain": meta.get("domain"),
-              "repairs": sm.get("repairs", 0), "pass_rate": sm.get("pass_rate"), "k": sm.get("k"),
-              "band": sm.get("band"), "cost_usd": sm.get("cost_usd"), "events": [], "tools": []}
-    if not st.get("tools"):                          # older runs: derive the tool from the lever catalog
-        st["tools"] = sorted({t for l in LEVERS() if l["id"] in (st.get("lever_ids") or []) for t in l.get("requires", [])[:1]})
-    if st.get("state") == "running" and not run_live:
-        st["state"] = "done" if closed else "interrupted"     # closed: stopped on purpose after its results were recorded
-    st.pop("events", None)
-    st["attempts"] = attempts(d)
-    notes = (_json(os.path.join(RUNS, "curation.json"), {}) or {}).get("notes", {})   # hand-marked voids, e.g. a paused clock
-    run_id = os.path.basename(run_dir)
-    st["attempts"] = [dict(a, void=True) if str(notes.get(f"{run_id}/{a.get('name')}", "")).startswith(("VOID", "NOT RUN")) else a
-                      for a in st["attempts"]]
-    if not run_live:                                 # an attempt cut off with its run (killed, crashed) is void, not a fail
-        st["attempts"] = [a if a["done"] else dict(a, void=True) for a in st["attempts"]]
-    return st
+# ---- run and task status -----------------------------------------------------------------------------------
+def task_status(run_dir, task_id, is_run_live, is_run_closed=False, void_notes=None):
+    """A task's pipeline status for the run list, with its solver attempts marked void where they do not count.
+    is_run_closed: the run was stopped on purpose after its results were recorded."""
+    task_dir = os.path.join(run_dir, "tasks", task_id)
+    status = read_json(os.path.join(task_dir, TASK_STATUS_FILE))
+    if status is None:                      # runs made before status tracking existed
+        status = legacy_task_status(task_dir, task_id)
+    if not status.get("tools"):             # older runs: derive the tool from the lever catalog
+        status["tools"] = tools_for_levers(status.get("lever_ids"))
+    if status.get("state") == "running" and not is_run_live:
+        status["state"] = "done" if is_run_closed else "interrupted"
+    status.pop("events", None)
+    if void_notes is None:
+        void_notes = load_curation().get("notes", {})
+    status["attempts"] = mark_void_attempts(list_attempts(task_dir), os.path.basename(run_dir), void_notes, is_run_live)
+    return status
+
+
+def legacy_task_status(task_dir, task_id):
+    """A status.json equivalent rebuilt from summary.json and the bundle's meta.json."""
+    summary = read_json(os.path.join(task_dir, TASK_SUMMARY_FILE), {})
+    meta = read_json(os.path.join(task_dir, BUNDLE_META_FILE), {})
+    return {"task_id": task_id, "stage": "done" if summary else "generate",
+            "state": summary.get("status", "interrupted"), "lever_ids": summary.get("lever_ids", []),
+            "title": meta.get("title"), "domain": meta.get("domain"), "repairs": summary.get("repairs", 0),
+            "pass_rate": summary.get("pass_rate"), "k": summary.get("k"), "band": summary.get("band"),
+            "cost_usd": summary.get("cost_usd"), "events": [], "tools": []}
+
+
+def tools_for_levers(lever_ids):
+    """Sorted tools the given levers are solved with."""
+    wanted_ids = lever_ids or []
+    return sorted({tool for lever in load_levers() if lever["id"] in wanted_ids for tool in primary_tool(lever)})
+
+
+def mark_void_attempts(attempts, run_id, void_notes, is_run_live):
+    """Copies of `attempts` with void=True on those hand-voided in curation.json and, once the run has ended,
+    on those cut off with it (killed, crashed): such an attempt is void, not a fail."""
+    marked = []
+    for attempt in attempts:
+        note = str(void_notes.get(f"{run_id}/{attempt.get('name')}", ""))
+        is_cut_off = not is_run_live and not attempt["done"]
+        marked.append(dict(attempt, void=True) if note.startswith(VOID_NOTE_PREFIXES) or is_cut_off else attempt)
+    return marked
+
+
+_attempt_cache = {}                         # rollout path -> (mtime, attempt summary)
+
+
+def list_attempts(task_dir):
+    """Outcome of every solver attempt in a task, in file-name order (cached by file mtime)."""
+    attempts = []
+    for rollout_path in sorted(glob.glob(os.path.join(task_dir, ROLLOUT_FILE_GLOB))):
+        modified_at = os.path.getmtime(rollout_path)
+        cached_mtime, cached_attempt = _attempt_cache.get(rollout_path, (None, None))
+        if cached_mtime != modified_at:
+            cached_attempt = summarize_attempt(rollout_path)
+            _attempt_cache[rollout_path] = (modified_at, cached_attempt)
+        attempts.append(cached_attempt)
+    return attempts
+
+
+def summarize_attempt(rollout_path):
+    """{"model", "passed", "void", "done", "turns", "cost_usd", "stop", "name"} for one rollout file."""
+    rollout = read_json(rollout_path, {}) or {}
+    is_finished = rollout.get("stop_reason") is not None and not rollout.get("live")   # live: still being graded
+    return {"model": rollout.get("model"), "passed": bool(rollout.get("passed")),
+            "void": bool(rollout.get("error")) or rollout.get("label") == INFRA_ERROR_LABEL, "done": bool(is_finished),
+            "turns": rollout.get("turns"), "cost_usd": rollout.get("cost_usd"), "stop": rollout.get("stop_reason"),
+            "name": strip_json_suffix(os.path.basename(rollout_path))}
 
 
 def interrupted(info, tasks):
     """A run that ended without one graded attempt because it was killed, crashed or hit an infrastructure error
     (e.g. a pod 503 at the gates) is noise: hidden automatically. Runs rejected by the gates finish normally and stay."""
-    graded = any(a["done"] and not a["void"] for t in tasks for a in t.get("attempts", []))
-    broke = info.get("finished") is None or any(t.get("state") in ("interrupted", "error") for t in tasks)
-    return broke and not graded
+    has_graded_attempt = any(attempt["done"] and not attempt["void"] for task in tasks for attempt in task.get("attempts", []))
+    has_broken = info.get("finished") is None or any(task.get("state") in BROKEN_TASK_STATES for task in tasks)
+    return has_broken and not has_graded_attempt
 
 
-_ATT = {}
-def attempts(task_dir):
-    """Outcome of every finished solver attempt in a task: [{"model", "passed", "void"}] (cached by file mtime)."""
-    out = []
-    for f in sorted(glob.glob(os.path.join(task_dir, "rollouts", "*_[0-9]*.json"))):
-        m = os.path.getmtime(f)
-        if _ATT.get(f, (None,))[0] != m:
-            d = _json(f, {}) or {}
-            fin = d.get("stop_reason") is not None and not d.get("live")   # in progress, or submitted but still being graded
-            _ATT[f] = (m, {"model": d.get("model"), "passed": bool(d.get("passed")),
-                           "void": bool(d.get("error")) or d.get("label") == "infra_error", "done": bool(fin),
-                           "turns": d.get("turns"), "cost_usd": d.get("cost_usd"), "stop": d.get("stop_reason"),
-                           "name": os.path.basename(f)[:-5]})
-        out.append(_ATT[f][1])
-    return out
+def load_run(run_name, curation):
+    """A run's run.json plus live/legit/closed flags and its tasks' status, or None if it should be hidden."""
+    run_dir = os.path.join(RUNS_DIR, run_name)
+    if not os.path.isdir(os.path.join(run_dir, "tasks")):
+        return None
+    info = read_json(os.path.join(run_dir, RUN_INFO_FILE)) or default_run_info(run_name)
+    is_live = info.get("finished") is None and is_process_alive(info.get("pid"))
+    if run_name in curation.get("hidden", {}) and not is_live:
+        return None
+    is_closed = run_name in curation.get("closed", {})
+    void_notes = curation.get("notes", {})
+    info["live"] = is_live
+    info["legit"] = curation.get("legit", {}).get(run_name)
+    info["tasks"] = [task_status(run_dir, task_id, is_live, is_closed, void_notes)
+                     for task_id in sorted(os.listdir(os.path.join(run_dir, "tasks")))]
+    info["closed"] = curation.get("closed", {}).get(run_name)
+    is_legit = run_name in curation.get("legit", {})
+    if not is_live and not is_legit and interrupted(info, info["tasks"]):
+        return None
+    return info
+
+
+def default_run_info(run_name):
+    """run.json stand-in for runs made before it existed."""
+    return {"run_id": run_name, "mode": "training" if run_name.endswith(TRAINING_RUN_SUFFIX) else "generation"}
 
 
 def state():
-    runs = []
-    cur = _json(os.path.join(RUNS, "curation.json"), {})      # hand curation: hidden (bad/void) runs, legit failures
-    hidden, legit, closed = cur.get("hidden", {}), cur.get("legit", {}), cur.get("closed", {})
-    for r in sorted(os.listdir(RUNS), reverse=True) if os.path.isdir(RUNS) else []:
-        rd = os.path.join(RUNS, r)
-        if not os.path.isdir(os.path.join(rd, "tasks")):
-            continue
-        info = _json(os.path.join(rd, "run.json")) or {"run_id": r, "mode": "training" if r.endswith("train") else "generation"}
-        live = info.get("finished") is None and _alive(info.get("pid"))
-        if r in hidden and not live:
-            continue
-        info["live"] = live
-        info["legit"] = legit.get(r)
-        info["tasks"] = [task_status(rd, t, live, r in closed) for t in sorted(os.listdir(os.path.join(rd, "tasks")))]
-        info["closed"] = closed.get(r)
-        if not live and r not in legit and interrupted(info, info["tasks"]):
-            continue
-        runs.append(info)
-    p = LAUNCH["proc"]
-    return {"runs": runs, "external": cur.get("external", {}), "tools": tool_options(), "stages": STAGES, "now": time.time(), "ladder": default_ladder(),
-            "launcher": {"running": bool(p and p.poll() is None), "cmd": LAUNCH["cmd"], "started": LAUNCH["started"],
-                         "exit": None if not p else p.poll(), "has_key": bool(os.environ.get("OPENROUTER_API_KEY"))}}
+    """Everything the page polls: visible runs with their tasks, launcher options and launcher status."""
+    curation = load_curation()
+    runs = [run for run in (load_run(run_name, curation) for run_name in list_run_names()) if run is not None]
+    return {"runs": runs, "external": curation.get("external", {}), "tools": tool_options(), "stages": PIPELINE_STAGES,
+            "now": time.time(), "ladder": default_ladder(), "launcher": launcher_status()}
 
 
+def launcher_status():
+    """Whether a dashboard-launched run is going, its command, start time and exit code."""
+    process = LaunchedRun.process
+    return {"running": LaunchedRun.is_running(), "cmd": LaunchedRun.command_text, "started": LaunchedRun.started_at,
+            "exit": None if not process else process.poll(), "has_key": bool(os.environ.get(API_KEY_ENV))}
+
+
+# ---- task detail -------------------------------------------------------------------------------------------
 def task_detail(run, task):
-    d = os.path.join(RUNS, run, "tasks", task)
-    out = {"status": _json(os.path.join(d, "status.json")), "summary": _json(os.path.join(d, "summary.json")),
-           "files": {}, "gates": [], "rollouts": []}
-    bd = os.path.join(d, "bundle")
-    for base, _, fs in os.walk(bd):
-        for f in sorted(fs):
-            p = os.path.join(base, f)
+    """One task's status, summary, bundle files, gate reports and solver rollouts, for the detail panel."""
+    task_dir = os.path.join(RUNS_DIR, run, "tasks", task)
+    return {"status": read_json(os.path.join(task_dir, TASK_STATUS_FILE)),
+            "summary": read_json(os.path.join(task_dir, TASK_SUMMARY_FILE)),
+            "files": read_bundle_files(os.path.join(task_dir, "bundle")),
+            "gates": read_gate_reports(os.path.join(task_dir, "gates")),
+            "rollouts": read_rollouts(os.path.join(task_dir, "rollouts"))}
+
+
+def read_bundle_files(bundle_dir):
+    """{path relative to the bundle: text (truncated)} for every file in the task bundle."""
+    files = {}
+    for folder, _, file_names in os.walk(bundle_dir):
+        for file_name in sorted(file_names):
+            path = os.path.join(folder, file_name)
             try:
-                with open(p, errors="replace") as fh:
-                    out["files"][os.path.relpath(p, bd)] = fh.read(200_000)
+                with open(path, errors="replace") as handle:
+                    files[os.path.relpath(path, bundle_dir)] = handle.read(BUNDLE_FILE_MAX_CHARS)
             except OSError:
                 pass
-    gd = os.path.join(d, "gates")
-    for f in sorted(os.listdir(gd)) if os.path.isdir(gd) else []:
-        g = _json(os.path.join(gd, f), {})
-        if "stage1" in g:
-            s1, s2 = g.get("stage1") or {}, g.get("stage2") or None
-            out["gates"].append({"name": f[:-5], "stage1_ok": s1.get("ok"),
-                                 "checks": [{"name": c["name"], "ok": c["ok"], "detail": (c.get("detail") or "")[:1500]} for c in s1.get("checks", [])],
-                                 "reference_checks": (s1.get("reference_grade") or {}).get("checks"),
-                                 "stage2": s2 and {"fair": s2.get("fair"), "issues": s2.get("issues"), "patch": s2.get("patch_suggestion")}})
+    return files
+
+
+def read_gate_reports(gates_dir):
+    """Every gate report: stage 1 checks with the optional stage 2 verdict, or a stage-2-only report."""
+    reports = []
+    for file_name in sorted(os.listdir(gates_dir)) if os.path.isdir(gates_dir) else []:
+        report = read_json(os.path.join(gates_dir, file_name), {})
+        name = strip_json_suffix(file_name)
+        if "stage1" in report:
+            reports.append(dict(name=name, **summarize_stage1_report(report)))
         else:
-            out["gates"].append({"name": f[:-5], "stage2": {"fair": g.get("fair"), "issues": g.get("issues"), "patch": g.get("patch_suggestion")}})
-    rd = os.path.join(d, "rollouts")
-    for f in sorted(os.listdir(rd)) if os.path.isdir(rd) else []:
-        r = _json(os.path.join(rd, f), {})
-        turns = r.get("trace")
-        if turns is None:                            # rollouts recorded before per-turn traces existed
-            turns, by_id = [], {}
-            for m in r.get("transcript", [])[2:]:
-                if m.get("role") == "assistant":
-                    step = {"turn": len(turns) + 1, "reasoning": "", "content": m.get("content") or "", "calls": []}
-                    for c in m.get("tool_calls") or []:
-                        call = {"tool": c["function"]["name"], "args": c["function"].get("arguments", ""), "result": ""}
-                        by_id[c.get("id")] = call
-                        step["calls"].append(call)
-                    turns.append(step)
-                elif m.get("role") == "tool" and m.get("tool_call_id") in by_id:
-                    by_id[m["tool_call_id"]]["result"] = m.get("content") or ""
-        steps = [{"turn": s.get("turn"), "t": s.get("t"), "reasoning": (s.get("reasoning") or "")[:8000],
-                  "content": (s.get("content") or "")[:4000],
-                  "calls": [{"tool": c["tool"], "args": pretty_args(c["tool"], c.get("args", "")), "result": (c.get("result") or "")[:4000]}
-                            for c in s.get("calls", [])]} for s in turns]
-        failed = [c for c in (r.get("grade") or {}).get("checks", []) if not c.get("passed")]
-        out["rollouts"].append({"name": f[:-5], "step": r.get("step") or f[:-5].rsplit("_", 1)[0], "idx": r.get("idx"),
-                                "stop_reason": r.get("stop_reason"), "label": r.get("label"), "cost_usd": r.get("cost_usd"), "tokens_in": r.get("tokens_in"), "tokens_out": r.get("tokens_out"),
-                                "model": r.get("model"), "passed": r.get("passed"), "turns": r.get("turns"), "live": bool(r.get("live")),
-                                "seconds": r.get("seconds"), "error": r.get("error"), "failure": (r.get("failure") or "")[:800] if r.get("error") else None,
-                                "failed_checks": failed[:10], "steps": steps})
-    return out
+            reports.append({"name": name, "stage2": summarize_judge_verdict(report)})
+    return reports
+
+
+def summarize_stage1_report(report):
+    """Stage 1 result, its checks (details truncated), the reference solution's checks and the stage 2 verdict."""
+    stage1 = report.get("stage1") or {}
+    stage2 = report.get("stage2") or None
+    return {"stage1_ok": stage1.get("ok"),
+            "checks": [{"name": check["name"], "ok": check["ok"], "detail": (check.get("detail") or "")[:CHECK_DETAIL_MAX_CHARS]}
+                       for check in stage1.get("checks", [])],
+            "reference_checks": (stage1.get("reference_grade") or {}).get("checks"),
+            "stage2": stage2 and summarize_judge_verdict(stage2)}
+
+
+def summarize_judge_verdict(verdict):
+    """The stage 2 fairness judge's verdict: fair?, issues and suggested patch."""
+    return {"fair": verdict.get("fair"), "issues": verdict.get("issues"), "patch": verdict.get("patch_suggestion")}
+
+
+def read_rollouts(rollouts_dir):
+    """Every rollout file in the task, summarized with its per-turn steps."""
+    rollouts = []
+    for file_name in sorted(os.listdir(rollouts_dir)) if os.path.isdir(rollouts_dir) else []:
+        rollout = read_json(os.path.join(rollouts_dir, file_name), {})
+        rollouts.append(summarize_rollout(strip_json_suffix(file_name), rollout))
+    return rollouts
+
+
+def summarize_rollout(name, rollout):
+    """One attempt's outcome, cost and readable turn-by-turn steps (text truncated)."""
+    turns = rollout.get("trace")
+    if turns is None:                       # rollouts recorded before per-turn traces existed
+        turns = turns_from_transcript(rollout.get("transcript", []))
+    failed_checks = [check for check in (rollout.get("grade") or {}).get("checks", []) if not check.get("passed")]
+    error = rollout.get("error")
+    return {"name": name, "step": rollout.get("step") or name.rsplit("_", 1)[0], "idx": rollout.get("idx"),
+            "stop_reason": rollout.get("stop_reason"), "label": rollout.get("label"), "cost_usd": rollout.get("cost_usd"),
+            "tokens_in": rollout.get("tokens_in"), "tokens_out": rollout.get("tokens_out"),
+            "model": rollout.get("model"), "passed": rollout.get("passed"), "turns": rollout.get("turns"),
+            "live": bool(rollout.get("live")), "seconds": rollout.get("seconds"), "error": error,
+            "failure": (rollout.get("failure") or "")[:FAILURE_MAX_CHARS] if error else None,
+            "failed_checks": failed_checks[:FAILED_CHECKS_MAX], "steps": [summarize_turn(turn) for turn in turns]}
+
+
+def summarize_turn(turn):
+    """A turn's reasoning, reply and tool calls, truncated for display."""
+    return {"turn": turn.get("turn"), "t": turn.get("t"), "reasoning": (turn.get("reasoning") or "")[:REASONING_MAX_CHARS],
+            "content": (turn.get("content") or "")[:TURN_TEXT_MAX_CHARS],
+            "calls": [{"tool": call["tool"], "args": pretty_args(call["tool"], call.get("args", "")),
+                       "result": (call.get("result") or "")[:TURN_TEXT_MAX_CHARS]} for call in turn.get("calls", [])]}
+
+
+def turns_from_transcript(transcript):
+    """Per-turn trace rebuilt from an old chat transcript: each assistant message and the results of its calls."""
+    turns, call_by_id = [], {}
+    for message in transcript[LEGACY_TRANSCRIPT_PREAMBLE:]:
+        if message.get("role") == "assistant":
+            turns.append(turn_from_assistant_message(message, len(turns) + 1, call_by_id))
+        elif message.get("role") == "tool" and message.get("tool_call_id") in call_by_id:
+            call_by_id[message["tool_call_id"]]["result"] = message.get("content") or ""
+    return turns
+
+
+def turn_from_assistant_message(message, turn_number, call_by_id):
+    """One trace turn from an assistant message; registers its calls in `call_by_id` to receive their results."""
+    turn = {"turn": turn_number, "reasoning": "", "content": message.get("content") or "", "calls": []}
+    for tool_call in message.get("tool_calls") or []:
+        call = {"tool": tool_call["function"]["name"], "args": tool_call["function"].get("arguments", ""), "result": ""}
+        call_by_id[tool_call.get("id")] = call
+        turn["calls"].append(call)
+    return turn
 
 
 def pretty_args(tool, raw):
     """Tool-call arguments as readable text: the shell command, or the file path + content."""
     try:
-        a = json.loads(raw or "{}")
+        arguments = json.loads(raw or "{}")
     except ValueError:
-        return (raw or "")[:4000]
+        return (raw or "")[:TURN_TEXT_MAX_CHARS]
     if tool == "bash":
-        return str(a.get("command", ""))[:4000]
+        return str(arguments.get("command", ""))[:TURN_TEXT_MAX_CHARS]
     if tool == "write_file":
-        return f"# {a.get('path', '')}\n{a.get('content', '')}"[:4000]
-    return (a.get("summary") or json.dumps(a))[:4000]
+        return f"# {arguments.get('path', '')}\n{arguments.get('content', '')}"[:TURN_TEXT_MAX_CHARS]
+    return (arguments.get("summary") or json.dumps(arguments))[:TURN_TEXT_MAX_CHARS]
+
+
+# ---- launching and stopping runs ---------------------------------------------------------------------------
+class LaunchRequestError(ValueError):
+    """A launch request the dashboard refuses; the message is shown on the page."""
 
 
 def launch(body):
-    p = LAUNCH["proc"]
-    if p and p.poll() is None:
-        return 409, {"error": "a run started from the dashboard is still in progress"}
-    tools = {t["id"] for t in tool_options()}
-    tool, diff, mode = body.get("tool"), body.get("difficulty", "easy"), body.get("mode", "training")
-    if tool not in tools or diff not in ("easy", "medium", "hard") or mode not in ("training", "generation"):
-        return 400, {"error": "invalid tool / difficulty / mode"}
+    """Start orchestrator.main for the options chosen on the page; returns (HTTP status, JSON body)."""
+    if LaunchedRun.is_running():
+        return HTTPStatus.CONFLICT, {"error": "a run started from the dashboard is still in progress"}
     try:
-        count, k = max(1, min(int(body.get("count", 1)), 20)), max(1, min(int(body.get("pass_k", 2)), 8))
-    except (TypeError, ValueError):
-        return 400, {"error": "count and pass_k must be integers"}
+        options = parse_launch_options(body)
+    except LaunchRequestError as e:
+        return HTTPStatus.BAD_REQUEST, {"error": str(e)}
+    if not os.environ.get(API_KEY_ENV):
+        return HTTPStatus.BAD_REQUEST, {"error": f"{API_KEY_ENV} is not set in the dashboard's environment"}
+    log_path = start_run_process(build_run_command(options))
+    return HTTPStatus.OK, {"ok": True, "log": os.path.relpath(log_path, PROJECT_ROOT)}
+
+
+def parse_launch_options(body):
+    """Validated launch options from the request body; raises LaunchRequestError with the page's message."""
+    tool, difficulty, mode = body.get("tool"), body.get("difficulty", "easy"), body.get("mode", "training")
+    if tool not in {option["id"] for option in tool_options()} or difficulty not in DIFFICULTIES or mode not in RUN_MODES:
+        raise LaunchRequestError("invalid tool / difficulty / mode")
     try:
-        hist = max(0, min(int(body.get("history_turns", 10)), 200))
+        task_count = clamped_int(body.get("count", TASK_COUNT_DEFAULT), TASK_COUNT_MIN, TASK_COUNT_MAX)
+        pass_k = clamped_int(body.get("pass_k", PASS_K_DEFAULT), PASS_K_MIN, PASS_K_MAX)
     except (TypeError, ValueError):
-        return 400, {"error": "history_turns must be an integer"}
+        raise LaunchRequestError("count and pass_k must be integers")
+    try:
+        history_turns = clamped_int(body.get("history_turns", HISTORY_TURNS_DEFAULT), HISTORY_TURNS_MIN, HISTORY_TURNS_MAX)
+    except (TypeError, ValueError):
+        raise LaunchRequestError("history_turns must be an integer")
     solvers = body.get("solvers", "ladder")
-    if solvers not in ("ladder", "screen"):
-        return 400, {"error": "invalid solvers option"}
-    if not os.environ.get("OPENROUTER_API_KEY"):
-        return 400, {"error": "OPENROUTER_API_KEY is not set in the dashboard's environment"}
-    cmd = [sys.executable, "-m", "orchestrator.main", "--mode", mode, "--env", ENV_FILE,
-           "--set", f"TOOLS={tool}", "--set", f"DIFFICULTY={diff}", "--set", f"MAX_TASKS={count}",
-           "--set", "STOP_AFTER_VALID=0", "--set", f"PASS_K={k}", "--set", f"SOLVER_HISTORY_FULL_TURNS={hist}"]
-    if solvers == "screen":                          # cheap single-model probe instead of the configured ladder
-        cmd += ["--set", "SOLVER_LADDER="]
-    if sys.platform == "darwin":
-        cmd = ["caffeinate", "-i"] + cmd            # keep the Mac awake for the duration of the run
-    os.makedirs(RUNS, exist_ok=True)
-    log = os.path.join(RUNS, f"ui_{time.strftime('%Y%m%d-%H%M%S')}.log")
-    LAUNCH.update(proc=subprocess.Popen(cmd, cwd=ROOT, stdout=open(log, "w"), stderr=subprocess.STDOUT,
-                                        start_new_session=True), log=log, cmd=" ".join(cmd[2:] if cmd[0] == "caffeinate" else cmd), started=time.time())
-    return 200, {"ok": True, "log": os.path.relpath(log, ROOT)}
+    if solvers not in SOLVER_CHOICES:
+        raise LaunchRequestError("invalid solvers option")
+    return {"tool": tool, "difficulty": difficulty, "mode": mode, "task_count": task_count, "pass_k": pass_k,
+            "history_turns": history_turns, "solvers": solvers}
+
+
+def clamped_int(value, lowest, highest):
+    """int(value) limited to [lowest, highest]; raises TypeError/ValueError when it is not an integer."""
+    return max(lowest, min(int(value), highest))
+
+
+def build_run_command(options):
+    """The orchestrator.main command line for the launch options (config overrides via --set)."""
+    overrides = [f"TOOLS={options['tool']}", f"DIFFICULTY={options['difficulty']}", f"MAX_TASKS={options['task_count']}",
+                 "STOP_AFTER_VALID=0", f"PASS_K={options['pass_k']}", f"SOLVER_HISTORY_FULL_TURNS={options['history_turns']}"]
+    if options["solvers"] == "screen":      # empty ladder: the single configured solver model only
+        overrides.append("SOLVER_LADDER=")
+    command = [sys.executable, "-m", "orchestrator.main", "--mode", options["mode"], "--env", env_file]
+    for override in overrides:
+        command += ["--set", override]
+    return command
+
+
+def start_run_process(command):
+    """Start the run in its own process group with output to a new log under runs/; returns the log path."""
+    full_command = KEEP_AWAKE_PREFIX + command if sys.platform == "darwin" else command
+    os.makedirs(RUNS_DIR, exist_ok=True)
+    log_path = os.path.join(RUNS_DIR, time.strftime(LAUNCH_LOG_NAME_FORMAT))
+    with open(log_path, "w") as log_file:   # the child keeps its own handle to the log
+        LaunchedRun.process = subprocess.Popen(full_command, cwd=PROJECT_ROOT, stdout=log_file, stderr=subprocess.STDOUT,
+                                               start_new_session=True)
+    LaunchedRun.log_path, LaunchedRun.command_text, LaunchedRun.started_at = log_path, " ".join(command), time.time()
+    return log_path
 
 
 def stop():
-    p = LAUNCH["proc"]
-    if not p or p.poll() is not None:
-        return 200, {"ok": True, "note": "nothing running"}
-    os.killpg(p.pid, signal.SIGTERM)
-    return 200, {"ok": True}
+    """Terminate the dashboard-launched run's whole process group."""
+    if not LaunchedRun.is_running():
+        return HTTPStatus.OK, {"ok": True, "note": "nothing running"}
+    os.killpg(LaunchedRun.process.pid, signal.SIGTERM)
+    return HTTPStatus.OK, {"ok": True}
 
 
-class H(BaseHTTPRequestHandler):
-    def log_message(self, *a):
-        pass
+def launch_log_tail():
+    """The end of the dashboard-launched run's log, or '' when there is none."""
+    try:
+        with open(LaunchedRun.log_path, errors="replace") as handle:
+            return handle.read()[-LAUNCH_LOG_TAIL_CHARS:]
+    except (OSError, TypeError):            # TypeError: no run launched yet (log_path is None)
+        return ""
 
-    def _send(self, code, body, ctype="application/json"):
-        b = body if isinstance(body, bytes) else json.dumps(body, default=str).encode()
-        self.send_response(code)
-        self.send_header("Content-Type", ctype)
-        self.send_header("Content-Length", str(len(b)))
+
+# ---- HTTP server -------------------------------------------------------------------------------------------
+class DashboardRequestHandler(BaseHTTPRequestHandler):
+    """Serves the page and its JSON API."""
+
+    def log_message(self, *args):
+        """Silence the per-request access log."""
+
+    def send_body(self, status, body, content_type=JSON_CONTENT_TYPE):
+        """Send bytes as-is, or anything else as JSON, uncached."""
+        payload = body if isinstance(body, bytes) else json.dumps(body, default=str).encode()
+        self.send_response(status)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Content-Length", str(len(payload)))
         self.send_header("Cache-Control", "no-store")
         self.end_headers()
-        self.wfile.write(b)
+        self.wfile.write(payload)
 
     def do_GET(self):
-        u = urlparse(self.path)
-        q = {k: v[0] for k, v in parse_qs(u.query).items()}
-        if u.path == "/":
-            with open(os.path.join(os.path.dirname(__file__), "dashboard.html"), "rb") as f:
-                return self._send(200, f.read(), "text/html; charset=utf-8")
-        if u.path == "/api/state":
-            return self._send(200, state())
-        if u.path == "/api/task":
-            if not (SAFE.match(q.get("run", "")) and SAFE.match(q.get("task", ""))):
-                return self._send(400, {"error": "bad id"})
-            return self._send(200, task_detail(q["run"], q["task"]))
-        if u.path == "/api/log":
-            try:
-                with open(LAUNCH["log"], errors="replace") as f:
-                    return self._send(200, {"log": f.read()[-6000:]})
-            except (OSError, TypeError):
-                return self._send(200, {"log": ""})
-        self._send(404, {"error": "not found"})
+        """/ (the page), /api/state, /api/task?run=&task=, /api/log."""
+        url = urlparse(self.path)
+        query = {key: values[0] for key, values in parse_qs(url.query).items()}
+        if url.path == "/":
+            with open(PAGE_PATH, "rb") as handle:
+                return self.send_body(HTTPStatus.OK, handle.read(), HTML_CONTENT_TYPE)
+        if url.path == "/api/state":
+            return self.send_body(HTTPStatus.OK, state())
+        if url.path == "/api/task":
+            return self.send_task_detail(query.get("run", ""), query.get("task", ""))
+        if url.path == "/api/log":
+            return self.send_body(HTTPStatus.OK, {"log": launch_log_tail()})
+        self.send_body(HTTPStatus.NOT_FOUND, {"error": "not found"})
+
+    def send_task_detail(self, run_id, task_id):
+        """The detail of one task, after checking both ids are plain names."""
+        if not (SAFE_ID_PATTERN.match(run_id) and SAFE_ID_PATTERN.match(task_id)):
+            return self.send_body(HTTPStatus.BAD_REQUEST, {"error": "bad id"})
+        self.send_body(HTTPStatus.OK, task_detail(run_id, task_id))
 
     def do_POST(self):
-        if self.headers.get("Origin") and urlparse(self.headers["Origin"]).hostname not in ("127.0.0.1", "localhost"):
-            return self._send(403, {"error": "cross-origin request refused"})
-        n = int(self.headers.get("Content-Length") or 0)
+        """/api/launch and /api/stop, from this page only."""
+        if self.is_cross_origin():
+            return self.send_body(HTTPStatus.FORBIDDEN, {"error": "cross-origin request refused"})
+        body_length = int(self.headers.get("Content-Length") or 0)
         try:
-            body = json.loads(self.rfile.read(n) or b"{}")
+            body = json.loads(self.rfile.read(body_length) or b"{}")
         except ValueError:
-            return self._send(400, {"error": "bad json"})
+            return self.send_body(HTTPStatus.BAD_REQUEST, {"error": "bad json"})
         if self.path == "/api/launch":
-            return self._send(*launch(body))
+            return self.send_body(*launch(body))
         if self.path == "/api/stop":
-            return self._send(*stop())
-        self._send(404, {"error": "not found"})
+            return self.send_body(*stop())
+        self.send_body(HTTPStatus.NOT_FOUND, {"error": "not found"})
+
+    def is_cross_origin(self):
+        """Whether the request came from a page on another host (it may start processes, so refuse those)."""
+        origin = self.headers.get("Origin")
+        return bool(origin) and urlparse(origin).hostname not in LOCAL_ORIGIN_HOSTS
 
 
 def main():
-    global ENV_FILE
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--port", type=int, default=8787)
-    ap.add_argument("--env", default=ENV_FILE)
-    a = ap.parse_args()
-    ENV_FILE = a.env
-    print(f"EE RLVR dashboard: http://127.0.0.1:{a.port}", flush=True)
-    ThreadingHTTPServer(("127.0.0.1", a.port), H).serve_forever()
+    """Parse --port/--env and serve the dashboard on 127.0.0.1 until interrupted."""
+    global env_file
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--port", type=int, default=DEFAULT_PORT)
+    parser.add_argument("--env", default=DEFAULT_ENV_FILE)
+    args = parser.parse_args()
+    env_file = args.env
+    print(f"EE RLVR dashboard: http://{BIND_HOST}:{args.port}", flush=True)
+    ThreadingHTTPServer((BIND_HOST, args.port), DashboardRequestHandler).serve_forever()
 
 
 if __name__ == "__main__":

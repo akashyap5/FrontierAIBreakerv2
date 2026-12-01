@@ -141,295 +141,614 @@ ul.tl { list-style: none; margin: 0; padding: 0; font-size: 12.5px; } ul.tl li {
   <main id="main"><div class="empty">loading…</div></main>
 </div>
 <script>
-const $ = id => document.getElementById(id);
-const h = (tag, attrs, ...kids) => { const e = document.createElement(tag);
-  for (const [k, v] of Object.entries(attrs || {})) { if (k === "on") for (const [ev, fn] of Object.entries(v)) e.addEventListener(ev, fn); else if (v !== null && v !== undefined && v !== false) e.setAttribute(k, v); }
-  for (const k of kids.flat()) if (k !== null && k !== undefined && k !== false) e.append(k.nodeType ? k : document.createTextNode(String(k)));
-  return e; };
-const openRoll = new Set();
-let S = null, sel = null, detail = null, tab = "overview", file = null, toolsFilled = false, view = "runs", look = { filter: "all", task: null };
-try { view = localStorage.getItem("view") || "runs"; look = Object.assign(look, JSON.parse(localStorage.getItem("look") || "{}")); } catch (e) {}
-const fmtT = t => t ? new Date(t * 1000).toLocaleTimeString() : "";
-const dur = s => s == null ? "" : s < 90 ? Math.round(s) + "s" : s < 5400 ? Math.round(s / 60) + "m" : (s / 3600).toFixed(1) + "h";
-const runWhen = r => { if (r.started) return new Date(r.started * 1000); const m = /^(\d{4})(\d\d)(\d\d)-(\d\d)(\d\d)(\d\d)/.exec(r.run_id || ""); return m ? new Date(+m[1], m[2] - 1, +m[3], +m[4], +m[5], +m[6]) : null; };
-const runTitle = r => { const d = runWhen(r); return (r.mode === "generation" ? "Generation run" : "Training run") + (d ? " · " + d.toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" }) : ""); };
-const nice = id => { const t = id.replace(/_/g, " "); return t.charAt(0).toUpperCase() + t.slice(1); };
-const TOOLN = { ngspice: "ngspice", openems: "openEMS", kicad: "kicad-cli", iverilog: "Icarus Verilog", verilator: "Verilator", skrf: "scikit-rf", elmer: "Elmer FEM", gmsh: "Gmsh" };
-const DOMN = { analog_spice: "Analog / power circuit", si_pi: "Signal / power integrity", pcb: "PCB layout", rtl: "Digital RTL", fem: "Field / thermal FEM" };
-const stateChip = t => { const s = t.state || "unknown";
-  const cls = s === "valid" ? "ok" : s === "running" ? "run" : s.startsWith("rejected") || s === "error" ? "bad" : "warn";
-  return h("span", { class: "chip " + cls }, s.replace(/_/g, " ")); };
+// ---- constants ---------------------------------------------------------------------------------------------
+const REFRESH_INTERVAL_MS = 3000;                 // how often the page polls /api/state
+const COPY_FEEDBACK_MS = 1500;                    // how long "Copied" shows on the copy button
+const TOO_EASY_PASS_RATE = 0.625;                 // the ladder stops once a model passes more than this fraction
+const SHOW_SECONDS_BELOW_S = 90;                  // durations: seconds below this, minutes below the next, else hours
+const SHOW_MINUTES_BELOW_S = 5400;
+const SECONDS_PER_MINUTE = 60, SECONDS_PER_HOUR = 3600, MS_PER_SECOND = 1000, TOKENS_PER_THOUSAND = 1000;
+const TASK_OPTION_TITLE_MAX_CHARS = 110;          // keeps the task dropdown narrow enough to read
+const CHECK_DETAIL_PREVIEW_CHARS = 90;
+const NOT_REJECTED = Infinity;                    // rejected-stage index of a task no gate rejected
+const ALL_MODELS = "all", ALL_TASKS = "*";
+const STORAGE_KEY_VIEW = "view", STORAGE_KEY_LOOKUP = "look";   // browser storage: last view and lookup choices
+const PROMPT_FILE = "task_prompt.md", META_FILE = "meta.json", PREFERRED_FILE = "oracle_grade.py";
+const SOLVER_VISIBLE_PREFIX = "workspace/";       // bundle files under here (and the prompt) are shown to the solver
+const RUN_ID_TIMESTAMP = /^(\d{4})(\d\d)(\d\d)-(\d\d)(\d\d)(\d\d)/;
+const DATE_FORMAT = { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" };
+const NO_ATTEMPT_GROUP = "(no solver attempt yet)";
 
-const short = m => (m || "").split("/").pop();
-const STEPN = { screen: "Screen", pilot: "Pilot", confirm: "Confirm", rollout: "Solver probe" };
-const STEPWHY = { screen: "cheap model — if it solves the task, the task is too easy", pilot: "strong mid-priced model — failures here mean something", confirm: "frontier model — only tasks that survive the pilot", rollout: "single solver model" };
-function steps(t, mode) {
-  const st = t.state || "", done = t.stage === "done";
-  const defs = [["generate", "Stage 0 · write task"], ["stage1", "Stage 1 · compile / NOP / oracle"], ["stage2", "Stage 2 · fairness judge"]];
-  const order = ["generate", "stage1", "stage2", mode === "generation" ? "gate4" : "probe", "done"];
-  let idx = order.indexOf(t.stage === "repair" ? "generate" : t.stage); if (idx < 0) idx = 0;
-  const failAt = st === "rejected_stage1" ? 1 : st === "rejected_stage2" ? 2 : 99;
-  const cell = (i, label) => { let cls = "step";
-    if (done) cls += i < failAt ? " done" : i === failAt ? " fail" : "";
-    else if (i < idx) cls += " done"; else if (i === idx) cls += st === "running" ? " active" : " fail";
-    return h("div", { class: cls }, label); };
-  const build = h("div", { class: "steps" }, defs.map(([id, label], i) => cell(i, id === "generate" && t.stage === "repair" ? "Repair " + (t.repairs || "") + " · rewrite task" : label)));
-  const out = [h("div", { class: "phase" }, "1 · Build and verify the task"), build];
-  if (mode === "generation") { out.push(h("div", { class: "phase" }, "2 · Export"), h("div", { class: "steps" }, cell(3, "Gate 4 · re-verify exported copy"))); }
-  else {
-    const lad = t.ladder && t.ladder.length ? t.ladder : (S.ladder && S.ladder.length && !done ? S.ladder.map(x => ({ ...x, state: "pending" })) : null);
-    out.push(h("div", { class: "phase" }, "2 · Can models solve it?  (cheapest first; stops as soon as a model passes more than 62.5%)"));
-    if (lad && failAt === 99) out.push(h("div", { class: "steps" }, lad.map(x => { let cls = "step", note = `${x.k} attempts`;
-        if (x.state === "running") { cls += st === "running" ? " active" : " fail"; note = `running ${x.k} attempts…`; }
-        else if (x.state === "done") { cls += x.pass_rate > 0.625 ? " solved" : " done"; note = `solved ${x.passes}/${x.k_ok}` + (x.advanced ? " → next" : x.pass_rate > 0.625 ? " → too easy, stop" : " → final"); }
-        else if (x.state === "skipped") { cls += " skip"; note = "not needed"; } else if (x.state === "error") { cls += " fail"; note = "infra errors"; }
-        return h("div", { class: cls, title: STEPWHY[x.name] || "" }, (STEPN[x.name] || x.name) + " · " + short(x.model), h("small", {}, note)); })));
-    else out.push(h("div", { class: "steps" }, cell(3, t.pass_rate != null ? `Solver probe · solved ${Math.round(t.pass_rate * (t.k || 0))}/${t.k}` : "Solver probe")));
+const TOOL_NAMES = { ngspice: "ngspice", openems: "openEMS", kicad: "kicad-cli", iverilog: "Icarus Verilog", verilator: "Verilator", skrf: "scikit-rf", elmer: "Elmer FEM", gmsh: "Gmsh" };
+const DOMAIN_NAMES = { analog_spice: "Analog / power circuit", si_pi: "Signal / power integrity", pcb: "PCB layout", rtl: "Digital RTL", fem: "Field / thermal FEM" };
+const LADDER_STEP_NAMES = { screen: "Screen", pilot: "Pilot", confirm: "Confirm", rollout: "Solver probe" };
+const LADDER_STEP_PURPOSE = { screen: "cheap model — if it solves the task, the task is too easy", pilot: "strong mid-priced model — failures here mean something", confirm: "frontier model — only tasks that survive the pilot", rollout: "single solver model" };
+const STOP_REASON_TEXT = { submitted: "submitted", turn_limit: "ran out of turns", token_budget: "ran out of tokens", no_tool_calls: "stopped using tools", reply_timeout: "reply too slow twice", attempt_timeout: "attempt time limit" };
+const BAND_TEXT = { too_easy: "too easy — the deciding model always solves it", easy: "easy — solved most of the time", golden: "golden band — solved 12.5–62.5% of the time", frontier_hard: "frontier-hard — never solved, judged fair", unfair_hard: "never solved and judged unfair" };
+const CALL_LABELS = { bash: "Runs", write_file: "Writes file", submit: "Submits" };
+const BUILD_STAGES = [["generate", "Stage 0 · write task"], ["stage1", "Stage 1 · compile / NOP / oracle"], ["stage2", "Stage 2 · fairness judge"]];
+const REJECTED_STAGE_INDEX = { rejected_stage1: 1, rejected_stage2: 2 };
+const SOLVER_STAGE_INDEX = 3;                     // the probe (training) or gate 4 (generation) cell
+const LOOKUP_FILTERS = { all: "All tasks", failed: "Tasks with a failed attempt", passed: "Tasks with a passed attempt", legit: "Legit failures (curated)" };
+const LOOKUP_FILTER_SHORT = { all: "All", failed: "Failed", passed: "Passed", legit: "Legit failures" };
+// Model families, matched in this order against the model id: one tab per family (and harness).
+const MODEL_FAMILIES = [["glm", "GLM"], ["kimi", "Kimi"], ["muse", "Muse"], ["astra", "Astra"], ["mistral", "Mistral"], ["argon", "Argon"],
+  ["neon", "Neon"], ["opus", "Opus"], ["fable", "Fable"], ["sonnet", "Sonnet"], ["deepseek", "DeepSeek"], ["qwen", "Qwen"],
+  ["flash", "Flash"], ["hydrogen", "Hydrogen"], ["carbon", "Carbon"]];
+
+// ---- page state --------------------------------------------------------------------------------------------
+let dashboardState = null;                        // last /api/state response
+let selectedTaskKey = null;                       // "<run_id>/<task_id>" whose detail panel is open
+let selectedTaskDetail = null;                    // its /api/task response
+let detailTab = "overview", selectedFileName = null, isToolMenuFilled = false;
+let currentView = "runs";                         // "runs" (every run) or "lookup" (one task across runs)
+let lookupSelection = { filter: "all", task: null };   // also .model; saved in browser storage
+const openAttemptKeys = new Set();                // attempts the user expanded, kept open across refreshes
+const cardModelTab = {};                          // per task card: which model tab is open
+let cardModelTabsForGlobalModel = null;           // the global model tab cardModelTab was chosen under
+try { currentView = localStorage.getItem(STORAGE_KEY_VIEW) || "runs"; lookupSelection = Object.assign(lookupSelection, JSON.parse(localStorage.getItem(STORAGE_KEY_LOOKUP) || "{}")); } catch (e) {}
+
+// ---- DOM and formatting helpers ----------------------------------------------------------------------------
+const byId = id => document.getElementById(id);
+const isPresent = value => value !== null && value !== undefined && value !== false;
+/** Create an element: attributes (an "on" key maps event names to handlers; null/false values are left out) and children. */
+function element(tag, attributes, ...children) {
+  const node = document.createElement(tag);
+  for (const [name, value] of Object.entries(attributes || {})) {
+    if (name === "on") for (const [eventName, handler] of Object.entries(value)) node.addEventListener(eventName, handler);
+    else if (isPresent(value)) node.setAttribute(name, value);
   }
-  let res = "Result: pending", rc = "step";
-  if (done) { rc += st === "valid" ? " done" : " fail"; res = "Result: " + (st === "valid" ? verdict(t) : st.replace(/_/g, " ")); }
-  out.push(h("div", { class: "steps" }, h("div", { class: rc }, res)));
-  return h("div", {}, out);
+  for (const child of children.flat()) if (isPresent(child)) node.append(child.nodeType ? child : document.createTextNode(String(child)));
+  return node;
 }
-const STOPN = { submitted: "submitted", turn_limit: "ran out of turns", token_budget: "ran out of tokens", no_tool_calls: "stopped using tools", reply_timeout: "reply too slow twice", attempt_timeout: "attempt time limit" };
-const BANDN = { too_easy: "too easy — the deciding model always solves it", easy: "easy — solved most of the time", golden: "golden band — solved 12.5–62.5% of the time", frontier_hard: "frontier-hard — never solved, judged fair", unfair_hard: "never solved and judged unfair" };
-const verdict = t => "valid task · " + (BANDN[t.band] || (t.band || "").replace(/_/g, " "));
+const formatClockTime = epochSeconds => epochSeconds ? new Date(epochSeconds * MS_PER_SECOND).toLocaleTimeString() : "";
+const formatDate = date => date.toLocaleString([], DATE_FORMAT);
+const formatDuration = seconds => seconds == null ? "" : seconds < SHOW_SECONDS_BELOW_S ? Math.round(seconds) + "s"
+  : seconds < SHOW_MINUTES_BELOW_S ? Math.round(seconds / SECONDS_PER_MINUTE) + "m" : (seconds / SECONDS_PER_HOUR).toFixed(1) + "h";
+const humanizeId = id => { const words = id.replace(/_/g, " "); return words.charAt(0).toUpperCase() + words.slice(1); };
+const underscoresToSpaces = text => text.replace(/_/g, " ");
+const shortModelName = model => (model || "").split("/").pop();
+const toolName = tool => TOOL_NAMES[tool] || tool;
+const ladderStepName = stepName => LADDER_STEP_NAMES[stepName] || stepName;
+const taskKey = (run, task) => run.run_id + "/" + task.task_id;
+const saveToStorage = (key, value) => { try { localStorage.setItem(key, value); } catch (e) {} };
+/** "ok" when every finished attempt passed, "mixed" when some did, "bad" when none did. */
+const passTallyClass = (passes, finished) => passes === finished ? "ok" : passes ? "mixed" : "bad";
 
+/** When a run started: from run.json, else from the timestamp its folder name starts with. */
+function runStartDate(run) {
+  if (run.started) return new Date(run.started * MS_PER_SECOND);
+  const match = RUN_ID_TIMESTAMP.exec(run.run_id || "");
+  return match ? new Date(+match[1], match[2] - 1, +match[3], +match[4], +match[5], +match[6]) : null;
+}
+function runTitle(run) {
+  const startDate = runStartDate(run);
+  return (run.mode === "generation" ? "Generation run" : "Training run") + (startDate ? " · " + formatDate(startDate) : "");
+}
+function taskStateChip(task) {
+  const taskState = task.state || "unknown";
+  const chipClass = taskState === "valid" ? "ok" : taskState === "running" ? "run"
+    : taskState.startsWith("rejected") || taskState === "error" ? "bad" : "warn";
+  return element("span", { class: "chip " + chipClass }, underscoresToSpaces(taskState));
+}
+const verdict = task => "valid task · " + (BAND_TEXT[task.band] || underscoresToSpaces(task.band || ""));
+
+/** Tab key for a model: its family ("Neon"), plus the harness for attempts made in a provider's own agent
+ *  (curation.json "harness": Antigravity, Codex, Claude Code), which count as a separate result ("Neon + agy"). */
+function modelTabKey(model, harness) {
+  const modelId = shortModelName(model).toLowerCase();
+  const family = MODEL_FAMILIES.find(([pattern]) => modelId.includes(pattern));
+  const familyName = family ? family[1] : (modelId.split("-").slice(0, 2).join("-") || "?");
+  return harness ? `${familyName} + ${harness}` : familyName;
+}
+
+// ---- pipeline steps on a task card -------------------------------------------------------------------------
+/** The task's pipeline as rows of stage cells: build and verify, then the solver ladder (or export), then the result. */
+function pipelineSteps(task, runMode) {
+  const progress = pipelineProgress(task, runMode);
+  const phaseRows = runMode === "generation" ? exportPhaseRows(progress) : solverPhaseRows(task, progress);
+  return element("div", {}, [element("div", { class: "phase" }, "1 · Build and verify the task"), buildPhaseRow(task, progress),
+    ...phaseRows, resultRow(task, progress)]);
+}
+function pipelineProgress(task, runMode) {
+  const stageOrder = ["generate", "stage1", "stage2", runMode === "generation" ? "gate4" : "probe", "done"];
+  const activeIndex = stageOrder.indexOf(task.stage === "repair" ? "generate" : task.stage);
+  return { taskState: task.state || "", isDone: task.stage === "done", activeIndex: Math.max(activeIndex, 0),
+    rejectedIndex: REJECTED_STAGE_INDEX[task.state] ?? NOT_REJECTED };
+}
+function stageCellClass(progress, index) {
+  if (progress.isDone) return index < progress.rejectedIndex ? " done" : index === progress.rejectedIndex ? " fail" : "";
+  if (index < progress.activeIndex) return " done";
+  if (index === progress.activeIndex) return progress.taskState === "running" ? " active" : " fail";
+  return "";
+}
+const stageCell = (progress, index, label) => element("div", { class: "step" + stageCellClass(progress, index) }, label);
+function buildPhaseRow(task, progress) {
+  const labelFor = (stageId, label) => stageId === "generate" && task.stage === "repair" ? "Repair " + (task.repairs || "") + " · rewrite task" : label;
+  return element("div", { class: "steps" }, BUILD_STAGES.map(([stageId, label], index) => stageCell(progress, index, labelFor(stageId, label))));
+}
+function exportPhaseRows(progress) {
+  return [element("div", { class: "phase" }, "2 · Export"),
+    element("div", { class: "steps" }, stageCell(progress, SOLVER_STAGE_INDEX, "Gate 4 · re-verify exported copy"))];
+}
+function solverPhaseRows(task, progress) {
+  const ladder = taskLadder(task, progress);
+  const heading = element("div", { class: "phase" }, `2 · Can models solve it?  (cheapest first; stops as soon as a model passes more than ${TOO_EASY_PASS_RATE * 100}%)`);
+  if (ladder && progress.rejectedIndex === NOT_REJECTED) return [heading, element("div", { class: "steps" }, ladder.map(step => ladderStepCell(step, progress.taskState)))];
+  const probeLabel = task.pass_rate != null ? `Solver probe · solved ${Math.round(task.pass_rate * (task.k || 0))}/${task.k}` : "Solver probe";
+  return [heading, element("div", { class: "steps" }, stageCell(progress, SOLVER_STAGE_INDEX, probeLabel))];
+}
+/** The task's own ladder; for a task still in progress without one, the configured ladder as pending steps. */
+function taskLadder(task, progress) {
+  if (task.ladder && task.ladder.length) return task.ladder;
+  const configuredLadder = dashboardState.ladder;
+  return configuredLadder && configuredLadder.length && !progress.isDone ? configuredLadder.map(step => ({ ...step, state: "pending" })) : null;
+}
+function ladderStepCell(step, taskState) {
+  const { classSuffix, note } = ladderStepLook(step, taskState);
+  return element("div", { class: "step" + classSuffix, title: LADDER_STEP_PURPOSE[step.name] || "" },
+    ladderStepName(step.name) + " · " + shortModelName(step.model), element("small", {}, note));
+}
+function ladderStepLook(step, taskState) {
+  if (step.state === "running") return { classSuffix: taskState === "running" ? " active" : " fail", note: `running ${step.k} attempts…` };
+  if (step.state === "done") {
+    const isTooEasy = step.pass_rate > TOO_EASY_PASS_RATE;
+    const outcome = step.advanced ? " → next" : isTooEasy ? " → too easy, stop" : " → final";
+    return { classSuffix: isTooEasy ? " solved" : " done", note: `solved ${step.passes}/${step.k_ok}` + outcome };
+  }
+  if (step.state === "skipped") return { classSuffix: " skip", note: "not needed" };
+  if (step.state === "error") return { classSuffix: " fail", note: "infra errors" };
+  return { classSuffix: "", note: `${step.k} attempts` };
+}
+function resultRow(task, progress) {
+  if (!progress.isDone) return element("div", { class: "steps" }, element("div", { class: "step" }, "Result: pending"));
+  const isValid = progress.taskState === "valid";
+  const resultText = "Result: " + (isValid ? verdict(task) : underscoresToSpaces(progress.taskState));
+  return element("div", { class: "steps" }, element("div", { class: "step" + (isValid ? " done" : " fail") }, resultText));
+}
+
+// ---- page ------------------------------------------------------------------------------------------------
+/** Redraw the whole page from dashboardState. */
 function render() {
-  if (!S) return;
-  const live = S.runs.filter(r => r.live).length, nt = S.runs.reduce((a, r) => a + r.tasks.length, 0);
-  $("sub").textContent = `${S.runs.length} runs · ${nt} tasks · ${live ? live + " running" : "idle"}`;
-  if (!toolsFilled) { toolsFilled = true;
-    for (const t of S.tools) $("tool").append(h("option", { value: t.id }, t.label + (t.available === false ? "  (not in worker image)" : "")));
-    $("tool").addEventListener("change", lev); lev(); }
-  $("ladhint").textContent = (S.ladder || []).map(x => `${STEPN[x.name] || x.name}: ${short(x.model)} ×${x.k}`).join("  →  ");
-  $("go").disabled = S.launcher.running; $("stop").hidden = !S.launcher.running;
-  $("lhint").textContent = !S.launcher.has_key ? "OPENROUTER_API_KEY is not set for the dashboard process." : S.launcher.running ? "Run in progress since " + fmtT(S.launcher.started) + "." : "Runs use configs/local.env; the selections above override the tool, difficulty, task count and solver models.";
-  const main = $("main"); main.replaceChildren();
-  const gl = taskGroups();
-  if (view !== "runs" && view !== "lookup") view = "runs";
-  main.append(h("div", { class: "tabs" }, [["runs", `All runs (${S.runs.length})`], ["lookup", `Task lookup (${gl.length} tasks)`]].map(([id, l]) =>
-    h("div", { class: "tab" + (view === id ? " on" : ""), on: { click: () => { view = id; try { localStorage.setItem("view", id); } catch (e) {} render(); } } }, l))));
-  if (view === "runs") {                                   // every run, newest first: click a task to debug that run
-    if (!S.runs.length) main.append(h("div", { class: "empty" }, "No runs yet. Start one on the left."));
-    for (const r of S.runs) for (const t of r.tasks) main.append(runEl(r, t, true));
-    return;
-  }
-  // Task lookup: filter, then pick one task from a dropdown; shows that task's runs grouped by model.
-  const FILT = { all: "All tasks", failed: "Tasks with a failed attempt", passed: "Tasks with a passed attempt", legit: "Legit failures (curated)" };
-  // Model tabs: pick one model to see only the tasks it attempted, and only its runs; the filters then mean "this model failed / passed".
-  const models = [...new Set(gl.flatMap(g => Object.keys(g.tally)))].sort();
-  if (!look.model || (look.model !== "all" && !models.includes(look.model))) look.model = "all";
-  const M = look.model, mf = g => M === "all" ? g : (g.mf[M] || null);
-  const inM = gl.filter(g => mf(g));
-  const keep = g => look.filter === "failed" ? mf(g).failed : look.filter === "passed" ? mf(g).passed : look.filter === "legit" ? g.legit : true;
-  const shown = inM.filter(keep);
-  if (look.task !== "*" && !shown.some(g => g.key === look.task)) look.task = "*";   // "*" = every task that matches the filter
-  const save = () => { try { localStorage.setItem("look", JSON.stringify(look)); } catch (e) {} render(); };
-  main.append(h("div", { class: "mtabs", role: "tablist" }, [["all", `All models (${gl.length})`], ...models.map(m => [m,
-    `${m} · ${gl.filter(g => g.mf[m] && g.mf[m].failed).length} failed / ${gl.filter(g => g.mf[m]).length} tasks`])].map(([v, l]) =>
-    h("button", { type: "button", role: "tab", class: "mtab" + (M === v ? " on" : ""), "aria-selected": String(M === v), on: { click: () => { look.model = v; save(); } } }, l))));
-  const cnt = { all: inM.length, failed: inM.filter(g => mf(g).failed).length, passed: inM.filter(g => mf(g).passed).length, legit: inM.filter(g => g.legit).length };
-  const SHORTF = { all: "All", failed: "Failed", passed: "Passed", legit: "Legit failures" };
-  const fsel = h("div", { class: "seg", role: "group" }, Object.keys(FILT).map(v => h("button", { type: "button", title: FILT[v],
-    class: "segb" + (look.filter === v ? " on" : ""), "aria-pressed": String(look.filter === v), on: { click: () => { look.filter = v; save(); } } }, `${SHORTF[v]} (${cnt[v]})`)));
-  const tsel = h("select", { class: "tasksel", on: { change: e => { look.task = e.target.value; save(); } } },
-    h("option", { value: "*", ...(look.task === "*" ? { selected: "" } : {}) }, `All matching tasks (${shown.length})`),
-    shown.map(g => h("option", { value: g.key, ...(look.task === g.key ? { selected: "" } : {}) },
-      (g.title || g.key).slice(0, 110) + "  —  " + (Object.entries(g.tally).filter(([m]) => M === "all" || m === M).map(([m, [p, n]]) => `${m} ${p}/${n}`).join(", ") || "no attempts"))));
-  main.append(h("div", { class: "lookup" }, fsel, h("label", {}, "Task ", tsel),
-    h("span", { class: "rid" }, `${shown.length} of ${inM.length} tasks` + (M === "all" ? "" : ` attempted by ${M}`))));
-  const pickd = look.task === "*" ? shown : shown.filter(x => x.key === look.task);
-  if (!pickd.length) { main.append(h("div", { class: "empty" }, "No task matches this filter.")); return; }
-  for (const g of pickd) main.append(groupEl(g, M));
+  if (!dashboardState) return;
+  renderHeaderSummary();
+  fillToolMenuOnce();
+  renderLauncherPanel();
+  const main = byId("main"); main.replaceChildren();
+  const taskGroups = groupTasksByTitle();
+  if (currentView !== "runs" && currentView !== "lookup") currentView = "runs";
+  main.append(viewTabs(taskGroups.length));
+  if (currentView === "runs") renderRunsView(main); else renderLookupView(main, taskGroups);
 }
-function mkey(model, harness) {
-  // one tab per model family and harness: our API harness runs show as the bare family ("Neon"); runs in a provider's
-  // own agent (curation.json "harness": Antigravity, Codex, Claude Code) are a separate result ("Neon + agy")
-  const s = short(model).toLowerCase();
-  let n = null;
-  for (const [k, v] of [["glm", "GLM"], ["kimi", "Kimi"], ["muse", "Muse"], ["astra", "Astra"], ["mistral", "Mistral"], ["argon", "Argon"],
-    ["neon", "Neon"], ["opus", "Opus"], ["fable", "Fable"], ["sonnet", "Sonnet"], ["deepseek", "DeepSeek"], ["qwen", "Qwen"],
-    ["flash", "Flash"], ["hydrogen", "Hydrogen"], ["carbon", "Carbon"]]) if (s.includes(k)) { n = v; break; }
-  n = n || s.split("-").slice(0, 2).join("-") || "?";
-  return harness ? `${n} + ${harness}` : n;
+function renderHeaderSummary() {
+  const runs = dashboardState.runs;
+  const liveRunCount = runs.filter(run => run.live).length, taskCount = runs.reduce((total, run) => total + run.tasks.length, 0);
+  byId("sub").textContent = `${runs.length} runs · ${taskCount} tasks · ${liveRunCount ? liveRunCount + " running" : "idle"}`;
 }
-function taskGroups() {
-  // Group every task by its title, so reruns of the same task sit together with a per-model tally (passes / attempts).
-  const groups = new Map();
-  for (const r of S.runs) for (const t of r.tasks) {
-    const k = t.title || r.run_id;
-    if (!groups.has(k)) groups.set(k, { key: k, title: t.title, items: [] });
-    groups.get(k).items.push([r, t]);
-  }
-  const gl = [...groups.values()];
-  for (const g of gl) {
-    const tally = {}, mf = {}, ext = (S.external || {})[g.title] || [];
-    let failed = false, passed = false;
-    const count = (m, ok) => {
-      const x = tally[m] || (tally[m] = [0, 0]), f = mf[m] || (mf[m] = { failed: false, passed: false });
-      x[0] += ok ? 1 : 0; x[1] += 1; ok ? (passed = f.passed = true) : (failed = f.failed = true);
-    };
-    for (const [, t] of g.items) for (const a of t.attempts || []) {
-      const m = mkey(a.model);
-      if (!mf[m]) mf[m] = { failed: false, passed: false };   // attempted (even if still running or void): the task shows under this model's tab
-      if (a.done && !a.void) count(m, a.passed);
-    }
-    for (const a of ext) count(mkey(a.model, a.harness), a.passed);   // attempts outside our harness, from runs/curation.json
-    for (const m of Object.keys(mf)) if (!tally[m]) tally[m] = [0, 0];
-    Object.assign(g, { tally, mf, failed, passed, ext, legit: g.items.some(([r]) => r.legit), live: g.items.some(([r]) => r.live) });
-  }
-  return gl;
+function fillToolMenuOnce() {
+  if (isToolMenuFilled) return;
+  isToolMenuFilled = true;
+  for (const tool of dashboardState.tools) byId("tool").append(element("option", { value: tool.id }, tool.label + (tool.available === false ? "  (not in worker image)" : "")));
+  byId("tool").addEventListener("change", renderLeverList);
+  renderLeverList();
 }
-const cardSel = {};                                       // per task card: which model tab is open (reset when the global model tab changes)
-let cardSelFor = null;
-function groupEl(g, GM = "all") {
-  if (cardSelFor !== GM) { for (const k in cardSel) delete cardSel[k]; cardSelFor = GM; }
-  const ms = Object.keys(g.tally).sort();
-  // default tab: the globally selected model, else the first model that failed this task, else the first model
-  const M = ms.includes(cardSel[g.key]) || cardSel[g.key] === "all" ? cardSel[g.key]
-    : GM !== "all" && ms.includes(GM) ? GM : (ms.find(m => g.mf[m] && g.mf[m].failed) || ms[0] || "all");
-  const last = runWhen(g.items[0][0]);
-  const box = h("section", { class: "group open" }, h("div", { class: "grouphead" },
-    h("span", { class: "gtitle" }, g.title || "(no title)"),
-    g.live && h("span", { class: "chip run" }, "running"), g.legit && h("span", { class: "chip legit" }, "legit failure"),
-    h("span", { class: "rid" }, `${g.items.length} run${g.items.length > 1 ? "s" : ""}` + (last ? " · last " + when(last) : ""))));
-  box.append(h("div", { class: "ctabs", role: "tablist" }, [["all", "All models"], ...ms.map(m => [m, `${m} ${g.tally[m][0]}/${g.tally[m][1]}`])].map(([v, l]) => {
-    const t = v === "all" ? null : g.tally[v];
-    return h("button", { type: "button", role: "tab", "aria-selected": String(M === v), title: v === "all" ? "every model's runs, one section per model" : "passes / finished attempts",
-      class: "ctab" + (M === v ? " on" : "") + (!t || !t[1] ? "" : t[0] === t[1] ? " ok" : t[0] ? " mixed" : " bad"),
-      on: { click: () => { cardSel[g.key] = v; render(); } } }, l);
-  })));
-  const mine = r => M === "all" || (r.tasks || []).some(t => (t.attempts || []).some(a => mkey(a.model) === M));
-  for (const [r] of g.items) if (r.legit && mine(r)) box.append(h("div", { class: "legitnote" }, r.run_id + ": " + r.legit));
-  // rows grouped by model: one sub-header per model with its tally, then that model's runs (newest first); a model tab shows only that model
-  const byModel = new Map(), add = (m, row) => { if (!byModel.has(m)) byModel.set(m, []); byModel.get(m).push(row); };
-  for (const [r, t] of g.items) {
-    const at = (t.attempts || []).filter(a => M === "all" || mkey(a.model) === M);
-    if (!(t.attempts || []).length && M === "all") add("(no solver attempt yet)", { r, t, a: null });
-    for (const a of at) add(short(a.model), { r, t, a });
-  }
-  for (const a of g.ext) if (M === "all" || mkey(a.model, a.harness) === M) add(a.model + (a.harness ? " + " + a.harness : " (outside harness)"), { ext: a });
-  const tb = h("table", { class: "runs" }, h("tr", {}, ["When", "Status", "Result · turns · cost", "Run"].map(x => h("th", {}, x))));
-  for (const [m, rows] of byModel) {
-    const fin = rows.filter(x => x.ext || (x.a && x.a.done && !x.a.void)), p = fin.filter(x => (x.ext || x.a).passed).length;
-    tb.append(h("tr", { class: "modelhead" }, h("td", { colspan: 4 }, h("b", {}, m),
-      fin.length ? h("span", { class: "chip tally" + (p === fin.length ? " ok" : p ? " mixed" : " bad") }, `${p}/${fin.length}`) : null)));
-    for (const x of rows) {
-      if (x.ext) { tb.append(h("tr", { class: "extrow" }, h("td", {}, ""), h("td", {}, ""),
-        h("td", {}, h("span", { class: "att " + (x.ext.passed ? "pass" : "fail") }, (x.ext.passed ? "pass" : "fail") + (x.ext.note ? " · " + x.ext.note : ""))), h("td", { class: "rid" }, "not in runs/"))); continue; }
-      const { r, t, a } = x, on = sel === r.run_id + "/" + t.task_id, w = runWhen(r);
-      const res = !a ? h("span", { class: "att prog" }, t.stage ? "stage: " + t.stage : "no attempts")
-        : h("span", { class: "att " + (!a.done ? "prog" : a.void ? "void" : a.passed ? "pass" : "fail") },
-            (!a.done ? "in progress" : a.void ? "void" : a.passed ? "pass" : "fail") + (a.done && a.turns != null ? ` · ${a.turns} turns` : "") + (a.done && a.cost_usd != null ? ` · $${a.cost_usd.toFixed(2)}` : ""));
-      tb.append(h("tr", { class: "runrow" + (on ? " sel" : ""), on: { click: () => pick(r.run_id, t.task_id) } },
-        h("td", {}, w ? when(w) : ""), h("td", {}, stateChip(t), r.legit ? h("span", { class: "chip legit", title: r.legit }, "legit") : null),
-        h("td", {}, res), h("td", { class: "rid" }, r.run_id)));
-      if (on) tb.append(h("tr", {}, h("td", { colspan: 4 }, runEl(r, t, false))));
-    }
-  }
-  box.append(tb);
-  return box;
+function renderLeverList() {
+  const tool = dashboardState.tools.find(option => option.id === byId("tool").value);
+  byId("levers").replaceChildren(...(tool ? tool.levers.map(lever => element("li", {}, element("b", {}, humanizeId(lever.id)), " — " + lever.description)) : []));
 }
-const when = d => d.toLocaleString([], { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" });
-function runEl(r, t, clickable) {
-  const el = h("section", { class: "run" }, h("div", { class: "runhead" },
-    h("span", { class: "rtitle" }, runTitle(r)), h("span", { class: "chip " + (r.live ? "run" : "") }, r.live ? "running" : r.finished ? "finished" : "ended"),
-    r.legit && h("span", { class: "chip legit", title: r.legit }, "legit failure"),
-    r.tools && h("span", { class: "chip" }, "tools: " + r.tools.split(",").map(x => TOOLN[x] || x).join(", ")), r.difficulty && h("span", { class: "chip" }, r.difficulty),
-    r.cost_usd != null && h("span", { class: "chip" }, "$" + r.cost_usd.toFixed(2)), r.started && r.finished && h("span", { class: "chip" }, "took " + dur(r.finished - r.started)),
-    h("span", { class: "rid", title: "run folder under runs/" }, r.run_id)));
-  if (r.legit && clickable) el.append(h("div", { class: "legitnote" }, r.legit));
-  const on = sel === r.run_id + "/" + t.task_id;
-  el.append(h("div", { class: "task" + (on || !clickable ? " sel" : ""), ...(clickable ? { on: { click: () => pick(r.run_id, t.task_id) } } : {}) },
-    h("div", { class: "top" }, (t.tools || []).map(x => h("span", { class: "tool", title: "EE tool this task is solved and graded with" }, TOOLN[x] || x)),
-      h("div", { class: "title" }, t.title || "(generating — no title yet)"), stateChip(t),
-      t.repairs ? h("span", { class: "chip warn" }, t.repairs + " repair" + (t.repairs > 1 ? "s" : "")) : null,
-      t.cost_usd != null && h("span", { class: "chip" }, "$" + t.cost_usd.toFixed(2))),
-    h("div", { class: "sub" }, [DOMN[t.domain] || t.domain, (t.lever_ids || []).map(nice).join(" + "), t.difficulty].filter(Boolean).join(" · ")),
-    steps(t, r.mode)));
-  if (on) el.append(renderDetail(r));
-  return el;
+function renderLauncherPanel() {
+  const launcher = dashboardState.launcher;
+  byId("ladhint").textContent = (dashboardState.ladder || []).map(step => `${ladderStepName(step.name)}: ${shortModelName(step.model)} ×${step.k}`).join("  →  ");
+  byId("go").disabled = launcher.running; byId("stop").hidden = !launcher.running;
+  byId("lhint").textContent = !launcher.has_key ? "OPENROUTER_API_KEY is not set for the dashboard process."
+    : launcher.running ? "Run in progress since " + formatClockTime(launcher.started) + "."
+    : "Runs use configs/local.env; the selections above override the tool, difficulty, task count and solver models.";
 }
-function lev() { const t = S.tools.find(x => x.id === $("tool").value); $("levers").replaceChildren(...(t ? t.levers.map(l => h("li", {}, h("b", {}, nice(l.id)), " — " + l.description)) : [])); }
-async function pick(run, task) { const key = run + "/" + task; if (sel === key) { sel = null; detail = null; return render(); } sel = key; detail = null; file = null; render(); await loadDetail(); }
-async function loadDetail() { if (!sel) return; const [run, task] = sel.split("/"); const d = await (await fetch(`/api/task?run=${run}&task=${task}`)).json(); if (sel === run + "/" + task) { detail = d; render(); } }
+function viewTabs(taskGroupCount) {
+  const views = [["runs", `All runs (${dashboardState.runs.length})`], ["lookup", `Task lookup (${taskGroupCount} tasks)`]];
+  return element("div", { class: "tabs" }, views.map(([viewId, label]) => element("div", { class: "tab" + (currentView === viewId ? " on" : ""),
+    on: { click: () => { currentView = viewId; saveToStorage(STORAGE_KEY_VIEW, viewId); render(); } } }, label)));
+}
+/** Every run, newest first: click a task to debug that run. */
+function renderRunsView(main) {
+  if (!dashboardState.runs.length) main.append(element("div", { class: "empty" }, "No runs yet. Start one on the left."));
+  for (const run of dashboardState.runs) for (const task of run.tasks) main.append(runCard(run, task, true));
+}
 
-function renderDetail(r) {
-  const box = h("div", { class: "detail", on: { click: e => e.stopPropagation() } });
-  if (!detail) { box.append("loading…"); return box; }
-  const tabs = [["overview", "Overview"], ["prompt", "Task prompt"], ["files", `Files (${Object.keys(detail.files).length})`], ["gates", `Gates (${detail.gates.length})`], ["rollouts", `Solver attempts (${detail.rollouts.length})`]];
-  box.append(h("div", { class: "tabs" }, tabs.map(([id, l]) => h("div", { class: "tab" + (tab === id ? " on" : ""), on: { click: () => { tab = id; render(); } } }, l))));
-  const st = detail.status || {}, sm = detail.summary || {};
-  if (tab === "overview") {
-    const meta = (() => { try { return JSON.parse(detail.files["meta.json"] || "{}"); } catch { return {}; } })();
-    if (meta.summary) box.append(h("p", {}, meta.summary));
-    box.append(h("div", { class: "sec" }, "Timeline"), h("ul", { class: "tl" }, (st.events || []).map(e => h("li", {}, h("time", {}, fmtT(e.t)), h("b", {}, e.stage), " — " + e.msg))));
-    if (!(st.events || []).length) box.append(h("div", { class: "hint" }, "No live timeline (run predates stage tracking)."));
-    if (meta.parameters) box.append(h("div", { class: "sec" }, "Parameters G(θ)"), h("pre", {}, JSON.stringify(meta.parameters, null, 2)));
-    if (sm.failure_modes && Object.keys(sm.failure_modes).length) box.append(h("div", { class: "sec" }, "Solver failure modes"), h("pre", {}, JSON.stringify(sm.failure_modes, null, 2)));
-  } else if (tab === "prompt") {
-    const txt = detail.files["task_prompt.md"];
-    if (txt) {
-      const b = h("button", { class: "copybtn", on: { click: async () => {
-        try { await navigator.clipboard.writeText(txt); }
-        catch (e) { const t = h("textarea", {}); t.value = txt; document.body.append(t); t.select(); document.execCommand("copy"); t.remove(); }
-        b.textContent = "Copied"; setTimeout(() => { b.textContent = "Copy prompt"; }, 1500);
-      } } }, "Copy prompt");
-      box.append(b);
-    }
-    box.append(h("pre", {}, txt || "(no prompt yet)"));
-  } else if (tab === "files") {
-    const names = Object.keys(detail.files).sort(); if (!file || !(file in detail.files)) file = names.includes("oracle_grade.py") ? "oracle_grade.py" : names[0];
-    const vis = n => n === "task_prompt.md" || n.startsWith("workspace/");
-    box.append(h("div", { class: "files" }, h("div", { class: "flist" }, names.map(n => h("div", { class: (n === file ? "on " : "") + (vis(n) ? "" : "hid"), on: { click: () => { file = n; render(); } } }, (vis(n) ? "" : "🔒 ") + n)),
-      h("div", { class: "hint" }, "🔒 = hidden from the solver")), h("pre", {}, names.length ? detail.files[file] : "(bundle not written yet)")));
-  } else if (tab === "gates") {
-    if (!detail.gates.length) box.append(h("div", { class: "hint" }, "No gate reports yet."));
-    for (const g of detail.gates) {
-      box.append(h("div", { class: "sec" }, g.name.replace(/_/g, " ")));
-      if (g.checks) box.append(h("table", {}, h("tr", {}, h("th", {}, "Stage 1 check"), h("th", {}, "Result"), h("th", {}, "Detail")),
-        g.checks.map(c => h("tr", {}, h("td", {}, c.name), h("td", {}, h("span", { class: "chip " + (c.ok ? "ok" : "bad") }, c.ok ? "pass" : "fail")), h("td", {}, c.detail ? h("details", {}, h("summary", {}, c.detail.slice(0, 90)), h("pre", {}, c.detail)) : "")))));
-      if (g.reference_checks) box.append(h("details", {}, h("summary", {}, "Reference solution — oracle measurements"), h("table", {}, h("tr", {}, ["Check", "Value", "Low", "High", "Unit", "Margin"].map(x => h("th", {}, x))),
-        g.reference_checks.map(c => h("tr", {}, h("td", {}, c.name), h("td", { class: "num" }, c.value ?? (c.passed ? "ok" : "fail")), h("td", { class: "num" }, c.lo ?? ""), h("td", { class: "num" }, c.hi ?? ""), h("td", {}, c.unit || ""), h("td", { class: "num" }, c.margin != null ? (c.margin * 100).toFixed(1) + "%" : ""))))));
-      if (g.stage2) box.append(h("p", {}, "Stage 2 judge: ", h("span", { class: "chip " + (g.stage2.fair ? "ok" : "bad") }, g.stage2.fair ? "fair" : "unfair")),
-        (g.stage2.issues || []).length ? h("ul", {}, g.stage2.issues.map(i => h("li", {}, i))) : null, g.stage2.patch ? h("div", { class: "hint" }, "Suggested patch: " + g.stage2.patch) : null);
-    }
-  } else if (tab === "rollouts") {
-    if (!detail.rollouts.length) box.append(h("div", { class: "hint" }, r.mode === "generation" ? "Generation mode does not run solver rollouts." : "No rollouts yet."));
-    if (detail.rollouts.length) box.append(h("div", { class: "hint" }, "Each attempt is one independent try by a solver model, grouped by ladder step. Open one to read it turn by turn: what the model was thinking, what it said, the command it ran or file it wrote, and what came back."));
-    let lastStep = null; const ladInfo = Object.fromEntries(((st.ladder || sm.ladder) || []).map(x => [x.name, x]));
-    for (const o of detail.rollouts) { const key = sel + "/" + o.name;
-      o.step = o.step || o.name.replace(/_\d+$/, "");
-      if (o.step !== lastStep) { lastStep = o.step; const li = ladInfo[o.step];
-        box.append(h("div", { class: "sec" }, (STEPN[o.step] || o.step) + " step · " + (o.model || "")),
-          h("div", { class: "lad" }, STEPWHY[o.step] ? STEPWHY[o.step] + ". " : "", li && li.state === "done" ? h("b", {}, `Solved ${li.passes}/${li.k_ok}` + (li.cost_usd != null ? ` · $${li.cost_usd.toFixed(2)}` : "")) : "")); }
-      box.append(h("details", { open: openRoll.has(key) ? "" : null, on: { toggle: e => { e.target.open ? openRoll.add(key) : openRoll.delete(key); } } },
-        h("summary", {}, h("b", {}, "Attempt " + ((o.idx ?? 0) + 1)), " ", h("span", { class: "chip " + (o.live ? "run" : o.error ? "warn" : o.passed ? "ok" : "bad") }, o.live ? "running" : o.error ? "infra error" : o.passed ? "passed" : o.label === "no_candidate" ? "failed · never changed the deliverable" : "failed"),
-          ` ${o.stop_reason ? "ended: " + (STOPN[o.stop_reason] || o.stop_reason) + " · " : ""}${o.turns} turns${o.seconds ? " · " + dur(o.seconds) : ""}${o.cost_usd ? " · $" + o.cost_usd.toFixed(3) : ""}${o.tokens_in ? ` · ${Math.round(o.tokens_in / 1000)}k tokens in / ${Math.round(o.tokens_out / 1000)}k out` : ""}`),
-        o.failure && h("pre", {}, o.failure), o.failed_checks.length ? h("pre", {}, "failed checks:\n" + o.failed_checks.map(c => `  ${c.name}: value=${c.value ?? ""} lo=${c.lo ?? ""} hi=${c.hi ?? ""} ${c.detail || ""}`).join("\n")) : null,
-        o.steps.map(s => h("div", { class: "turn" }, h("div", { class: "turnh" }, "Turn " + s.turn + (s.t ? " · " + fmtT(s.t) : "")),
-          s.reasoning ? h("div", { class: "think" }, h("span", { class: "lbl" }, "Thinking"), s.reasoning) : null,
-          s.content ? h("div", { class: "say" }, h("span", { class: "lbl" }, "Says"), s.content) : null,
-          s.calls.map(c => h("div", { class: "call" }, h("span", { class: "lbl" }, c.tool === "bash" ? "Runs" : c.tool === "write_file" ? "Writes file" : c.tool === "submit" ? "Submits" : c.tool), h("pre", {}, c.args),
-            c.result && c.tool !== "submit" ? h("pre", { class: "res" }, c.result) : null)),
-          !s.reasoning && !s.content && !s.calls.length ? h("div", { class: "hint" }, "(empty turn)") : null)),
-        !o.steps.some(s => s.reasoning) && o.steps.length ? h("div", { class: "hint" }, "No thinking text recorded for this attempt (the model did not return any, or the run predates reasoning capture).") : null)); }
+// ---- task lookup view --------------------------------------------------------------------------------------
+/** Pick a model tab, a filter and one task (or all matching); shows that task's runs grouped by model. With a model
+ *  tab chosen, only tasks that model attempted are listed and the filters mean "this model failed / passed". */
+function renderLookupView(main, taskGroups) {
+  const models = [...new Set(taskGroups.flatMap(group => Object.keys(group.tallyByModel)))].sort();
+  const selectedModel = validLookupModel(models);
+  const outcomeFor = group => selectedModel === ALL_MODELS ? group : (group.outcomeByModel[selectedModel] || null);
+  const attemptedGroups = taskGroups.filter(group => outcomeFor(group));
+  const shownGroups = attemptedGroups.filter(group => matchesLookupFilter(group, outcomeFor(group)));
+  if (lookupSelection.task !== ALL_TASKS && !shownGroups.some(group => group.key === lookupSelection.task)) lookupSelection.task = ALL_TASKS;
+  main.append(lookupModelTabs(taskGroups, models, selectedModel));
+  main.append(element("div", { class: "lookup" }, lookupFilterButtons(attemptedGroups, outcomeFor),
+    element("label", {}, "Task ", lookupTaskSelect(shownGroups, selectedModel)),
+    element("span", { class: "rid" }, `${shownGroups.length} of ${attemptedGroups.length} tasks` + (selectedModel === ALL_MODELS ? "" : ` attempted by ${selectedModel}`))));
+  const pickedGroups = lookupSelection.task === ALL_TASKS ? shownGroups : shownGroups.filter(group => group.key === lookupSelection.task);
+  if (!pickedGroups.length) { main.append(element("div", { class: "empty" }, "No task matches this filter.")); return; }
+  for (const group of pickedGroups) main.append(taskGroupCard(group, selectedModel));
+}
+function validLookupModel(models) {
+  const model = lookupSelection.model;
+  if (!model || (model !== ALL_MODELS && !models.includes(model))) lookupSelection.model = ALL_MODELS;
+  return lookupSelection.model;
+}
+function matchesLookupFilter(group, outcome) {
+  switch (lookupSelection.filter) {
+    case "failed": return outcome.failed;
+    case "passed": return outcome.passed;
+    case "legit": return group.legit;
+    default: return true;
   }
-  return box;
 }
-async function tick() {
-  try { S = await (await fetch("/api/state")).json(); const y = scrollY, open = document.querySelector("main details[open]:not(.keep)"), picking = document.activeElement && document.activeElement.tagName === "SELECT" && document.activeElement.closest("main");
-    if (!picking && (!open || tab === "rollouts")) { render(); scrollTo(0, y); }
-    if (S.launcher.started) $("log").textContent = (await (await fetch("/api/log")).json()).log || "(starting…)";
-    if (sel && tab !== "files" && tab !== "prompt" && (!open || tab === "rollouts")) { await loadDetail(); scrollTo(0, y); }
-  } catch (e) { $("sub").textContent = "dashboard server not reachable"; }
+const saveLookupAndRender = () => { saveToStorage(STORAGE_KEY_LOOKUP, JSON.stringify(lookupSelection)); render(); };
+function lookupModelTabs(taskGroups, models, selectedModel) {
+  const modelLabel = model => `${model} · ${taskGroups.filter(group => group.outcomeByModel[model] && group.outcomeByModel[model].failed).length} failed / ${taskGroups.filter(group => group.outcomeByModel[model]).length} tasks`;
+  const tabs = [[ALL_MODELS, `All models (${taskGroups.length})`], ...models.map(model => [model, modelLabel(model)])];
+  return element("div", { class: "mtabs", role: "tablist" }, tabs.map(([model, label]) => element("button", { type: "button", role: "tab",
+    class: "mtab" + (selectedModel === model ? " on" : ""), "aria-selected": String(selectedModel === model),
+    on: { click: () => { lookupSelection.model = model; saveLookupAndRender(); } } }, label)));
 }
-$("go").addEventListener("click", async () => { $("go").disabled = true;
-  const r = await fetch("/api/launch", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ tool: $("tool").value, difficulty: $("diff").value, mode: $("mode").value, count: $("count").value, pass_k: $("k").value, history_turns: $("hist").value, solvers: $("solvers").value }) });
-  const j = await r.json(); if (!r.ok) { $("lhint").textContent = j.error; $("go").disabled = false; } tick(); });
-$("stop").addEventListener("click", async () => { await fetch("/api/stop", { method: "POST" }); tick(); });
-tick(); setInterval(tick, 3000);
+function lookupFilterButtons(attemptedGroups, outcomeFor) {
+  const counts = { all: attemptedGroups.length, failed: attemptedGroups.filter(group => outcomeFor(group).failed).length,
+    passed: attemptedGroups.filter(group => outcomeFor(group).passed).length, legit: attemptedGroups.filter(group => group.legit).length };
+  return element("div", { class: "seg", role: "group" }, Object.keys(LOOKUP_FILTERS).map(filter => element("button", { type: "button", title: LOOKUP_FILTERS[filter],
+    class: "segb" + (lookupSelection.filter === filter ? " on" : ""), "aria-pressed": String(lookupSelection.filter === filter),
+    on: { click: () => { lookupSelection.filter = filter; saveLookupAndRender(); } } }, `${LOOKUP_FILTER_SHORT[filter]} (${counts[filter]})`)));
+}
+function lookupTaskSelect(shownGroups, selectedModel) {
+  const tallyText = group => Object.entries(group.tallyByModel).filter(([model]) => selectedModel === ALL_MODELS || model === selectedModel)
+    .map(([model, [passes, finished]]) => `${model} ${passes}/${finished}`).join(", ") || "no attempts";
+  const option = (value, label) => element("option", { value, selected: lookupSelection.task === value ? "" : null }, label);
+  return element("select", { class: "tasksel", on: { change: event => { lookupSelection.task = event.target.value; saveLookupAndRender(); } } },
+    option(ALL_TASKS, `All matching tasks (${shownGroups.length})`),
+    shownGroups.map(group => option(group.key, (group.title || group.key).slice(0, TASK_OPTION_TITLE_MAX_CHARS) + "  —  " + tallyText(group))));
+}
+
+/** Every task grouped by title, so reruns of the same task sit together with a per-model tally (passes / finished). */
+function groupTasksByTitle() {
+  const groups = new Map();
+  for (const run of dashboardState.runs) for (const task of run.tasks) {
+    const key = task.title || run.run_id;
+    if (!groups.has(key)) groups.set(key, { key, title: task.title, items: [] });
+    groups.get(key).items.push([run, task]);
+  }
+  const taskGroups = [...groups.values()];
+  for (const group of taskGroups) Object.assign(group, tallyTaskGroup(group));
+  return taskGroups;
+}
+/** Per-model pass tallies of a task group, counting our finished, non-void attempts and those made outside our
+ *  harness (runs/curation.json "external"); a model that only has running or void attempts still gets a 0/0 tab. */
+function tallyTaskGroup(group) {
+  const tallyByModel = {}, outcomeByModel = {}, groupOutcome = { failed: false, passed: false };
+  const externalAttempts = (dashboardState.external || {})[group.title] || [];
+  const countAttempt = (model, hasPassed) => {
+    const tally = tallyByModel[model] || (tallyByModel[model] = [0, 0]);
+    const outcome = outcomeByModel[model] || (outcomeByModel[model] = { failed: false, passed: false });
+    tally[0] += hasPassed ? 1 : 0; tally[1] += 1;
+    if (hasPassed) groupOutcome.passed = outcome.passed = true; else groupOutcome.failed = outcome.failed = true;
+  };
+  for (const [, task] of group.items) for (const attempt of task.attempts || []) {
+    const model = modelTabKey(attempt.model);
+    if (!outcomeByModel[model]) outcomeByModel[model] = { failed: false, passed: false };
+    if (attempt.done && !attempt.void) countAttempt(model, attempt.passed);
+  }
+  for (const attempt of externalAttempts) countAttempt(modelTabKey(attempt.model, attempt.harness), attempt.passed);
+  for (const model of Object.keys(outcomeByModel)) if (!tallyByModel[model]) tallyByModel[model] = [0, 0];
+  return { tallyByModel, outcomeByModel, ...groupOutcome, externalAttempts,
+    legit: group.items.some(([run]) => run.legit), live: group.items.some(([run]) => run.live) };
+}
+
+// ---- task group card (lookup view) -------------------------------------------------------------------------
+/** One task's card: model tabs, curated legit notes, and a table of its attempts grouped by model. */
+function taskGroupCard(group, globalModel = ALL_MODELS) {
+  resetCardTabsOnGlobalModelChange(globalModel);
+  const models = Object.keys(group.tallyByModel).sort();
+  const cardModel = cardModelFor(group, models, globalModel);
+  const card = element("section", { class: "group open" }, taskGroupHeader(group), cardModelTabs(group, models, cardModel));
+  for (const [run] of group.items) if (run.legit && runHasModel(run, cardModel)) card.append(element("div", { class: "legitnote" }, run.run_id + ": " + run.legit));
+  card.append(attemptsTable(attemptRowsByModel(group, cardModel)));
+  return card;
+}
+function resetCardTabsOnGlobalModelChange(globalModel) {
+  if (cardModelTabsForGlobalModel === globalModel) return;
+  for (const key in cardModelTab) delete cardModelTab[key];
+  cardModelTabsForGlobalModel = globalModel;
+}
+/** The tab the user picked on this card, else the globally selected model, else the first model that failed
+ *  this task, else the first model. */
+function cardModelFor(group, models, globalModel) {
+  const pickedModel = cardModelTab[group.key];
+  if (models.includes(pickedModel) || pickedModel === ALL_MODELS) return pickedModel;
+  if (globalModel !== ALL_MODELS && models.includes(globalModel)) return globalModel;
+  return models.find(model => group.outcomeByModel[model] && group.outcomeByModel[model].failed) || models[0] || ALL_MODELS;
+}
+const runHasModel = (run, model) => model === ALL_MODELS || (run.tasks || []).some(task => (task.attempts || []).some(attempt => modelTabKey(attempt.model) === model));
+function taskGroupHeader(group) {
+  const lastRunDate = runStartDate(group.items[0][0]), runCount = group.items.length;
+  return element("div", { class: "grouphead" }, element("span", { class: "gtitle" }, group.title || "(no title)"),
+    group.live && element("span", { class: "chip run" }, "running"), group.legit && element("span", { class: "chip legit" }, "legit failure"),
+    element("span", { class: "rid" }, `${runCount} run${runCount > 1 ? "s" : ""}` + (lastRunDate ? " · last " + formatDate(lastRunDate) : "")));
+}
+function cardModelTabs(group, models, cardModel) {
+  const tabs = [[ALL_MODELS, "All models"], ...models.map(model => [model, `${model} ${group.tallyByModel[model][0]}/${group.tallyByModel[model][1]}`])];
+  return element("div", { class: "ctabs", role: "tablist" }, tabs.map(([model, label]) => {
+    const tally = model === ALL_MODELS ? null : group.tallyByModel[model];
+    const tallyClass = !tally || !tally[1] ? "" : " " + passTallyClass(tally[0], tally[1]);
+    return element("button", { type: "button", role: "tab", "aria-selected": String(cardModel === model),
+      title: model === ALL_MODELS ? "every model's runs, one section per model" : "passes / finished attempts",
+      class: "ctab" + (cardModel === model ? " on" : "") + tallyClass,
+      on: { click: () => { cardModelTab[group.key] = model; render(); } } }, label);
+  }));
+}
+/** Map of model name -> table rows ({run, task, attempt} or {external}); a model tab shows only that model. */
+function attemptRowsByModel(group, cardModel) {
+  const rowsByModel = new Map(), addRow = (model, row) => { if (!rowsByModel.has(model)) rowsByModel.set(model, []); rowsByModel.get(model).push(row); };
+  const isShown = (model, harness) => cardModel === ALL_MODELS || modelTabKey(model, harness) === cardModel;
+  for (const [run, task] of group.items) {
+    if (!(task.attempts || []).length && cardModel === ALL_MODELS) addRow(NO_ATTEMPT_GROUP, { run, task, attempt: null });
+    for (const attempt of (task.attempts || []).filter(attempt => isShown(attempt.model))) addRow(shortModelName(attempt.model), { run, task, attempt });
+  }
+  for (const external of group.externalAttempts) if (isShown(external.model, external.harness)) addRow(external.model + (external.harness ? " + " + external.harness : " (outside harness)"), { external });
+  return rowsByModel;
+}
+function attemptsTable(rowsByModel) {
+  const table = element("table", { class: "runs" }, element("tr", {}, ["When", "Status", "Result · turns · cost", "Run"].map(heading => element("th", {}, heading))));
+  for (const [model, rows] of rowsByModel) {
+    table.append(modelHeaderRow(model, rows));
+    for (const row of rows) table.append(...(row.external ? [externalAttemptRow(row.external)] : attemptRows(row)));
+  }
+  return table;
+}
+/** The model's name and its tally of finished attempts. */
+function modelHeaderRow(model, rows) {
+  const finished = rows.filter(row => row.external || (row.attempt && row.attempt.done && !row.attempt.void));
+  const passes = finished.filter(row => (row.external || row.attempt).passed).length;
+  return element("tr", { class: "modelhead" }, element("td", { colspan: 4 }, element("b", {}, model),
+    finished.length ? element("span", { class: "chip tally " + passTallyClass(passes, finished.length) }, `${passes}/${finished.length}`) : null));
+}
+function externalAttemptRow(external) {
+  const outcome = external.passed ? "pass" : "fail";
+  return element("tr", { class: "extrow" }, element("td", {}, ""), element("td", {}, ""),
+    element("td", {}, element("span", { class: "att " + outcome }, outcome + (external.note ? " · " + external.note : ""))), element("td", { class: "rid" }, "not in runs/"));
+}
+/** The attempt's row and, when its task is selected, a row holding the run card with the detail panel. */
+function attemptRows({ run, task, attempt }) {
+  const isSelected = selectedTaskKey === taskKey(run, task), startDate = runStartDate(run);
+  const row = element("tr", { class: "runrow" + (isSelected ? " sel" : ""), on: { click: () => toggleTaskSelection(run.run_id, task.task_id) } },
+    element("td", {}, startDate ? formatDate(startDate) : ""),
+    element("td", {}, taskStateChip(task), run.legit ? element("span", { class: "chip legit", title: run.legit }, "legit") : null),
+    element("td", {}, attemptResult(task, attempt)), element("td", { class: "rid" }, run.run_id));
+  return isSelected ? [row, element("tr", {}, element("td", { colspan: 4 }, runCard(run, task, false)))] : [row];
+}
+function attemptResult(task, attempt) {
+  if (!attempt) return element("span", { class: "att prog" }, task.stage ? "stage: " + task.stage : "no attempts");
+  const outcomeClass = !attempt.done ? "prog" : attempt.void ? "void" : attempt.passed ? "pass" : "fail";
+  const outcomeText = !attempt.done ? "in progress" : outcomeClass;
+  const turnsText = attempt.done && attempt.turns != null ? ` · ${attempt.turns} turns` : "";
+  const costText = attempt.done && attempt.cost_usd != null ? ` · $${attempt.cost_usd.toFixed(2)}` : "";
+  return element("span", { class: "att " + outcomeClass }, outcomeText + turnsText + costText);
+}
+
+// ---- run card (runs view, and inside a selected lookup row) --------------------------------------------------
+/** A run's header and one of its tasks with the pipeline steps; the detail panel opens below the selected task. */
+function runCard(run, task, isClickable) {
+  const card = element("section", { class: "run" }, runHeader(run));
+  if (run.legit && isClickable) card.append(element("div", { class: "legitnote" }, run.legit));
+  const isSelected = selectedTaskKey === taskKey(run, task);
+  card.append(taskCard(run, task, isClickable, isSelected));
+  if (isSelected) card.append(taskDetailPanel(run));
+  return card;
+}
+function runHeader(run) {
+  return element("div", { class: "runhead" }, element("span", { class: "rtitle" }, runTitle(run)),
+    element("span", { class: "chip " + (run.live ? "run" : "") }, run.live ? "running" : run.finished ? "finished" : "ended"),
+    run.legit && element("span", { class: "chip legit", title: run.legit }, "legit failure"),
+    run.tools && element("span", { class: "chip" }, "tools: " + run.tools.split(",").map(toolName).join(", ")), run.difficulty && element("span", { class: "chip" }, run.difficulty),
+    run.cost_usd != null && element("span", { class: "chip" }, "$" + run.cost_usd.toFixed(2)),
+    run.started && run.finished && element("span", { class: "chip" }, "took " + formatDuration(run.finished - run.started)),
+    element("span", { class: "rid", title: "run folder under runs/" }, run.run_id));
+}
+function taskCard(run, task, isClickable, isSelected) {
+  const clickHandler = isClickable ? { on: { click: () => toggleTaskSelection(run.run_id, task.task_id) } } : {};
+  const subtitle = [DOMAIN_NAMES[task.domain] || task.domain, (task.lever_ids || []).map(humanizeId).join(" + "), task.difficulty].filter(Boolean).join(" · ");
+  return element("div", { class: "task" + (isSelected || !isClickable ? " sel" : ""), ...clickHandler },
+    element("div", { class: "top" }, (task.tools || []).map(tool => element("span", { class: "tool", title: "EE tool this task is solved and graded with" }, toolName(tool))),
+      element("div", { class: "title" }, task.title || "(generating — no title yet)"), taskStateChip(task),
+      task.repairs ? element("span", { class: "chip warn" }, task.repairs + " repair" + (task.repairs > 1 ? "s" : "")) : null,
+      task.cost_usd != null && element("span", { class: "chip" }, "$" + task.cost_usd.toFixed(2))),
+    element("div", { class: "sub" }, subtitle),
+    pipelineSteps(task, run.mode));
+}
+/** Open or close a task's detail panel, loading its detail when opened. */
+async function toggleTaskSelection(runId, taskId) {
+  const key = runId + "/" + taskId;
+  if (selectedTaskKey === key) { selectedTaskKey = null; selectedTaskDetail = null; return render(); }
+  selectedTaskKey = key; selectedTaskDetail = null; selectedFileName = null;
+  render();
+  await loadSelectedTaskDetail();
+}
+async function loadSelectedTaskDetail() {
+  if (!selectedTaskKey) return;
+  const [runId, taskId] = selectedTaskKey.split("/");
+  const detail = await (await fetch(`/api/task?run=${runId}&task=${taskId}`)).json();
+  if (selectedTaskKey === runId + "/" + taskId) { selectedTaskDetail = detail; render(); }   // still selected after the fetch
+}
+
+// ---- task detail panel -----------------------------------------------------------------------------------
+/** Tabs with the selected task's overview, prompt, bundle files, gate reports and solver attempts. */
+function taskDetailPanel(run) {
+  const panel = element("div", { class: "detail", on: { click: event => event.stopPropagation() } });
+  const detail = selectedTaskDetail;
+  if (!detail) { panel.append("loading…"); return panel; }
+  const tabs = [["overview", "Overview"], ["prompt", "Task prompt"], ["files", `Files (${Object.keys(detail.files).length})`], ["gates", `Gates (${detail.gates.length})`], ["rollouts", `Solver attempts (${detail.rollouts.length})`]];
+  panel.append(element("div", { class: "tabs" }, tabs.map(([tabId, label]) => element("div", { class: "tab" + (detailTab === tabId ? " on" : ""), on: { click: () => { detailTab = tabId; render(); } } }, label))));
+  const tabContent = { overview: overviewTab, prompt: promptTab, files: filesTab, gates: gatesTab, rollouts: attemptsTab }[detailTab];
+  if (tabContent) panel.append(...tabContent(detail, run));
+  return panel;
+}
+function overviewTab(detail) {
+  const status = detail.status || {}, summary = detail.summary || {}, events = status.events || [];
+  const meta = parseJsonOrEmpty(detail.files[META_FILE]);
+  const nodes = [];
+  if (meta.summary) nodes.push(element("p", {}, meta.summary));
+  nodes.push(element("div", { class: "sec" }, "Timeline"), element("ul", { class: "tl" }, events.map(event => element("li", {}, element("time", {}, formatClockTime(event.t)), element("b", {}, event.stage), " — " + event.msg))));
+  if (!events.length) nodes.push(element("div", { class: "hint" }, "No live timeline (run predates stage tracking)."));
+  if (meta.parameters) nodes.push(element("div", { class: "sec" }, "Parameters G(θ)"), element("pre", {}, JSON.stringify(meta.parameters, null, 2)));
+  if (summary.failure_modes && Object.keys(summary.failure_modes).length) nodes.push(element("div", { class: "sec" }, "Solver failure modes"), element("pre", {}, JSON.stringify(summary.failure_modes, null, 2)));
+  return nodes;
+}
+function parseJsonOrEmpty(text) { try { return JSON.parse(text || "{}"); } catch { return {}; } }
+function promptTab(detail) {
+  const promptText = detail.files[PROMPT_FILE];
+  return [promptText ? copyPromptButton(promptText) : null, element("pre", {}, promptText || "(no prompt yet)")].filter(Boolean);
+}
+function copyPromptButton(promptText) {
+  const button = element("button", { class: "copybtn", on: { click: async () => {
+    await copyToClipboard(promptText);
+    button.textContent = "Copied"; setTimeout(() => { button.textContent = "Copy prompt"; }, COPY_FEEDBACK_MS);
+  } } }, "Copy prompt");
+  return button;
+}
+/** Copy text, falling back to a hidden textarea where the clipboard API is unavailable (e.g. plain http). */
+async function copyToClipboard(text) {
+  try { await navigator.clipboard.writeText(text); return; } catch (e) {}
+  const textarea = element("textarea", {}); textarea.value = text; document.body.append(textarea);
+  textarea.select(); document.execCommand("copy"); textarea.remove();
+}
+function filesTab(detail) {
+  const fileNames = Object.keys(detail.files).sort();
+  if (!selectedFileName || !(selectedFileName in detail.files)) selectedFileName = fileNames.includes(PREFERRED_FILE) ? PREFERRED_FILE : fileNames[0];
+  const isSolverVisible = name => name === PROMPT_FILE || name.startsWith(SOLVER_VISIBLE_PREFIX);
+  const fileEntry = name => element("div", { class: (name === selectedFileName ? "on " : "") + (isSolverVisible(name) ? "" : "hid"),
+    on: { click: () => { selectedFileName = name; render(); } } }, (isSolverVisible(name) ? "" : "🔒 ") + name);
+  return [element("div", { class: "files" }, element("div", { class: "flist" }, fileNames.map(fileEntry), element("div", { class: "hint" }, "🔒 = hidden from the solver")),
+    element("pre", {}, fileNames.length ? detail.files[selectedFileName] : "(bundle not written yet)"))];
+}
+function gatesTab(detail) {
+  if (!detail.gates.length) return [element("div", { class: "hint" }, "No gate reports yet.")];
+  return detail.gates.flatMap(gate => [element("div", { class: "sec" }, underscoresToSpaces(gate.name)),
+    gate.checks ? stage1ChecksTable(gate.checks) : null, gate.reference_checks ? referenceChecksTable(gate.reference_checks) : null,
+    ...(gate.stage2 ? judgeVerdictNodes(gate.stage2) : [])]).filter(node => node !== null);
+}
+function stage1ChecksTable(checks) {
+  const detailCell = check => check.detail ? element("details", {}, element("summary", {}, check.detail.slice(0, CHECK_DETAIL_PREVIEW_CHARS)), element("pre", {}, check.detail)) : "";
+  return element("table", {}, element("tr", {}, element("th", {}, "Stage 1 check"), element("th", {}, "Result"), element("th", {}, "Detail")),
+    checks.map(check => element("tr", {}, element("td", {}, check.name), element("td", {}, element("span", { class: "chip " + (check.ok ? "ok" : "bad") }, check.ok ? "pass" : "fail")), element("td", {}, detailCell(check)))));
+}
+function referenceChecksTable(checks) {
+  const marginText = check => check.margin != null ? (check.margin * 100).toFixed(1) + "%" : "";
+  return element("details", {}, element("summary", {}, "Reference solution — oracle measurements"), element("table", {}, element("tr", {}, ["Check", "Value", "Low", "High", "Unit", "Margin"].map(heading => element("th", {}, heading))),
+    checks.map(check => element("tr", {}, element("td", {}, check.name), element("td", { class: "num" }, check.value ?? (check.passed ? "ok" : "fail")), element("td", { class: "num" }, check.lo ?? ""),
+      element("td", { class: "num" }, check.hi ?? ""), element("td", {}, check.unit || ""), element("td", { class: "num" }, marginText(check))))));
+}
+// The old page appended the absent issue list / patch hint as nulls, which the DOM renders as the text "null".
+const judgeVerdictNodes = stage2 => [element("p", {}, "Stage 2 judge: ", element("span", { class: "chip " + (stage2.fair ? "ok" : "bad") }, stage2.fair ? "fair" : "unfair")),
+  (stage2.issues || []).length ? element("ul", {}, stage2.issues.map(issue => element("li", {}, issue))) : "null",
+  stage2.patch ? element("div", { class: "hint" }, "Suggested patch: " + stage2.patch) : "null"];
+
+// ---- solver attempts tab -----------------------------------------------------------------------------------
+/** Every attempt, grouped by ladder step, each expandable to read turn by turn. */
+function attemptsTab(detail, run) {
+  const rollouts = detail.rollouts, nodes = [];
+  if (!rollouts.length) nodes.push(element("div", { class: "hint" }, run.mode === "generation" ? "Generation mode does not run solver rollouts." : "No rollouts yet."));
+  if (rollouts.length) nodes.push(element("div", { class: "hint" }, "Each attempt is one independent try by a solver model, grouped by ladder step. Open one to read it turn by turn: what the model was thinking, what it said, the command it ran or file it wrote, and what came back."));
+  const status = detail.status || {}, summary = detail.summary || {};
+  const ladderStepByName = Object.fromEntries(((status.ladder || summary.ladder) || []).map(step => [step.name, step]));
+  let previousStep = null;
+  for (const rollout of rollouts) {
+    rollout.step = rollout.step || rollout.name.replace(/_\d+$/, "");
+    if (rollout.step !== previousStep) { previousStep = rollout.step; nodes.push(...ladderStepHeading(rollout, ladderStepByName[rollout.step])); }
+    nodes.push(attemptDetails(rollout));
+  }
+  return nodes;
+}
+function ladderStepHeading(rollout, ladderStep) {
+  const purpose = LADDER_STEP_PURPOSE[rollout.step];
+  const solvedText = ladderStep && ladderStep.state === "done"
+    ? element("b", {}, `Solved ${ladderStep.passes}/${ladderStep.k_ok}` + (ladderStep.cost_usd != null ? ` · $${ladderStep.cost_usd.toFixed(2)}` : "")) : "";
+  return [element("div", { class: "sec" }, ladderStepName(rollout.step) + " step · " + (rollout.model || "")),
+    element("div", { class: "lad" }, purpose ? purpose + ". " : "", solvedText)];
+}
+function attemptDetails(rollout) {
+  const openKey = selectedTaskKey + "/" + rollout.name;
+  const hasNoThinking = !rollout.steps.some(step => step.reasoning) && rollout.steps.length;
+  return element("details", { open: openAttemptKeys.has(openKey) ? "" : null, on: { toggle: event => { event.target.open ? openAttemptKeys.add(openKey) : openAttemptKeys.delete(openKey); } } },
+    attemptSummary(rollout), rollout.failure && element("pre", {}, rollout.failure), failedChecksBlock(rollout.failed_checks),
+    rollout.steps.map(turnBlock),
+    hasNoThinking ? element("div", { class: "hint" }, "No thinking text recorded for this attempt (the model did not return any, or the run predates reasoning capture).") : null);
+}
+function attemptSummary(rollout) {
+  return element("summary", {}, element("b", {}, "Attempt " + ((rollout.idx ?? 0) + 1)), " ",
+    element("span", { class: "chip " + attemptChipClass(rollout) }, attemptChipText(rollout)), attemptFacts(rollout));
+}
+const attemptChipClass = rollout => rollout.live ? "run" : rollout.error ? "warn" : rollout.passed ? "ok" : "bad";
+function attemptChipText(rollout) {
+  if (rollout.live) return "running";
+  if (rollout.error) return "infra error";
+  if (rollout.passed) return "passed";
+  return rollout.label === "no_candidate" ? "failed · never changed the deliverable" : "failed";
+}
+/** " ended: … · N turns · duration · $cost · tokens", leaving out what was not recorded. */
+function attemptFacts(rollout) {
+  const stopText = rollout.stop_reason ? "ended: " + (STOP_REASON_TEXT[rollout.stop_reason] || rollout.stop_reason) + " · " : "";
+  const durationText = rollout.seconds ? " · " + formatDuration(rollout.seconds) : "";
+  const costText = rollout.cost_usd ? " · $" + rollout.cost_usd.toFixed(3) : "";
+  const tokensText = rollout.tokens_in ? ` · ${Math.round(rollout.tokens_in / TOKENS_PER_THOUSAND)}k tokens in / ${Math.round(rollout.tokens_out / TOKENS_PER_THOUSAND)}k out` : "";
+  return ` ${stopText}${rollout.turns} turns${durationText}${costText}${tokensText}`;
+}
+function failedChecksBlock(failedChecks) {
+  if (!failedChecks.length) return null;
+  const checkLine = check => `  ${check.name}: value=${check.value ?? ""} lo=${check.lo ?? ""} hi=${check.hi ?? ""} ${check.detail || ""}`;
+  return element("pre", {}, "failed checks:\n" + failedChecks.map(checkLine).join("\n"));
+}
+/** One turn: the model's thinking, its reply, and each tool call with what came back. */
+function turnBlock(turn) {
+  const isEmpty = !turn.reasoning && !turn.content && !turn.calls.length;
+  return element("div", { class: "turn" }, element("div", { class: "turnh" }, "Turn " + turn.turn + (turn.t ? " · " + formatClockTime(turn.t) : "")),
+    turn.reasoning ? element("div", { class: "think" }, element("span", { class: "lbl" }, "Thinking"), turn.reasoning) : null,
+    turn.content ? element("div", { class: "say" }, element("span", { class: "lbl" }, "Says"), turn.content) : null,
+    turn.calls.map(toolCallBlock),
+    isEmpty ? element("div", { class: "hint" }, "(empty turn)") : null);
+}
+function toolCallBlock(call) {
+  return element("div", { class: "call" }, element("span", { class: "lbl" }, CALL_LABELS[call.tool] || call.tool), element("pre", {}, call.args),
+    call.result && call.tool !== "submit" ? element("pre", { class: "res" }, call.result) : null);
+}
+
+// ---- polling and launcher buttons --------------------------------------------------------------------------
+/** Poll the server and redraw, unless the user is mid-interaction (a dropdown or an expanded section) that a redraw would undo. */
+async function refresh() {
+  try {
+    dashboardState = await (await fetch("/api/state")).json();
+    const scrollPosition = scrollY;
+    const openSection = document.querySelector("main details[open]:not(.keep)");
+    const isPickingFromDropdown = document.activeElement && document.activeElement.tagName === "SELECT" && document.activeElement.closest("main");
+    const isRedrawSafe = !openSection || detailTab === "rollouts";      // attempt sections keep their open state themselves
+    if (!isPickingFromDropdown && isRedrawSafe) { render(); scrollTo(0, scrollPosition); }
+    if (dashboardState.launcher.started) byId("log").textContent = (await (await fetch("/api/log")).json()).log || "(starting…)";
+    if (selectedTaskKey && detailTab !== "files" && detailTab !== "prompt" && isRedrawSafe) { await loadSelectedTaskDetail(); scrollTo(0, scrollPosition); }
+  } catch (e) { byId("sub").textContent = "dashboard server not reachable"; }
+}
+async function startRun() {
+  byId("go").disabled = true;
+  const options = { tool: byId("tool").value, difficulty: byId("diff").value, mode: byId("mode").value, count: byId("count").value,
+    pass_k: byId("k").value, history_turns: byId("hist").value, solvers: byId("solvers").value };
+  const response = await fetch("/api/launch", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(options) });
+  const result = await response.json();
+  if (!response.ok) { byId("lhint").textContent = result.error; byId("go").disabled = false; }
+  refresh();
+}
+async function stopRun() { await fetch("/api/stop", { method: "POST" }); refresh(); }
+
+byId("go").addEventListener("click", startRun);
+byId("stop").addEventListener("click", stopRun);
+refresh(); setInterval(refresh, REFRESH_INTERVAL_MS);
 </script>
 </body>
 </html>

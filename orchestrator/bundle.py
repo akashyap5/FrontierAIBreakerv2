@@ -9,20 +9,28 @@ Layout (paths relative to the bundle root):
   oracle/**                 locked testbenches / data used by the grader, NEVER shown to the solver
   trivial_baselines/<n>/**  optional do-nothing / bypass submissions that must also fail
 """
-import hashlib, json, re
+import hashlib
+import json
+import re
 
-FILE_RE = re.compile(r"^<<<FILE ([^\n>]+?)>>>[ \t]*\n(.*?)\n<<<END>>>[ \t]*$", re.S | re.M)
+FILE_BLOCK = re.compile(r"^<<<FILE ([^\n>]+?)>>>[ \t]*\n(.*?)\n<<<END>>>[ \t]*$", re.S | re.M)
 META_REQUIRED = ("title", "domain", "sanity_cmd", "submission_files")
+REQUIRED_FILES = ("task_prompt.md", "meta.json", "oracle_grade.py")
+WORKSPACE_DIR, REFERENCE_DIR, ORACLE_DIR, BASELINES_DIR = "workspace", "reference_solution", "oracle", "trivial_baselines"
+SHA_HEX_CHARS = 16
+RENDER_MAX_FILE_CHARS = 30000         # real design files can be megabytes; the judge needs the shape, not the bulk
+RENDER_HEAD_CHARS = 6000
+RENDER_TAIL_CHARS = 3000
 
 
 class BundleError(ValueError):
-    pass
+    """A generator reply that cannot become a bundle (e.g. a file path escaping the bundle)."""
 
 
 def parse_files(text):
     """Extract <<<FILE path>>> ... <<<END>>> blocks from an LLM reply -> {path: content}."""
     files = {}
-    for path, content in FILE_RE.findall(text or ""):
+    for path, content in FILE_BLOCK.findall(text or ""):
         path = path.strip().lstrip("./")
         if ".." in path.split("/") or path.startswith("/"):
             raise BundleError(f"illegal path {path!r}")
@@ -31,14 +39,17 @@ def parse_files(text):
 
 
 class Bundle:
+    """{path: text} of one task, with views onto its parts (see the module docstring for the layout)."""
+
     def __init__(self, files):
         self.files = dict(files)
 
     # ---- views ----
     def sub(self, prefix):
         """Files under `prefix/` with the prefix stripped."""
-        p = prefix.rstrip("/") + "/"
-        return {k[len(p):]: v for k, v in self.files.items() if k.startswith(p)}
+        prefix_with_slash = prefix.rstrip("/") + "/"
+        return {path[len(prefix_with_slash):]: text for path, text in self.files.items()
+                if path.startswith(prefix_with_slash)}
 
     @property
     def meta(self):
@@ -46,87 +57,94 @@ class Bundle:
 
     @property
     def workspace(self):
-        return self.sub("workspace")
+        return self.sub(WORKSPACE_DIR)
 
     @property
     def reference(self):
-        return self.sub("reference_solution")
+        return self.sub(REFERENCE_DIR)
 
     @property
     def oracle_files(self):
         """Everything the grader needs, laid out for the grading directory."""
-        out = {"oracle_grade.py": self.files["oracle_grade.py"]}
-        out.update({"oracle/" + k: v for k, v in self.sub("oracle").items()})
-        return out
+        files = {"oracle_grade.py": self.files["oracle_grade.py"]}
+        files.update({f"{ORACLE_DIR}/{path}": text for path, text in self.sub(ORACLE_DIR).items()})
+        return files
 
     @property
     def baselines(self):
-        names = sorted({k.split("/")[1] for k in self.files if k.startswith("trivial_baselines/") and k.count("/") >= 2})
-        return {n: self.sub(f"trivial_baselines/{n}") for n in names}
+        """{baseline name: its files} from trivial_baselines/<name>/."""
+        names = sorted({path.split("/")[1] for path in self.files
+                        if path.startswith(BASELINES_DIR + "/") and path.count("/") >= 2})
+        return {name: self.sub(f"{BASELINES_DIR}/{name}") for name in names}
 
     @property
     def sha(self):
-        h = hashlib.sha256()
-        for k in sorted(self.files):
-            h.update(k.encode() + b"\0" + self.files[k].encode() + b"\0")
-        return h.hexdigest()[:16]
+        """Short content hash of every file and path."""
+        digest = hashlib.sha256()
+        for path in sorted(self.files):
+            digest.update(path.encode() + b"\0" + self.files[path].encode() + b"\0")
+        return digest.hexdigest()[:SHA_HEX_CHARS]
 
     def submission(self, overlay=None, drop=False):
-        """Graded tree = pristine workspace, with ONLY the declared submission files taken from `overlay`
-        (anything else a solver touched is ignored). drop=True removes the submission files entirely."""
+        """Graded tree = pristine workspace, with ONLY the declared submission files taken from `overlay` (anything
+        else a solver touched is ignored). drop=True removes the submission files entirely."""
         tree = dict(self.workspace)
-        for f in self.meta["submission_files"]:
+        for path in self.meta["submission_files"]:
             if drop:
-                tree.pop(f, None)
+                tree.pop(path, None)
             elif overlay is not None:
-                if f in overlay:
-                    tree[f] = overlay[f]
+                if path in overlay:
+                    tree[path] = overlay[path]
                 else:
-                    tree.pop(f, None)
+                    tree.pop(path, None)
         return tree
 
     # ---- structural validation (cheap, before any sandbox time is spent) ----
     def validate(self):
-        errs = []
-        for req in ("task_prompt.md", "meta.json", "oracle_grade.py"):
-            if not self.files.get(req, "").strip():
-                errs.append(f"missing required file: {req}")
+        """List of structural problems; empty when the bundle is well formed."""
+        errors = [f"missing required file: {name}" for name in REQUIRED_FILES if not self.files.get(name, "").strip()]
         if not self.workspace:
-            errs.append("no files under workspace/")
+            errors.append("no files under workspace/")
         if not self.reference:
-            errs.append("no files under reference_solution/")
+            errors.append("no files under reference_solution/")
         if "meta.json" in self.files:
             try:
-                meta = self.meta
-                for k in META_REQUIRED:
-                    if not meta.get(k):
-                        errs.append(f"meta.json missing '{k}'")
-                subs = meta.get("submission_files") or []
-                if not isinstance(subs, list) or not all(isinstance(s, str) for s in subs):
-                    errs.append("meta.json submission_files must be a list of paths relative to workspace/")
-                else:
-                    for s in subs:
-                        if s not in self.workspace:
-                            errs.append(f"submission file '{s}' has no starter at workspace/{s}")
-                        if s not in self.reference:
-                            errs.append(f"submission file '{s}' has no golden version at reference_solution/{s}")
-                    for r in self.reference:
-                        if r not in subs:
-                            errs.append(f"reference_solution/{r} is not listed in meta.json submission_files")
-                    if subs and all(self.workspace.get(s) == self.reference.get(s) for s in subs):
-                        errs.append("reference_solution is identical to the starter workspace")
+                errors += self._meta_errors(self.meta)
             except (json.JSONDecodeError, AttributeError) as e:
-                errs.append(f"meta.json is not valid JSON object: {e}")
-        return errs
+                errors.append(f"meta.json is not valid JSON object: {e}")
+        return errors
+
+    def _meta_errors(self, meta):
+        errors = [f"meta.json missing '{key}'" for key in META_REQUIRED if not meta.get(key)]
+        submission_files = meta.get("submission_files") or []
+        if not isinstance(submission_files, list) or not all(isinstance(path, str) for path in submission_files):
+            return errors + ["meta.json submission_files must be a list of paths relative to workspace/"]
+        return errors + self._submission_file_errors(submission_files)
+
+    def _submission_file_errors(self, submission_files):
+        workspace, reference = self.workspace, self.reference
+        errors = []
+        for path in submission_files:
+            if path not in workspace:
+                errors.append(f"submission file '{path}' has no starter at workspace/{path}")
+            if path not in reference:
+                errors.append(f"submission file '{path}' has no golden version at reference_solution/{path}")
+        errors += [f"reference_solution/{path} is not listed in meta.json submission_files"
+                   for path in reference if path not in submission_files]
+        if submission_files and all(workspace.get(path) == reference.get(path) for path in submission_files):
+            errors.append("reference_solution is identical to the starter workspace")
+        return errors
 
     def render(self, include_hidden=True):
         """Bundle as text for LLM consumption (judge / repair)."""
         parts = []
-        for k in sorted(self.files):
-            if not include_hidden and not (k == "task_prompt.md" or k.startswith("workspace/")):
+        for path in sorted(self.files):
+            if not include_hidden and not (path == "task_prompt.md" or path.startswith(WORKSPACE_DIR + "/")):
                 continue
-            body = self.files[k].rstrip()
-            if len(body) > 30000:       # real design files can be megabytes; the judge needs the shape, not the bulk
-                body = (body[:6000] + f"\n...[{len(body) - 9000} characters of this file omitted]...\n" + body[-3000:])
-            parts.append(f"<<<FILE {k}>>>\n{body}\n<<<END>>>")
+            body = self.files[path].rstrip()
+            if len(body) > RENDER_MAX_FILE_CHARS:
+                omitted_chars = len(body) - RENDER_HEAD_CHARS - RENDER_TAIL_CHARS
+                body = (body[:RENDER_HEAD_CHARS] + f"\n...[{omitted_chars} characters of this file omitted]...\n"
+                        + body[-RENDER_TAIL_CHARS:])
+            parts.append(f"<<<FILE {path}>>>\n{body}\n<<<END>>>")
         return "\n\n".join(parts)

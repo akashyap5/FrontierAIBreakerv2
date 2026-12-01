@@ -1,14 +1,28 @@
 """Stage 4b: periodic meta-prompt evolution.
 
-The generator prompt has two marked regions. CORE (schema, grader contract, fairness rules) is immutable:
-an evolved prompt is rejected unless its CORE block is byte-identical to the parent's. Only the EVOLVABLE
-block is rewritten, from aggregated lever telemetry, and its growth per step is bounded."""
-import json, os, re
+The generator prompt has two marked regions. CORE (schema, grader contract, fairness rules) is immutable: an evolved
+prompt is rejected unless its CORE block is byte-identical to the parent's. Only the EVOLVABLE block is rewritten,
+from aggregated lever telemetry, and its growth per step is bounded."""
+import json
+import os
+import re
+
 from .generator import PROMPTS, active_prompt
 from .telemetry import PromptVersion
 
-CORE_RE = re.compile(r"<!-- CORE:BEGIN.*?<!-- CORE:END -->", re.S)
-EVO_RE = re.compile(r"(<!-- EVOLVABLE:BEGIN[^\n]*-->\n)(.*?)(\n<!-- EVOLVABLE:END -->)", re.S)
+CORE_BLOCK = re.compile(r"<!-- CORE:BEGIN.*?<!-- CORE:END -->", re.S)
+EVOLVABLE_BLOCK = re.compile(r"(<!-- EVOLVABLE:BEGIN[^\n]*-->\n)(.*?)(\n<!-- EVOLVABLE:END -->)", re.S)
+REPLY_EVOLVABLE_SECTION = re.compile(r"<<<EVOLVABLE>>>\s*\n(.*?)\n<<<END>>>", re.S)
+REPLY_RATIONALE_SECTION = re.compile(r"<<<RATIONALE>>>\s*\n(.*?)\n<<<END>>>", re.S)
+RESERVED_MARKERS = re.compile(r"CORE:|EVOLVABLE:|<<<FILE")
+EVOLVED_PROMPT_FILE = "generator_prompt_v{version}.md"
+
+MIN_RECENT_TASKS = 20
+MIN_SECTION_LIMIT_CHARS = 2500
+RECENT_TASKS_CHARS = 14000
+EVOLVER_TEMPERATURE = 0.4
+RECENT_TASK_FIELDS = ("lever_ids", "title", "status", "band", "pass_rate", "repairs", "stage1_first_try", "stage2_fair",
+                      "failure_modes")
 
 SYSTEM = """You are the Meta-Prompt Optimizer of an automated EE task factory. A Task Generator LLM is driven
 by a system prompt with an immutable CORE section (shown for context only) and an EVOLVABLE guidance
@@ -34,56 +48,73 @@ Reply with exactly:
 <<<END>>>"""
 
 
-def split(text):
-    core, evo = CORE_RE.search(text), EVO_RE.search(text)
-    if not core or not evo:
+def split(prompt_text):
+    """(CORE block, EVOLVABLE body) of a generator prompt."""
+    core, evolvable = CORE_BLOCK.search(prompt_text), EVOLVABLE_BLOCK.search(prompt_text)
+    if not core or not evolvable:
         raise ValueError("generator prompt is missing CORE / EVOLVABLE markers")
-    return core.group(0), evo.group(2)
+    return core.group(0), evolvable.group(2)
 
 
-def due(cfg, tel):
-    n = cfg.EVOLVE_EVERY_N_TASKS
-    return n > 0 and tel.task_count() - tel.last_evolution_at() >= n
+def due(cfg, telemetry):
+    """True once EVOLVE_EVERY_N_TASKS tasks were recorded since the last evolution (0 = never)."""
+    every_n_tasks = cfg.EVOLVE_EVERY_N_TASKS
+    return every_n_tasks > 0 and telemetry.task_count() - telemetry.last_evolution_at() >= every_n_tasks
 
 
-def evolve(cfg, llm, tel, log=print):
+def evolve(cfg, llm, telemetry, log=print):
     """Write prompts/generator_prompt_v{k+1}.md. Returns the new version number, or None if rejected."""
-    version, text = active_prompt()
-    core, evo = split(text)
-    stats, recent = tel.lever_stats(), tel.recent_tasks(max(cfg.EVOLVE_EVERY_N_TASKS, 20))
-    table = [{"lever": k, **{m: (round(v, 2) if isinstance(v, float) else v) for m, v in s.items()}}
-             for k, s in sorted(stats.items())]
-    slim = [{k: t.get(k) for k in ("lever_ids", "title", "status", "band", "pass_rate", "repairs",
-                                   "stage1_first_try", "stage2_fair", "failure_modes")} for t in recent]
-    user = (f"Current prompt version: v{version}\n\n=== CORE (immutable, context only) ===\n{core}\n\n"
-            f"=== CURRENT EVOLVABLE SECTION ===\n{evo}\n\n=== LEVER TELEMETRY (all time) ===\n"
-            f"{json.dumps(table, indent=1)}\n\n=== RECENT TASKS (newest first) ===\n{json.dumps(slim, indent=1)[:14000]}")
-    limit = max(2500, int(len(evo) * cfg.EVOLVE_MAX_GROWTH))
-    user += f"\n\nHard limit: the new EVOLVABLE section must be at most {limit} characters."
-    raw = llm.text(cfg.EVOLVER_MODEL, SYSTEM, user, temperature=0.4, tag="evolver",
-                   reasoning=cfg.GENERATOR_REASONING)
-    m = re.search(r"<<<EVOLVABLE>>>\s*\n(.*?)\n<<<END>>>", raw, re.S)
-    r = re.search(r"<<<RATIONALE>>>\s*\n(.*?)\n<<<END>>>", raw, re.S)
-    new_evo = (m.group(1).strip() if m else "")
-    # structural diff constraints: only the evolvable body may change, bounded growth, no marker/format drift
-    problems = []
-    if not new_evo:
-        problems.append("no EVOLVABLE block in reply")
-    if len(new_evo) > limit:
-        problems.append(f"section too long ({len(new_evo)} > {limit} chars)")
-    if re.search(r"CORE:|EVOLVABLE:|<<<FILE", new_evo):
-        problems.append("section contains reserved markers")
+    version, prompt_text = active_prompt()
+    core, evolvable = split(prompt_text)
+    section_limit_chars = max(MIN_SECTION_LIMIT_CHARS, int(len(evolvable) * cfg.EVOLVE_MAX_GROWTH))
+    request = _evolution_request(cfg, telemetry, version, core, evolvable, section_limit_chars)
+    reply = llm.text(cfg.EVOLVER_MODEL, SYSTEM, request, temperature=EVOLVER_TEMPERATURE, tag="evolver",
+                     reasoning=cfg.GENERATOR_REASONING)
+    evolvable_match, rationale_match = REPLY_EVOLVABLE_SECTION.search(reply), REPLY_RATIONALE_SECTION.search(reply)
+    new_evolvable = evolvable_match.group(1).strip() if evolvable_match else ""
+    problems = _candidate_problems(new_evolvable, section_limit_chars)
     if problems:
         log(f"[evolver] rejected candidate v{version + 1}: {'; '.join(problems)}")
         return None
-    new_text = EVO_RE.sub(lambda g: g.group(1) + new_evo + g.group(3), text, count=1)
-    if split(new_text)[0] != core:
+    new_prompt_text = EVOLVABLE_BLOCK.sub(lambda match: match.group(1) + new_evolvable + match.group(3), prompt_text,
+                                          count=1)
+    if split(new_prompt_text)[0] != core:
         log("[evolver] rejected: CORE block drifted")
         return None
-    path = os.path.join(PROMPTS, f"generator_prompt_v{version + 1}.md")
-    with open(path, "w") as f:
-        f.write(new_text)
-    tel.save(PromptVersion(version=version + 1, path=os.path.relpath(path), tasks_seen=tel.task_count(),
-                           rationale=(r.group(1).strip() if r else "")))
+    rationale = rationale_match.group(1).strip() if rationale_match else ""
+    return _save_new_version(telemetry, version + 1, new_prompt_text, rationale, log)
+
+
+def _evolution_request(cfg, telemetry, version, core, evolvable, section_limit_chars):
+    lever_table = [{"lever": lever_id, **{metric: (round(value, 2) if isinstance(value, float) else value)
+                                          for metric, value in lever_stats.items()}}
+                   for lever_id, lever_stats in sorted(telemetry.lever_stats().items())]
+    recent_tasks = [{field: task.get(field) for field in RECENT_TASK_FIELDS}
+                    for task in telemetry.recent_tasks(max(cfg.EVOLVE_EVERY_N_TASKS, MIN_RECENT_TASKS))]
+    return (f"Current prompt version: v{version}\n\n=== CORE (immutable, context only) ===\n{core}\n\n"
+            f"=== CURRENT EVOLVABLE SECTION ===\n{evolvable}\n\n=== LEVER TELEMETRY (all time) ===\n"
+            f"{json.dumps(lever_table, indent=1)}\n\n=== RECENT TASKS (newest first) ===\n"
+            f"{json.dumps(recent_tasks, indent=1)[:RECENT_TASKS_CHARS]}"
+            f"\n\nHard limit: the new EVOLVABLE section must be at most {section_limit_chars} characters.")
+
+
+def _candidate_problems(new_evolvable, section_limit_chars):
+    """Structural constraints: only the evolvable body may change, bounded growth, no marker/format drift."""
+    problems = []
+    if not new_evolvable:
+        problems.append("no EVOLVABLE block in reply")
+    if len(new_evolvable) > section_limit_chars:
+        problems.append(f"section too long ({len(new_evolvable)} > {section_limit_chars} chars)")
+    if RESERVED_MARKERS.search(new_evolvable):
+        problems.append("section contains reserved markers")
+    return problems
+
+
+def _save_new_version(telemetry, new_version, prompt_text, rationale, log):
+    path = os.path.join(PROMPTS, EVOLVED_PROMPT_FILE.format(version=new_version))
+    with open(path, "w") as prompt_file:
+        prompt_file.write(prompt_text)
+    telemetry.save(PromptVersion(version=new_version, path=os.path.relpath(path), tasks_seen=telemetry.task_count(),
+                                 rationale=rationale))
     log(f"[evolver] wrote {os.path.relpath(path)}")
-    return version + 1
+    return new_version

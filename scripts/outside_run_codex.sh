@@ -1,39 +1,155 @@
 #!/bin/bash
 # One outside-harness attempt with GPT through the Codex CLI on any bundle:
-#   bash run_codex_bundle.sh BUNDLE_DIR PORT TAG COST_CAP MAX_TURNS MAX_TOKENS TIMEOUT_S ENV_SECTION_FILE [MODEL] [EFFORT]
+#   bash outside_run_codex.sh BUNDLE_DIR PORT TAG COST_CAP MAX_TURNS MAX_TOKENS TIMEOUT_S ENV_SECTION_FILE [MODEL] [EFFORT]
+# Starts a pod bridge, runs `codex exec` under the limits, pulls the deliverable, grades it with the task's own
+# grader and prints one summary. Everything for the attempt lands in $OUTSIDE_RUNS_DIR/TAG.
+# Run it from the repository root: BUNDLE_DIR is read from the current folder and from the repository root.
+#
+# Environment:
+#   OUTSIDE_HELPERS_DIR  folder holding watchdog_eda.py and limiter.py (default: this scripts/ folder, if both are there)
+#   OUTSIDE_RUNS_DIR     folder for the run folders (default: $OUTSIDE_HELPERS_DIR/runs)
 set -u
-B=$1; PORT=$2; TAG=$3; CAP=$4; MT=$5; MO=$6; TO=$7; ENVF=$8; MODEL=${9:-gpt-6.2-astra}; EFF=${10:-high}
-S=/private/tmp/claude-501/-Users-USER-ee-rlvr-project/098d63fb-7a98-4f00-8e64-2159970dc060/scratchpad
-P=/Users/USER/ee-rlvr-project
-D=$S/runs/$TAG; W=$D/work; O=$D/out
-rm -rf $D; mkdir -p $W $O
-printf '#!/bin/sh\nexec curl -s --max-time 340 --data-binary "$1" "http://127.0.0.1:%s/exec"\n' $PORT > $W/pod
-printf '#!/bin/sh\nexec curl -s --max-time 60 --data-binary "@$1" "http://127.0.0.1:%s/put?path=$2"\n' $PORT > $W/pod-put
-chmod +x $W/pod $W/pod-put
-{ cat $B/task_prompt.md; cat $ENVF; } > $W/TASK.md
-echo "{\"task_id\": \"$(basename $B)\", \"model\": \"$MODEL\", \"reasoning_effort\": \"$EFF\", \"max_turns\": $MT, \"max_output_tokens_total\": $MO, \"max_output_tokens_per_turn\": 32000, \"max_budget_usd\": $CAP, \"task_timeout_sec\": $TO, \"command_timeout_sec\": 300, \"pod_resources\": {\"cpus\": 2, \"memory\": \"2g\", \"network\": \"none\"}}" > $O/limits.json
-cd $P && .venv/bin/python scripts/outside_bridge.py "$P" "$B" $O $PORT > $O/bridge.log 2>&1 &
-cd $W; for i in $(seq 1 40); do ./pod 'true' 2>/dev/null | grep -q exit_code && break; sleep 2; done
-# per-run watchdog: stop the agent on reads outside its folder or web use
-sed -e "s#scratchpad(?!/eda_work)#scratchpad(?!/runs/$TAG/work)#" -e 's#|\\bcurl\\b|\\bnc\\b|\\bssh\\b##' -e 's#eda_out|codex_out#runs/[A-Za-z0-9_]+/out|ee-rlvr-project/tasks|eda_out|codex_out#' $S/watchdog_eda.py > $O/watchdog.py
-date +%s > $O/start_epoch
-/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex exec -m $MODEL -c model_reasoning_effort=$EFF -c model_max_output_tokens=32000 -s workspace-write -c sandbox_workspace_write.network_access=true --skip-git-repo-check -C $W --json -o $O/last_message.txt "Read TASK.md in this directory and carry out the task it describes." < /dev/null > $O/events.jsonl 2> $O/stderr.txt &
-CP=$!; echo $CP > $O/pid
-( sleep 4; python3 $O/watchdog.py $O/events.jsonl $O/LEAK.txt > $O/watchdog.log 2>&1 ) &
-( sleep 6; python3 $S/limiter.py $O/limits.json $O/limits_state.json $(cat $O/start_epoch) > $O/limiter.log 2>&1 ) &
-wait $CP
-sleep 6
-curl -s -X POST http://127.0.0.1:$PORT/finish > /dev/null
-mkdir -p $O/controls/attempt; cp -r $O/deliverable/* $O/controls/attempt/ 2>/dev/null
-cd $P && .venv/bin/python scripts/grade_controls.py $B $O/controls --timeout 1700 --json $O/grade.json > $O/grade.log 2>&1
-python3 - $O $TAG <<'PY'
+
+BUNDLE_DIR=$1
+PORT=$2
+TAG=$3
+COST_CAP_USD=$4
+MAX_TURNS=$5
+MAX_OUTPUT_TOKENS_TOTAL=$6
+TASK_TIMEOUT_S=$7
+ENV_SECTION_FILE=$8
+MODEL=${9:-gpt-6.2-astra}
+REASONING_EFFORT=${10:-high}
+
+SCRIPTS_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+REPO_ROOT="$(dirname "$SCRIPTS_DIR")"
+REPO_PYTHON=".venv/bin/python"                     # relative to REPO_ROOT
+WATCHDOG_HELPER="watchdog_eda.py"                  # copied per run with this run's own folders allowed
+LIMITER_HELPER="limiter.py"                        # same arguments as outside_limiter.py
+CODEX_BIN_PATH="/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex"
+BRIDGE_URL="http://127.0.0.1:$PORT"
+POD_EXEC_CURL_TIMEOUT_S=340                        # a little over the bridge's 300 s per-command cap
+POD_PUT_CURL_TIMEOUT_S=60
+BRIDGE_READY_ATTEMPTS=40
+BRIDGE_READY_POLL_S=2
+MAX_OUTPUT_TOKENS_PER_TURN=32000
+COMMAND_TIMEOUT_S=300
+WATCHDOG_START_DELAY_S=4                           # give the CLI time to create the event log
+LIMITER_START_DELAY_S=6
+DELIVERABLE_SETTLE_S=6                             # let the agent's last upload land before /finish
+GRADE_TIMEOUT_S=1700
+AGENT_PROMPT="Read TASK.md in this directory and carry out the task it describes."
+POD_RESOURCES_JSON='{"cpus": 2, "memory": "2g", "network": "none"}'   # recorded for the audit; set by the pod spec
+
+# Set HELPERS_DIR to the folder holding every named helper file, or exit with a clear message.
+resolve_helpers_dir() {
+  local helpers_dir="${OUTSIDE_HELPERS_DIR:-$SCRIPTS_DIR}"
+  local helper
+  for helper in "$@"; do
+    if [ ! -f "$helpers_dir/$helper" ]; then
+      echo "ERROR: $helper not found in '$helpers_dir'; set OUTSIDE_HELPERS_DIR to the folder holding: $*" >&2
+      exit 1
+    fi
+  done
+  HELPERS_DIR="$(cd "$helpers_dir" && pwd)"
+}
+
+# Write ./pod (run a command in the pod) and ./pod-put (upload a file) into the work folder.
+write_pod_scripts() {
+  printf '#!/bin/sh\nexec curl -s --max-time %s --data-binary "$1" "http://127.0.0.1:%s/exec"\n' \
+    "$POD_EXEC_CURL_TIMEOUT_S" "$PORT" > "$WORK_DIR/pod"
+  printf '#!/bin/sh\nexec curl -s --max-time %s --data-binary "@$1" "http://127.0.0.1:%s/put?path=$2"\n' \
+    "$POD_PUT_CURL_TIMEOUT_S" "$PORT" > "$WORK_DIR/pod-put"
+  chmod +x "$WORK_DIR/pod" "$WORK_DIR/pod-put"
+}
+
+write_limits_json() {
+  echo "{\"task_id\": \"$(basename "$BUNDLE_DIR")\", \"model\": \"$MODEL\", \"reasoning_effort\": \"$REASONING_EFFORT\", \"max_turns\": $MAX_TURNS, \"max_output_tokens_total\": $MAX_OUTPUT_TOKENS_TOTAL, \"max_output_tokens_per_turn\": $MAX_OUTPUT_TOKENS_PER_TURN, \"max_budget_usd\": $COST_CAP_USD, \"task_timeout_sec\": $TASK_TIMEOUT_S, \"command_timeout_sec\": $COMMAND_TIMEOUT_S, \"pod_resources\": $POD_RESOURCES_JSON}" > "$OUT_DIR/limits.json"
+}
+
+# Start the pod bridge in the background and wait until it answers.
+start_bridge() {
+  (cd "$REPO_ROOT" && "$REPO_PYTHON" scripts/outside_bridge.py "$REPO_ROOT" "$BUNDLE_DIR" "$OUT_DIR" "$PORT" > "$OUT_DIR/bridge.log" 2>&1) &
+  local attempt
+  for attempt in $(seq 1 "$BRIDGE_READY_ATTEMPTS"); do
+    ./pod 'true' 2>/dev/null | grep -q exit_code && break
+    sleep "$BRIDGE_READY_POLL_S"
+  done
+}
+
+# Per-run watchdog: the shared one, patched to allow this run's own work folder (instead of eda_work), to drop the
+# curl/nc/ssh rule from its host-command check, and to also flag any run's out/ folder and the repo's task sources.
+write_run_watchdog() {
+  sed -e "s#scratchpad(?!/eda_work)#scratchpad(?!/runs/$TAG/work)#" \
+      -e 's#|\\bcurl\\b|\\bnc\\b|\\bssh\\b##' \
+      -e 's#eda_out|codex_out#runs/[A-Za-z0-9_]+/out|ee-rlvr-project/tasks|eda_out|codex_out#' \
+      "$HELPERS_DIR/$WATCHDOG_HELPER" > "$OUT_DIR/watchdog.py"
+}
+
+start_agent() {
+  "$CODEX_BIN_PATH" exec -m "$MODEL" -c model_reasoning_effort="$REASONING_EFFORT" \
+    -c model_max_output_tokens="$MAX_OUTPUT_TOKENS_PER_TURN" -s workspace-write \
+    -c sandbox_workspace_write.network_access=true --skip-git-repo-check -C "$WORK_DIR" --json \
+    -o "$OUT_DIR/last_message.txt" "$AGENT_PROMPT" < /dev/null > "$OUT_DIR/events.jsonl" 2> "$OUT_DIR/stderr.txt" &
+  AGENT_PID=$!
+  echo "$AGENT_PID" > "$OUT_DIR/pid"
+}
+
+start_watchdog_and_limiter() {
+  (sleep "$WATCHDOG_START_DELAY_S"; python3 "$OUT_DIR/watchdog.py" "$OUT_DIR/events.jsonl" "$OUT_DIR/LEAK.txt" \
+    > "$OUT_DIR/watchdog.log" 2>&1) &
+  (sleep "$LIMITER_START_DELAY_S"; python3 "$HELPERS_DIR/$LIMITER_HELPER" "$OUT_DIR/limits.json" "$OUT_DIR/limits_state.json" \
+    "$(cat "$OUT_DIR/start_epoch")" > "$OUT_DIR/limiter.log" 2>&1) &
+}
+
+# Ask the bridge for the deliverable, then grade it as the control "attempt" with the bundle's grader.
+finish_and_grade() {
+  sleep "$DELIVERABLE_SETTLE_S"
+  curl -s -X POST "$BRIDGE_URL/finish" > /dev/null
+  mkdir -p "$OUT_DIR/controls/attempt"
+  cp -r "$OUT_DIR/deliverable/"* "$OUT_DIR/controls/attempt/" 2>/dev/null
+  cd "$REPO_ROOT" && "$REPO_PYTHON" scripts/grade_controls.py "$BUNDLE_DIR" "$OUT_DIR/controls" \
+    --timeout "$GRADE_TIMEOUT_S" --json "$OUT_DIR/grade.json" > "$OUT_DIR/grade.log" 2>&1
+}
+
+print_summary() {
+  python3 - "$OUT_DIR" "$TAG" <<'PY'
 import json, os, sys
-O, tag = sys.argv[1], sys.argv[2]
-st = json.load(open(O + "/limits_state.json")) if os.path.exists(O + "/limits_state.json") else {}
-g = (json.load(open(O + "/grade.json")) if os.path.exists(O + "/grade.json") else {}).get("attempt", {})
-print("RUN", tag, "| limits:", st, "| leak:", open(O + "/LEAK.txt").read()[:200] if os.path.exists(O + "/LEAK.txt") else "none")
-print("GRADE passed =", g.get("passed"), "reward =", g.get("reward"))
-for c in g.get("checks", []):
-    print("   ", c["name"], c.get("value"), c["passed"], "|", str(c.get("detail"))[:170])
-print("FINAL:", open(O + "/last_message.txt").read()[:900] if os.path.exists(O + "/last_message.txt") else "")
+out_dir, tag = sys.argv[1], sys.argv[2]
+def read_json(name, default):
+    path = os.path.join(out_dir, name)
+    return json.load(open(path)) if os.path.exists(path) else default
+def read_text(name, max_chars, default):
+    path = os.path.join(out_dir, name)
+    return open(path).read()[:max_chars] if os.path.exists(path) else default
+limits_state = read_json("limits_state.json", {})
+attempt_grade = read_json("grade.json", {}).get("attempt", {})
+print("RUN", tag, "| limits:", limits_state, "| leak:", read_text("LEAK.txt", 200, "none"))
+print("GRADE passed =", attempt_grade.get("passed"), "reward =", attempt_grade.get("reward"))
+for check in attempt_grade.get("checks", []):
+    print("   ", check["name"], check.get("value"), check["passed"], "|", str(check.get("detail"))[:170])
+print("FINAL:", read_text("last_message.txt", 900, ""))
 PY
+}
+
+resolve_helpers_dir "$WATCHDOG_HELPER" "$LIMITER_HELPER"
+RUNS_DIR="${OUTSIDE_RUNS_DIR:-$HELPERS_DIR/runs}"
+mkdir -p "$RUNS_DIR" && RUNS_DIR="$(cd "$RUNS_DIR" && pwd)"    # absolute: the script changes folder later
+RUN_DIR="$RUNS_DIR/$TAG"
+WORK_DIR="$RUN_DIR/work"
+OUT_DIR="$RUN_DIR/out"
+
+rm -rf "$RUN_DIR"
+mkdir -p "$WORK_DIR" "$OUT_DIR"
+write_pod_scripts
+{ cat "$BUNDLE_DIR/task_prompt.md"; cat "$ENV_SECTION_FILE"; } > "$WORK_DIR/TASK.md"
+write_limits_json
+cd "$WORK_DIR" || exit 1
+start_bridge
+write_run_watchdog
+date +%s > "$OUT_DIR/start_epoch"
+start_agent
+start_watchdog_and_limiter
+wait "$AGENT_PID"
+finish_and_grade
+print_summary

@@ -1,0 +1,13 @@
+"""Exception types shared across the orchestrator."""
+
+
+class BudgetExceeded(RuntimeError):
+    """The run's total model spend reached MAX_RUN_COST_USD; no further model calls are made."""
+
+
+class ReplyTimeout(RuntimeError):
+    """The model did not finish one reply within the deadline (it was still streaming or thinking)."""
+
+
+class RetryableProviderError(RuntimeError):
+    """OpenRouter or the model host returned a transient error (rate limit, overload, 5xx); the call is retried."""
