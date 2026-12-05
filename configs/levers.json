@@ -1,5 +1,5 @@
 {
-  "_doc": "Engineering mutation-lever catalog. 'requires' lists worker tools (see GET /health) a lever needs; levers whose domain is not in DOMAINS or whose tools are missing are never sampled. 'enabled': false keeps a lever out of sampling; such levers are documented findings (with 'evidence' and 'tasks') not yet wired into the generator. Non-lever found 2026-11-27: tightening limits that do not interact with the hard constraint (GEN-A3, GEN-A4) made tasks easier for Neon, not harder.",
+  "_doc": "Engineering mutation-lever catalog. 'requires' lists worker tools (see GET /health) a lever needs; levers whose domain is not in DOMAINS or whose tools are missing are never sampled. 'enabled': false keeps a lever out of sampling; such levers are documented findings (with 'evidence' and 'tasks') not yet wired into the generator. Non-lever found 2026-11-27: tightening limits that do not interact with the hard constraint (GEN-A3, GEN-A4) made tasks easier for Neon, not harder. 'families' labels which problem families a lever applies to (documentation only; the generator ignores it).",
   "levers": [
     {
       "id": "esr_esl_antiresonance",
@@ -7,7 +7,10 @@
       "requires": [
         "ngspice"
       ],
-      "description": "Decoupling / filter capacitors are non-ideal (series ESR + ESL given in the spec). Parallel capacitor banks create anti-resonance impedance peaks that must stay under a target-impedance or attenuation mask across a frequency range."
+      "description": "Decoupling / filter capacitors are non-ideal (series ESR + ESL given in the spec). Parallel capacitor banks create anti-resonance impedance peaks that must stay under a target-impedance or attenuation mask across a frequency range.",
+      "families": [
+        "power_integrity_pdn"
+      ]
     },
     {
       "id": "coupled_parasitic_injection",
@@ -15,7 +18,10 @@
       "requires": [
         "ngspice"
       ],
-      "description": "The starter circuit contains fixed parasitics (source/load impedance, winding resistance, stray or coupling capacitance, trace inductance) that make the textbook ideal design miss the spec; the solver must compensate for them."
+      "description": "The starter circuit contains fixed parasitics (source/load impedance, winding resistance, stray or coupling capacitance, trace inductance) that make the textbook ideal design miss the spec; the solver must compensate for them.",
+      "families": [
+        "analog_regulator_amp"
+      ]
     },
     {
       "id": "tolerance_corner_tightening",
@@ -23,7 +29,12 @@
       "requires": [
         "ngspice"
       ],
-      "description": "The design must meet spec at every listed corner (component tolerance extremes, load range, or temperature points), not only nominal. The oracle simulates each corner explicitly and deterministically (enumerated corners, no random Monte Carlo)."
+      "description": "The design must meet spec at every listed corner (component tolerance extremes, load range, or temperature points), not only nominal. The oracle simulates each corner explicitly and deterministically (enumerated corners, no random Monte Carlo).",
+      "families": [
+        "analog_regulator_amp",
+        "analog_reference_bgr",
+        "analog_charge_pump"
+      ]
     },
     {
       "id": "multi_constraint_packing",
@@ -31,7 +42,10 @@
       "requires": [
         "ngspice"
       ],
-      "description": "Several interacting constraints must hold at once (e.g. cutoff frequency, passband ripple/peaking, stopband attenuation, step overshoot, settling time, input impedance, component-count budget), with mixed unit prefixes that must be handled exactly."
+      "description": "Several interacting constraints must hold at once (e.g. cutoff frequency, passband ripple/peaking, stopband attenuation, step overshoot, settling time, input impedance, component-count budget), with mixed unit prefixes that must be handled exactly.",
+      "families": [
+        "analog_regulator_amp"
+      ]
     },
     {
       "id": "eseries_value_restriction",
@@ -39,7 +53,10 @@
       "requires": [
         "ngspice"
       ],
-      "description": "Component values are restricted to a standard preferred-number series (E12 or E24) within stated decade ranges, so ideal computed values must be rounded/co-optimised; the oracle statically checks every value against the series."
+      "description": "Component values are restricted to a standard preferred-number series (E12 or E24) within stated decade ranges, so ideal computed values must be rounded/co-optimised; the oracle statically checks every value against the series.",
+      "families": [
+        "analog_passive_filter"
+      ]
     },
     {
       "id": "loop_stability_compensation",
@@ -47,7 +64,12 @@
       "requires": [
         "ngspice"
       ],
-      "description": "A feedback loop (regulator, op-amp stage with capacitive load, etc.) built from a provided locked behavioural plant must be compensated to meet phase-margin, crossover-frequency and/or step-response limits."
+      "description": "A feedback loop (regulator, op-amp stage with capacitive load, etc.) built from a provided locked behavioural plant must be compensated to meet phase-margin, crossover-frequency and/or step-response limits.",
+      "families": [
+        "analog_regulator_amp",
+        "analog_railtorail_classab",
+        "analog_tia"
+      ]
     },
     {
       "id": "damping_network_design",
@@ -55,7 +77,11 @@
       "requires": [
         "ngspice"
       ],
-      "description": "An under-damped LC network (input filter, snubber, resonant tank) must be damped with a constrained RC/RL network to limit peaking / ringing while preserving attenuation and bounding dissipation."
+      "description": "An under-damped LC network (input filter, snubber, resonant tank) must be damped with a constrained RC/RL network to limit peaking / ringing while preserving attenuation and bounding dissipation.",
+      "families": [
+        "analog_passive_filter",
+        "power_integrity_pdn"
+      ]
     },
     {
       "id": "fsm_protocol_corner_cases",
@@ -63,7 +89,10 @@
       "requires": [
         "iverilog"
       ],
-      "description": "A small synthesizable Verilog module (FSM / handshake / serializer) whose locked self-checking testbench exercises back-pressure, reset mid-transaction and back-to-back corner cases."
+      "description": "A small synthesizable Verilog module (FSM / handshake / serializer) whose locked self-checking testbench exercises back-pressure, reset mid-transaction and back-to-back corner cases.",
+      "families": [
+        "rtl_digital"
+      ]
     },
     {
       "id": "fixed_point_datapath",
@@ -71,7 +100,10 @@
       "requires": [
         "iverilog"
       ],
-      "description": "A fixed-point arithmetic datapath (filter, accumulator, CORDIC step, saturating scaler) with exact bit-width, rounding and saturation rules verified bit-exactly against golden vectors."
+      "description": "A fixed-point arithmetic datapath (filter, accumulator, CORDIC step, saturating scaler) with exact bit-width, rounding and saturation rules verified bit-exactly against golden vectors.",
+      "families": [
+        "rtl_digital"
+      ]
     },
     {
       "id": "latency_resource_budget",
@@ -80,7 +112,10 @@
         "iverilog",
         "verilator"
       ],
-      "description": "Functional spec plus an exact pipeline-latency requirement and a structural budget (e.g. Verilator-lint clean, no multipliers, bounded register count) checked statically."
+      "description": "Functional spec plus an exact pipeline-latency requirement and a structural budget (e.g. Verilator-lint clean, no multipliers, bounded register count) checked statically.",
+      "families": [
+        "rtl_digital"
+      ]
     },
     {
       "id": "sparam_matching_network",
@@ -88,7 +123,10 @@
       "requires": [
         "skrf"
       ],
-      "description": "Design a lumped matching / filter network evaluated with scikit-rf against return-loss and insertion-loss masks over a band, with finite-Q components."
+      "description": "Design a lumped matching / filter network evaluated with scikit-rf against return-loss and insertion-loss masks over a band, with finite-Q components.",
+      "families": [
+        "rf_sparam"
+      ]
     },
     {
       "id": "microstrip_impedance_control",
@@ -97,7 +135,10 @@
         "openems"
       ],
       "description": "Controlled-impedance microstrip: choose the trace width (and, if required, length) on a given substrate so the full-wave-simulated characteristic impedance hits a target window (e.g. 50, 75, 90 or 100 ohm). (Disabled 2026-11-21: the eelib.microstrip helper moved out of the worker image to tasks/_shared/em_microstrip.py; re-enable once tasks ship it in oracle/.)",
-      "enabled": false
+      "enabled": false,
+      "families": [
+        "pcb_package_si"
+      ]
     },
     {
       "id": "microstrip_delay_matching",
@@ -106,7 +147,10 @@
         "openems"
       ],
       "description": "In addition to the impedance target, the line must realise a specified propagation delay or electrical length at a given frequency, which constrains the physical length through the simulated effective permittivity. (Disabled 2026-11-21: the eelib.microstrip helper moved out of the worker image to tasks/_shared/em_microstrip.py; re-enable once tasks ship it in oracle/.)",
-      "enabled": false
+      "enabled": false,
+      "families": [
+        "pcb_package_si"
+      ]
     },
     {
       "id": "reference_plane_void",
@@ -116,7 +160,10 @@
       ],
       "description": "A transmission line crosses a reference-plane void; the solver must add stitching / re-route to meet an impedance-discontinuity or insertion-loss limit verified by openEMS.",
       "enabled": false,
-      "note": "needs generator-written FDTD geometry; enable once a verified helper exists"
+      "note": "needs generator-written FDTD geometry; enable once a verified helper exists",
+      "families": [
+        "pcb_package_si"
+      ]
     },
     {
       "id": "pdn_target_impedance",
@@ -124,7 +171,10 @@
       "requires": [
         "skrf"
       ],
-      "description": "Select a decoupling-capacitor set (with ESR/ESL/mounting inductance) to keep a PDN below a target-impedance mask, evaluated from cascaded network models."
+      "description": "Select a decoupling-capacitor set (with ESR/ESL/mounting inductance) to keep a PDN below a target-impedance mask, evaluated from cascaded network models.",
+      "families": [
+        "power_integrity_pdn"
+      ]
     },
     {
       "id": "nonlinear_bh_saturation",
@@ -133,7 +183,10 @@
         "elmer",
         "gmsh"
       ],
-      "description": "Magnetostatic design with a nonlinear B-H core: geometry / air gap must keep peak flux density below saturation while meeting an inductance target (Elmer + Gmsh)."
+      "description": "Magnetostatic design with a nonlinear B-H core: geometry / air gap must keep peak flux density below saturation while meeting an inductance target (Elmer + Gmsh).",
+      "families": [
+        "fem_magnetics_thermal"
+      ]
     },
     {
       "id": "electro_thermal_derating",
@@ -142,7 +195,10 @@
         "elmer",
         "gmsh"
       ],
-      "description": "Coupled electro-thermal problem: conductor / heatsink geometry must keep temperature rise under a limit at a given current (Elmer + Gmsh)."
+      "description": "Coupled electro-thermal problem: conductor / heatsink geometry must keep temperature rise under a limit at a given current (Elmer + Gmsh).",
+      "families": [
+        "fem_magnetics_thermal"
+      ]
     },
     {
       "id": "pcb_drc_rule_violations",
@@ -150,7 +206,10 @@
       "requires": [
         "kicad"
       ],
-      "description": "A small .kicad_pcb contains planted design-rule violations (track width below the minimum, insufficient clearance to another net, a net-specific width rule) that the solver must fix so kicad-cli DRC reports zero errors, without moving parts."
+      "description": "A small .kicad_pcb contains planted design-rule violations (track width below the minimum, insufficient clearance to another net, a net-specific width rule) that the solver must fix so kicad-cli DRC reports zero errors, without moving parts.",
+      "families": [
+        "pcb_layout_drc"
+      ]
     },
     {
       "id": "pcb_unrouted_net_completion",
@@ -158,7 +217,10 @@
       "requires": [
         "kicad"
       ],
-      "description": "One net of the board is only partly routed; the solver must complete the routing on the allowed layer without creating clearance violations or shorts to neighbouring nets."
+      "description": "One net of the board is only partly routed; the solver must complete the routing on the allowed layer without creating clearance violations or shorts to neighbouring nets.",
+      "families": [
+        "pcb_layout_drc"
+      ]
     },
     {
       "id": "hs_bus_length_match_plane_bridge",
@@ -167,7 +229,11 @@
         "kicad"
       ],
       "enabled": false,
-      "description": "Hand-authored seed family (tasks/hs_route): route a length-matched high-speed bus on one layer across a ground-plane moat via its bridge, with crosstalk and meander spacing, 45-degree routing and a tight length budget. Disabled for LLM generation until the seed is proven."
+      "description": "Hand-authored seed family (tasks/hs_route): route a length-matched high-speed bus on one layer across a ground-plane moat via its bridge, with crosstalk and meander spacing, 45-degree routing and a tight length budget. Disabled for LLM generation until the seed is proven.",
+      "families": [
+        "pcb_package_si",
+        "pcb_layout_drc"
+      ]
     },
     {
       "id": "output_cap_stability_range",
@@ -183,6 +249,10 @@
         "bundle_gen_a4",
         "bundle_gen_a5",
         "bundle_gen_a6"
+      ],
+      "families": [
+        "analog_regulator_amp",
+        "analog_tia"
       ]
     },
     {
@@ -197,6 +267,10 @@
       "tasks": [
         "tasks/gen_analog_night/bundle_gen_a5",
         "tasks/adb_lift/bundle_gen-b1-fd-ota-gain8-power7mw"
+      ],
+      "families": [
+        "analog_regulator_amp",
+        "analog_reference_bgr"
       ]
     },
     {
@@ -210,6 +284,10 @@
       "evidence": "GEN-A6 (2026-11-27): PM >= 60 deg and undershoot <= 260 mV on top of GEN-A5, chosen from Neon's GEN-A5 pass margins (59.8 deg / 274 mV) vs Astra's (63.1 / 247). Result: Neon 0/2 (undershoot 284-287 mV; one held PM 63.5 deg but undershot), Astra 1/1 (57 turns), Fable 5.2 1/1 (14 turns, PM 68.9 deg, undershoot 242 mV). A clean break on the intended trade-off.",
       "tasks": [
         "tasks/gen_analog_night/bundle_gen_a6"
+      ],
+      "families": [
+        "analog_regulator_amp",
+        "analog_railtorail_classab"
       ]
     },
     {
@@ -226,6 +304,9 @@
         "bundle_gen-b2-fd-ota-gain1-settle37ns",
         "bundle_gen-b3-sar-adc-6bit-2p3mw",
         "bundle_gen-b4-delta-sigma-sndr45"
+      ],
+      "families": [
+        "analog_regulator_amp"
       ]
     },
     {
@@ -239,7 +320,112 @@
       "evidence": "GEN-B6 (2026-11-27): gain-8 sampling OTA at <= 5 mW and <= 850 uV, reference = Fable 5.2's GEN-B1 design (4.62 mW, 755 uV). Neon's, Astra's and the published GEN-B1 designs all fail it; Mistral 0/2; Astra fairness 8/10. Neon not yet run.",
       "tasks": [
         "tasks/adb_lift/bundle_gen-b6-fd-ota-gain8-5mw-850uv"
+      ],
+      "families": [
+        "analog_regulator_amp",
+        "analog_tia",
+        "analog_clocked_comparator"
       ]
+    },
+    {
+      "id": "split_pair_obstacle_field",
+      "domain": "pcb",
+      "requires": [
+        "kicad"
+      ],
+      "enabled": false,
+      "families": [
+        "pcb_package_si"
+      ],
+      "description": "Plane artwork (degassing slots, BGA antipads) leaves solid copper lands narrower than any in-band coupled pair across a region every route must cross (prove it with a corridor/reachability sweep), so the pair must split onto separate lands as ~50 ohm arms, reconverge and correct skew, holding impedance and coupled fraction.",
+      "evidence": "PKG-SI-1 v3 (2026-12-01): Astra split and passed; Fable and Neon (High, XHigh) crossed a one-plane slot coupled (contested, alternating planes). Sonnet-authored PCB v1/v2: both reference planes cut, but Kimi (v1) and Opus (v2) split correctly on the first try: the lever alone does not bind when the obstacle field is a small fraction of the route. 2026-12-04: Fable 5.2 (High, Claude Code, $8.25, fresh session) failed v3 again the same way: 0.5 mm of trace metal with no plane under it in a 0.5 mm window (crossed a slot), plus a 90-degree corner; 14 replies, $7.01. Second Fable fail on v3 at High. Fable XHigh (same budget) then failed the same check: 0.5 mm over a slot, submitted at 19 replies, $6.85. Opus 5.5 (High) failed the same check on its first valid run: submitted at 34 replies, $4.37.",
+      "tasks": [
+        "tasks/pkg_substrate_route_v3",
+        "tasks/pcb_bga_breakout_sonnet_v2"
+      ]
+    },
+    {
+      "id": "universal_rule_slip_under_load",
+      "domain": "pcb",
+      "requires": [
+        "kicad"
+      ],
+      "enabled": false,
+      "families": [
+        "pcb_package_si",
+        "pcb_layout_drc"
+      ],
+      "description": "Pair a demanding geometric lever with the universal hygiene rules a reviewer always checks (no acute or 90-degree corners, single unbranched chain, locked objects untouched). Models that solve the designed trade-off still slip on these while busy with it. Fair only because the rules are universal and objectively measured; never the task's only lever, and record such fails as clean only after measuring the defect on the board.",
+      "evidence": "2026-12-01: Opus 5.5 passed Sonnet's PCB v2 lever but left a 135-degree turn at the BGA (TX0_N at 7.5, 5.05); Kimi K3.1 passed the v1 lever with a 135-degree turn, and a second Kimi run left a branch; Neon High left 90-degree L3 bends in 2 of 3 PKG-SI-1 v1 runs (XHigh did not); Mistral edited locked objects. 2026-12-04: Fable 5.2 (High) left a 90-degree corner on PKG-SI-1 v3.",
+      "tasks": [
+        "tasks/pcb_bga_breakout_sonnet_v2",
+        "tasks/pkg_substrate_route"
+      ]
+    },
+    {
+      "id": "mismatch_vs_parasitic_triangle",
+      "domain": "analog_spice",
+      "requires": [
+        "ngspice"
+      ],
+      "enabled": false,
+      "families": [
+        "analog_clocked_comparator",
+        "analog_reference_bgr",
+        "analog_sampling_switch",
+        "analog_charge_pump"
+      ],
+      "description": "Couple a Monte Carlo matching limit (needs larger W*L) against a capacitance-limited dynamic metric (kickback, glitch energy, PSRR pole, high-frequency SFDR).",
+      "evidence": "Proposed by Gemini 4 Neon (2026-12-01); not yet tested.",
+      "tasks": []
+    },
+    {
+      "id": "bimodal_operating_extremes",
+      "domain": "analog_spice",
+      "requires": [
+        "ngspice"
+      ],
+      "enabled": false,
+      "families": [
+        "analog_sc_dcdc",
+        "analog_railtorail_classab",
+        "analog_clocked_comparator"
+      ],
+      "description": "Enforce specs at two opposite operating regimes at once (light vs heavy load efficiency; rail-to-rail Vcm; large overdrive followed by a tiny one) so no single bias point passes and the architecture must change.",
+      "evidence": "Proposed by Gemini 4 Neon (2026-12-01); not yet tested.",
+      "tasks": []
+    },
+    {
+      "id": "transient_soa_guardrail",
+      "domain": "analog_spice",
+      "requires": [
+        "ngspice"
+      ],
+      "enabled": false,
+      "families": [
+        "analog_sampling_switch",
+        "analog_sc_dcdc",
+        "analog_clocked_comparator"
+      ],
+      "description": "Fail any design where a transistor exceeds the device voltage limit (|VGS|, |VGD|, |VDS|) at any transient timestep across corners; stops bootstrapping or headroom 'cheats'.",
+      "evidence": "Proposed by Gemini 4 Neon (2026-12-01); not yet tested.",
+      "tasks": []
+    },
+    {
+      "id": "startup_memory_traps",
+      "domain": "analog_spice",
+      "requires": [
+        "ngspice"
+      ],
+      "enabled": false,
+      "families": [
+        "analog_reference_bgr",
+        "analog_clocked_comparator",
+        "analog_sampling_switch"
+      ],
+      "description": "Check a 0 V slow-ramp start-up (self-biased circuits, degenerate zero-current states) or an extreme-then-tiny input sequence (clocked circuits, incomplete reset); models over-index on steady-state operating points.",
+      "evidence": "Proposed by Gemini 4 Neon (2026-12-01); not yet tested.",
+      "tasks": []
     }
   ]
 }

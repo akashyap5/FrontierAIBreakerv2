@@ -126,6 +126,11 @@ limits_state = read_json("limits_state.json", {})
 attempt_grade = read_json("grade.json", {}).get("attempt", {})
 print("RUN", tag, "| limits:", limits_state, "| leak:", read_text("LEAK.txt", 200, "none"))
 print("GRADE passed =", attempt_grade.get("passed"), "reward =", attempt_grade.get("reward"))
+GRADER_INFRASTRUCTURE_MARK = "INFRASTRUCTURE:"   # oracle error prefix for a void grade (time-out, killed run)
+is_grade_void = not attempt_grade or (bool(attempt_grade.get("oracle_exception")) and any(
+    GRADER_INFRASTRUCTURE_MARK in str(error) for error in attempt_grade.get("errors", [])))
+if is_grade_void:
+    print("GRADE VOID: the grader produced no result or an infrastructure error; regrade, do not count as a fail")
 for check in attempt_grade.get("checks", []):
     print("   ", check["name"], check.get("value"), check["passed"], "|", str(check.get("detail"))[:170])
 print("FINAL:", read_text("last_message.txt", 900, ""))

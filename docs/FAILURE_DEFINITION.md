@@ -130,6 +130,17 @@ Replies without a tool call no longer end an attempt early with nothing written 
   `wrapup_reason` records it. Before, two such replies ended the attempt with no hand-in.
 - Checked with a scripted model against a real pod (cut-off, empty, tool call, three text replies, hand-in).
 
+## Changes of 2026-12-04 (v1.5: full output on request; do not pool with earlier attempts without noting it)
+
+- The bash tool takes an optional `full_output` flag. With it, the solver sees up to `SOLVER_FULL_OUTPUT_MAX_CHARS`
+  (60,000) characters of stdout instead of the last `SOLVER_STDOUT_MAX_CHARS` (6,000), and that result is never
+  shortened in the re-sent history. The solver decides per command; the budget paragraph says so. Set
+  `SOLVER_FULL_OUTPUT_MAX_CHARS=0` to reproduce the v1.4 harness exactly.
+- Why: Ergo authoring with the 6,000-character tail read files in hundreds of small slices (KINTEX-PCIE-TX0: 215
+  turns, $7.23); with full output the same task took 37 turns and $0.46. Solvers face the same cost on large boards.
+- Attempts started before this change (all 12-04 night Kimi, Muse and DeepSeek runs) used v1.4.
+- Same day, later: a result whose stdout was cut now says so on its first line, with the total length and how to ask for all of it. DeepSeek V4 Pro read the option in its budget paragraph but never used it in six attempts (one had 6 cut outputs); its first three tasks (Nano, PCIe-1, Cynthion) are rerun with the note.
+
 ## Known limits of v1
 
 - A provider outage that slows one reply past 900 s twice is counted as a solver failure

@@ -1,0 +1,7 @@
+[Budget consultation](~/ee-rlvr-project/docs/BUDGET_CONSULT_ASTRA.md)
+
+The current caps constrain models differently. Neon often runs short of turns, while Fable is likely to exhaust $8.25 first. The comparator has the least slack at 80 turns. Its estimated workload reaches 85 turns, and two full validation sweeps alone take about 18 minutes.
+
+I recommend one budget for all four tasks and a separate results series that preserves past verdicts. The $45 ceiling is the least certain figure because the available Fable trace covers only six turns.
+
+RECOMMENDATION: 45 USD, 120 turns, 2 hours per attempt

@@ -1,7 +1,7 @@
 {
   "version": "0.0.1",
   "configurations": [
-    {"name": "ee-rlvr-dashboard", "runtimeExecutable": ".venv/bin/python", "runtimeArgs": ["-m", "orchestrator.dashboard", "--port", "8787"], "port": 8787},
+    {"name": "ee-rlvr-dashboard", "runtimeExecutable": ".venv/bin/python", "runtimeArgs": ["-m", "orchestrator.dashboard", "--env", "configs/local.env", "--port", "8787"], "port": 8787},
     {"name": "ee-rlvr-dashboard-check", "runtimeExecutable": ".venv/bin/python", "runtimeArgs": ["-m", "orchestrator.dashboard", "--port", "8799"], "port": 8799}
   ]
 }

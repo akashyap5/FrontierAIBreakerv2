@@ -77,6 +77,7 @@ pre { font: 12px/1.45 var(--mono); background: var(--soft); border-radius: 8px; 
 .ctab.ok { color: var(--ok, #1a7f37); } .ctab.bad { color: var(--bad); } .ctab.mixed { color: var(--warn, #9a6700); }
 .ctab.on { background: var(--bg); border-color: var(--line); font-weight: 700; }
 .segb:last-child { border-right: 0; } .segb.on { background: var(--accent); color: #fff; font-weight: 600; } .tasksel { min-width: 320px; max-width: 760px; }
+.famhead { font-size: 15px; margin: 18px 0 10px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
 .legitnote { font-size: 12.5px; color: var(--muted); margin: 2px 0 8px; }
 .group { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px 2px; margin-bottom: 14px; }
 .grouphead { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 8px; }
@@ -145,7 +146,9 @@ ul.tl { list-style: none; margin: 0; padding: 0; font-size: 12.5px; } ul.tl li {
 const REFRESH_INTERVAL_MS = 3000;                 // how often the page polls /api/state
 const COPY_FEEDBACK_MS = 1500;                    // how long "Copied" shows on the copy button
 const TOO_EASY_PASS_RATE = 0.625;                 // the ladder stops once a model passes more than this fraction
-const SHOW_SECONDS_BELOW_S = 90;                  // durations: seconds below this, minutes below the next, else hours
+const STOP_REASON_MAX_CHARS = 70;                 // stop reasons can quote a whole command
+const OUTSIDE_RUN_MODE = "outside";              // run.json mode of attempts imported by scripts/outside_run_to_dashboard.py
+const SHOW_SECONDS_BELOW_S = 90;                 // durations: seconds below this, minutes below the next, else hours
 const SHOW_MINUTES_BELOW_S = 5400;
 const SECONDS_PER_MINUTE = 60, SECONDS_PER_HOUR = 3600, MS_PER_SECOND = 1000, TOKENS_PER_THOUSAND = 1000;
 const TASK_OPTION_TITLE_MAX_CHARS = 110;          // keeps the task dropdown narrow enough to read
@@ -172,9 +175,27 @@ const SOLVER_STAGE_INDEX = 3;                     // the probe (training) or gat
 const LOOKUP_FILTERS = { all: "All tasks", failed: "Tasks with a failed attempt", passed: "Tasks with a passed attempt", legit: "Legit failures (curated)" };
 const LOOKUP_FILTER_SHORT = { all: "All", failed: "Failed", passed: "Passed", legit: "Legit failures" };
 // Model families, matched in this order against the model id: one tab per family (and harness).
+// Task families shown as sections and as a filter. A task's domain decides its family; outside runs carry no domain,
+// so their title decides it. Anything else (sign-off, calculations) is an early one-off probe.
+const TASK_FAMILIES = [["ergo", "Ergo-authored tasks"], ["analog", "Analog circuit design"], ["routing", "PCB & package routing"],
+  ["other", "Early one-off probes"]];
+// Tasks Ergo wrote (and every run on them) are their own family whatever their domain; their titles say so.
+const ERGO_AUTHORED_TITLE_PATTERN = /authored by Ergo|ERGO-AUTHORED/i;
+const ALL_FAMILIES = "all";
+const DOMAIN_FAMILY = { analog_spice: "analog", pcb: "routing", pcb_si: "routing", package_si: "routing" };
+const ANALOG_TITLE_PATTERN = /SKY130|\bLDO\b|\bOTA\b|\bADC\b|bandgap|amplifier|Analog Design Bench|comparator|charge pump/i;
+const ROUTING_TITLE_PATTERN = /PKG-SI|PCB-SI|\bBGA\b|bump-to-ball|\broute\b|layout|substrate/i;
+const STORAGE_KEY_FAMILY = "family";
+// Breaker tabs sit beside the family tabs and cut across families: a task is listed when a model whose id matches one
+// of the patterns has a finished, non-void failed attempt on it (a budget or turn stop counts as a fail).
+// DeepSeek V4 Pro only: the weaker Flash failing says nothing about the task.
+// Authoring and fix runs are not attempts to solve a task, so their verdicts never make a breaker.
+const NOT_A_SOLVE_TITLE_PATTERN = /^\[(AUTHORING|FIX)\b/i;
+const BREAKER_TABS = [["china_breaker", "China Breaker", ["deepseek-v4-pro"]],
+  ["frontier_breaker", "Frontier Breaker", ["astra", "opus", "fable", "neon"]]];
 const MODEL_FAMILIES = [["glm", "GLM"], ["kimi", "Kimi"], ["muse", "Muse"], ["astra", "Astra"], ["mistral", "Mistral"], ["argon", "Argon"],
   ["neon", "Neon"], ["opus", "Opus"], ["fable", "Fable"], ["sonnet", "Sonnet"], ["deepseek", "DeepSeek"], ["qwen", "Qwen"],
-  ["flash", "Flash"], ["hydrogen", "Hydrogen"], ["carbon", "Carbon"]];
+  ["flash", "Flash"], ["hydrogen", "Hydrogen"], ["carbon", "Carbon"], ["ergo", "Ergo"]];
 
 // ---- page state --------------------------------------------------------------------------------------------
 let dashboardState = null;                        // last /api/state response
@@ -186,6 +207,8 @@ let lookupSelection = { filter: "all", task: null };   // also .model; saved in 
 const openAttemptKeys = new Set();                // attempts the user expanded, kept open across refreshes
 const cardModelTab = {};                          // per task card: which model tab is open
 let cardModelTabsForGlobalModel = null;           // the global model tab cardModelTab was chosen under
+let selectedFamily = ALL_FAMILIES;                // task family filter, shared by both views
+try { selectedFamily = localStorage.getItem(STORAGE_KEY_FAMILY) || ALL_FAMILIES; } catch (e) {}
 try { currentView = localStorage.getItem(STORAGE_KEY_VIEW) || "runs"; lookupSelection = Object.assign(lookupSelection, JSON.parse(localStorage.getItem(STORAGE_KEY_LOOKUP) || "{}")); } catch (e) {}
 
 // ---- DOM and formatting helpers ----------------------------------------------------------------------------
@@ -223,7 +246,8 @@ function runStartDate(run) {
 }
 function runTitle(run) {
   const startDate = runStartDate(run);
-  return (run.mode === "generation" ? "Generation run" : "Training run") + (startDate ? " · " + formatDate(startDate) : "");
+  const kind = run.mode === "generation" ? "Generation run" : run.mode === OUTSIDE_RUN_MODE ? `Outside run (${run.harness || "?"})` : "Training run";
+  return kind + (startDate ? " · " + formatDate(startDate) : "");
 }
 function taskStateChip(task) {
   const taskState = task.state || "unknown";
@@ -245,10 +269,23 @@ function modelTabKey(model, harness) {
 // ---- pipeline steps on a task card -------------------------------------------------------------------------
 /** The task's pipeline as rows of stage cells: build and verify, then the solver ladder (or export), then the result. */
 function pipelineSteps(task, runMode) {
+  if (runMode === OUTSIDE_RUN_MODE) return outsideAttemptSteps(task);
   const progress = pipelineProgress(task, runMode);
   const phaseRows = runMode === "generation" ? exportPhaseRows(progress) : solverPhaseRows(task, progress);
   return element("div", {}, [element("div", { class: "phase" }, "1 · Build and verify the task"), buildPhaseRow(task, progress),
     ...phaseRows, resultRow(task, progress)]);
+}
+/** An outside run has no build pipeline (the task was built elsewhere): one cell per attempt with its outcome. */
+function outsideAttemptSteps(task) {
+  const attemptCell = attempt => {
+    const outcome = attempt.void ? "void" : !attempt.done ? "running…" : attempt.passed ? "pass" : "fail";
+    const classSuffix = attempt.void ? " skip" : !attempt.done ? " active" : attempt.passed ? " done" : " fail";
+    return element("div", { class: "step" + classSuffix }, shortModelName(attempt.model) + " + " + (attempt.harness || "?") + " · " + outcome,
+      element("small", {}, [attempt.turns != null && attempt.turns + " turns", attempt.cost_usd != null && "$" + attempt.cost_usd.toFixed(2),
+        attempt.done && attempt.stop && attempt.stop.slice(0, STOP_REASON_MAX_CHARS)].filter(Boolean).join(" · ")));
+  };
+  return element("div", {}, [element("div", { class: "phase" }, "Attempt in the model's own agent harness (task built elsewhere)"),
+    element("div", { class: "steps" }, (task.attempts || []).map(attemptCell))]);
 }
 function pipelineProgress(task, runMode) {
   const stageOrder = ["generate", "stage1", "stage2", runMode === "generation" ? "gate4" : "probe", "done"];
@@ -317,9 +354,44 @@ function render() {
   const main = byId("main"); main.replaceChildren();
   const taskGroups = groupTasksByTitle();
   if (currentView !== "runs" && currentView !== "lookup") currentView = "runs";
-  main.append(viewTabs(taskGroups.length));
-  if (currentView === "runs") renderRunsView(main); else renderLookupView(main, taskGroups);
+  main.append(viewTabs(taskGroups.length), familyTabs(taskGroups));
+  if (currentView === "runs") renderRunsView(main, taskGroups);
+  else renderLookupView(main, taskGroups.filter(isGroupShown));
 }
+
+// ---- task families -----------------------------------------------------------------------------------------
+/** "ergo", "analog", "routing" or "other": Ergo-authored by title first, then the task's domain, else (outside
+ * runs) the title. */
+function taskFamily(task) {
+  const title = task.title || "";
+  if (ERGO_AUTHORED_TITLE_PATTERN.test(title)) return "ergo";
+  if (task.domain) return DOMAIN_FAMILY[task.domain] || "other";
+  if (ANALOG_TITLE_PATTERN.test(title)) return "analog";
+  if (ROUTING_TITLE_PATTERN.test(title)) return "routing";
+  return "other";
+}
+const isBreakerSelected = () => BREAKER_TABS.some(([breakerId]) => breakerId === selectedFamily);
+/** Whether the selected family or breaker tab lists this task group. */
+function isGroupShown(group) {
+  if (selectedFamily === ALL_FAMILIES) return true;
+  if (isBreakerSelected()) return group.breakerIds.includes(selectedFamily);
+  return group.family === selectedFamily;
+}
+const isFamilyShown = family => selectedFamily === ALL_FAMILIES || isBreakerSelected() || selectedFamily === family;
+/** Ids of the breaker tabs whose models failed this group, from the model ids of its failed attempts. */
+const breakerIdsFor = failedModelIds => BREAKER_TABS.filter(([, , patterns]) =>
+  failedModelIds.some(modelId => patterns.some(pattern => modelId.includes(pattern)))).map(([breakerId]) => breakerId);
+/** Filter buttons: every family, then the breaker tabs, each with its number of distinct tasks. */
+function familyTabs(taskGroups) {
+  const tabs = [[ALL_FAMILIES, "All families"], ...TASK_FAMILIES, ...BREAKER_TABS.map(([breakerId, label]) => [breakerId, label])];
+  if (!tabs.some(([tabId]) => tabId === selectedFamily)) selectedFamily = ALL_FAMILIES;
+  const countFor = tabId => taskGroups.filter(group => tabId === ALL_FAMILIES || group.family === tabId || group.breakerIds.includes(tabId)).length;
+  return element("div", { class: "mtabs", role: "tablist", "aria-label": "Task family" }, tabs.map(([familyId, label]) => element("button", {
+    type: "button", role: "tab", class: "mtab" + (selectedFamily === familyId ? " on" : ""), "aria-selected": String(selectedFamily === familyId),
+    on: { click: () => { selectedFamily = familyId; saveToStorage(STORAGE_KEY_FAMILY, familyId); render(); } } }, `${label} (${countFor(familyId)})`)));
+}
+const familyHeading = (familyId, count) => element("h3", { class: "famhead" },
+  (TASK_FAMILIES.find(([id]) => id === familyId) || [familyId, familyId])[1], element("span", { class: "rid" }, ` ${count}`));
 function renderHeaderSummary() {
   const runs = dashboardState.runs;
   const liveRunCount = runs.filter(run => run.live).length, taskCount = runs.reduce((total, run) => total + run.tasks.length, 0);
@@ -349,10 +421,18 @@ function viewTabs(taskGroupCount) {
   return element("div", { class: "tabs" }, views.map(([viewId, label]) => element("div", { class: "tab" + (currentView === viewId ? " on" : ""),
     on: { click: () => { currentView = viewId; saveToStorage(STORAGE_KEY_VIEW, viewId); render(); } } }, label)));
 }
-/** Every run, newest first: click a task to debug that run. */
-function renderRunsView(main) {
-  if (!dashboardState.runs.length) main.append(element("div", { class: "empty" }, "No runs yet. Start one on the left."));
-  for (const run of dashboardState.runs) for (const task of run.tasks) main.append(runCard(run, task, true));
+/** Every run, newest first within one section per task family: click a task to debug that run. With a breaker tab
+ *  selected, only runs of the tasks it lists. */
+function renderRunsView(main, taskGroups) {
+  if (!dashboardState.runs.length) { main.append(element("div", { class: "empty" }, "No runs yet. Start one on the left.")); return; }
+  const shownGroupKeys = new Set(taskGroups.filter(isGroupShown).map(group => group.key));
+  for (const [familyId] of TASK_FAMILIES.filter(([id]) => isFamilyShown(id))) {
+    const familyCards = [];
+    for (const run of dashboardState.runs) for (const task of run.tasks) {
+      if (taskFamily(task) === familyId && shownGroupKeys.has(taskGroupKey(run, task))) familyCards.push(runCard(run, task, true));
+    }
+    if (familyCards.length) main.append(familyHeading(familyId, `${familyCards.length} run${familyCards.length > 1 ? "s" : ""}`), ...familyCards);
+  }
 }
 
 // ---- task lookup view --------------------------------------------------------------------------------------
@@ -410,12 +490,13 @@ function lookupTaskSelect(shownGroups, selectedModel) {
     shownGroups.map(group => option(group.key, (group.title || group.key).slice(0, TASK_OPTION_TITLE_MAX_CHARS) + "  —  " + tallyText(group))));
 }
 
+const taskGroupKey = (run, task) => task.title || run.run_id;
 /** Every task grouped by title, so reruns of the same task sit together with a per-model tally (passes / finished). */
 function groupTasksByTitle() {
   const groups = new Map();
   for (const run of dashboardState.runs) for (const task of run.tasks) {
-    const key = task.title || run.run_id;
-    if (!groups.has(key)) groups.set(key, { key, title: task.title, items: [] });
+    const key = taskGroupKey(run, task);
+    if (!groups.has(key)) groups.set(key, { key, title: task.title, family: taskFamily(task), items: [] });
     groups.get(key).items.push([run, task]);
   }
   const taskGroups = [...groups.values()];
@@ -425,22 +506,23 @@ function groupTasksByTitle() {
 /** Per-model pass tallies of a task group, counting our finished, non-void attempts and those made outside our
  *  harness (runs/curation.json "external"); a model that only has running or void attempts still gets a 0/0 tab. */
 function tallyTaskGroup(group) {
-  const tallyByModel = {}, outcomeByModel = {}, groupOutcome = { failed: false, passed: false };
+  const tallyByModel = {}, outcomeByModel = {}, groupOutcome = { failed: false, passed: false }, failedModelIds = [];
   const externalAttempts = (dashboardState.external || {})[group.title] || [];
-  const countAttempt = (model, hasPassed) => {
+  const countAttempt = (model, hasPassed, modelId) => {
+    if (!hasPassed) failedModelIds.push(String(modelId || "").toLowerCase());
     const tally = tallyByModel[model] || (tallyByModel[model] = [0, 0]);
     const outcome = outcomeByModel[model] || (outcomeByModel[model] = { failed: false, passed: false });
     tally[0] += hasPassed ? 1 : 0; tally[1] += 1;
     if (hasPassed) groupOutcome.passed = outcome.passed = true; else groupOutcome.failed = outcome.failed = true;
   };
   for (const [, task] of group.items) for (const attempt of task.attempts || []) {
-    const model = modelTabKey(attempt.model);
+    const model = modelTabKey(attempt.model, attempt.harness);
     if (!outcomeByModel[model]) outcomeByModel[model] = { failed: false, passed: false };
-    if (attempt.done && !attempt.void) countAttempt(model, attempt.passed);
+    if (attempt.done && !attempt.void) countAttempt(model, attempt.passed, attempt.model);
   }
-  for (const attempt of externalAttempts) countAttempt(modelTabKey(attempt.model, attempt.harness), attempt.passed);
+  for (const attempt of externalAttempts) countAttempt(modelTabKey(attempt.model, attempt.harness), attempt.passed, attempt.model);
   for (const model of Object.keys(outcomeByModel)) if (!tallyByModel[model]) tallyByModel[model] = [0, 0];
-  return { tallyByModel, outcomeByModel, ...groupOutcome, externalAttempts,
+  return { tallyByModel, outcomeByModel, ...groupOutcome, externalAttempts, breakerIds: NOT_A_SOLVE_TITLE_PATTERN.test(group.title || "") ? [] : breakerIdsFor(failedModelIds),
     legit: group.items.some(([run]) => run.legit), live: group.items.some(([run]) => run.live) };
 }
 
@@ -492,7 +574,8 @@ function attemptRowsByModel(group, cardModel) {
   const isShown = (model, harness) => cardModel === ALL_MODELS || modelTabKey(model, harness) === cardModel;
   for (const [run, task] of group.items) {
     if (!(task.attempts || []).length && cardModel === ALL_MODELS) addRow(NO_ATTEMPT_GROUP, { run, task, attempt: null });
-    for (const attempt of (task.attempts || []).filter(attempt => isShown(attempt.model))) addRow(shortModelName(attempt.model), { run, task, attempt });
+    for (const attempt of (task.attempts || []).filter(attempt => isShown(attempt.model, attempt.harness)))
+      addRow(shortModelName(attempt.model) + (attempt.harness ? " + " + attempt.harness : ""), { run, task, attempt });
   }
   for (const external of group.externalAttempts) if (isShown(external.model, external.harness)) addRow(external.model + (external.harness ? " + " + external.harness : " (outside harness)"), { external });
   return rowsByModel;

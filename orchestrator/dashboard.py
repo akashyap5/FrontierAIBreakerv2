@@ -33,7 +33,10 @@ TOOL_LABELS = {"ngspice": "ngspice — analog / power SPICE", "openems": "openEM
                "skrf": "scikit-rf — S-parameter networks", "elmer": "Elmer FEM — electro-thermal / magnetics"}
 TRAINING_RUN_SUFFIX = "train"               # run folders made before run.json existed: <timestamp>-train
 VOID_NOTE_PREFIXES = ("VOID", "NOT RUN")    # curation.json notes that void an attempt (e.g. a paused clock)
+# curation.json note on an attempt whose rollout was graded fail by a grader bug since fixed, and passes on regrade
+REGRADED_PASS_NOTE_PREFIX = "REGRADED PASS"
 INFRA_ERROR_LABEL = "infra_error"
+EXTERNAL_RUN_KEY = "run"                    # curation.json external entry -> run folder it was imported as
 BROKEN_TASK_STATES = ("interrupted", "error")
 LEGACY_TRANSCRIPT_PREAMBLE = 2              # old transcripts start with the system prompt and the task prompt
 
@@ -173,7 +176,7 @@ def task_status(run_dir, task_id, is_run_live, is_run_closed=False, void_notes=N
     status.pop("events", None)
     if void_notes is None:
         void_notes = load_curation().get("notes", {})
-    status["attempts"] = mark_void_attempts(list_attempts(task_dir), os.path.basename(run_dir), void_notes, is_run_live)
+    status["attempts"] = apply_attempt_notes(list_attempts(task_dir), os.path.basename(run_dir), void_notes, is_run_live)
     return status
 
 
@@ -194,14 +197,19 @@ def tools_for_levers(lever_ids):
     return sorted({tool for lever in load_levers() if lever["id"] in wanted_ids for tool in primary_tool(lever)})
 
 
-def mark_void_attempts(attempts, run_id, void_notes, is_run_live):
+def apply_attempt_notes(attempts, run_id, attempt_notes, is_run_live):
     """Copies of `attempts` with void=True on those hand-voided in curation.json and, once the run has ended,
-    on those cut off with it (killed, crashed): such an attempt is void, not a fail."""
+    on those cut off with it (killed, crashed): such an attempt is void, not a fail. Attempts noted as a regraded
+    pass count as passed."""
     marked = []
     for attempt in attempts:
-        note = str(void_notes.get(f"{run_id}/{attempt.get('name')}", ""))
+        note = str(attempt_notes.get(f"{run_id}/{attempt.get('name')}", ""))
         is_cut_off = not is_run_live and not attempt["done"]
-        marked.append(dict(attempt, void=True) if note.startswith(VOID_NOTE_PREFIXES) or is_cut_off else attempt)
+        if note.startswith(VOID_NOTE_PREFIXES) or is_cut_off:
+            attempt = dict(attempt, void=True)
+        elif note.startswith(REGRADED_PASS_NOTE_PREFIX):
+            attempt = dict(attempt, passed=True)
+        marked.append(attempt)
     return marked
 
 
@@ -222,10 +230,11 @@ def list_attempts(task_dir):
 
 
 def summarize_attempt(rollout_path):
-    """{"model", "passed", "void", "done", "turns", "cost_usd", "stop", "name"} for one rollout file."""
+    """{"model", "harness", "passed", "void", "done", "turns", "cost_usd", "stop", "name"} for one rollout file.
+    harness is set only on attempts made in a model's own agent CLI (imported outside runs)."""
     rollout = read_json(rollout_path, {}) or {}
     is_finished = rollout.get("stop_reason") is not None and not rollout.get("live")   # live: still being graded
-    return {"model": rollout.get("model"), "passed": bool(rollout.get("passed")),
+    return {"model": rollout.get("model"), "harness": rollout.get("harness"), "passed": bool(rollout.get("passed")),
             "void": bool(rollout.get("error")) or rollout.get("label") == INFRA_ERROR_LABEL, "done": bool(is_finished),
             "turns": rollout.get("turns"), "cost_usd": rollout.get("cost_usd"), "stop": rollout.get("stop_reason"),
             "name": strip_json_suffix(os.path.basename(rollout_path))}
@@ -270,8 +279,16 @@ def state():
     """Everything the page polls: visible runs with their tasks, launcher options and launcher status."""
     curation = load_curation()
     runs = [run for run in (load_run(run_name, curation) for run_name in list_run_names()) if run is not None]
-    return {"runs": runs, "external": curation.get("external", {}), "tools": tool_options(), "stages": PIPELINE_STAGES,
+    external = external_attempts_not_in_runs(curation.get("external", {}), {run["run_id"] for run in runs})
+    return {"runs": runs, "external": external, "tools": tool_options(), "stages": PIPELINE_STAGES,
             "now": time.time(), "ladder": default_ladder(), "launcher": launcher_status()}
+
+
+def external_attempts_not_in_runs(external_by_title, shown_run_ids):
+    """curation.json's outside-harness attempts minus those imported as a run that is shown (an entry names its
+    run under EXTERNAL_RUN_KEY), so an imported attempt is listed and counted once."""
+    return {title: [attempt for attempt in attempts if attempt.get(EXTERNAL_RUN_KEY) not in shown_run_ids]
+            for title, attempts in external_by_title.items()}
 
 
 def launcher_status():

@@ -43,14 +43,15 @@ TOKEN_REMINDER_FRACTION = 0.8
 TOKEN_REMINDER_KEY = "tok"                # marks the token reminder as sent, in the set of nudges already given
 CHECKSUM_TIMEOUT_S = 20
 COLLECT_TIMEOUT_S = 60
-STDOUT_TAIL_CHARS = 6000
-STDERR_TAIL_CHARS = 2500
 SOLVER_FILE_MAX_CHARS = 60000
 FAILED_CHECKS_KEPT = 8
 GRADER_ERRORS_KEPT = 3
 FAILURE_TEXT_CHARS = 2500
 ORACLE_OUTPUT_TAIL_CHARS = 600
 SOLVED_WITHIN_TURNS = (15, 30, 60)        # "would it have passed with this many turns" milestones
+# Graders raise errors starting with this when the grade itself could not run (simulator time-out under pod load,
+# a killed process): the attempt is void and rerun, not a failure of the submission.
+GRADER_INFRASTRUCTURE_MARK = "INFRASTRUCTURE:"
 SNAPSHOT_DIR = "_snap"
 FINAL_OUTPUT_DIR = "_out"
 COLLECT_SCRIPT_NAME = "_collect.py"
@@ -84,6 +85,11 @@ REPEATED_CALL_NUDGE = ("You have made the same tool call three times and got the
                        "will not help; change your approach.")
 BUDGET_REMINDER = ("Budget reminder: {turns_left} turns and about {tokens_left:,} output tokens are left. Make sure the "
                    "deliverable is in its best known state.")
+# Pods were evicted mid-run when a solver kept many 30-60 MB board copies in /tmp (Kimi, 12-03); every solver is
+# told the same limits (deploy/overlays/local/kustomization.yaml).
+DISK_LIMIT_TEXT = (" Disk is limited: /sandbox (which holds the workspace) at most 2 GB and /tmp at most 1 GB; going over "
+                   "either wipes the container and every file in it, so keep few copies of large files and delete "
+                   "scratch copies you no longer need.")
 INVALID_ARGUMENTS_RESULT = "error: tool arguments were not valid JSON"
 INVALID_ARGUMENTS_TOOL = "bad_json"
 
@@ -96,6 +102,26 @@ TOOLS = [
         "parameters": {"type": "object", "properties": {"summary": {"type": "string"}}, "required": []}}},
 ]
 WORKSPACE_TOOLS = ("bash", "write_file")      # the tools that change the workspace (replayed on resume)
+FULL_OUTPUT_ARGUMENT = "full_output"          # bash argument: the solver asks for one command's output in full
+FULL_OUTPUT_MARK = "(full output, kept whole in the history)"
+# Told on the first line of a result whose stdout was cut, so the option is found when it is needed (12-04: DeepSeek
+# read the option in its budget paragraph but never used it over six attempts while 6 outputs in one were cut).
+CUT_NOTE = ("[stdout cut to its last {shown_chars:,} of {total_chars:,} characters; add {argument}=true to the bash call "
+            "to see up to {full_chars:,}]")
+FULL_OUTPUT_DESCRIPTION = ("Set true to see up to {full_chars:,} characters of stdout (default: the last {tail_chars:,}) "
+                           "and keep this output whole in the conversation history. Use it to read a whole file once "
+                           "instead of in slices; it adds that much to every later turn's context.")
+
+
+def solver_tools(cfg):
+    """The tool list sent to the solver: bash offers full_output when SOLVER_FULL_OUTPUT_MAX_CHARS is above 0."""
+    if cfg.SOLVER_FULL_OUTPUT_MAX_CHARS <= 0:
+        return TOOLS
+    bash_tool = json.loads(json.dumps(TOOLS[0]))
+    description = FULL_OUTPUT_DESCRIPTION.format(full_chars=cfg.SOLVER_FULL_OUTPUT_MAX_CHARS,
+                                                 tail_chars=cfg.SOLVER_STDOUT_MAX_CHARS)
+    bash_tool["function"]["parameters"]["properties"][FULL_OUTPUT_ARGUMENT] = {"type": "boolean", "description": description}
+    return [bash_tool] + TOOLS[1:]
 
 
 def budget_text(cfg):
@@ -105,12 +131,16 @@ def budget_text(cfg):
             f"{cfg.SOLVER_REPLY_MAX_TOKENS:,} output tokens per reply. A shell command is killed after "
             f"{cfg.SOLVER_CMD_TIMEOUT_S} s. When the budget runs out the workspace is graded exactly as it "
             "stands, so keep the deliverable in its best known state and call submit when it is final.")
+    text += DISK_LIMIT_TEXT
     if cfg.SOLVER_WRAPUP_TURNS:
         text += f" After the budget you get {cfg.SOLVER_WRAPUP_TURNS} extra replies only to write down your current result."
     if cfg.SOLVER_HISTORY_FULL_TURNS > 0:
         text += (f" To keep the conversation short, the output of commands older than about "
                  f"{cfg.SOLVER_HISTORY_FULL_TURNS} turns is cut to its first and last part; run a command again if "
                  "you need its full output.")
+    if cfg.SOLVER_FULL_OUTPUT_MAX_CHARS > 0:
+        text += (f" A bash call with {FULL_OUTPUT_ARGUMENT}=true shows up to {cfg.SOLVER_FULL_OUTPUT_MAX_CHARS:,} "
+                 "characters of stdout and is never cut from the history.")
     return text
 
 
@@ -127,7 +157,7 @@ def history_view(messages, cfg):
     view = []
     for index, message in enumerate(messages):
         output = message.get("content") or ""
-        if (index < first_full_message_index and message["role"] == "tool"
+        if (index < first_full_message_index and message["role"] == "tool" and not _is_kept_whole(output)
                 and len(output) > keep_chars + TRIM_MIN_EXCESS_CHARS):
             message = dict(message, content=_shorten(output, keep_chars))
         view.append(message)
@@ -142,6 +172,11 @@ def _first_untrimmed_message_index(messages, cfg):
     return assistant_indexes[trimmed_turns] if trimmed_turns > 0 else None
 
 
+def _is_kept_whole(output):
+    """True for a bash result the solver asked to see in full (its first line carries FULL_OUTPUT_MARK)."""
+    return FULL_OUTPUT_MARK in output.split("\n", 1)[0]
+
+
 def _shorten(output, keep_chars):
     head_chars = keep_chars // 3
     return SHORTENED_OUTPUT.format(total_chars=len(output), head=output[:head_chars],
@@ -151,7 +186,8 @@ def _shorten(output, keep_chars):
 def run_tool(sandbox, name, arguments, cfg):
     """Execute one solver tool call in the solver pod and return the text result shown to the model."""
     if name == "bash":
-        return _run_bash(sandbox, str(arguments.get("command", "")), cfg)
+        wants_full_output = arguments.get(FULL_OUTPUT_ARGUMENT) in (True, "true")
+        return _run_bash(sandbox, str(arguments.get("command", "")), cfg, wants_full_output)
     if name == "write_file":
         path = str(arguments.get("path", "")).lstrip("/")
         if not path or ".." in path.split("/"):
@@ -161,13 +197,21 @@ def run_tool(sandbox, name, arguments, cfg):
     return f"error: unknown tool {name}"
 
 
-def _run_bash(sandbox, command, cfg):
+def _run_bash(sandbox, command, cfg, wants_full_output=False):
+    """Run one command in the workspace; the result shows the tail of stdout and stderr (all of stdout, up to
+    SOLVER_FULL_OUTPUT_MAX_CHARS, when the solver asked for full output and the option is on)."""
+    is_full = wants_full_output and cfg.SOLVER_FULL_OUTPUT_MAX_CHARS > 0
+    stdout_chars = cfg.SOLVER_FULL_OUTPUT_MAX_CHARS if is_full else cfg.SOLVER_STDOUT_MAX_CHARS
     result = sandbox.exec(command, cwd=WORKSPACE_DIR, timeout=cfg.SOLVER_CMD_TIMEOUT_S)
     text = f"exit_code={result['exit_code']}" + (" (timed out)" if result["timed_out"] else "")
+    text += " " + FULL_OUTPUT_MARK if is_full else ""
+    if cfg.SOLVER_FULL_OUTPUT_MAX_CHARS > 0 and len(result["stdout"]) > stdout_chars and not is_full:
+        text += "\n" + CUT_NOTE.format(shown_chars=stdout_chars, total_chars=len(result["stdout"]),
+                                       argument=FULL_OUTPUT_ARGUMENT, full_chars=cfg.SOLVER_FULL_OUTPUT_MAX_CHARS)
     if result["stdout"]:
-        text += "\n--- stdout ---\n" + result["stdout"][-STDOUT_TAIL_CHARS:]
+        text += "\n--- stdout ---\n" + result["stdout"][-stdout_chars:]
     if result["stderr"]:
-        text += "\n--- stderr ---\n" + result["stderr"][-STDERR_TAIL_CHARS:]
+        text += "\n--- stderr ---\n" + result["stderr"][-cfg.SOLVER_STDERR_MAX_CHARS:]
     return text
 
 
@@ -266,6 +310,13 @@ def _progress_label(curve):
 
 
 # --- one solver attempt --------------------------------------------------------------------------------------------
+
+def is_infrastructure_void(grade):
+    """True when the grader reported that it could not run (its errors carry GRADER_INFRASTRUCTURE_MARK)."""
+    if not grade or not grade.get("oracle_exception"):
+        return False
+    return any(GRADER_INFRASTRUCTURE_MARK in str(error) for error in grade.get("errors", []))
+
 
 def rollout(pool, llm, bundle, cfg, system, model, idx, on_turn=None, prior=None):
     """One solver attempt -> {"idx","passed","reward","turns","failure","grade","trace","transcript", ...}.
@@ -443,7 +494,7 @@ class SolverAttempt:
         cfg = self.cfg
         providers = [provider.strip() for provider in cfg.SOLVER_PROVIDER.split(",") if provider.strip()]
         max_price = [float(price) for price in cfg.SOLVER_MAX_PRICE.split(",")] if cfg.SOLVER_MAX_PRICE.strip() else None
-        return self.llm.chat(self.model, history_view(self.messages, cfg), tools=TOOLS, temperature=SOLVER_TEMPERATURE,
+        return self.llm.chat(self.model, history_view(self.messages, cfg), tools=solver_tools(cfg), temperature=SOLVER_TEMPERATURE,
                              max_tokens=cfg.SOLVER_REPLY_MAX_TOKENS, tag="solver", reasoning=self.reasoning_effort,
                              deadline=cfg.SOLVER_REPLY_TIMEOUT_S, retry_timeouts=False, allow_empty=True,
                              provider=providers, max_price=max_price)
@@ -622,9 +673,16 @@ class SolverAttempt:
     def _record_outcome(self, final):
         record, final_grade = self.record, final["grade"]
         if final_grade is None:
+            # A grader that prints no result (killed, pod lost, time-out) says nothing about the design.
+            record["error"] = True       # excluded from the pass rate; a resume reruns it
             oracle_output = final["raw"]["stdout"] + final["raw"]["stderr"]
-            record["failure"] = ("oracle produced no result on this submission: "
+            record["failure"] = ("oracle produced no result on this submission (grade void, rerun): "
                                  + oracle_output[-ORACLE_OUTPUT_TAIL_CHARS:])
+            return
+        if is_infrastructure_void(final_grade):
+            record["error"] = True       # excluded from the pass rate; a resume reruns it
+            record["failure"] = ("grader infrastructure error (grade void, rerun): "
+                                 + json.dumps(final_grade.get("errors", [])[:GRADER_ERRORS_KEPT]))[:FAILURE_TEXT_CHARS]
             return
         record["passed"] = bool(final_grade.get("passed"))
         record["reward"] = float(final_grade.get("reward") or 0.0)

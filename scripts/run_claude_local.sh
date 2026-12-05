@@ -66,12 +66,22 @@ LIMITER_START_DELAY_S=4
 DELIVERABLE_SETTLE_S=3                             # let the agent's last upload land before /finish
 GRADE_TIMEOUT_S=900
 AGENT_TOOLS="Bash,Read,Write,Edit"
-DISALLOWED_TOOLS="WebSearch,WebFetch,Agent,Task"
+# The agent's shell runs on this computer: process-killing commands are denied after Opus's `pkill -f cat` (12-02)
+# took down its own bridge, Docker Desktop and every other run. Hung pod commands end at the bridge's per-command cap.
+HOST_PROCESS_KILL_RULES="Bash(kill:*),Bash(pkill:*),Bash(killall:*)"
+DISALLOWED_TOOLS="WebSearch,WebFetch,Agent,Task,$HOST_PROCESS_KILL_RULES"
 AGENT_PROMPT="Read TASK.md in this directory and carry out the task it describes."
 HANDIN_PROMPT="Your main budget is used up. You have ${HAND_IN_TURNS} final hand-in replies for one purpose only: stop exploring and immediately write/upload your best current result into the deliverable via ./pod or ./pod-put now, even if it is incomplete or imperfect, then summarize what you delivered. Partial work is graded for progress; an untouched deliverable shows none."
 # Start the CLI in its own session (process group) so the watchdog and limiter can stop it with all its children.
 SETSID_EXEC_PY='import os, sys; os.setsid(); os.execvp(sys.argv[1], sys.argv[1:])'
-PRICE_JSON='{"in": 8.0, "out": 40.0, "cache_write_5m": 10.0, "cache_write_1h": 16.0, "cache_read": 0.2}'   # USD per million tokens
+# Official list prices in USD per million tokens; the cost cap is applied at the price of the model being run.
+FABLE_52_PRICE_JSON='{"in": 8.0, "out": 40.0, "cache_write_5m": 10.0, "cache_write_1h": 16.0, "cache_read": 0.2}'
+OPUS_55_PRICE_JSON='{"in": 4.0, "out": 20.0, "cache_write_5m": 5.0, "cache_write_1h": 8.0, "cache_read": 0.2}'
+case "$MODEL" in
+  claude-opus-5-5|opus) PRICE_JSON=$OPUS_55_PRICE_JSON ;;
+  claude-fable-5-2) PRICE_JSON=$FABLE_52_PRICE_JSON ;;
+  *) echo "ERROR: no list price recorded for model '$MODEL'" >&2; exit 1 ;;
+esac
 # Recorded for auditability: the live pod's hostname, KiCad version and cgroup CPU/memory limits.
 POD_ATTESTATION_COMMAND='python3 -c "import json,os,subprocess; print(json.dumps({\"hostname\":os.uname().nodename,\"kicad\":subprocess.getoutput(\"kicad-cli --version\").strip(),\"cpu_max\":open(\"/sys/fs/cgroup/cpu.max\").read().strip() if os.path.exists(\"/sys/fs/cgroup/cpu.max\") else \"n/a\",\"mem_max\":open(\"/sys/fs/cgroup/memory.max\").read().strip() if os.path.exists(\"/sys/fs/cgroup/memory.max\") else \"n/a\"}))"'
 
@@ -167,10 +177,11 @@ write_pod_scripts() {
 # TASK.md = the bundle's task prompt + the env file, with the {{...}} budget placeholders filled from the limits.
 write_task_file() {
   python3 - "$BUNDLE_DIR/task_prompt.md" "$ENV_FILE" "$WORK_DIR/TASK.md" "$MAX_TURNS" "$HAND_IN_TURNS" \
-    "$MAX_OUTPUT_TOKENS_TOTAL" "$COST_CAP_USD" "$TASK_TIMEOUT_S" "$HANDIN_COST_CAP_USD" "$HANDIN_TIMEOUT_S" <<'PY'
+    "$MAX_OUTPUT_TOKENS_TOTAL" "$COST_CAP_USD" "$TASK_TIMEOUT_S" "$HANDIN_COST_CAP_USD" "$HANDIN_TIMEOUT_S" \
+    "$HANDIN_MAX_OUTPUT_TOKENS" <<'PY'
 import sys
 (task_prompt_path, env_file_path, task_file_path, max_turns, hand_in_turns, max_output_tokens, cost_cap_usd,
- timeout_s, handin_cost_cap_usd, handin_timeout_s) = sys.argv[1:]
+ timeout_s, handin_cost_cap_usd, handin_timeout_s, handin_max_output_tokens) = sys.argv[1:]
 SECONDS_PER_MINUTE = 60.0
 env_text = open(env_file_path).read()
 placeholders = {
@@ -181,6 +192,7 @@ placeholders = {
     "{{TIMEOUT_MIN}}": str(int(round(int(timeout_s) / SECONDS_PER_MINUTE))),
     "{{HANDIN_COST_CAP}}": f"{float(handin_cost_cap_usd):.2f}",
     "{{HANDIN_TIMEOUT_MIN}}": str(int(round(int(handin_timeout_s) / SECONDS_PER_MINUTE))),
+    "{{HANDIN_MAX_TOKENS}}": f"{int(handin_max_output_tokens):,}",
 }
 for placeholder, value in placeholders.items():
     env_text = env_text.replace(placeholder, value)
@@ -294,6 +306,14 @@ start_limiter() {
   LIMITER_PID=$!
 }
 
+# With DASHBOARD_TITLE set (the task's title), show this attempt live in the dashboard; it keeps running until the
+# attempt is graded (scripts/outside_run_to_dashboard.py --follow).
+start_dashboard_follower() {
+  [[ -n "${DASHBOARD_TITLE:-}" ]] || return 0
+  (cd "$REPO_ROOT" && "$REPO_ROOT/.venv/bin/python" scripts/outside_run_to_dashboard.py "$OUT_DIR" \
+    --title "$DASHBOARD_TITLE" --follow > "$OUT_DIR/dashboard_follow.log" 2>&1) &
+}
+
 # Main phase: up to MAX_TURNS replies, watched by the watchdog and limiter. Sets MAIN_RC, WATCHDOG_RC, LIMITER_RC.
 run_main_phase() {
   date +%s > "$OUT_DIR/start_epoch"
@@ -304,6 +324,7 @@ run_main_phase() {
   start_watchdog "$OUT_DIR/events.jsonl" "$OUT_DIR/pid" "$OUT_DIR/watchdog.log"
   start_limiter "$OUT_DIR/limiter.log" "$OUT_DIR/limits.json" "$OUT_DIR/limits_state.json" "$OUT_DIR/events.jsonl" \
     "$OUT_DIR/pid" "$start_epoch" "$WORK_DIR"
+  start_dashboard_follower
   MAIN_RC=0
   wait "$SESSION_PID" || MAIN_RC=$?
   WATCHDOG_RC=0
@@ -320,7 +341,9 @@ needs_handin() {
     return
   fi
   if [ -f "$OUT_DIR/STOP.txt" ]; then
-    echo 1
+    # Same rule as our harness (SOLVER_WRAPUP_TURNS) and the agy runner: hand-in replies follow only the turn or
+    # output-token limit; the cost cap and the time limit end the attempt as it stands.
+    if grep -qE "^(max_turns|max_output_tokens_total)$" "$OUT_DIR/STOP.txt"; then echo 1; else echo 0; fi
     return
   fi
   python3 - "$OUT_DIR/events.jsonl" "$MAX_TURNS" <<'PY'
@@ -440,6 +463,7 @@ out_dir, tag = sys.argv[1], sys.argv[2]
 main_rc, watchdog_rc, limiter_rc, is_finish_ok = (int(value) for value in sys.argv[3:7])
 WATCHDOG_OK_CODES = (0, 2)          # 2 = stopped for a leak, which the status reports separately
 DETAIL_PREVIEW_CHARS, LEAK_PREVIEW_CHARS, FINAL_PREVIEW_CHARS = 170, 250, 900
+GRADER_INFRASTRUCTURE_MARK = "INFRASTRUCTURE:"   # oracle error prefix for a void grade (time-out, killed run)
 
 def out_path(*parts):
     return os.path.join(out_dir, *parts)
@@ -472,9 +496,17 @@ reported_costs = [cost for cost in (main_state.get("reported_total_cost_usd"), h
 reported_total_cost_usd = round(sum(reported_costs), 4) if reported_costs else None
 wall_s = (main_state.get("elapsed_s") or 0) + (handin_state.get("elapsed_s") or 0)
 
+def is_grade_void(grade):
+    """True when the grader produced no result or reported an infrastructure failure: the design was not judged."""
+    if not grade:
+        return True
+    return bool(grade.get("oracle_exception")) and any(
+        GRADER_INFRASTRUCTURE_MARK in str(error) for error in grade.get("errors", []))
+
 # Authoritative attempt status
 is_infra_error = (not is_finish_ok or watchdog_rc not in WATCHDOG_OK_CODES or limiter_rc != 0
-                  or (main_rc != 0 and stop_main == "completed" and main_turns == 0))
+                  or (main_rc != 0 and stop_main == "completed" and main_turns == 0)
+                  or is_grade_void(attempt_grade))
 if leak:
     status = "invalid_leak"
 elif is_infra_error:

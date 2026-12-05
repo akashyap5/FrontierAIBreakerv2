@@ -16,10 +16,18 @@ patches:
       - op: add
         path: /spec/template/spec/containers/0/imagePullPolicy
         value: IfNotPresent
-      # FDTD (openEMS) and KiCad DRC want more headroom than SPICE.
+      # FDTD (openEMS) and KiCad DRC want more headroom than SPICE. Raised 12-03: real 27-36 MB KiCad boards
+      # (Jetson, CM4) plus a solver's board copies and kicad-cli temp files overran 512 Mi /sandbox and 256 Mi /tmp
+      # and got pods evicted mid-run. Memory stays modest: the Docker Desktop VM has 7.75 GiB for every pod.
       - op: replace
         path: /spec/template/spec/containers/0/resources/limits
-        value: {cpu: "2", memory: 2Gi, ephemeral-storage: 2Gi}
+        value: {cpu: "2", memory: 3Gi, ephemeral-storage: 4Gi}
+      - op: replace
+        path: /spec/template/spec/volumes/0/emptyDir/sizeLimit
+        value: 2Gi
+      - op: replace
+        path: /spec/template/spec/volumes/1/emptyDir/sizeLimit
+        value: 1Gi
       # Docker Desktop's CNI (kindnet) does not enforce NetworkPolicy, so the egress block is ALSO
       # installed inside the pod's own network namespace before the worker starts. Only replies to
       # inbound connections (API-server proxy -> sandbox daemon, kubelet probes) may leave the pod.
