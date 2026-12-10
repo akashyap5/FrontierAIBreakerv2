@@ -1,5 +1,7 @@
 # Code rules for this repository
 
+> Moved to the Windows desktop on 2026-12-10: read `TODO_NEXT_AGENT.md` first (setup, standing rules, open decisions).
+
 These apply to every file outside `tasks/` (orchestrator, scripts, docker, dashboard). A reader should be able to
 tell what a function does from its name and its top-level steps, without tracing variables or opening callees.
 
