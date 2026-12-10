@@ -67,9 +67,10 @@ report. The user is not an EE expert and reads plain status notes.
     on Linux use the `claude` on PATH.
   - Codex CLI (Astra). The Mac scripts call `/Applications/ChatGPT.app/.../codex`; on Linux install the Codex CLI and
     sign in with ChatGPT.
-  - Antigravity `agy` (Neon, user has Google AI Pro). Check it exists for Linux; its data folder was
-    `~/.gemini/antigravity-cli/` on the Mac. If there is no Linux build, tell the user before going further: Neon
-    runs depend on it.
+  - Antigravity `agy` (Neon, user has Google AI Pro). Install the Linux build inside WSL with Google's installer
+    (`curl -fsSL https://antigravity.google/cli/install.sh | bash`, goes to `~/.local/bin/agy`; docs:
+    antigravity.google/docs/cli/install), not the Windows build. The user signs in with Google on first run. Its data
+    folder was `~/.gemini/antigravity-cli/` on the Mac; check the Linux location for `run_agy_bundle.sh`.
 - [ ] `OPENROUTER_API_KEY` set in the user's WSL shell profile (they do it).
 
 ## 3. Code changes (you do these; small commits only when the user asks)
