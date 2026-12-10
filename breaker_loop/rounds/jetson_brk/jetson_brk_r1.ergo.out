@@ -1,0 +1,10 @@
+[01:09:53] resume data dropped from 1 attempt files of runs older than the last 20
+[01:09:53] run 20261210-010949-train: mode=training generator=z-ai/glm-5.3 judge=google/gemini-3.8-flash solvers=[('ergo', 'amazon/ergo-1.0', 1)] prompt=v0 artifacts=file://./runs/20261210-010949-train
+[01:09:53] task 20261210-010949-train-t000: recheck of existing bundle ba1d043d11a9936a levers=[]
+[01:10:02]     stage1: PASS
+[01:10:50]     stage2: UNFAIR (5 issues) ['[static] task_prompt.md never names the file the solver must edit: pcb_task/oracle_src/oracle_grade.py', '[static] task_prompt.md never names the file the solver must edit: pcb_task/oracle_src/si_checks.py']
+[01:40:14]     probe: too many rollout errors (1/1): rollout_error: SandboxError: POST /exec -> HTTP 503: {"kind":"Status","apiVersion":"v1","metadata":{},"status":"Failure","message":"error trying to reach service: dial tcp 10.244.0.34:8080: connect: connection refused","reason":"ServiceUnavailable","code":503}
+
+[01:40:14]     => error (repairs=0, cost=$0.429)
+[01:40:14] done: {'error': 1}; LLM spend $0.429 over 4 calls {'judge': 0.086, 'solver': 0.343}
+[01:40:14] lever weights: {'esr_esl_antiresonance': 0.5, 'coupled_parasitic_injection': 0.5, 'tolerance_corner_tightening': 0.45, 'multi_constraint_packing': 0.5, 'eseries_value_restriction': 0.45, 'loop_stability_compensation': 0.365, 'damping_network_design': 0.5}

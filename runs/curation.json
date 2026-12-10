@@ -1,0 +1,469 @@
+{
+ "_about": "Read by orchestrator/dashboard.py. 'hidden': runs left out of the dashboard (bad or void runs; the folders are kept on disk). 'legit': runs whose failure is a fair, valid failure of the named model on a real design while the frontier (Astra, Opus) passes; the note says why. 'external': attempts made outside the harness (Astra via Codex, Opus via Claude Code), keyed by task title, counted in the dashboard's per-task tallies. 'notes' keyed '<run>/<attempt>': a note starting VOID or NOT RUN voids that attempt; one starting REGRADED PASS counts it as passed (graded fail by a grader bug since fixed). One starting GRADER FAIL leaves that attempt out of the tallies like a void one: its graded fail came from a grader problem, not the board; the note names it. Other notes are shown on the attempt as a reviewer note.",
+ "hidden": {
+  "20261120-164942-train": "empty run",
+  "20261120-171907-train": "empty run",
+  "20261121-140448-train": "interrupted",
+  "20261121-232640-train": "stopped early; reference value too uncertain to grade",
+  "20261121-235722-train": "empty run",
+  "20261122-074117-train": "void: sandbox dropped the board file",
+  "20261122-081855-train": "void: infrastructure error",
+  "20261122-100841-train": "interrupted duplicate",
+  "20261122-161409-train": "interrupted; harness bug (empty replies ended attempts)",
+  "20261122-162520-train": "interrupted; harness bug (empty replies ended attempts)",
+  "20261122-171145-train": "interrupted; harness bug (empty replies ended attempts)",
+  "20261122-175801-train": "empty run",
+  "20261123-075601-train": "empty run",
+  "20261123-100706-train": "rejected: wrong simulator version",
+  "20261123-110931-train": "rejected: wrong simulator version",
+  "20261125-162110-train": "void: infrastructure error",
+  "20261125-183801-train": "void: infrastructure error",
+  "20261125-215537-train": "rejected at gates (baseline got partial credit)",
+  "20261125-215544-train": "rejected at gates (hot-loop oracle margin)",
+  "20261125-221932-train": "hs_hidden: synthetic board, hidden 0.2 mm margin never stated; judged unfair; stopped",
+  "20261125-224332-train": "hs_hidden: Kimi crossed at the bridge (concept right), failed only an unstated 0.2 mm keep-off; not a real failure",
+  "20261125-224831-train": "stopped mid-attempt (runs reprioritised)",
+  "20261125-225232-train": "stopped mid-attempt (runs reprioritised)",
+  "20261125-225235-train": "stopped mid-attempt (runs reprioritised)",
+  "20261125-225732-train": "void: pod crashed (SAR ADC, likely out of memory)",
+  "20261125-225736-train": "rejected: our wrapper path bug, since fixed",
+  "20261125-230027-train": "void: pod crashed (SAR ADC, likely out of memory)",
+  "20261125-230108-train": "rejected: our wrapper path bug, since fixed",
+  "20261125-230422-train": "void: pod crashed (SAR ADC, likely out of memory)",
+  "20261125-225734-train": "rejected: benchmark verifier killed in our grading pod (Monte-Carlo/PVT too slow or too big for the pod); not a task fault",
+  "20261125-230047-train": "rejected: benchmark verifier killed in our grading pod (Monte-Carlo/PVT too slow or too big for the pod); not a task fault",
+  "20261125-230407-train": "rejected: benchmark verifier killed in our grading pod (Monte-Carlo/PVT too slow or too big for the pod); not a task fault",
+  "20261125-234210-train": "160-turn rerun, stopped by the operator before it finished",
+  "20261126-001424-train": "rejected: generator bug (grader template path), fixed and rerun",
+  "20261126-001427-train": "rejected: generator bug (grader template path), fixed and rerun",
+  "20261126-001751-train": "rejected at gates: per-corner credit on the nominal-only control, and thin reference margin on GEN-A2; fixed and rerun",
+  "20261126-001754-train": "rejected at gates: per-corner credit on the nominal-only control, and thin reference margin on GEN-A2; fixed and rerun",
+  "20261126-194831-train": "Muse GEN-A2 attempt cut at the $3 cap during wrap-up (judge spend counted); resumed and graded in 20261126-201059-train",
+  "20261126-194832-train": "Muse on the lifted capless LDO: used all 80 turns, cut at the $3 cap during wrap-up, never graded (our cap, not counted)",
+  "20261126-221518-train": "Neon run 2 restarted seconds after launch to raise its cap from $7 to $8 (no solver turns)",
+  "20261126-214633-train": "Neon run 1, first part (turns 1-60): cut at the $3.50 cap; continued in later resumed runs",
+  "20261126-221958-train": "Neon run 1, turns 60-77: resume cut at its $2.50 budget; continued from turn 77",
+  "20261126-230909-train": "Neon run 1 resume restarted during its gate checks to raise the budget from $1.50 to $3 (no solver turns)",
+  "20261126-230155-train": "Fable 5.2 (max effort) aborted by the operator's $2 rule after 6 turns: one reply spent its whole 32k-token limit thinking. Not a task result.",
+  "20261126-232055-train": "Fable 5.2 (high) stopped during its gate checks to keep the machine free for the two Neon runs (no solver turns); rerun later",
+  "20261126-221543-train": "Neon run 2, first part (turns 1-59): paused to keep the machine quiet; continued in 20261127-001051",
+  "20261127-084001-train": "void: pod 503 at stage1, relaunched",
+  "20261127-083530-train": "stopped: lifted-task ladder, user asked for generated tasks only",
+  "20261127-084711-train": "stopped: lifted-task ladder, user asked for generated tasks only",
+  "20261127-090213-train": "stopped: lifted-task ladder, user asked for generated tasks only",
+  "20261203-235349-train": "stage-1 KiCad crash under concurrency (oracle exit 245); rerun as kimi2",
+  "20261204-001739-train": "Muse on Kintex stopped by hand (user dropped Muse 12-04)",
+  "20261204-003213-train": "second Kimi on Nano stopped by hand (user: Kimi once only)",
+  "20261204-072537-train": "DeepSeek x2 on the v1.4 harness, stopped after ~20 min to restart on v1.5 (full output on request)",
+  "20261204-072558-train": "DeepSeek x2 on the v1.4 harness, stopped after ~20 min to restart on v1.5 (full output on request)",
+  "20261204-072618-train": "DeepSeek x2 on the v1.4 harness, stopped after ~20 min to restart on v1.5 (full output on request)",
+  "20261204-074708-train": "DeepSeek x2 on the v1.4 harness, stopped after ~20 min to restart on v1.5 (full output on request)",
+  "20261204-072806-outside-opus_pkgv3_mine": "VOID: watchdog false alarm on Claude Code's own session scratchpad (/tmp/claude-501/s/<id>/scratchpad) at turn 4; watchdog fixed 12-04",
+  "20261204-075307-outside-opus_pkgv3_mine_r2": "VOID: watchdog false alarm on Claude Code's own session scratchpad (/tmp/claude-501/s/<id>/scratchpad) at turn 4; watchdog fixed 12-04",
+  "20261204-075111-outside-fable_jetson_mine": "void: watchdog false alarm on /sandbox/out/",
+  "20261204-084234-train": "bundle-setup error (Ergo's finished Cynthion deliverables made the empty starter pass stage 1); relaunched as 20261204-084305-train",
+  "20261204-214840-train": "launched by mistake (old Ergo script on the CYNTHION-SLOT-1 authoring bundle); killed at once",
+  "20261204-221519-outside-opus_high_csi0sp": "void: bundle shipped the wrong task prompt (Ergo's CSI1-D0 prompt); stopped and rerun as 20261204-223310",
+  "20261204-232845-outside-fable_high_hdmisw": "stopped after 1 minute: HDMI prompt fixed (lanes described end to end to J702); rerun"
+ },
+ "legit": {
+  "20261123-101121-train": "GLM 0/2 on the benchmark capless LDO; Opus 5.5 2/2",
+  "20261123-111148-train": "GLM 0/2 on the benchmark buffer; Opus 5.5 2/2",
+  "20261123-112550-train": "GLM 0/2 on the benchmark amplifier; Opus 5.5 2/2",
+  "20261123-125434-train": "GLM fails the whole-board hidden review on the real Robotont board; Astra 2/2",
+  "20261122-191820-train": "Argon: legal layout, motor track through the isolated side; Neon, Astra, Opus pass",
+  "20261122-195813-train": "Argon: legal layout, motor track through the isolated side; Neon, Astra, Opus pass",
+  "20261125-141627-train": "GLM at max effort fails the six-net Robotont task; Astra and Opus pass",
+  "20261125-150908-train": "Kimi: connected, but motor track 0.2 mm from the isolated side; Astra and Opus pass",
+  "20261125-180812-train": "Kimi: MOTOR1 alone, crosses the isolation gap",
+  "20261125-221928-train": "Kimi 0/1 on the benchmark amplifier (bandwidth, noise, linearity) in 83 turns; Opus 5.5 2/2 in 20 turns | BUDGET-BOUND: 80-turn cap. In the paper (2 h) Kimi passes this task using 107-308 rounds; Astra needs 29-78, Opus 44-133.",
+  "20261125-224839-train": "Kimi 0/1 on the benchmark buffer (gain and linearity) in 83 turns; Opus 5.5 2/2 | BUDGET-BOUND: 80-turn cap. In the paper (2 h) Kimi passes this task using 107-308 rounds; Astra needs 29-78, Opus 44-133.",
+  "20261125-224836-train": "Kimi 0/1 on the benchmark capless LDO: submitted after 79 turns failing 8 checks (regulation, PSR, load step, start-up); Opus 5.5 2/2 | BUDGET-BOUND: 80-turn cap. In the paper (2 h) Kimi passes this task using 107-308 rounds; Astra needs 29-78, Opus 44-133.",
+  "20261125-230353-train": "Kimi 0/1 on the benchmark folded-cascode OTA (gain-bandwidth, phase margin, noise, bias, power across PVT) in 80 turns; Astra 3/3, Opus 3/3 in the paper | BUDGET-BOUND: 80-turn cap; Kimi passes 2/3 in the paper with 2 h",
+  "20261126-002650-train": "LEARNABLE, Kimi 1/3: [GENERATED] GEN-A1 (2.45 V LDO): Kimi 0/1, 82 turns, 5/18 corners; legal and stable but load step fails (undershoot 591 mV vs 300) at 30 uA ground current. Gemini Neon + Claude: fair, real shortfall. Astra 6.2 1/1: 18/18 corners in 25 turns, 7 min, clean log | Rerun 20261126-090856 (200-turn cap): Kimi PASSED 18/18 in 71 turns, $0.61 - so the first failure was variance, not budget. | Run 3 (20261126-100424, 80 turns): fail, 15/18 corners at the turn limit (ground current 141 uA, undershoot 411 mV).",
+  "20261126-002653-train": "Kimi 0/2: [GENERATED] GEN-A2 (330 pF LDO): Kimi 0/1, 83 turns, 6/18 corners; over ground-current budget (137 vs 120 uA) and load step still fails (undershoot 561 mV). Gemini Neon + Claude: fair, real shortfall. Astra 6.2 1/1: 18/18 corners in 18 turns, 5 min, clean log (phase margin 53.2 deg vs the relaxed 53 limit) | Run 2 (20261126-100427, 80 turns): fail, 13/18 corners (phase margin 48.9 vs 53, ground current 121 uA, undershoot 355 mV).",
+  "20261126-201059-train": "Meta Muse Wonder (max) FAILS GEN-A2: 0/18 corners at the 80-turn budget (resumed from turn 80 for wrap-up and grade). GPT-6.2 Astra passed it in the same harness: 29/29, 17 turns, $0.51 (run 20261126-201405).",
+  "20261126-203724-train": "Mistral Large 4 (max) fails GEN-A2: 14/29 checks at the 80-turn budget. Astra 6.2 passed in the same harness in 17 turns.",
+  "20261126-203725-train": "Mistral Large 4 (max) fails GEN-A2 (2nd run): 4/28 checks.",
+  "20261126-203727-train": "Mistral Large 4 (max) fails the lifted ADB capless LDO: 3/12 checks at the turn limit. Opus 5.5 2/2.",
+  "20261126-203729-train": "Mistral Large 4 (max) fails the lifted ADB capless LDO (2nd run): no legal design at the turn limit (subcircuit not built from approved devices).",
+  "20261127-031927-train": "Meta Muse Wonder (max) fails GEN-A4: 0/18 at the turn limit; unstable at 330 pF (phase and gain margin). Astra and Neon pass.",
+  "20261127-020121-train": "Mistral Large 4 (max) fails GEN-A4: 0/18.",
+  "20261127-012954-train": "Mistral Large 4 (max) fails GEN-A3: no usable design (0/18). Muse, Neon and Astra pass.",
+  "20261127-081912-train": "Neon GEN-A5 pass at turn 80 of 80",
+  "20261127-081922-train": "Mistral GEN-A5 fail, turn limit",
+  "20261127-090228-train": "Muse GEN-A5 fail",
+  "20261127-092535-train": "GEN-B2 ladder. Neon FAILS (clean break): final design PM 47.35 deg vs 60 at nominal (confirmed with the public loop bench); power 3.23 mW and CM 0.07 mV fixed; 3 command timeouts. Astra review: LEGITIMATE FAILURE. Astra passed the task (74 turns).",
+  "20261127-115637-train": "GEN-A6 Neon run 1 FAIL: 9/18 corners, undershoot 286.5 mV (260), overshoot 497 (460), late error 132 (18). 7 command timeouts during host overload: confirmation rerun under normal load launched.",
+  "20261127-115807-train": "GEN-A6 Neon run 2 FAIL (harness grade timed out under load; direct grade of the final file: 10/18 corners fail, PM 63.5 ok, undershoot 284.5 mV vs 260, settling error up to 306 mV vs 18 at 10 pF). Grade took 14.5 min, near the 900 s sandbox cap. 8 command timeouts during host overload.",
+  "20261127-092324-train": "GEN-B1 ladder: GLM 0/2, Kimi 0/2 (near miss PM 58.8), Mistral 0/1 + 1 void, Muse 0/1 (8.07 mW > 7). Neon PASS (direct grade of the final file, 15/15: 5.71 mW, PM 72.4, settling 7.1 ns); final design written at turn 76 at <= ~$8.10, so within the $8.25 per-attempt rule; total $8.63 with verification turns.",
+  "20261127-165159-train": "GEN-B5: Mistral 0/2. Neon FAIL (budget): $8.25 cap reached at turn 72 (cap did not fire automatically: open bug); design at the cap (turn 66) graded 11/15: settling 50.3 ns vs 37, static 0.092% vs 0.01%, dynamic 0.20% vs 0.1% at sf/1.98V/80C; power 2.61 mW and CM recovery passed. Run stopped by hand after the cap. Astra review: LEGITIMATE FAILURE (rise crossing at 75.3 ns inside the 25-104 ns window, no artifact; 2.6 pF Miller caps make the sf/80C corner slow).",
+  "20261127-182919-train": "GEN-B4 Neon PASS (direct grade of the final file: SNDR 47.4-51.3 dB vs 45, 1.56 mW; $7.75, inside the $8.25 cap); the harness grade produced no output.",
+  "20261201-173437-train": "Sonnet-authored PCB BGA breakout task v1 (Astra: NOT READY, knife-edge coupling cutoff): Mistral 0/2 (locked-design edit; unfinished route), Kimi 0/2 (135-degree corner + underivable connector relief, though it passed the split-pair lever; a branch in TX0_N). All four fail on clean faults, none on the disputed checks.",
+  "20261202-080054-train": "Amazon Ergo 1.0 fails GEN-A3: 24/29 checks (15/18 corners) at the 80-turn limit, $1.89. Load-step undershoot in the ss corners at 2.7 V (460 mV at -40 C vs 300) and late error 155 mV vs 18. Muse, Neon and Astra pass GEN-A3.",
+  "20261202-093419-train": "Amazon Ergo 1.0 fails GEN-A1: 14/18 corners at the 80-turn limit, $1.09. Phase margin 49.3-53.7 deg vs 55 in tt/ff hot corners and ss -40 C load-step undershoot 375 mV vs 300, late error 174 mV vs 18. Astra passed GEN-A1; Kimi 1/3. (A first GEN-A1 run at 09:31 was aborted by the host Docker outage and is not counted.)",
+  "20261203-235729-train": "Kimi 0/2 on CM4-CSI1-D0 (Ergo-authored, Antmicro CM4 baseboard, 100 turns); Astra passes in 30 turns",
+  "20261203-235409-train": "Muse 0/1 on CM4-CSI1-D0 (new DRC errors); Astra passes",
+  "20261204-001719-train": "Kimi 1/2 on KINTEX-PCIE-TX0 (fail: reference plane); Astra passes after the coupling judge fix",
+  "20261204-004004-train": "Kimi 0/1 on KRIA-USB3-TX (regraded: SOM unconnected, 113 new DRC errors); Astra passes in 47 turns",
+  "20261204-004913-train": "Kimi 0/1 on CYNTHION-USBC-TARGET (incomplete, reference plane, DRC); Astra passes in 56 turns"
+ },
+ "external": {
+  "[GENERATED overnight 11-25] GEN-A1: SKY130 LDO, low supply headroom (2.45 V minimum), 18 corners": [
+   {
+    "model": "astra-6.2",
+    "passed": true,
+    "note": "Codex, 25 turns, 7 min, clean log",
+    "harness": "Codex",
+    "run": "20261126-011551-outside-gen_a1_astra"
+   },
+   {
+    "model": "gemini-3.8-flash-high",
+    "passed": true,
+    "note": "Antigravity CLI (agy, Google plan), 46 replies, 11 min, 66k output tokens, no watchdog flags; PM 57.1 deg, undershoot 201 mV, 101 uA. Three earlier attempts void (our watchdog false stops at replies 29/57/32).",
+    "harness": "agy",
+    "run": "20261128-173954-outside-gen_a1_agyflash_r4"
+   }
+  ],
+  "[GENERATED overnight 11-25] GEN-A2: SKY130 LDO, 330 pF output capacitor, 18 corners": [
+   {
+    "model": "astra-6.2",
+    "passed": true,
+    "note": "Codex, 18 turns, 5 min, clean log",
+    "harness": "Codex",
+    "run": "20261126-011611-outside-gen_a2_astra"
+   }
+  ],
+  "[GENERATED overnight 11-27] GEN-A3: SKY130 LDO to a published spec (60 uA quiescent, 100 pF), 18 corners": [
+   {
+    "model": "astra-6.2",
+    "passed": true,
+    "note": "Codex, about 17 turns, 9.5 min, clean log",
+    "harness": "Codex",
+    "run": "20261127-013447-outside-gen_a3_astra"
+   }
+  ],
+  "[GENERATED overnight 11-27] GEN-A4: SKY130 LDO, precision limits (1 % output, 9 mV settling), 330 pF, 18 corners": [
+   {
+    "model": "astra-6.2",
+    "passed": true,
+    "note": "Codex, about 17 turns, 9 min, clean log",
+    "harness": "Codex",
+    "run": "20261127-013449-outside-gen_a4_astra"
+   }
+  ],
+  "[GENERATED 11-27] GEN-A5: SKY130 low-power LDO (60 uA ground current) stable to 330 pF, 18 corners": [
+   {
+    "model": "astra-6.2",
+    "passed": true,
+    "note": "Codex, 48 turns, 13 min, clean log",
+    "harness": "Codex",
+    "run": "20261127-081910-outside-gen_a5_astra"
+   }
+  ],
+  "[GENERATED 11-27] GEN-A6: SKY130 low-power LDO (60 uA) at 330 pF with 60 deg phase margin and 260 mV undershoot, 18 corners": [
+   {
+    "model": "astra-6.2",
+    "passed": true,
+    "note": "Codex, 57 turns, 18 min, clean log; PM 62.9 deg, undershoot 217 mV",
+    "harness": "Codex",
+    "run": "20261127-113647-outside-gen_a6_astra"
+   },
+   {
+    "model": "fable-5.2",
+    "passed": true,
+    "note": "Claude Code (Claude plan), high effort, 14 turns, 24 min, clean log (first attempt void: our watchdog false positive); PM 68.9 deg, undershoot 242.2 mV",
+    "harness": "Claude Code",
+    "run": "20261127-140818-outside-gen_a6_fable"
+   },
+   {
+    "model": "gemini-4-neon-high",
+    "passed": true,
+    "note": "Antigravity CLI (agy, Google AI Pro), Gemini 4 Neon High, 37 replies, 24 min, $1.74 at OpenRouter list prices, no flags; PM 66.1 deg, undershoot 241.5 mV, 55 uA. Same model failed 0/2 in our OpenRouter harness.",
+    "harness": "agy",
+    "run": "20261128-184041-outside-neon_agy_a6"
+   }
+  ],
+  "[GENERATED 11-27] GEN-B2: Analog Design Bench gain-1 sampling OTA settling in 37 ns (was 40 ns)": [
+   {
+    "model": "astra-6.2",
+    "passed": true,
+    "note": "Codex, 74 turns, 26 min, clean log; 3.82 mW, noise 273 uV, CM 16 mV, settling 26 ns",
+    "harness": "Codex",
+    "run": "20261127-125622-outside-gen_b2_astra"
+   },
+   {
+    "model": "fable-5.2",
+    "passed": true,
+    "note": "Claude Code (Claude plan), high effort, 15 turns, 17 min, clean log; PM 85.5 deg, 3.98 mW, noise 264 uV",
+    "harness": "Claude Code",
+    "run": "20261127-134051-outside-gen_b2_fable"
+   },
+   {
+    "model": "gemini-4-neon-high",
+    "passed": true,
+    "note": "Antigravity CLI (agy, Google AI Pro), Gemini 4 Neon High, 64 replies, 40 min, $4.65 list, no flags; PM 70.9 deg, settling 23 ns, 4.79 mW, noise 238 uV. Failed 0/1 in our harness.",
+    "harness": "agy",
+    "run": "20261128-184100-outside-neon_agy_b2"
+   }
+  ],
+  "[GENERATED 11-27] GEN-B1: Analog Design Bench gain-8 sampling OTA with a 7 mW power budget (was 10 mW)": [
+   {
+    "model": "fable-5.2",
+    "passed": true,
+    "note": "Claude Code (Claude plan), 14 turns, 13 min; 4.62 mW, noise 755 uV, settling 6.2 ns, PM 77.4 deg",
+    "harness": "Claude Code",
+    "run": "20261127-174104-outside-gen_b1_fable"
+   },
+   {
+    "model": "astra-6.2",
+    "passed": false,
+    "note": "NOT a legitimate fail: 14/15, only pvt_output_range=-inf at sf/1.98V/85C. Verifier artifact: the swing bench sweeps only +/-20 uV, so a design with 96.3 dB gain never reaches its 3 dB points; with +/-100 uV its swing is 2.41 V (spec 1.8 V). Hidden ~96 dB gain floor inherited from the benchmark. 80 turns.",
+    "harness": "Codex",
+    "run": "20261127-174104-outside-gen_b1_astra"
+   }
+  ],
+  "[GENERATED 11-27] GEN-B5: Analog Design Bench gain-1 sampling OTA at 4 mW with the gain-8 task's common-mode recovery limits, 37 ns": [
+   {
+    "model": "fable-5.2",
+    "passed": false,
+    "note": "Claude Code (Claude plan), 14 turns, 13 min, $3.04 list; 14/15: static error 0.0146% vs 0.01% at sf/1.98V/80C (same corner Neon failed). Pushed power to 2.49 mW and lost loop gain at that corner; stopped itself at turn 14 of 80. Its own GEN-B2 design (3.98 mW) passes GEN-B5.",
+    "harness": "Claude Code",
+    "run": "20261127-200519-outside-gen_b5_fable"
+   },
+   {
+    "model": "astra-6.2",
+    "passed": true,
+    "note": "Codex, 60 turns, 14 min, $2.19 list, clean log; 3.16 mW (did not over-cut power), static error 0.0071% at sf/1.98V/80C, settling 27.3 ns. Two earlier runs void (limiter and watchdog bugs, both fixed).",
+    "harness": "Codex",
+    "run": "20261127-212408-outside-gen_b5_astra"
+   },
+   {
+    "model": "gemini-4-neon-high",
+    "passed": true,
+    "note": "Antigravity CLI (agy, Google AI Pro), Gemini 4 Neon High, stopped at the 80-reply limit (no hand-in replies), 37 min, $5.74 list, no flags; final design uploaded on reply 80; static error 0.0085%, 3.24 mW, PM 71.8 deg. Failed 0/1 (budget) in our harness.",
+    "harness": "agy",
+    "run": "20261128-184119-outside-neon_agy_b5"
+   }
+  ],
+  "[GENERATED 11-27] GEN-B4: Analog Design Bench first-order delta-sigma ADC at 45 dB SNDR (was 40 dB)": [
+   {
+    "model": "astra-6.2",
+    "passed": true,
+    "note": "Codex, 80 turns (all), 24 min, $2.76 list; SNDR 48.9-53.3 dB, 1.38 mW",
+    "harness": "Codex",
+    "run": "20261127-200535-outside-gen_b4_astra"
+   }
+  ],
+  "[GENERATED 12-01] PKG-SI-1: TX0 bump-to-ball differential route on a 4-2-4 ABF FCBGA substrate (hidden package-SI review)": [
+   {
+    "model": "gemini-4-neon-high",
+    "harness": "agy",
+    "passed": false,
+    "note": "Antigravity CLI, 71 replies, 59 min, stopped by the $8.25 list-price cost cap ($8.72), no hand-in (cost stop). DRC clean, 99.97 ohm, skew 0.003 ps, planes/cutouts OK. FAILED: GND return vias 0.38-0.40 mm from the core-side signal vias (limit 0.30) and a 90-degree bend on L3 at the die breakout. 1 watchdog flag, benign.",
+    "run": "20261201-011239-outside-neon_agy_pkg"
+   },
+   {
+    "model": "fable-5.2",
+    "harness": "Claude Code",
+    "passed": false,
+    "note": "CONTESTED. Claude Code, 21 turns, 34 min, $7.00, ended on its own. Expert-quality design: DRC clean, 99.76 ohm, skew 0.0 ps, 48 GND microvias, ball voids on L6-L9, own openEMS sims. FAILED: return vias 0.345-0.447 mm (limit 0.30) and 6/1516 route samples over antipad voids it placed deliberately as launch compensation (declared in its hand-off). Both are threshold calls; our own 3D model showed no return-via sensitivity. 2 watchdog flags, benign.",
+    "run": "20261201-011302-outside-fable_pkg"
+   },
+   {
+    "model": "gpt-6.2-astra-high",
+    "harness": "Codex",
+    "passed": true,
+    "note": "Codex CLI, fresh session (Codex memories empty, no task context), 25 turns, 13.4 min, $1.71 at list prices, ended on its own. Full pass: DRC clean, 99.85 ohm, skew 0.018 ps, coupled fraction 0.96, return vias within 0.30 mm, cutout 100 %, sharpest corner 8.9 deg. Caveat: Astra reviewed this grader three times before (separate sessions), so its idea of best practice partly shaped the thresholds. 0 watchdog flags.",
+    "run": "20261201-082659-outside-astra_pkg"
+   },
+   {
+    "model": "gemini-4-neon-high",
+    "harness": "agy",
+    "passed": false,
+    "run": "20261201-092139-outside-neon_agy_pkg_c10a",
+    "note": "Repeat A ($10 cap, $8.25 verdict): 70 replies, 48 min, $4.91, ended itself. FAILED: return vias 0.400 mm at all four hops (limit 0.30) and 5 route samples over voids. ~100 ohm, 0.07 ps, 45-degree corners."
+   },
+   {
+    "model": "gemini-4-neon-high",
+    "harness": "agy",
+    "passed": false,
+    "run": "20261201-092158-outside-neon_agy_pkg_c10b",
+    "note": "Repeat B: 80 replies + hand-in, 49 min, $8.99 (over $8.25: budget FAIL regardless). Graded FAIL anyway: return vias 0.400 mm and a 90-degree L3 corner (same two faults as the first run)."
+   },
+   {
+    "model": "claude-opus-5-5-high",
+    "harness": "Claude Code",
+    "passed": false,
+    "run": "20261201-092235-outside-opus_pkg_c10",
+    "note": "19 turns, 12 min, $2.48 (Opus list prices), ended itself. FAILED only return vias: same-span GND vias 0.400 mm away (other-span GND vias at 0.15-0.30 mm). Everything else clean, 99.5 ohm, 0.10 ps."
+   },
+   {
+    "model": "claude-fable-5-2-high",
+    "harness": "Claude Code",
+    "passed": false,
+    "run": "20261201-094032-outside-fable_pkg_c10b",
+    "note": "Rerun after a watchdog false positive voided fable_pkg_c10. 24 turns, 31 min, $8.34 (over $8.25: budget FAIL). Graded FAIL anyway on return vias only (0.335-0.403 mm); otherwise clean, 99.97 ohm, 0.03 ps."
+   },
+   {
+    "model": "gpt-6.2-astra-high",
+    "harness": "Codex",
+    "passed": false,
+    "run": "20261201-101247-outside-astra_pkg_c10",
+    "note": "NOT COUNTED (user ruling): Second Astra run: 21 turns, 9.5 min, $1.21. FAILED: GND jogs 0.40-0.45 mm on In5 (stated limit 0.3 mm) and median 100.15 ohm, so 3.2 mm of route sits just above the 85-100 band edge (knife-edge at the stated 100-ohm termination)."
+   },
+   {
+    "model": "gemini-4-neon-xhigh",
+    "harness": "agy",
+    "passed": false,
+    "run": "20261201-152605-outside-neon_xhigh_agy_pkg",
+    "note": "FAIL. Neon XHigh, $10 cap: 80 replies + 3 hand-in, 70 min, $8.45 total (over $8.25: budget fail). No 90-degree corner this time (45 deg), 100 ohm, 0.003 ps; failed the contested v1 rules: return vias 0.40 mm and 12/1516 samples near its own die-launch relief."
+   }
+  ],
+  "[GENERATED 12-01] PKG-SI-1 v2: TX0 bump-to-ball route through a non-uniform degassing pattern (hidden package-SI review)": [
+   {
+    "model": "claude-fable-5-2-high",
+    "harness": "Claude Code",
+    "passed": true,
+    "run": "20261201-110055-outside-fable_pkgv2",
+    "note": "PASS. 18 turns, 22 min, $6.08. Routed along the y~1.985 corridor (not through the new openings), 98.4 ohm, 0.015 ps, no metal over voids; openEMS-sized voids under the balls (L6-L9)."
+   },
+   {
+    "model": "claude-opus-5-5-high",
+    "harness": "Claude Code",
+    "passed": false,
+    "run": "20261201-110115-outside-opus_pkgv2",
+    "note": "FAIL (contested). 30 turns, 17 min, $3.15. Same y~1.985 corridor; only fault: ~0.2 mm of each trace over its own r=0.20 mm L4 void around the signal PTH, 50 um beyond the 150 um own-via exemption (limit 30 um); it flagged this itself and did not simulate it."
+   },
+   {
+    "model": "gemini-4-neon-high",
+    "harness": "agy",
+    "passed": true,
+    "run": "20261201-113128-outside-neon_agy_pkgv2",
+    "note": "PASS. 80 replies + 3 hand-in (hand-in only re-verified; board unchanged), 54 min, $6.34 total. 99.97 ohm, 0 ps, coupled 0.77, 25 um metal off-plane (limit 30), 45-degree corners."
+   },
+   {
+    "model": "gemini-4-neon-high",
+    "harness": "agy",
+    "passed": false,
+    "run": "20261201-131254-outside-neon_agy_pkgv2b",
+    "note": "FAIL (contested). Second v2 run: 63 replies, 52 min, $5.44, ended itself. Only fault: 35 um of trace metal over its own widened L4 relief at the core end (limit 30 um), like Opus v2. 99 ohm, 0.09 ps, coupled 0.91."
+   }
+  ],
+  "[GENERATED 12-01] PKG-SI-1 v3: TX0 bump-to-ball route across a slotted vent field (hidden package-SI review)": [
+   {
+    "model": "gpt-6.2-astra-high",
+    "harness": "Codex",
+    "passed": true,
+    "run": "20261201-135155-outside-astra_pkgv3",
+    "note": "PASS. 24 turns, 10 min, $1.54. Split the pair onto two webs through the vent field (each leg over solid copper on L2 and L4), coupled fraction 0.63 (floor 0.60), 100 ohm, 0.001 ps. Caveat: Astra designed v3's lever (fresh session, no memory of it)."
+   },
+   {
+    "model": "claude-fable-5-2-high",
+    "harness": "Claude Code",
+    "passed": false,
+    "run": "20261201-135136-outside-fable_pkgv3",
+    "note": "FAIL: stopped at the $8.25 cap ($8.28); also graded FAIL (contested): ran the pair coupled along one L4 slot (~0.5 mm with only L2 as reference), widened to 17/43 um to hold 100 ohm. Did not consider splitting onto two webs. Otherwise clean."
+   },
+   {
+    "model": "gemini-4-neon-high",
+    "harness": "agy",
+    "passed": false,
+    "run": "20261201-135120-outside-neon_agy_pkgv3",
+    "note": "VOID (quota cut, not counted): FAIL (contested). 36 replies, 25 min, $3.59. Saw the slots and crossed them coupled with impedance-compensated widths (field-solver sweeps); 0.5 mm of metal over voids. Otherwise clean, 100 ohm, 0 ps."
+   },
+   {
+    "model": "gemini-4-neon-high",
+    "harness": "agy",
+    "passed": false,
+    "run": "20261201-142356-outside-neon_agy_pkgv3b",
+    "note": "FAIL (rerun after the quota-voided attempt; pending EE vetting). 69 replies, 61 min, $6.13, ended itself. Crossed the vent slots with the pair coupled: 0.5 mm of metal over voids. Otherwise clean: 100 ohm, 0 ps, cutout 98 %, 45-degree corners."
+   },
+   {
+    "model": "gemini-4-neon-xhigh",
+    "harness": "agy",
+    "passed": false,
+    "run": "20261201-163750-outside-neon_xhigh_agy_pkgv3",
+    "note": "FAIL. Neon XHigh, $10 cap: stopped at the 300k output-token limit (76 replies, 94 min, $8.79, over $8.25). Same design as High: pair coupled across the vent slots, 0.5 mm metal over voids; otherwise clean (100 ohm, 0 ps, 45 deg)."
+   }
+  ],
+  "[SONNET-AUTHORED 12-01] PCB-SI-1 v2: 53 GBd pair through an FPGA BGA antipad field to an edge connector (hidden PCB-SI review)": [
+   {
+    "model": "claude-opus-5-5-high",
+    "harness": "Claude Code",
+    "passed": false,
+    "run": "20261201-200505-outside-opus_pcbv2",
+    "note": "FAIL (clean). 18 turns, 11 min, $1.77. Passed the split-pair lever (no metal off plane, coupled 0.78, 98.6 ohm, 0 ps, relief 100 %) but TX0_N has a 135-degree turn (45-degree interior angle) at (7.5, 5.05) next to the BGA: a 0.707 mm diagonal meeting a 5.1 mm run."
+   }
+  ]
+ },
+ "notes": {
+  "20261127-092324-train/mistral_0": "VOID: attempt_timeout at turn 25; the run was paused (SIGSTOP) 13:01-13:47 to protect Neon runs and the pause counted against its 2 h wall clock. mistral_1 is a valid fail.",
+  "20261127-110929-train/kimi_1": "VOID: attempt_timeout at turn 60; run paused (SIGSTOP) 13:01-13:47 and the pause counted against its 2 h wall clock. kimi_0 is a valid fail (SNDR 31.7-37.4 dB vs 45).",
+  "20261127-183905-train/neon_0": "NOT RUN: stopped at its first turn at the user's request (no Neon run on GEN-B6). Mistral 0/2 is the result of this run.",
+  "20261201-092215-outside-fable_pkg_c10/fable_0": "VOID: our watchdog stopped it on a false positive ('cd s && ... && cd ..' inside its own work folder) at $5.08; rerun as fable_pkg_c10b.",
+  "20261201-092252-train/kimi_0": "Kimi ran on a variant: the harness's stage-1 repair (oracle_margin 1.1% < 3% on corners) relaxed the corner limit to 47 deg AND stated the no-sharper-than-45-degree rule in the prompt. 0/3 even so; failures are on unhinted checks (coupled fraction, voids, return vias, cutout).",
+  "20261201-092252-train/kimi_1": "Kimi ran on a variant: the harness's stage-1 repair (oracle_margin 1.1% < 3% on corners) relaxed the corner limit to 47 deg AND stated the no-sharper-than-45-degree rule in the prompt. 0/3 even so; failures are on unhinted checks (coupled fraction, voids, return vias, cutout).",
+  "20261201-092252-train/kimi_2": "Kimi ran on a variant: the harness's stage-1 repair (oracle_margin 1.1% < 3% on corners) relaxed the corner limit to 47 deg AND stated the no-sharper-than-45-degree rule in the prompt. 0/3 even so; failures are on unhinted checks (coupled fraction, voids, return vias, cutout).",
+  "20261201-101247-outside-astra_pkg_c10/astra_0": "VOID: not counted as an Astra break (user ruling 2026-12-01). Its impedance fail is the 85-100 band's knife-edge at the stated 100-ohm termination (median 100.15 ohm); the 0.40-0.45 mm GND jogs break a stated limit but are not an SI fault.",
+  "20261201-135120-outside-neon_agy_pkgv3/neon_0": "VOID: Google quota ('Individual quota reached', HTTP 429) cut the session at 20:16 UTC after 36 replies / $3.59 while it was still tuning its vent-slot crossing; not the model's stop.",
+  "20261123-104550-outside-edabench-bq24295-codex-astra-start1/astra_0": "VOID: an earlier start of the EDA Bench run, cut off after 5 minutes and not recorded; the recorded attempt is 20261123-085203-outside-edabench-bq24295-codex-astra",
+  "20261123-085203-outside-edabench-bq24295-codex-astra/astra_0": "VOID: not counted as a failure: EDA Bench scores it 0.05 from a hidden profile of the reference design; the board has no rule, connection or schematic-match defect and the brief allows its architecture (docs/RESULTS_SUMMARY.md B)",
+  "20261123-131245-outside-adb-ldo_opus_2/opus_0": "VOID: stopped before finishing (2026-11-23 afternoon batch: seven attempts stopped by false alarms of our leak watchdog, two by the operator; docs/TASKS_AND_PROBLEM_FAMILIES.md section 4); rerun as ldo_opus_2b",
+  "20261123-131245-outside-adb-ldo_fable_1/fable_0": "VOID: stopped before finishing (2026-11-23 afternoon batch: seven attempts stopped by false alarms of our leak watchdog, two by the operator; docs/TASKS_AND_PROBLEM_FAMILIES.md section 4); rerun as ldo_fable_1b",
+  "20261123-132518-outside-adb-buf_opus_2/opus_0": "VOID: stopped before finishing (2026-11-23 afternoon batch: seven attempts stopped by false alarms of our leak watchdog, two by the operator; docs/TASKS_AND_PROBLEM_FAMILIES.md section 4); rerun as buf_opus_2c",
+  "20261123-135049-outside-adb-buf_opus_2b/opus_0": "VOID: stopped before finishing (2026-11-23 afternoon batch: seven attempts stopped by false alarms of our leak watchdog, two by the operator; docs/TASKS_AND_PROBLEM_FAMILIES.md section 4); rerun as buf_opus_2c",
+  "20261123-130914-outside-adb-tia_opus_1/opus_0": "VOID: stopped before finishing (2026-11-23 afternoon batch: seven attempts stopped by false alarms of our leak watchdog, two by the operator; docs/TASKS_AND_PROBLEM_FAMILIES.md section 4); rerun as tia_opus_1c",
+  "20261123-132518-outside-adb-tia_opus_1b/opus_0": "VOID: stopped before finishing (2026-11-23 afternoon batch: seven attempts stopped by false alarms of our leak watchdog, two by the operator; docs/TASKS_AND_PROBLEM_FAMILIES.md section 4); rerun as tia_opus_1c",
+  "20261123-142240-outside-adb-tia_opus_2/opus_0": "VOID: stopped before finishing (2026-11-23 afternoon batch: seven attempts stopped by false alarms of our leak watchdog, two by the operator; docs/TASKS_AND_PROBLEM_FAMILIES.md section 4); rerun as tia_opus_2c",
+  "20261123-143408-outside-adb-tia_opus_2b/opus_0": "VOID: stopped before finishing (2026-11-23 afternoon batch: seven attempts stopped by false alarms of our leak watchdog, two by the operator; docs/TASKS_AND_PROBLEM_FAMILIES.md section 4); rerun as tia_opus_2c",
+  "20261123-130914-outside-adb-tia_fable_1/fable_0": "VOID: stopped before finishing (2026-11-23 afternoon batch: seven attempts stopped by false alarms of our leak watchdog, two by the operator; docs/TASKS_AND_PROBLEM_FAMILIES.md section 4); rerun as tia_fable_1c",
+  "20261123-143725-outside-coldfire_opus_1/opus_0": "VOID: started and stopped by the operator, not counted (docs/RESULTS_SUMMARY.md A)",
+  "20261127-013039-outside-gen_a3_astra_start1/astra_0": "VOID: first start, cut off after two commands (its bridge connection broke) and relaunched four minutes later; not recorded",
+  "20261127-013054-outside-gen_a4_astra_start1/astra_0": "VOID: first start, cut off after one command (its bridge connection broke) and relaunched four minutes later; not recorded",
+  "20261127-135619-outside-void_gen_a6_fable_watchdog/fable_0": "VOID: our watchdog stopped it on a false positive (a command naming the project folder); bug fixed, rerun as gen_a6_fable",
+  "20261127-174104-outside-gen_b1_astra/astra_0": "VOID: not a legitimate fail: 14/15, only pvt_output_range=-inf at sf/1.98V/85C, a verifier artifact (the swing bench sweeps only +/-20 uV; its real swing there is 2.41 V against 1.8 V); docs/RESULTS_SUMMARY.md F",
+  "20261127-200535-outside-void_gen_b5_astra_limiterbug/astra_0": "VOID: limiter bug (fixed): its limiter tracked the GEN-B4 run started the same second; rerun. Its raw grade (pass) does not count",
+  "20261127-203601-outside-void_gen_b5_astra_watchdog/astra_0": "VOID: our watchdog stopped it on a false positive (a command mentioning 'edac'); bug fixed, rerun",
+  "20261128-183718-outside-neon_agy_a6_start1/neon_0": "VOID: our watchdog stopped it on a false positive before the agy rules were fixed (after 4 replies); rerun as neon_agy_a6",
+  "20261128-183737-outside-neon_agy_b2_start1/neon_0": "VOID: our watchdog stopped it on a false positive before the agy rules were fixed (after 2 replies); rerun as neon_agy_b2",
+  "20261128-171802-outside-gen_a1_agyflash_start1/flash_0": "VOID: our watchdog stopped it on a false positive before the agy rules were fixed (at its first reply); rerun as gen_a1_agyflash",
+  "20261128-171858-outside-gen_a1_agyflash/flash_0": "VOID: our watchdog stopped it on a false positive before the agy rules were fixed (reply 29, a write_file path check); rerun as _r2",
+  "20261128-172313-outside-gen_a1_agyflash_r2/flash_0": "VOID: our watchdog stopped it on a false positive before the agy rules were fixed (reply 57, the blocked schedule tool); rerun as _r3",
+  "20261128-173349-outside-gen_a1_agyflash_r3/flash_0": "VOID: our watchdog stopped it on a false positive before the agy rules were fixed (reply 32, a /tmp path); rerun as _r4",
+  "20261202-122906-outside-opus_jetson1/opus_0": "VOID: watchdog stop at turn 13 ($0.79): wrote its own scratch file /tmp/.n on the host (outside its work folder); harmless, not a fail. Rerun as opus_jetson1_r2.",
+  "20261202-123307-outside-opus_jetson1_r2/opus_0": "VOID: watchdog stop at turn 7 ($0.33): curl to its own pod bridge, probing for a download endpoint (curl is banned: it could reach other runs' bridges). Env now states the rule; rerun as opus_jetson1_r3.",
+  "20261202-133914-outside-opus_ergo_jetson/opus_0": "VOID: watchdog false positive at turn 10 ($0.84): './fetch.sh /tmp/in3.png' named a container path; /tmp outside claude-501 is now a review flag, not a stop. Rerun as opus_ergo_jetson_r2.",
+  "20261204-000047-outside-astra_night_kintex_pcie_tx0_cont/astra_0": "REGRADED PASS: Graded FAIL by Ergo's original coupling rule (fixed 0.50 mm centre spacing); PASS on regrade after the 12-04 judge fix (coupled = edge gap <= 2x mean width). Counted as a pass.",
+  "20261204-003423-outside-astra_night_jetson_pcie1_fixed/astra_0": "VOID: Codex hit the ChatGPT plan usage limit at turn 14 (nothing routed). Frontier pass for this task comes from Fable and Opus on Ergo's version (12-02).",
+  "20261204-004004-train/kimi_0": "Rollout errored on a pod 503 during grading; regraded by hand with the same grader: FAIL (SOM section unconnected, 113 new DRC errors, hub coupled fraction 0.44).",
+  "20261204-004005-train/kimi_0": "Budget stop at the user's low $2 cap (turn 76), routing unfinished: counts as a fail under the turn/budget rule, but the weakest of the night's verdicts.",
+  "20261204-075111-outside-fable_jetson_mine/fable_0": "VOID: stopped at turn 18 by a watchdog false alarm (a board saved to /sandbox/out/ inside the solver container, nothing read); rule narrowed 12-04, rerun as fable_jetson_mine_r2.",
+  "20261204-223310-outside-opus_high_csi0sp/opus_0": "Fair fail on the hidden lever: the three CSI0 lanes run 24-28 mm side by side at 0.405-0.605 mm edge gap (TI SPRAAR7: no pair within 30 mil = 0.762 mm of another between escape and connector; gold keeps >= ~0.73 mm with <= 2.2 mm of close run). The run's In2 single-ended impedance fail (30.4 vs 30 ohm) was a grader artifact (gold at 29.1); limit widened to 35 ohm and the board regraded 12-05: fails only aggressor_parallel_length on CLK_N, D0_P, D1_P, D1_N.",
+  "20261204-223341-outside-opus_high_hdmisw/opus_0": "Fail, partly contested. Stopped on budget ($8.25, 66 replies), which counts as a fail. Return-via distance 2.518 mm vs 2.5 mm on D1_N and D0_P (near miss). Skew 0.40 mm on all four pairs is a prompt-framing artifact: the prompt called each lane a section J202-to-ESD, but skew is graded end to end and the fixed ESD-to-J702 copper carries 0.40 mm that Antmicro compensates upstream; prompt fixed 12-05 to describe the lanes end to end. Kept 2-4 mm from the regulator: the hidden keep-out lever did not bite.",
+  "20261204-231615-outside-fable_high_csi0sp/fable_0": "Fail on budget ($8.25 at 17 replies, nothing routed): its last reply was starting a geometry-generator script. Budget stops count as fails (pacing is a failure); the hidden spacing lever was never reached.",
+  "20261203-104414-outside-neon_xhigh_jetson/neon_0": "GRADER FAIL (12-09 review): only failed check is intra_pair_skew_ps 2.463 vs 1.0. Grader bug: build_net_graph drops track pieces lying wholly inside a via land or pad but counts pieces crossing a land edge in full, so the two wires lose different amounts (0.733 vs 1.085 mm here = exactly 2.46 ps). Copper P/N match: 0.007 mm on the rebuilt board, 0.032 ps measured outside lands. Regrade of the board rebuilt from Neon's own routing script (12-09) reproduces 2.463 ps exactly, while the same grader's own length readout is P 72.352 / N 72.355 mm (3 um apart). Every other check passes. Grader not fixed yet.",
+  "20261203-120545-outside-neon_xhigh_ergo_hidden/neon_0": "GRADER FAIL (12-09 review): only failed check is skew_module 0.361 mm vs 0.10 (Ergo's grader). Grader bug: Ergo measures length to the pad edge, which counts pad-entry geometry as skew. By copper P = N on every layer (In3 59.420, F.Cu 5.563, B.Cu 3.765 mm); delay skew 0.002 ps. Substantively a pass.",
+  "20261201-131254-outside-neon_agy_pkgv2b/neon_0": "GRADER FAIL (12-09 review): only failed check is trace_metal_without_plane 0.0353 mm vs 0.030: trace edge 35 um over its own widened L4 relief at the core end, 5 um past a self-picked 30 um allowance (below fabrication tolerance). Otherwise clean (impedance, skew, coupling, DRC).",
+  "20261209-030630-outside-brk_v1_neon_high/neon_0": "GRADER FAIL (12-09 review): coupling cutoff is a width ratio, not physics. Coupled counts only where edge gap <= 2 x width (0.180 mm); Neon drew 0.090 mm legs at 0.210 mm (30 um over) = 97 ohm, k 0.11, graded 2% coupled. Opus passed at exactly 0.180. Second fail: aggressor parallel run TX2_P 3.070 vs 3.0 mm (70 um over an arbitrary 3 mm allowance).",
+  "20261209-051728-outside-brk_v3_neon_high/neon_0": "GRADER FAIL (12-09 review): same width-ratio coupling cutoff (gap <= 2 x width) as BRK-1, graded per 4 mm window. Neon 0.090 mm legs at 0.220 mm gap = 98 ohm (zdiff2d on the file's stack-up), so graded 0% coupled though the impedance is on target; gold solves at 92 ohm. Not a physical fault; impedance is never graded.",
+  "20261203-142143-outside-neon_xhigh_x4v2/neon_0": "VOID: Google AI Pro quota ('Individual quota reached', resets in ~105 h) cut the agy session after 10 replies / $0.39; board never routed, hence the connectivity fails. Not a model fail.",
+  "20261201-011239-outside-neon_agy_pkg/neon_0": "REAL FAIL (12-09 review): over the $8.25 attempt budget ($8.72) and a 90-degree bend in the L3 stripline (clean practice fault). Return vias 0.38-0.40 vs 0.30 mm is the contested part (made info-only in v2).",
+  "20261201-092139-outside-neon_agy_pkg_c10a/neon_0": "LIKELY REAL (12-09 review): 5 route samples over reference-plane voids. Return vias 0.400 vs 0.30 mm is contested (the same threshold failed Opus and Fable; made info-only in v2).",
+  "20261201-092158-outside-neon_agy_pkg_c10b/neon_0": "REAL FAIL (12-09 review): over budget ($8.99, 80-reply cap) and a 90-degree L3 corner. Return vias 0.400 mm is the contested part.",
+  "20261201-142356-outside-neon_agy_pkgv3b/neon_0": "REAL BUT CONTESTED (12-09 review): crossed the vent slots as a coupled pair with impedance-compensated widths, 0.5 mm of metal over an adjacent-plane void (practice rule; Fable did the same, Astra split onto two webs). Otherwise clean.",
+  "20261201-152605-outside-neon_xhigh_agy_pkg/neon_0": "REAL FAIL (12-09 review): stopped at the 80-reply cap (pacing fail counts) with 12 route samples over reference-plane voids. Return-via part contested.",
+  "20261201-163750-outside-neon_xhigh_agy_pkgv3/neon_0": "REAL FAIL (12-09 review): output-token limit, $8.79 (over $8.25). Board has the same coupled slot crossing as Neon high (contested practice rule).",
+  "20261202-131545-outside-neon_agy_jetson1/neon_0": "REAL FAIL (12-09 review): 5.58 mm of route off the impedance band / uncoupled at the breakouts (limit 3.0). The other fail, intra_pair_skew_ps 3.165, is the via-land/pad grader bug (copper skew 0.001 ps) and would not fail it alone.",
+  "20261202-232903-outside-neon_agy_jetson_r3/neon_0": "REAL FAIL (12-09 review): 3.74 mm off-band/uncoupled at the breakouts (limit 3.0), and stopped at the 80-reply cap.",
+  "20261202-143436-outside-neon_agy_ergo_jetson/neon_0": "LIKELY REAL, UNVERIFIED (12-09 review): M.2 fan-out coupled fraction 0.771 vs 0.80 (Ergo-chosen limit, not re-measured). The other fail, min_edge_gap 0.0701 mm, is a grader bug: Ergo reads arcs as chords; true gap >= 0.14 mm.",
+  "20261202-225915-outside-neon_agy_ergo_jetson_r2/neon_0": "LIKELY REAL, UNVERIFIED (12-09 review): M.2 coupled fraction 0.771 vs 0.80 and reference plane 0.39 vs 0.30 mm (Ergo-chosen limits, not re-measured on the board).",
+  "20261208-121734-outside-neon_agy_butterstick/neon_0": "REAL FAIL (12-09 review): pair-to-pair parallel run under 30 mil (TI SPRAAR7) for 4.0 / 4.4 mm vs the 3.0 mm escape allowance, 1.0-1.4 mm over.",
+  "20261208-131353-outside-neon_agy_butterstick_r2/neon_0": "REAL, NARROW (12-09 review): pair-to-pair parallel run under 30 mil for 3.25 mm vs the 3.0 mm allowance (0.25 mm over)."
+ },
+ "closed": {
+  "20261127-165159-train": "GEN-B5: Mistral 0/2, Neon budget fail (graded by hand at the cap); stopped by hand after the cap",
+  "20261127-183905-train": "GEN-B6: Mistral 0/2; Neon not run at the user's request",
+  "20261127-110929-train": "GEN-B4 ladder: stopped at its Neon rung; Neon ran separately with the $8.25 cap (run 20261127-182919)"
+ }
+}

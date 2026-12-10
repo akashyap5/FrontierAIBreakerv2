@@ -1,0 +1,4 @@
+{
+ "golden": "pass",
+ "starter": "fail: connected_pad_to_pad (+ unconnected_items)"
+}

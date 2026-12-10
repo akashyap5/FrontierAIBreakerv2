@@ -27,3 +27,5 @@ tasks/eco_signoff/controls/
 tasks/pcbworld_lift/bundle_*/
 tasks/pcbworld_lift/controls_*/
 runs/20261124-outside-pcbworld-*/
+# EDA Bench outside runs (no licence on the source): kept local
+runs/*-outside-edabench-*/

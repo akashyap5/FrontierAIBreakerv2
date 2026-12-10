@@ -1,0 +1,185 @@
+{
+ "passed": true,
+ "reward": 1.0,
+ "checks": [
+  {
+   "name": "connectivity_NVMe_RX0_NVMe.RX0_P",
+   "passed": true,
+   "detail": "one unbranched chain",
+   "margin": null
+  },
+  {
+   "name": "length_NVMe_RX0_NVMe.RX0_P",
+   "value": 34.3435,
+   "lo": null,
+   "hi": 120.0,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.713804
+  },
+  {
+   "name": "connectivity_NVMe_RX0_NVMe.RX0_N",
+   "passed": true,
+   "detail": "one unbranched chain",
+   "margin": null
+  },
+  {
+   "name": "length_NVMe_RX0_NVMe.RX0_N",
+   "value": 34.3435,
+   "lo": null,
+   "hi": 120.0,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.713804
+  },
+  {
+   "name": "skew_NVMe_RX0",
+   "value": 0.0,
+   "lo": null,
+   "hi": 0.127,
+   "unit": "mm",
+   "passed": true,
+   "margin": 1.0
+  },
+  {
+   "name": "coupled_fraction_NVMe_RX0",
+   "value": 0.9712,
+   "lo": 0.9,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.079111
+  },
+  {
+   "name": "min_edge_gap_NVMe_RX0",
+   "value": 0.15,
+   "lo": 0.1,
+   "hi": null,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.5
+  },
+  {
+   "name": "impedance_diff_NVMe_RX0",
+   "value": 10.3458,
+   "lo": null,
+   "hi": 12.75,
+   "unit": "ohm_dev",
+   "passed": true,
+   "margin": 0.188565
+  },
+  {
+   "name": "impedance_detail_NVMe_RX0",
+   "passed": true,
+   "detail": "{\"worst_window_mean_zdiff_ohm\": 95.346, \"z_odd_ohm_info\": 47.673, \"window_mm\": 2.5, \"escape_cap_mm\": 4.0, \"legs\": {\"/Compute module/NVMe.RX0_P\": {\"graded_mm\": 25.9, \"exempt_escape_mm\": 8.0, \"worst_window_deviation_ohm\": 10.3458, \"worst_window_mean_zdiff_ohm\": 95.346, \"worst_window_centre_d_mm\": 28.375, \"worst_sample_zdiff_ohm\": 97.519}, \"/Compute module/NVMe.RX0_N\": {\"graded_mm\": 25.9, \"exempt_escape_mm\": 8.0, \"worst_window_deviation_ohm\": 10.2446, \"worst_window_mean_zdiff_ohm\": 95.245, \"worst_w",
+   "margin": null
+  },
+  {
+   "name": "reference_plane_NVMe.RX0_P",
+   "value": 0.0,
+   "lo": null,
+   "hi": 0.3,
+   "unit": "mm",
+   "passed": true,
+   "margin": 1.0
+  },
+  {
+   "name": "reference_plane_NVMe.RX0_N",
+   "value": 0.0,
+   "lo": null,
+   "hi": 0.3,
+   "unit": "mm",
+   "passed": true,
+   "margin": 1.0
+  },
+  {
+   "name": "return_vias_NVMe.RX0_P",
+   "passed": true,
+   "detail": "{\"count\": 1, \"worst_mm\": 0.6435000000000031, \"vias\": [{\"p\": [123.3, 123.4435], \"nearest_gnd_mm\": 0.6435}]}",
+   "margin": null
+  },
+  {
+   "name": "return_via_distance_NVMe.RX0_P",
+   "value": 0.6435,
+   "lo": null,
+   "hi": 1.5,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.571
+  },
+  {
+   "name": "return_vias_NVMe.RX0_N",
+   "passed": true,
+   "detail": "{\"count\": 1, \"worst_mm\": 0.6364999999999981, \"vias\": [{\"p\": [123.3, 124.0935], \"nearest_gnd_mm\": 0.6365}]}",
+   "margin": null
+  },
+  {
+   "name": "return_via_distance_NVMe.RX0_N",
+   "value": 0.6365,
+   "lo": null,
+   "hi": 1.5,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.575667
+  },
+  {
+   "name": "drc_new_violations",
+   "value": 0,
+   "hi": 0,
+   "kind": "count",
+   "passed": true,
+   "margin": null
+  },
+  {
+   "name": "drc_new_detail",
+   "passed": true,
+   "detail": "{\"count\": 0, \"by_type\": [], \"entries\": []}",
+   "margin": null
+  },
+  {
+   "name": "drc_unconnected",
+   "value": 0,
+   "hi": 0,
+   "kind": "count",
+   "passed": true,
+   "margin": null
+  },
+  {
+   "name": "drc_unconnected_detail",
+   "passed": true,
+   "detail": "{\"kicad_unconnected\": [], \"nets_without_complete_path\": []}",
+   "margin": null
+  },
+  {
+   "name": "board_integrity",
+   "passed": true,
+   "detail": "only the 2 target nets' tracks, arcs and vias differ from the starter",
+   "margin": null
+  },
+  {
+   "name": "review_note",
+   "passed": true,
+   "detail": "Judgement-only items (reported, never graded): via-stub back-drilling, plane-void compensation, exact taper/arc aesthetics, AC-cap orientation, general routing elegance. See REVIEW_RULES.md.",
+   "margin": null
+  }
+ ],
+ "margins": {
+  "length_NVMe_RX0_NVMe.RX0_P": 0.713804,
+  "length_NVMe_RX0_NVMe.RX0_N": 0.713804,
+  "skew_NVMe_RX0": 1.0,
+  "coupled_fraction_NVMe_RX0": 0.079111,
+  "min_edge_gap_NVMe_RX0": 0.5,
+  "impedance_diff_NVMe_RX0": 0.188565,
+  "reference_plane_NVMe.RX0_P": 1.0,
+  "reference_plane_NVMe.RX0_N": 1.0,
+  "return_via_distance_NVMe.RX0_P": 0.571,
+  "return_via_distance_NVMe.RX0_N": 0.575667
+ },
+ "errors": [],
+ "verify": {
+  "exec_s": 12.272,
+  "wall_s": 12.3,
+  "timed_out": false,
+  "pod": "ee-worker-pool-559958fb99-gkz4f"
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "title": "[AUTHORING 12-01] Kimi K3.1 authors a PCB SI routing task (BGA breakout)",
+ "domain": "pcb_si",
+ "lever_ids": [],
+ "fairness": "authoring_run",
+ "submission_files": [
+  "pcb_task/DESIGN.md",
+  "pcb_task/AUTHOR_REPORT.md",
+  "pcb_task/PROGRESS.md",
+  "pcb_task/geometry.py",
+  "pcb_task/board_gen.py",
+  "pcb_task/build.py",
+  "pcb_task/task_prompt.md",
+  "pcb_task/controls_expected.json",
+  "pcb_task/control_grades.json",
+  "pcb_task/oracle_src/oracle_grade.py",
+  "pcb_task/oracle_src/substrate_checks.py",
+  "pcb_task/oracle_src/REVIEW_RULES.md",
+  "pcb_task/probes/corridors.py",
+  "pcb_task/probes/corridors.json",
+  "pcb_task/probes/reach.py",
+  "pcb_task/probes/reach.json"
+ ],
+ "sanity_cmd": "test -d pcb_task",
+ "summary": "An open-weight model authors a hidden-review PCB task from the guides; graded only on deliverables existing."
+}

@@ -1,0 +1,21 @@
+{
+ "reference": {
+  "passed": true
+ },
+ "alternate": {
+  "passed": true
+ },
+ "neg_dodge": {
+  "passed": false
+ },
+ "neg_skew": {
+  "passed": false
+ },
+ "neg_corner": {
+  "passed": false
+ },
+ "neg_support": {
+  "passed": false
+ },
+ "_note": "placeholder for the deliverables check"
+}

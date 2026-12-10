@@ -1,0 +1,84 @@
+{
+ "passed": false,
+ "reward": 0.0,
+ "checks": [
+  {
+   "name": "connectivity_NVMe_RX0_NVMe.RX0_P",
+   "passed": false,
+   "detail": "pad J202.16 unconnected; pad J501.43 unconnected",
+   "margin": null
+  },
+  {
+   "name": "connectivity_NVMe_RX0_NVMe.RX0_N",
+   "passed": false,
+   "detail": "pad J202.18 unconnected; pad J501.41 unconnected",
+   "margin": null
+  },
+  {
+   "name": "pair_geometry_NVMe_RX0",
+   "passed": false,
+   "detail": "both legs must be complete before pair geometry can be measured",
+   "margin": null
+  },
+  {
+   "name": "return_vias_NVMe.RX0_P",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_NVMe.RX0_N",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "drc_new_violations",
+   "value": 0,
+   "hi": 0,
+   "kind": "count",
+   "passed": true,
+   "margin": null
+  },
+  {
+   "name": "drc_new_detail",
+   "passed": true,
+   "detail": "{\"count\": 0, \"by_type\": [], \"entries\": []}",
+   "margin": null
+  },
+  {
+   "name": "drc_unconnected",
+   "value": 4,
+   "hi": 0,
+   "kind": "count",
+   "passed": false,
+   "margin": null
+  },
+  {
+   "name": "drc_unconnected_detail",
+   "passed": false,
+   "detail": "{\"kicad_unconnected\": [{\"type\": \"unconnected_items\", \"severity\": \"error\", \"description\": \"Missing connection between items\", \"items\": [\"Pad 18 [/Compute module/NVMe.RX0_N] of J202 on F.Cu @ {\\\"x\\\": 115.554961, \\\"y\\\": 148.118}\", \"Pad 41 [/Compute module/NVMe.RX0_N] of J501 on B.Cu @ {\\\"x\\\": 128.167962, \\\"y\\\": 124.019}\"]}, {\"type\": \"unconnected_items\", \"severity\": \"error\", \"description\": \"Missing connection between items\", \"items\": [\"Pad 16 [/Compute module/NVMe.RX0_P] of J202 on F.Cu @ {\\\"x\\\": 11",
+   "margin": null
+  },
+  {
+   "name": "board_integrity",
+   "passed": true,
+   "detail": "only the 2 target nets' tracks, arcs and vias differ from the starter",
+   "margin": null
+  },
+  {
+   "name": "review_note",
+   "passed": true,
+   "detail": "Judgement-only items (reported, never graded): via-stub back-drilling, plane-void compensation, exact taper/arc aesthetics, AC-cap orientation, general routing elegance. See REVIEW_RULES.md.",
+   "margin": null
+  }
+ ],
+ "margins": {},
+ "errors": [],
+ "verify": {
+  "exec_s": 11.106,
+  "wall_s": 11.2,
+  "timed_out": false,
+  "pod": "ee-worker-pool-559958fb99-gkz4f"
+ }
+}

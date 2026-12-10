@@ -1,0 +1,102 @@
+{
+ "task_folder": "open_kria_dp0",
+ "code": "KRIA-DP0",
+ "title": "[12-03] KRIA-DP0: route DisplayPort main-link lane 0 (SOM to AC caps) on Antmicro's Kria K26 devboard",
+ "summary": "Open-boards task: Antmicro's Kria K26 devboard (Apache-2.0, KiCad 7 file saved once by KiCad 9) with the two GTR_DP0_M2C nets blacked out (SOM connector J_SOM240_1 -> DisplayPort AC-coupling caps C8/C9); gold = Antmicro's routing. Graded by the fixed JETSON-PCIE-X4 v2 grader generalised to this board; review criteria hidden from the solver.",
+ "source_board": "third_party/open_boards/kria-k26-devboard/kicad9/kria-k26-devboard.kicad_pcb",
+ "source_project": "third_party/open_boards/kria-k26-devboard/kria-k26-devboard.kicad_pro",
+ "source_rules": null,
+ "licence_file": "third_party/open_boards/kria-k26-devboard/LICENSE",
+ "attribution": "Board: Antmicro, Kria K26 devboard, https://github.com/antmicro/kria-k26-devboard, commit 9ead4dfc5b29fa9308206ccdfe013dd8f6d93b67, Apache License 2.0 (LICENSE). Modified: converted from KiCad 7 to KiCad 9 format by loading and saving with KiCad 9.0.2; the tracks and vias of nets /Display Port/GTR_DP0_M2C_P and /Display Port/GTR_DP0_M2C_N were removed and the zones refilled. The .kicad_dru is an empty rules file (the published project has none).",
+ "prompt_file": "prompts/open_kria_dp0.md",
+ "prompt_non_designators": [
+  "K26",
+  "DP0",
+  "B57",
+  "B58"
+ ],
+ "task_nets": {
+  "stem": "kria-k26-devboard",
+  "copper_order": [
+   "F.Cu",
+   "In1.Cu",
+   "In2.Cu",
+   "In3.Cu",
+   "In4.Cu",
+   "In5.Cu",
+   "In6.Cu",
+   "B.Cu"
+  ],
+  "plane_nets": [
+   "GND"
+  ],
+  "escape_references": [
+   "J_SOM240_1"
+  ],
+  "wholly_escape_kinds": [],
+  "sections": [
+   {
+    "name": "GTR_DP0_M2C",
+    "kind": "som",
+    "nets": [
+     "/Display Port/GTR_DP0_M2C_P",
+     "/Display Port/GTR_DP0_M2C_N"
+    ],
+    "endpoints": {
+     "/Display Port/GTR_DP0_M2C_P": [
+      "J_SOM240_1.B57 (F.Cu)",
+      "C8.1 (F.Cu)"
+     ],
+     "/Display Port/GTR_DP0_M2C_N": [
+      "J_SOM240_1.B58 (F.Cu)",
+      "C9.1 (F.Cu)"
+     ]
+    }
+   }
+  ],
+  "limits": {
+   "zdiff_nominal_ohm": {
+    "value": 100.0,
+    "source": "DisplayPort main link differential impedance 100 ohm (VESA DP; TI DisplayPort Design Guide)"
+   },
+   "zdiff_tolerance_fraction": {
+    "value": 0.15,
+    "source": "+/-15 % (TI DisplayPort Design Guide; newer TI redriver guides say +/-10 %)"
+   },
+   "max_skew_mm": {
+    "value": 0.127,
+    "source": "intra-pair skew 5 mil (TI DisplayPort Design Guide)"
+   },
+   "min_coupled_fraction": {
+    "value": {
+     "som": 0.9
+    },
+    "source": "main-link lane routed as a coupled pair"
+   },
+   "min_edge_gap_mm": {
+    "value": 0.1,
+    "source": "manufacturable spacing; no neck-down below 0.10 mm"
+   },
+   "max_length_mm": {
+    "value": {
+     "som": 120.0
+    },
+    "source": "same loose budget as the x4 tasks (loss budget not graded)"
+   },
+   "reference_max_gap_mm": {
+    "value": {
+     "som": 1.0
+    },
+    "source": "continuous reference plane; 1.00 mm = x4 value for a section that leaves a connector pin field (escape voids)"
+   },
+   "return_via_max_distance_mm": {
+    "value": 1.5,
+    "source": "ground return via at each layer change, as in x4"
+   },
+   "escape_cap_mm": {
+    "value": 4.0,
+    "source": "connector pad escape exempt from the impedance window up to 4 mm (x4 author's original cap)"
+   }
+  }
+ }
+}

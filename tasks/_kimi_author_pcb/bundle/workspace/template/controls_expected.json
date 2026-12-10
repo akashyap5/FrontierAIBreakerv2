@@ -1,0 +1,19 @@
+{
+ "golden": "pass",
+ "alternate_northern_webs": "pass",
+ "constant_width_21um": "pass",
+ "wide_web_arms_35um": "pass (slotted-field arm bound)",
+ "golden_split_into_pieces": "pass",
+ "golden_without_return_vias": "pass (return vias are informational)",
+ "starter": "fail: unconnected",
+ "neg_stay_coupled": "fail: trace_metal_without_plane",
+ "neg_stay_split": "fail: coupled_fraction",
+ "neg_pinch": "fail: coupled_z_diff_out_of_band",
+ "neg_wide_core_arm": "fail: uncoupled_arm_mismatch",
+ "neg_layer_hop": "fail: drc (TX0 vent crossing uses L3)",
+ "neg_no_ball_cutout": "fail: ball_pad_plane_cutout",
+ "neg_split_at_first_ball": "fail: intra_pair_skew",
+ "neg_square_corners": "fail: sharpest_corner",
+ "neg_stub": "fail: single_chain",
+ "golden_raw_edit": "pass (golden copper typed into the KiCad-saved starter, not refilled)"
+}

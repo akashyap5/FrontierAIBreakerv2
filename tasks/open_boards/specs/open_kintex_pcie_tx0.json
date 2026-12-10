@@ -1,0 +1,126 @@
+{
+ "task_folder": "open_kintex_pcie_tx0",
+ "code": "KINTEX-PCIE-TX0",
+ "title": "[12-03] KINTEX-PCIE-TX0: route PCIe TX lane 0 (FPGA -> AC caps -> edge fingers) on a Kintex-7 PCIe card",
+ "summary": "Open-boards task: piotr-binkowski/kintex-pcie-board (Apache-2.0, KiCad 6 file saved once by KiCad 9) with the four PCIE_TX0 nets blacked out (FPGA U1 -> AC caps C100/C101 -> x8 edge connector J1); gold = the published routing. Graded by the fixed JETSON-PCIE-X4 v2 grader generalised to this board; review criteria hidden from the solver.",
+ "source_board": "third_party/open_boards/kintex-pcie-board/kicad9/kintex-pcie.kicad_pcb",
+ "source_project": "third_party/open_boards/kintex-pcie-board/kintex-pcie.kicad_pro",
+ "source_rules": null,
+ "licence_file": "third_party/open_boards/kintex-pcie-board/LICENSE",
+ "attribution": "Board: Piotr Binkowski, Kintex 7 PCIe board, https://github.com/piotr-binkowski/kintex-pcie-board, commit 056792c009a8920d4ef11e76ba3284ee58376078, Apache License 2.0 (LICENSE). Modified: converted from KiCad 6 to KiCad 9 format by loading and saving with KiCad 9.0.2; the tracks and vias of nets PCIE_TX0_P, PCIE_TX0_N, /PCIE_TX0_C_P and /PCIE_TX0_C_N were removed and the zones refilled. The .kicad_dru is an empty rules file (the published project has none).",
+ "prompt_file": "prompts/open_kintex_pcie_tx0.md",
+ "task_nets": {
+  "stem": "kintex-pcie",
+  "copper_order": [
+   "F.Cu",
+   "In1.Cu",
+   "In2.Cu",
+   "In3.Cu",
+   "In4.Cu",
+   "In5.Cu",
+   "In6.Cu",
+   "B.Cu"
+  ],
+  "plane_nets": [
+   "GND"
+  ],
+  "escape_references": [
+   "U1",
+   "J1"
+  ],
+  "wholly_escape_kinds": [
+   "edge"
+  ],
+  "sections": [
+   {
+    "name": "PCIE_TX0_fpga",
+    "kind": "fpga",
+    "nets": [
+     "PCIE_TX0_P",
+     "PCIE_TX0_N"
+    ],
+    "endpoints": {
+     "PCIE_TX0_P": [
+      "U1.A4 (F.Cu)",
+      "C100.2 (B.Cu)"
+     ],
+     "PCIE_TX0_N": [
+      "U1.A3 (F.Cu)",
+      "C101.2 (B.Cu)"
+     ]
+    }
+   },
+   {
+    "name": "PCIE_TX0_edge",
+    "kind": "edge",
+    "nets": [
+     "/PCIE_TX0_C_P",
+     "/PCIE_TX0_C_N"
+    ],
+    "endpoints": {
+     "/PCIE_TX0_C_P": [
+      "C100.1 (B.Cu)",
+      "J1.A16 (B.Cu)"
+     ],
+     "/PCIE_TX0_C_N": [
+      "C101.1 (B.Cu)",
+      "J1.A17 (B.Cu)"
+     ]
+    }
+   }
+  ],
+  "limits": {
+   "zdiff_nominal_ohm": {
+    "value": 85.0,
+    "source": "PCIe (PCI-SIG CEM) differential impedance 85 ohm"
+   },
+   "zdiff_tolerance_fraction": {
+    "value": 0.15,
+    "source": "PCIe +/-15 % differential impedance budget"
+   },
+   "max_skew_mm": {
+    "value": 0.127,
+    "source": "intra-pair length match 5 mil (common PCIe layout guideline)"
+   },
+   "min_coupled_fraction": {
+    "value": {
+     "fpga": 0.9,
+     "edge": 0.0
+    },
+    "source": "PCIe: lane routed as a coupled pair; the cap-to-finger hop runs between 1.0 mm-pitch caps and 1.0 mm-pitch CEM gold fingers, so its coupling is reported, not graded"
+   },
+   "min_edge_gap_mm": {
+    "value": 0.1,
+    "source": "manufacturable spacing; no neck-down below 0.10 mm"
+   },
+   "max_length_mm": {
+    "value": {
+     "fpga": 120.0,
+     "edge": 8.0
+    },
+    "source": "x4 budget; the AC-cap-to-finger hop is graded as an escape only while it stays a short hop"
+   },
+   "reference_max_gap_mm": {
+    "value": {
+     "fpga": 0.3,
+     "edge": 1.0
+    },
+    "source": "continuous reference plane; 1.00 mm at the edge fingers (no plane under gold fingers), as x4 'm2'"
+   },
+   "return_via_max_distance_mm": {
+    "value": 1.5,
+    "source": "ground return via at each layer change, as in x4"
+   },
+   "escape_cap_mm": {
+    "value": 4.0,
+    "source": "BGA / edge-finger pad escape exempt from the impedance window up to 4 mm"
+   }
+  }
+ },
+ "prompt_non_designators": [
+  "A3",
+  "A4",
+  "A16",
+  "A17"
+ ]
+}

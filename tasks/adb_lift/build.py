@@ -63,7 +63,8 @@ def main(g):
                 p = os.path.join(d, f)
                 t = open(p).read()
                 t = (t.replace("/opt/sky130/continuous", os.path.join(ORA, "sky130", "continuous"))
-                      .replace("/app/" + DELIVERABLE, circuit).replace("/logs/verifier", logs))
+                      .replace("/app/" + DELIVERABLE, circuit).replace("/logs/verifier", logs)
+                      .replace("/app/analog_arena_tests", tests))
                 open(p, "w").write(t)
         r = subprocess.run([sys.executable, os.path.join(tests, "verify.py")], cwd=tests, capture_output=True, text=True, timeout=@TIMEOUT@)
         rep, ctrf = os.path.join(logs, "reward.json"), os.path.join(logs, "new-ctrf.json")
@@ -112,7 +113,7 @@ def main():
             files["workspace/" + rel] = to_pod(rd(d, f))
     for d, _, fs in os.walk(os.path.join(SRC, "tests")):
         for f in fs:
-            if f.endswith((".py", ".spi", ".spice", ".cir", ".json", ".txt", ".csv")):
+            if f.endswith((".py", ".spi", ".spice", ".cir", ".json", ".txt", ".csv", ".inc")):
                 files["oracle/tests/" + os.path.relpath(os.path.join(d, f), os.path.join(SRC, "tests"))] = rd(d, f)
     for f in sorted(os.listdir(os.path.join(IMG, "sky130", "continuous"))):
         files["workspace/sky130/continuous/" + f] = files["oracle/sky130/continuous/" + f] = rd(IMG, "sky130", "continuous", f)

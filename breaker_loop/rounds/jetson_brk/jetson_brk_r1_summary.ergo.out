@@ -1,0 +1,9 @@
+[23:12:41] run 20261209-231236-train: mode=training generator=z-ai/glm-5.3 judge=google/gemini-3.8-flash solvers=[('ergo', 'amazon/ergo-1.0', 1)] prompt=v0 artifacts=file://./runs/20261209-231236-train
+[23:12:41] task 20261209-231236-train-t000: recheck of existing bundle 464bf690c0783d20 levers=[]
+[23:12:42]     stage1: PASS
+[23:12:52]     stage2: FAIR
+[23:16:29]     ergo (amazon/ergo-1.0): pass@1 = 1.000 -> stop
+[23:16:29]     decided by ergo: pass@1 = 1.000 (too_easy); failure modes: {}
+[23:16:29]     => valid (repairs=0, cost=$0.692)
+[23:16:29] done: {'valid': 1}; LLM spend $0.692 over 18 calls {'judge': 0.03, 'solver': 0.662}
+[23:16:29] lever weights: {'esr_esl_antiresonance': 0.5, 'coupled_parasitic_injection': 0.5, 'tolerance_corner_tightening': 0.45, 'multi_constraint_packing': 0.5, 'eseries_value_restriction': 0.45, 'loop_stability_compensation': 0.365, 'damping_network_design': 0.5}

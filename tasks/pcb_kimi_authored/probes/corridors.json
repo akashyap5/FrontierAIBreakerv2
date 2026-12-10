@@ -1,0 +1,48 @@
+{
+  "sweep": [
+    {
+      "trace_width_mm": 0.06,
+      "single_channel_centre_slop_mm": 0.28999999999999915,
+      "single_trace_fits": true,
+      "coupled_pair_fits": false,
+      "coupled_required_span_mm": 0.42,
+      "coupled_available_span_mm": 0.35000000000000003
+    },
+    {
+      "trace_width_mm": 0.07,
+      "single_channel_centre_slop_mm": 0.27999999999999936,
+      "single_trace_fits": true,
+      "coupled_pair_fits": false,
+      "coupled_required_span_mm": 0.44,
+      "coupled_available_span_mm": 0.35000000000000003
+    },
+    {
+      "trace_width_mm": 0.08,
+      "single_channel_centre_slop_mm": 0.2699999999999996,
+      "single_trace_fits": true,
+      "coupled_pair_fits": false,
+      "coupled_required_span_mm": 0.45999999999999996,
+      "coupled_available_span_mm": 0.35000000000000003
+    },
+    {
+      "trace_width_mm": 0.09,
+      "single_channel_centre_slop_mm": 0.2599999999999998,
+      "single_trace_fits": true,
+      "coupled_pair_fits": false,
+      "coupled_required_span_mm": 0.48,
+      "coupled_available_span_mm": 0.35000000000000003
+    },
+    {
+      "trace_width_mm": 0.1,
+      "single_channel_centre_slop_mm": 0.25,
+      "single_trace_fits": true,
+      "coupled_pair_fits": false,
+      "coupled_required_span_mm": 0.5,
+      "coupled_available_span_mm": 0.35000000000000003
+    }
+  ],
+  "contested_coupled_antipad_crossing": "Not a DRC corridor solution: even if impedance is compensated, both-plane support remains a separate graded constraint.",
+  "split_is_reachable": true,
+  "coupled_crossing_impossible": true,
+  "minimum_single_trace_margin_at_nominal_mm": 0.13999999999999968
+}

@@ -11,3 +11,7 @@ class ReplyTimeout(RuntimeError):
 
 class RetryableProviderError(RuntimeError):
     """OpenRouter or the model host returned a transient error (rate limit, overload, 5xx); the call is retried."""
+
+
+class DiagnoseError(RuntimeError):
+    """A Diagnose chat request could not be served (no such attempt, no Claude CLI, or the CLI call failed)."""

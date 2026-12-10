@@ -1,0 +1,57 @@
+# Windows desktop (128 GB) running k3s in WSL2: image built there as ee-worker:desktop, larger warm pool.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../base
+images:
+  - name: ee-worker
+    newName: ee-worker
+    newTag: desktop
+replicas:
+  - name: ee-worker-pool
+    count: 12
+patches:
+  - target: {kind: Deployment, name: ee-worker-pool}
+    patch: |-
+      - op: add
+        path: /spec/template/spec/containers/0/imagePullPolicy
+        value: IfNotPresent
+      # FDTD (openEMS) and KiCad DRC want more headroom than SPICE. Raised 12-03: real 27-36 MB KiCad boards
+      # (Jetson, CM4) plus a solver's board copies and kicad-cli temp files overran 512 Mi /sandbox and 256 Mi /tmp
+      # and got pods evicted mid-run. Memory per pod is kept at 3 Gi so grades match the local cluster; the desktop (128 GB, ~112 GB to WSL) has room for ~35 such pods.
+      - op: replace
+        path: /spec/template/spec/containers/0/resources/limits
+        value: {cpu: "2", memory: 3Gi, ephemeral-storage: 4Gi}
+      - op: replace
+        path: /spec/template/spec/volumes/0/emptyDir/sizeLimit
+        value: 2Gi
+      - op: replace
+        path: /spec/template/spec/volumes/1/emptyDir/sizeLimit
+        value: 1Gi
+      # Docker Desktop's CNI (kindnet) does not enforce NetworkPolicy, so the egress block is ALSO
+      # installed inside the pod's own network namespace before the worker starts. Only replies to
+      # inbound connections (API-server proxy -> sandbox daemon, kubelet probes) may leave the pod.
+      - op: add
+        path: /spec/template/spec/initContainers
+        value:
+          - name: egress-guard
+            image: ee-worker
+            imagePullPolicy: IfNotPresent
+            command: ["sh", "-c"]
+            args:
+              - |
+                set -e
+                for t in iptables ip6tables; do
+                  $t -A OUTPUT -o lo -j ACCEPT
+                  $t -A OUTPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+                  $t -P OUTPUT DROP
+                done
+            securityContext:
+              runAsUser: 0
+              runAsGroup: 0
+              runAsNonRoot: false
+              allowPrivilegeEscalation: false
+              readOnlyRootFilesystem: true
+              capabilities: {drop: ["ALL"], add: ["NET_ADMIN", "NET_RAW"]}
+            volumeMounts:
+              - {name: tmp, mountPath: /run}

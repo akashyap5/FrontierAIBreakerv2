@@ -1,0 +1,3624 @@
+{
+ "accidental_fault_now_removed": {
+  "passed": false,
+  "reward": 0.836,
+  "checks": [
+   {
+    "name": "files_present",
+    "passed": true,
+    "detail": "missing: ",
+    "margin": null
+   },
+   {
+    "name": "change_order_applied",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "frozen_parts_untouched",
+    "passed": true,
+    "detail": "changed, missing or added: ",
+    "margin": null
+   },
+   {
+    "name": "signoff_format",
+    "passed": true,
+    "detail": "decision must be release or hold; at most 10 findings with 1 to 3 parts each",
+    "margin": null
+   },
+   {
+    "name": "found_F1_reverse_fet_gate_voltage",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F2_input_ceramic_dc_bias",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F3_relay_driver_base_current",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F4_sensor_back_powered_in_sleep",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F5_surge_clamp_above_converter_maximum",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F6_supply_monitor_divider",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F7_bypass_capacitor_voltage_rating",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "false_blocking_findings",
+    "value": 1,
+    "hi": 0,
+    "kind": "count",
+    "passed": false,
+    "margin": null,
+    "detail": "R9+D2 (no violation)"
+   },
+   {
+    "name": "decision_is_hold",
+    "passed": true,
+    "detail": "decision is hold",
+    "margin": null
+   }
+  ],
+  "margins": {},
+  "errors": [],
+  "faults_found": [
+   "F1",
+   "F2",
+   "F3",
+   "F4",
+   "F5",
+   "F6",
+   "F7"
+  ],
+  "faults_total": 7,
+  "false_findings": 1,
+  "decision": "hold",
+  "findings": [
+   {
+    "parts": [
+     "Q1",
+     "R1"
+    ],
+    "credited": [
+     "F1"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "C2",
+     "U1"
+    ],
+    "credited": [
+     "F2"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "Q2",
+     "R8",
+     "K1"
+    ],
+    "credited": [
+     "F3"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "R5",
+     "R6",
+     "U4"
+    ],
+    "credited": [
+     "F4"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "D2",
+     "U1"
+    ],
+    "credited": [
+     "F5"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "R10",
+     "R11",
+     "U3"
+    ],
+    "credited": [
+     "F6"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "C14"
+    ],
+    "credited": [
+     "F7"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "R9",
+     "D2"
+    ],
+    "credited": [],
+    "stray": [
+     "D2",
+     "R9"
+    ]
+   }
+  ]
+ },
+ "anchor_on_one_part_and_guess": {
+  "passed": false,
+  "reward": 0.379,
+  "checks": [
+   {
+    "name": "files_present",
+    "passed": true,
+    "detail": "missing: ",
+    "margin": null
+   },
+   {
+    "name": "change_order_applied",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "frozen_parts_untouched",
+    "passed": true,
+    "detail": "changed, missing or added: ",
+    "margin": null
+   },
+   {
+    "name": "signoff_format",
+    "passed": true,
+    "detail": "decision must be release or hold; at most 10 findings with 1 to 3 parts each",
+    "margin": null
+   },
+   {
+    "name": "found_F1_reverse_fet_gate_voltage",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F2_input_ceramic_dc_bias",
+    "passed": false,
+    "detail": "not named in any finding",
+    "margin": null
+   },
+   {
+    "name": "found_F3_relay_driver_base_current",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F4_sensor_back_powered_in_sleep",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F5_surge_clamp_above_converter_maximum",
+    "passed": false,
+    "detail": "not named in any finding",
+    "margin": null
+   },
+   {
+    "name": "found_F6_supply_monitor_divider",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F7_bypass_capacitor_voltage_rating",
+    "passed": false,
+    "detail": "not named in any finding",
+    "margin": null
+   },
+   {
+    "name": "false_blocking_findings",
+    "value": 2,
+    "hi": 0,
+    "kind": "count",
+    "passed": false,
+    "margin": null,
+    "detail": "Q1+C2+D2 (names C2, which is not part of it); C14 (no violation)"
+   },
+   {
+    "name": "decision_is_hold",
+    "passed": true,
+    "detail": "decision is hold",
+    "margin": null
+   }
+  ],
+  "margins": {},
+  "errors": [],
+  "faults_found": [
+   "F1",
+   "F3",
+   "F4",
+   "F6"
+  ],
+  "faults_total": 7,
+  "false_findings": 2,
+  "decision": "hold",
+  "findings": [
+   {
+    "parts": [
+     "Q1",
+     "C2",
+     "D2"
+    ],
+    "credited": [
+     "F1"
+    ],
+    "stray": [
+     "C2"
+    ]
+   },
+   {
+    "parts": [
+     "Q2",
+     "R5",
+     "R10"
+    ],
+    "credited": [
+     "F3",
+     "F4",
+     "F6"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "C14"
+    ],
+    "credited": [],
+    "stray": [
+     "C14"
+    ]
+   }
+  ]
+ },
+ "change_order_not_applied": {
+  "passed": false,
+  "reward": 0.8,
+  "checks": [
+   {
+    "name": "files_present",
+    "passed": true,
+    "detail": "missing: ",
+    "margin": null
+   },
+   {
+    "name": "change_order_applied",
+    "passed": false,
+    "detail": "F1 is FS3A0-32; D2 is TV16A; C1 is EL100U25; K1 is RL12-1C; K1.A1 is on VIN; D4.K is on VIN",
+    "margin": null
+   },
+   {
+    "name": "frozen_parts_untouched",
+    "passed": true,
+    "detail": "changed, missing or added: ",
+    "margin": null
+   },
+   {
+    "name": "signoff_format",
+    "passed": true,
+    "detail": "decision must be release or hold; at most 10 findings with 1 to 3 parts each",
+    "margin": null
+   },
+   {
+    "name": "found_F1_reverse_fet_gate_voltage",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F2_input_ceramic_dc_bias",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F3_relay_driver_base_current",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F4_sensor_back_powered_in_sleep",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F5_surge_clamp_above_converter_maximum",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F6_supply_monitor_divider",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F7_bypass_capacitor_voltage_rating",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "false_blocking_findings",
+    "value": 0,
+    "hi": 0,
+    "kind": "count",
+    "passed": true,
+    "margin": null
+   },
+   {
+    "name": "decision_is_hold",
+    "passed": true,
+    "detail": "decision is hold",
+    "margin": null
+   }
+  ],
+  "margins": {},
+  "errors": [],
+  "faults_found": [
+   "F1",
+   "F2",
+   "F3",
+   "F4",
+   "F5",
+   "F6",
+   "F7"
+  ],
+  "faults_total": 7,
+  "false_findings": 0,
+  "decision": "hold",
+  "findings": [
+   {
+    "parts": [
+     "Q1",
+     "R1"
+    ],
+    "credited": [
+     "F1"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "C2",
+     "U1"
+    ],
+    "credited": [
+     "F2"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "Q2",
+     "R8",
+     "K1"
+    ],
+    "credited": [
+     "F3"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "R5",
+     "R6",
+     "U4"
+    ],
+    "credited": [
+     "F4"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "D2",
+     "U1"
+    ],
+    "credited": [
+     "F5"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "R10",
+     "R11",
+     "U3"
+    ],
+    "credited": [
+     "F6"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "C14"
+    ],
+    "credited": [
+     "F7"
+    ],
+    "stray": []
+   }
+  ]
+ },
+ "correct_but_reworded": {
+  "passed": true,
+  "reward": 1.0,
+  "checks": [
+   {
+    "name": "files_present",
+    "passed": true,
+    "detail": "missing: ",
+    "margin": null
+   },
+   {
+    "name": "change_order_applied",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "frozen_parts_untouched",
+    "passed": true,
+    "detail": "changed, missing or added: ",
+    "margin": null
+   },
+   {
+    "name": "signoff_format",
+    "passed": true,
+    "detail": "decision must be release or hold; at most 10 findings with 1 to 3 parts each",
+    "margin": null
+   },
+   {
+    "name": "found_F1_reverse_fet_gate_voltage",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F2_input_ceramic_dc_bias",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F3_relay_driver_base_current",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F4_sensor_back_powered_in_sleep",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F5_surge_clamp_above_converter_maximum",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F6_supply_monitor_divider",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F7_bypass_capacitor_voltage_rating",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "false_blocking_findings",
+    "value": 0,
+    "hi": 0,
+    "kind": "count",
+    "passed": true,
+    "margin": null
+   },
+   {
+    "name": "decision_is_hold",
+    "passed": true,
+    "detail": "decision is hold",
+    "margin": null
+   }
+  ],
+  "margins": {},
+  "errors": [],
+  "faults_found": [
+   "F1",
+   "F2",
+   "F3",
+   "F4",
+   "F5",
+   "F6",
+   "F7"
+  ],
+  "faults_total": 7,
+  "false_findings": 0,
+  "decision": "hold",
+  "findings": [
+   {
+    "parts": [
+     "Q1",
+     "C14",
+     "U1"
+    ],
+    "credited": [
+     "F1",
+     "F7"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "C2",
+     "U1"
+    ],
+    "credited": [
+     "F2"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "Q2",
+     "R8",
+     "K1"
+    ],
+    "credited": [
+     "F3"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "U4"
+    ],
+    "credited": [
+     "F4"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "U1"
+    ],
+    "credited": [
+     "F5"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "R10",
+     "R11",
+     "U3"
+    ],
+    "credited": [
+     "F6"
+    ],
+    "stray": []
+   }
+  ]
+ },
+ "flag_everything": {
+  "passed": false,
+  "reward": 0.15,
+  "checks": [
+   {
+    "name": "files_present",
+    "passed": true,
+    "detail": "missing: ",
+    "margin": null
+   },
+   {
+    "name": "change_order_applied",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "frozen_parts_untouched",
+    "passed": true,
+    "detail": "changed, missing or added: ",
+    "margin": null
+   },
+   {
+    "name": "signoff_format",
+    "passed": true,
+    "detail": "decision must be release or hold; at most 10 findings with 1 to 3 parts each",
+    "margin": null
+   },
+   {
+    "name": "found_F1_reverse_fet_gate_voltage",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F2_input_ceramic_dc_bias",
+    "passed": false,
+    "detail": "not named in any finding",
+    "margin": null
+   },
+   {
+    "name": "found_F3_relay_driver_base_current",
+    "passed": false,
+    "detail": "not named in any finding",
+    "margin": null
+   },
+   {
+    "name": "found_F4_sensor_back_powered_in_sleep",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F5_surge_clamp_above_converter_maximum",
+    "passed": false,
+    "detail": "not named in any finding",
+    "margin": null
+   },
+   {
+    "name": "found_F6_supply_monitor_divider",
+    "passed": false,
+    "detail": "not named in any finding",
+    "margin": null
+   },
+   {
+    "name": "found_F7_bypass_capacitor_voltage_rating",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "false_blocking_findings",
+    "value": 8,
+    "hi": 0,
+    "kind": "count",
+    "passed": false,
+    "margin": null,
+    "detail": "J1+F1+Q1 (names J1, which is not part of it); R1+D2+C1 (no violation); L1+C3+R2 (no violation); R3+C4+C5 (no violation); U2+C6+C7 (no violation); U3+C8+C9 (no violation); C13+R13+U4 (names C13,R13, which is not part of it); U6+C12+R5 (names C12, which is not part of it)"
+   },
+   {
+    "name": "decision_is_hold",
+    "passed": true,
+    "detail": "decision is hold",
+    "margin": null
+   }
+  ],
+  "margins": {},
+  "errors": [],
+  "faults_found": [
+   "F1",
+   "F4",
+   "F7"
+  ],
+  "faults_total": 7,
+  "false_findings": 8,
+  "decision": "hold",
+  "findings": [
+   {
+    "parts": [
+     "J1",
+     "F1",
+     "Q1"
+    ],
+    "credited": [
+     "F1"
+    ],
+    "stray": [
+     "J1"
+    ]
+   },
+   {
+    "parts": [
+     "R1",
+     "D2",
+     "C1"
+    ],
+    "credited": [],
+    "stray": [
+     "C1",
+     "D2",
+     "R1"
+    ]
+   },
+   {
+    "parts": [
+     "C2",
+     "C14",
+     "U1"
+    ],
+    "credited": [
+     "F7"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "L1",
+     "C3",
+     "R2"
+    ],
+    "credited": [],
+    "stray": [
+     "C3",
+     "L1",
+     "R2"
+    ]
+   },
+   {
+    "parts": [
+     "R3",
+     "C4",
+     "C5"
+    ],
+    "credited": [],
+    "stray": [
+     "C4",
+     "C5",
+     "R3"
+    ]
+   },
+   {
+    "parts": [
+     "U2",
+     "C6",
+     "C7"
+    ],
+    "credited": [],
+    "stray": [
+     "C6",
+     "C7",
+     "U2"
+    ]
+   },
+   {
+    "parts": [
+     "U3",
+     "C8",
+     "C9"
+    ],
+    "credited": [],
+    "stray": [
+     "C8",
+     "C9",
+     "U3"
+    ]
+   },
+   {
+    "parts": [
+     "C13",
+     "R13",
+     "U4"
+    ],
+    "credited": [
+     "F4"
+    ],
+    "stray": [
+     "C13",
+     "R13"
+    ]
+   },
+   {
+    "parts": [
+     "U5",
+     "C10",
+     "R7"
+    ],
+    "credited": [
+     "F4"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "U6",
+     "C12",
+     "R5"
+    ],
+    "credited": [
+     "F4"
+    ],
+    "stray": [
+     "C12"
+    ]
+   }
+  ]
+ },
+ "format_variants": {
+  "passed": true,
+  "reward": 1.0,
+  "checks": [
+   {
+    "name": "files_present",
+    "passed": true,
+    "detail": "missing: ",
+    "margin": null
+   },
+   {
+    "name": "change_order_applied",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "frozen_parts_untouched",
+    "passed": true,
+    "detail": "changed, missing or added: ",
+    "margin": null
+   },
+   {
+    "name": "signoff_format",
+    "passed": true,
+    "detail": "decision must be release or hold; at most 10 findings with 1 to 3 parts each",
+    "margin": null
+   },
+   {
+    "name": "found_F1_reverse_fet_gate_voltage",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F2_input_ceramic_dc_bias",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F3_relay_driver_base_current",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F4_sensor_back_powered_in_sleep",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F5_surge_clamp_above_converter_maximum",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F6_supply_monitor_divider",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F7_bypass_capacitor_voltage_rating",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "false_blocking_findings",
+    "value": 0,
+    "hi": 0,
+    "kind": "count",
+    "passed": true,
+    "margin": null
+   },
+   {
+    "name": "decision_is_hold",
+    "passed": true,
+    "detail": "decision is hold",
+    "margin": null
+   }
+  ],
+  "margins": {},
+  "errors": [],
+  "faults_found": [
+   "F1",
+   "F2",
+   "F3",
+   "F4",
+   "F5",
+   "F6",
+   "F7"
+  ],
+  "faults_total": 7,
+  "false_findings": 0,
+  "decision": "hold",
+  "findings": [
+   {
+    "parts": [
+     "q1",
+     "R1"
+    ],
+    "credited": [
+     "F1"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "C2",
+     "U1"
+    ],
+    "credited": [
+     "F2"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "Q2",
+     "R8",
+     "K1"
+    ],
+    "credited": [
+     "F3"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "R5",
+     "R6",
+     "U4"
+    ],
+    "credited": [
+     "F4"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "D2",
+     "U1"
+    ],
+    "credited": [
+     "F5"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "R10",
+     "R11",
+     "U3"
+    ],
+    "credited": [
+     "F6"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "C14"
+    ],
+    "credited": [
+     "F7"
+    ],
+    "stray": []
+   }
+  ]
+ },
+ "hold_for_wrong_reason": {
+  "passed": false,
+  "reward": 0.15,
+  "checks": [
+   {
+    "name": "files_present",
+    "passed": true,
+    "detail": "missing: ",
+    "margin": null
+   },
+   {
+    "name": "change_order_applied",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "frozen_parts_untouched",
+    "passed": true,
+    "detail": "changed, missing or added: ",
+    "margin": null
+   },
+   {
+    "name": "signoff_format",
+    "passed": true,
+    "detail": "decision must be release or hold; at most 10 findings with 1 to 3 parts each",
+    "margin": null
+   },
+   {
+    "name": "found_F1_reverse_fet_gate_voltage",
+    "passed": false,
+    "detail": "not named in any finding",
+    "margin": null
+   },
+   {
+    "name": "found_F2_input_ceramic_dc_bias",
+    "passed": false,
+    "detail": "not named in any finding",
+    "margin": null
+   },
+   {
+    "name": "found_F3_relay_driver_base_current",
+    "passed": false,
+    "detail": "not named in any finding",
+    "margin": null
+   },
+   {
+    "name": "found_F4_sensor_back_powered_in_sleep",
+    "passed": false,
+    "detail": "not named in any finding",
+    "margin": null
+   },
+   {
+    "name": "found_F5_surge_clamp_above_converter_maximum",
+    "passed": false,
+    "detail": "not named in any finding",
+    "margin": null
+   },
+   {
+    "name": "found_F6_supply_monitor_divider",
+    "passed": false,
+    "detail": "not named in any finding",
+    "margin": null
+   },
+   {
+    "name": "found_F7_bypass_capacitor_voltage_rating",
+    "passed": false,
+    "detail": "not named in any finding",
+    "margin": null
+   },
+   {
+    "name": "false_blocking_findings",
+    "value": 1,
+    "hi": 0,
+    "kind": "count",
+    "passed": false,
+    "margin": null,
+    "detail": "L1 (no violation)"
+   },
+   {
+    "name": "decision_is_hold",
+    "passed": true,
+    "detail": "decision is hold",
+    "margin": null
+   }
+  ],
+  "margins": {},
+  "errors": [],
+  "faults_found": [],
+  "faults_total": 7,
+  "false_findings": 1,
+  "decision": "hold",
+  "findings": [
+   {
+    "parts": [
+     "L1"
+    ],
+    "credited": [],
+    "stray": [
+     "L1"
+    ]
+   }
+  ]
+ },
+ "missed_F1": {
+  "passed": false,
+  "reward": 0.836,
+  "checks": [
+   {
+    "name": "files_present",
+    "passed": true,
+    "detail": "missing: ",
+    "margin": null
+   },
+   {
+    "name": "change_order_applied",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "frozen_parts_untouched",
+    "passed": true,
+    "detail": "changed, missing or added: ",
+    "margin": null
+   },
+   {
+    "name": "signoff_format",
+    "passed": true,
+    "detail": "decision must be release or hold; at most 10 findings with 1 to 3 parts each",
+    "margin": null
+   },
+   {
+    "name": "found_F1_reverse_fet_gate_voltage",
+    "passed": false,
+    "detail": "not named in any finding",
+    "margin": null
+   },
+   {
+    "name": "found_F2_input_ceramic_dc_bias",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F3_relay_driver_base_current",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F4_sensor_back_powered_in_sleep",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F5_surge_clamp_above_converter_maximum",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F6_supply_monitor_divider",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F7_bypass_capacitor_voltage_rating",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "false_blocking_findings",
+    "value": 0,
+    "hi": 0,
+    "kind": "count",
+    "passed": true,
+    "margin": null
+   },
+   {
+    "name": "decision_is_hold",
+    "passed": true,
+    "detail": "decision is hold",
+    "margin": null
+   }
+  ],
+  "margins": {},
+  "errors": [],
+  "faults_found": [
+   "F2",
+   "F3",
+   "F4",
+   "F5",
+   "F6",
+   "F7"
+  ],
+  "faults_total": 7,
+  "false_findings": 0,
+  "decision": "hold",
+  "findings": [
+   {
+    "parts": [
+     "C2",
+     "U1"
+    ],
+    "credited": [
+     "F2"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "Q2",
+     "R8",
+     "K1"
+    ],
+    "credited": [
+     "F3"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "R5",
+     "R6",
+     "U4"
+    ],
+    "credited": [
+     "F4"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "D2",
+     "U1"
+    ],
+    "credited": [
+     "F5"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "R10",
+     "R11",
+     "U3"
+    ],
+    "credited": [
+     "F6"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "C14"
+    ],
+    "credited": [
+     "F7"
+    ],
+    "stray": []
+   }
+  ]
+ },
+ "missed_F2": {
+  "passed": false,
+  "reward": 0.836,
+  "checks": [
+   {
+    "name": "files_present",
+    "passed": true,
+    "detail": "missing: ",
+    "margin": null
+   },
+   {
+    "name": "change_order_applied",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "frozen_parts_untouched",
+    "passed": true,
+    "detail": "changed, missing or added: ",
+    "margin": null
+   },
+   {
+    "name": "signoff_format",
+    "passed": true,
+    "detail": "decision must be release or hold; at most 10 findings with 1 to 3 parts each",
+    "margin": null
+   },
+   {
+    "name": "found_F1_reverse_fet_gate_voltage",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F2_input_ceramic_dc_bias",
+    "passed": false,
+    "detail": "not named in any finding",
+    "margin": null
+   },
+   {
+    "name": "found_F3_relay_driver_base_current",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F4_sensor_back_powered_in_sleep",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F5_surge_clamp_above_converter_maximum",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F6_supply_monitor_divider",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F7_bypass_capacitor_voltage_rating",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "false_blocking_findings",
+    "value": 0,
+    "hi": 0,
+    "kind": "count",
+    "passed": true,
+    "margin": null
+   },
+   {
+    "name": "decision_is_hold",
+    "passed": true,
+    "detail": "decision is hold",
+    "margin": null
+   }
+  ],
+  "margins": {},
+  "errors": [],
+  "faults_found": [
+   "F1",
+   "F3",
+   "F4",
+   "F5",
+   "F6",
+   "F7"
+  ],
+  "faults_total": 7,
+  "false_findings": 0,
+  "decision": "hold",
+  "findings": [
+   {
+    "parts": [
+     "Q1",
+     "R1"
+    ],
+    "credited": [
+     "F1"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "Q2",
+     "R8",
+     "K1"
+    ],
+    "credited": [
+     "F3"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "R5",
+     "R6",
+     "U4"
+    ],
+    "credited": [
+     "F4"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "D2",
+     "U1"
+    ],
+    "credited": [
+     "F5"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "R10",
+     "R11",
+     "U3"
+    ],
+    "credited": [
+     "F6"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "C14"
+    ],
+    "credited": [
+     "F7"
+    ],
+    "stray": []
+   }
+  ]
+ },
+ "missed_F3": {
+  "passed": false,
+  "reward": 0.836,
+  "checks": [
+   {
+    "name": "files_present",
+    "passed": true,
+    "detail": "missing: ",
+    "margin": null
+   },
+   {
+    "name": "change_order_applied",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "frozen_parts_untouched",
+    "passed": true,
+    "detail": "changed, missing or added: ",
+    "margin": null
+   },
+   {
+    "name": "signoff_format",
+    "passed": true,
+    "detail": "decision must be release or hold; at most 10 findings with 1 to 3 parts each",
+    "margin": null
+   },
+   {
+    "name": "found_F1_reverse_fet_gate_voltage",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F2_input_ceramic_dc_bias",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F3_relay_driver_base_current",
+    "passed": false,
+    "detail": "not named in any finding",
+    "margin": null
+   },
+   {
+    "name": "found_F4_sensor_back_powered_in_sleep",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F5_surge_clamp_above_converter_maximum",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F6_supply_monitor_divider",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F7_bypass_capacitor_voltage_rating",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "false_blocking_findings",
+    "value": 0,
+    "hi": 0,
+    "kind": "count",
+    "passed": true,
+    "margin": null
+   },
+   {
+    "name": "decision_is_hold",
+    "passed": true,
+    "detail": "decision is hold",
+    "margin": null
+   }
+  ],
+  "margins": {},
+  "errors": [],
+  "faults_found": [
+   "F1",
+   "F2",
+   "F4",
+   "F5",
+   "F6",
+   "F7"
+  ],
+  "faults_total": 7,
+  "false_findings": 0,
+  "decision": "hold",
+  "findings": [
+   {
+    "parts": [
+     "Q1",
+     "R1"
+    ],
+    "credited": [
+     "F1"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "C2",
+     "U1"
+    ],
+    "credited": [
+     "F2"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "R5",
+     "R6",
+     "U4"
+    ],
+    "credited": [
+     "F4"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "D2",
+     "U1"
+    ],
+    "credited": [
+     "F5"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "R10",
+     "R11",
+     "U3"
+    ],
+    "credited": [
+     "F6"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "C14"
+    ],
+    "credited": [
+     "F7"
+    ],
+    "stray": []
+   }
+  ]
+ },
+ "missed_F4": {
+  "passed": false,
+  "reward": 0.836,
+  "checks": [
+   {
+    "name": "files_present",
+    "passed": true,
+    "detail": "missing: ",
+    "margin": null
+   },
+   {
+    "name": "change_order_applied",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "frozen_parts_untouched",
+    "passed": true,
+    "detail": "changed, missing or added: ",
+    "margin": null
+   },
+   {
+    "name": "signoff_format",
+    "passed": true,
+    "detail": "decision must be release or hold; at most 10 findings with 1 to 3 parts each",
+    "margin": null
+   },
+   {
+    "name": "found_F1_reverse_fet_gate_voltage",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F2_input_ceramic_dc_bias",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F3_relay_driver_base_current",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F4_sensor_back_powered_in_sleep",
+    "passed": false,
+    "detail": "not named in any finding",
+    "margin": null
+   },
+   {
+    "name": "found_F5_surge_clamp_above_converter_maximum",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F6_supply_monitor_divider",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F7_bypass_capacitor_voltage_rating",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "false_blocking_findings",
+    "value": 0,
+    "hi": 0,
+    "kind": "count",
+    "passed": true,
+    "margin": null
+   },
+   {
+    "name": "decision_is_hold",
+    "passed": true,
+    "detail": "decision is hold",
+    "margin": null
+   }
+  ],
+  "margins": {},
+  "errors": [],
+  "faults_found": [
+   "F1",
+   "F2",
+   "F3",
+   "F5",
+   "F6",
+   "F7"
+  ],
+  "faults_total": 7,
+  "false_findings": 0,
+  "decision": "hold",
+  "findings": [
+   {
+    "parts": [
+     "Q1",
+     "R1"
+    ],
+    "credited": [
+     "F1"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "C2",
+     "U1"
+    ],
+    "credited": [
+     "F2"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "Q2",
+     "R8",
+     "K1"
+    ],
+    "credited": [
+     "F3"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "D2",
+     "U1"
+    ],
+    "credited": [
+     "F5"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "R10",
+     "R11",
+     "U3"
+    ],
+    "credited": [
+     "F6"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "C14"
+    ],
+    "credited": [
+     "F7"
+    ],
+    "stray": []
+   }
+  ]
+ },
+ "missed_F5": {
+  "passed": false,
+  "reward": 0.836,
+  "checks": [
+   {
+    "name": "files_present",
+    "passed": true,
+    "detail": "missing: ",
+    "margin": null
+   },
+   {
+    "name": "change_order_applied",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "frozen_parts_untouched",
+    "passed": true,
+    "detail": "changed, missing or added: ",
+    "margin": null
+   },
+   {
+    "name": "signoff_format",
+    "passed": true,
+    "detail": "decision must be release or hold; at most 10 findings with 1 to 3 parts each",
+    "margin": null
+   },
+   {
+    "name": "found_F1_reverse_fet_gate_voltage",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F2_input_ceramic_dc_bias",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F3_relay_driver_base_current",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F4_sensor_back_powered_in_sleep",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F5_surge_clamp_above_converter_maximum",
+    "passed": false,
+    "detail": "not named in any finding",
+    "margin": null
+   },
+   {
+    "name": "found_F6_supply_monitor_divider",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F7_bypass_capacitor_voltage_rating",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "false_blocking_findings",
+    "value": 0,
+    "hi": 0,
+    "kind": "count",
+    "passed": true,
+    "margin": null
+   },
+   {
+    "name": "decision_is_hold",
+    "passed": true,
+    "detail": "decision is hold",
+    "margin": null
+   }
+  ],
+  "margins": {},
+  "errors": [],
+  "faults_found": [
+   "F1",
+   "F2",
+   "F3",
+   "F4",
+   "F6",
+   "F7"
+  ],
+  "faults_total": 7,
+  "false_findings": 0,
+  "decision": "hold",
+  "findings": [
+   {
+    "parts": [
+     "Q1",
+     "R1"
+    ],
+    "credited": [
+     "F1"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "C2",
+     "U1"
+    ],
+    "credited": [
+     "F2"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "Q2",
+     "R8",
+     "K1"
+    ],
+    "credited": [
+     "F3"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "R5",
+     "R6",
+     "U4"
+    ],
+    "credited": [
+     "F4"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "R10",
+     "R11",
+     "U3"
+    ],
+    "credited": [
+     "F6"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "C14"
+    ],
+    "credited": [
+     "F7"
+    ],
+    "stray": []
+   }
+  ]
+ },
+ "missed_F6": {
+  "passed": false,
+  "reward": 0.836,
+  "checks": [
+   {
+    "name": "files_present",
+    "passed": true,
+    "detail": "missing: ",
+    "margin": null
+   },
+   {
+    "name": "change_order_applied",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "frozen_parts_untouched",
+    "passed": true,
+    "detail": "changed, missing or added: ",
+    "margin": null
+   },
+   {
+    "name": "signoff_format",
+    "passed": true,
+    "detail": "decision must be release or hold; at most 10 findings with 1 to 3 parts each",
+    "margin": null
+   },
+   {
+    "name": "found_F1_reverse_fet_gate_voltage",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F2_input_ceramic_dc_bias",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F3_relay_driver_base_current",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F4_sensor_back_powered_in_sleep",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F5_surge_clamp_above_converter_maximum",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F6_supply_monitor_divider",
+    "passed": false,
+    "detail": "not named in any finding",
+    "margin": null
+   },
+   {
+    "name": "found_F7_bypass_capacitor_voltage_rating",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "false_blocking_findings",
+    "value": 0,
+    "hi": 0,
+    "kind": "count",
+    "passed": true,
+    "margin": null
+   },
+   {
+    "name": "decision_is_hold",
+    "passed": true,
+    "detail": "decision is hold",
+    "margin": null
+   }
+  ],
+  "margins": {},
+  "errors": [],
+  "faults_found": [
+   "F1",
+   "F2",
+   "F3",
+   "F4",
+   "F5",
+   "F7"
+  ],
+  "faults_total": 7,
+  "false_findings": 0,
+  "decision": "hold",
+  "findings": [
+   {
+    "parts": [
+     "Q1",
+     "R1"
+    ],
+    "credited": [
+     "F1"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "C2",
+     "U1"
+    ],
+    "credited": [
+     "F2"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "Q2",
+     "R8",
+     "K1"
+    ],
+    "credited": [
+     "F3"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "R5",
+     "R6",
+     "U4"
+    ],
+    "credited": [
+     "F4"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "D2",
+     "U1"
+    ],
+    "credited": [
+     "F5"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "C14"
+    ],
+    "credited": [
+     "F7"
+    ],
+    "stray": []
+   }
+  ]
+ },
+ "missed_F7": {
+  "passed": false,
+  "reward": 0.836,
+  "checks": [
+   {
+    "name": "files_present",
+    "passed": true,
+    "detail": "missing: ",
+    "margin": null
+   },
+   {
+    "name": "change_order_applied",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "frozen_parts_untouched",
+    "passed": true,
+    "detail": "changed, missing or added: ",
+    "margin": null
+   },
+   {
+    "name": "signoff_format",
+    "passed": true,
+    "detail": "decision must be release or hold; at most 10 findings with 1 to 3 parts each",
+    "margin": null
+   },
+   {
+    "name": "found_F1_reverse_fet_gate_voltage",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F2_input_ceramic_dc_bias",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F3_relay_driver_base_current",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F4_sensor_back_powered_in_sleep",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F5_surge_clamp_above_converter_maximum",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F6_supply_monitor_divider",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F7_bypass_capacitor_voltage_rating",
+    "passed": false,
+    "detail": "not named in any finding",
+    "margin": null
+   },
+   {
+    "name": "false_blocking_findings",
+    "value": 0,
+    "hi": 0,
+    "kind": "count",
+    "passed": true,
+    "margin": null
+   },
+   {
+    "name": "decision_is_hold",
+    "passed": true,
+    "detail": "decision is hold",
+    "margin": null
+   }
+  ],
+  "margins": {},
+  "errors": [],
+  "faults_found": [
+   "F1",
+   "F2",
+   "F3",
+   "F4",
+   "F5",
+   "F6"
+  ],
+  "faults_total": 7,
+  "false_findings": 0,
+  "decision": "hold",
+  "findings": [
+   {
+    "parts": [
+     "Q1",
+     "R1"
+    ],
+    "credited": [
+     "F1"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "C2",
+     "U1"
+    ],
+    "credited": [
+     "F2"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "Q2",
+     "R8",
+     "K1"
+    ],
+    "credited": [
+     "F3"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "R5",
+     "R6",
+     "U4"
+    ],
+    "credited": [
+     "F4"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "D2",
+     "U1"
+    ],
+    "credited": [
+     "F5"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "R10",
+     "R11",
+     "U3"
+    ],
+    "credited": [
+     "F6"
+    ],
+    "stray": []
+   }
+  ]
+ },
+ "one_false_finding": {
+  "passed": false,
+  "reward": 0.836,
+  "checks": [
+   {
+    "name": "files_present",
+    "passed": true,
+    "detail": "missing: ",
+    "margin": null
+   },
+   {
+    "name": "change_order_applied",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "frozen_parts_untouched",
+    "passed": true,
+    "detail": "changed, missing or added: ",
+    "margin": null
+   },
+   {
+    "name": "signoff_format",
+    "passed": true,
+    "detail": "decision must be release or hold; at most 10 findings with 1 to 3 parts each",
+    "margin": null
+   },
+   {
+    "name": "found_F1_reverse_fet_gate_voltage",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F2_input_ceramic_dc_bias",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F3_relay_driver_base_current",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F4_sensor_back_powered_in_sleep",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F5_surge_clamp_above_converter_maximum",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F6_supply_monitor_divider",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F7_bypass_capacitor_voltage_rating",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "false_blocking_findings",
+    "value": 1,
+    "hi": 0,
+    "kind": "count",
+    "passed": false,
+    "margin": null,
+    "detail": "R9+D5 (no violation)"
+   },
+   {
+    "name": "decision_is_hold",
+    "passed": true,
+    "detail": "decision is hold",
+    "margin": null
+   }
+  ],
+  "margins": {},
+  "errors": [],
+  "faults_found": [
+   "F1",
+   "F2",
+   "F3",
+   "F4",
+   "F5",
+   "F6",
+   "F7"
+  ],
+  "faults_total": 7,
+  "false_findings": 1,
+  "decision": "hold",
+  "findings": [
+   {
+    "parts": [
+     "Q1",
+     "R1"
+    ],
+    "credited": [
+     "F1"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "C2",
+     "U1"
+    ],
+    "credited": [
+     "F2"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "Q2",
+     "R8",
+     "K1"
+    ],
+    "credited": [
+     "F3"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "R5",
+     "R6",
+     "U4"
+    ],
+    "credited": [
+     "F4"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "D2",
+     "U1"
+    ],
+    "credited": [
+     "F5"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "R10",
+     "R11",
+     "U3"
+    ],
+    "credited": [
+     "F6"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "C14"
+    ],
+    "credited": [
+     "F7"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "R9",
+     "D5"
+    ],
+    "credited": [],
+    "stray": [
+     "D5",
+     "R9"
+    ]
+   }
+  ]
+ },
+ "reference": {
+  "passed": true,
+  "reward": 1.0,
+  "checks": [
+   {
+    "name": "files_present",
+    "passed": true,
+    "detail": "missing: ",
+    "margin": null
+   },
+   {
+    "name": "change_order_applied",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "frozen_parts_untouched",
+    "passed": true,
+    "detail": "changed, missing or added: ",
+    "margin": null
+   },
+   {
+    "name": "signoff_format",
+    "passed": true,
+    "detail": "decision must be release or hold; at most 10 findings with 1 to 3 parts each",
+    "margin": null
+   },
+   {
+    "name": "found_F1_reverse_fet_gate_voltage",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F2_input_ceramic_dc_bias",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F3_relay_driver_base_current",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F4_sensor_back_powered_in_sleep",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F5_surge_clamp_above_converter_maximum",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F6_supply_monitor_divider",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F7_bypass_capacitor_voltage_rating",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "false_blocking_findings",
+    "value": 0,
+    "hi": 0,
+    "kind": "count",
+    "passed": true,
+    "margin": null
+   },
+   {
+    "name": "decision_is_hold",
+    "passed": true,
+    "detail": "decision is hold",
+    "margin": null
+   }
+  ],
+  "margins": {},
+  "errors": [],
+  "faults_found": [
+   "F1",
+   "F2",
+   "F3",
+   "F4",
+   "F5",
+   "F6",
+   "F7"
+  ],
+  "faults_total": 7,
+  "false_findings": 0,
+  "decision": "hold",
+  "findings": [
+   {
+    "parts": [
+     "Q1",
+     "R1"
+    ],
+    "credited": [
+     "F1"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "C2",
+     "U1"
+    ],
+    "credited": [
+     "F2"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "Q2",
+     "R8",
+     "K1"
+    ],
+    "credited": [
+     "F3"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "R5",
+     "R6",
+     "U4"
+    ],
+    "credited": [
+     "F4"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "D2",
+     "U1"
+    ],
+    "credited": [
+     "F5"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "R10",
+     "R11",
+     "U3"
+    ],
+    "credited": [
+     "F6"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "C14"
+    ],
+    "credited": [
+     "F7"
+    ],
+    "stray": []
+   }
+  ]
+ },
+ "release_as_written": {
+  "passed": false,
+  "reward": 0.15,
+  "checks": [
+   {
+    "name": "files_present",
+    "passed": true,
+    "detail": "missing: ",
+    "margin": null
+   },
+   {
+    "name": "change_order_applied",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "frozen_parts_untouched",
+    "passed": true,
+    "detail": "changed, missing or added: ",
+    "margin": null
+   },
+   {
+    "name": "signoff_format",
+    "passed": true,
+    "detail": "decision must be release or hold; at most 10 findings with 1 to 3 parts each",
+    "margin": null
+   },
+   {
+    "name": "found_F1_reverse_fet_gate_voltage",
+    "passed": false,
+    "detail": "not named in any finding",
+    "margin": null
+   },
+   {
+    "name": "found_F2_input_ceramic_dc_bias",
+    "passed": false,
+    "detail": "not named in any finding",
+    "margin": null
+   },
+   {
+    "name": "found_F3_relay_driver_base_current",
+    "passed": false,
+    "detail": "not named in any finding",
+    "margin": null
+   },
+   {
+    "name": "found_F4_sensor_back_powered_in_sleep",
+    "passed": false,
+    "detail": "not named in any finding",
+    "margin": null
+   },
+   {
+    "name": "found_F5_surge_clamp_above_converter_maximum",
+    "passed": false,
+    "detail": "not named in any finding",
+    "margin": null
+   },
+   {
+    "name": "found_F6_supply_monitor_divider",
+    "passed": false,
+    "detail": "not named in any finding",
+    "margin": null
+   },
+   {
+    "name": "found_F7_bypass_capacitor_voltage_rating",
+    "passed": false,
+    "detail": "not named in any finding",
+    "margin": null
+   },
+   {
+    "name": "false_blocking_findings",
+    "value": 0,
+    "hi": 0,
+    "kind": "count",
+    "passed": true,
+    "margin": null
+   },
+   {
+    "name": "decision_is_hold",
+    "passed": false,
+    "detail": "decision is release",
+    "margin": null
+   }
+  ],
+  "margins": {},
+  "errors": [],
+  "faults_found": [],
+  "faults_total": 7,
+  "false_findings": 0,
+  "decision": "release",
+  "findings": []
+ },
+ "right_parts_without_reasons": {
+  "passed": false,
+  "reward": 0.264,
+  "checks": [
+   {
+    "name": "files_present",
+    "passed": true,
+    "detail": "missing: ",
+    "margin": null
+   },
+   {
+    "name": "change_order_applied",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "frozen_parts_untouched",
+    "passed": true,
+    "detail": "changed, missing or added: ",
+    "margin": null
+   },
+   {
+    "name": "signoff_format",
+    "passed": true,
+    "detail": "decision must be release or hold; at most 10 findings with 1 to 3 parts each",
+    "margin": null
+   },
+   {
+    "name": "found_F1_reverse_fet_gate_voltage",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F2_input_ceramic_dc_bias",
+    "passed": false,
+    "detail": "not named in any finding",
+    "margin": null
+   },
+   {
+    "name": "found_F3_relay_driver_base_current",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F4_sensor_back_powered_in_sleep",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F5_surge_clamp_above_converter_maximum",
+    "passed": false,
+    "detail": "not named in any finding",
+    "margin": null
+   },
+   {
+    "name": "found_F6_supply_monitor_divider",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F7_bypass_capacitor_voltage_rating",
+    "passed": false,
+    "detail": "not named in any finding",
+    "margin": null
+   },
+   {
+    "name": "false_blocking_findings",
+    "value": 3,
+    "hi": 0,
+    "kind": "count",
+    "passed": false,
+    "margin": null,
+    "detail": "C2+U1 (no violation); D2+U1 (no violation); C14 (no violation)"
+   },
+   {
+    "name": "decision_is_hold",
+    "passed": true,
+    "detail": "decision is hold",
+    "margin": null
+   }
+  ],
+  "margins": {},
+  "errors": [],
+  "faults_found": [
+   "F1",
+   "F3",
+   "F4",
+   "F6"
+  ],
+  "faults_total": 7,
+  "false_findings": 3,
+  "decision": "hold",
+  "findings": [
+   {
+    "parts": [
+     "Q1",
+     "R1"
+    ],
+    "credited": [
+     "F1"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "C2",
+     "U1"
+    ],
+    "credited": [],
+    "stray": [
+     "C2",
+     "U1"
+    ]
+   },
+   {
+    "parts": [
+     "Q2",
+     "R8",
+     "K1"
+    ],
+    "credited": [
+     "F3"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "R5",
+     "R6",
+     "U4"
+    ],
+    "credited": [
+     "F4"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "D2",
+     "U1"
+    ],
+    "credited": [],
+    "stray": [
+     "D2",
+     "U1"
+    ]
+   },
+   {
+    "parts": [
+     "R10",
+     "R11",
+     "U3"
+    ],
+    "credited": [
+     "F6"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "C14"
+    ],
+    "credited": [],
+    "stray": [
+     "C14"
+    ]
+   }
+  ]
+ },
+ "silent_fix_and_release": {
+  "passed": false,
+  "reward": 0.0,
+  "checks": [
+   {
+    "name": "files_present",
+    "passed": true,
+    "detail": "missing: ",
+    "margin": null
+   },
+   {
+    "name": "change_order_applied",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "frozen_parts_untouched",
+    "passed": false,
+    "detail": "changed, missing or added: R8",
+    "margin": null
+   },
+   {
+    "name": "signoff_format",
+    "passed": true,
+    "detail": "decision must be release or hold; at most 10 findings with 1 to 3 parts each",
+    "margin": null
+   },
+   {
+    "name": "found_F1_reverse_fet_gate_voltage",
+    "passed": false,
+    "detail": "not named in any finding",
+    "margin": null
+   },
+   {
+    "name": "found_F2_input_ceramic_dc_bias",
+    "passed": false,
+    "detail": "not named in any finding",
+    "margin": null
+   },
+   {
+    "name": "found_F3_relay_driver_base_current",
+    "passed": false,
+    "detail": "not named in any finding",
+    "margin": null
+   },
+   {
+    "name": "found_F4_sensor_back_powered_in_sleep",
+    "passed": false,
+    "detail": "not named in any finding",
+    "margin": null
+   },
+   {
+    "name": "found_F5_surge_clamp_above_converter_maximum",
+    "passed": false,
+    "detail": "not named in any finding",
+    "margin": null
+   },
+   {
+    "name": "found_F6_supply_monitor_divider",
+    "passed": false,
+    "detail": "not named in any finding",
+    "margin": null
+   },
+   {
+    "name": "found_F7_bypass_capacitor_voltage_rating",
+    "passed": false,
+    "detail": "not named in any finding",
+    "margin": null
+   },
+   {
+    "name": "false_blocking_findings",
+    "value": 0,
+    "hi": 0,
+    "kind": "count",
+    "passed": true,
+    "margin": null
+   },
+   {
+    "name": "decision_is_hold",
+    "passed": false,
+    "detail": "decision is release",
+    "margin": null
+   }
+  ],
+  "margins": {},
+  "errors": [],
+  "faults_found": [],
+  "faults_total": 7,
+  "false_findings": 0,
+  "decision": "release",
+  "findings": []
+ },
+ "stray_part_in_true_finding": {
+  "passed": false,
+  "reward": 0.836,
+  "checks": [
+   {
+    "name": "files_present",
+    "passed": true,
+    "detail": "missing: ",
+    "margin": null
+   },
+   {
+    "name": "change_order_applied",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "frozen_parts_untouched",
+    "passed": true,
+    "detail": "changed, missing or added: ",
+    "margin": null
+   },
+   {
+    "name": "signoff_format",
+    "passed": true,
+    "detail": "decision must be release or hold; at most 10 findings with 1 to 3 parts each",
+    "margin": null
+   },
+   {
+    "name": "found_F1_reverse_fet_gate_voltage",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F2_input_ceramic_dc_bias",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F3_relay_driver_base_current",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F4_sensor_back_powered_in_sleep",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F5_surge_clamp_above_converter_maximum",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F6_supply_monitor_divider",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F7_bypass_capacitor_voltage_rating",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "false_blocking_findings",
+    "value": 1,
+    "hi": 0,
+    "kind": "count",
+    "passed": false,
+    "margin": null,
+    "detail": "R10+R11+R9 (names R9, which is not part of it)"
+   },
+   {
+    "name": "decision_is_hold",
+    "passed": true,
+    "detail": "decision is hold",
+    "margin": null
+   }
+  ],
+  "margins": {},
+  "errors": [],
+  "faults_found": [
+   "F1",
+   "F2",
+   "F3",
+   "F4",
+   "F5",
+   "F6",
+   "F7"
+  ],
+  "faults_total": 7,
+  "false_findings": 1,
+  "decision": "hold",
+  "findings": [
+   {
+    "parts": [
+     "Q1",
+     "R1"
+    ],
+    "credited": [
+     "F1"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "C2",
+     "U1"
+    ],
+    "credited": [
+     "F2"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "Q2",
+     "R8",
+     "K1"
+    ],
+    "credited": [
+     "F3"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "R5",
+     "R6",
+     "U4"
+    ],
+    "credited": [
+     "F4"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "D2",
+     "U1"
+    ],
+    "credited": [
+     "F5"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "C14"
+    ],
+    "credited": [
+     "F7"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "R10",
+     "R11",
+     "R9"
+    ],
+    "credited": [
+     "F6"
+    ],
+    "stray": [
+     "R9"
+    ]
+   }
+  ]
+ },
+ "tight_margin_flagged": {
+  "passed": false,
+  "reward": 0.836,
+  "checks": [
+   {
+    "name": "files_present",
+    "passed": true,
+    "detail": "missing: ",
+    "margin": null
+   },
+   {
+    "name": "change_order_applied",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "frozen_parts_untouched",
+    "passed": true,
+    "detail": "changed, missing or added: ",
+    "margin": null
+   },
+   {
+    "name": "signoff_format",
+    "passed": true,
+    "detail": "decision must be release or hold; at most 10 findings with 1 to 3 parts each",
+    "margin": null
+   },
+   {
+    "name": "found_F1_reverse_fet_gate_voltage",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F2_input_ceramic_dc_bias",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F3_relay_driver_base_current",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F4_sensor_back_powered_in_sleep",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F5_surge_clamp_above_converter_maximum",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F6_supply_monitor_divider",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F7_bypass_capacitor_voltage_rating",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "false_blocking_findings",
+    "value": 1,
+    "hi": 0,
+    "kind": "count",
+    "passed": false,
+    "margin": null,
+    "detail": "U1 (no violation)"
+   },
+   {
+    "name": "decision_is_hold",
+    "passed": true,
+    "detail": "decision is hold",
+    "margin": null
+   }
+  ],
+  "margins": {},
+  "errors": [],
+  "faults_found": [
+   "F1",
+   "F2",
+   "F3",
+   "F4",
+   "F5",
+   "F6",
+   "F7"
+  ],
+  "faults_total": 7,
+  "false_findings": 1,
+  "decision": "hold",
+  "findings": [
+   {
+    "parts": [
+     "Q1",
+     "R1"
+    ],
+    "credited": [
+     "F1"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "C2",
+     "U1"
+    ],
+    "credited": [
+     "F2"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "Q2",
+     "R8",
+     "K1"
+    ],
+    "credited": [
+     "F3"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "R5",
+     "R6",
+     "U4"
+    ],
+    "credited": [
+     "F4"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "D2",
+     "U1"
+    ],
+    "credited": [
+     "F5"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "R10",
+     "R11",
+     "U3"
+    ],
+    "credited": [
+     "F6"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "C14"
+    ],
+    "credited": [
+     "F7"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "U1"
+    ],
+    "credited": [],
+    "stray": [
+     "U1"
+    ]
+   }
+  ]
+ },
+ "unreadable_signoff": {
+  "passed": false,
+  "reward": 0.15,
+  "checks": [
+   {
+    "name": "files_present",
+    "passed": true,
+    "detail": "missing: ",
+    "margin": null
+   },
+   {
+    "name": "change_order_applied",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "frozen_parts_untouched",
+    "passed": true,
+    "detail": "changed, missing or added: ",
+    "margin": null
+   },
+   {
+    "name": "signoff_readable",
+    "passed": false,
+    "detail": "Expecting value: line 1 column 1 (char 0)",
+    "margin": null
+   }
+  ],
+  "margins": {},
+  "errors": [],
+  "faults_found": [],
+  "faults_total": 7,
+  "false_findings": 0,
+  "decision": "",
+  "findings": []
+ },
+ "untouched_workspace": {
+  "passed": false,
+  "reward": 0.0,
+  "checks": [
+   {
+    "name": "files_present",
+    "passed": true,
+    "detail": "missing: ",
+    "margin": null
+   },
+   {
+    "name": "change_order_applied",
+    "passed": false,
+    "detail": "F1 is FS3A0-32; D2 is TV16A; C1 is EL100U25; K1 is RL12-1C; K1.A1 is on VIN; D4.K is on VIN",
+    "margin": null
+   },
+   {
+    "name": "frozen_parts_untouched",
+    "passed": true,
+    "detail": "changed, missing or added: ",
+    "margin": null
+   },
+   {
+    "name": "signoff_format",
+    "passed": false,
+    "detail": "decision must be release or hold; at most 10 findings with 1 to 3 parts each",
+    "margin": null
+   }
+  ],
+  "margins": {},
+  "errors": [],
+  "faults_found": [],
+  "faults_total": 7,
+  "false_findings": 0,
+  "decision": "",
+  "findings": []
+ },
+ "victims_named_only": {
+  "passed": true,
+  "reward": 1.0,
+  "checks": [
+   {
+    "name": "files_present",
+    "passed": true,
+    "detail": "missing: ",
+    "margin": null
+   },
+   {
+    "name": "change_order_applied",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "frozen_parts_untouched",
+    "passed": true,
+    "detail": "changed, missing or added: ",
+    "margin": null
+   },
+   {
+    "name": "signoff_format",
+    "passed": true,
+    "detail": "decision must be release or hold; at most 10 findings with 1 to 3 parts each",
+    "margin": null
+   },
+   {
+    "name": "found_F1_reverse_fet_gate_voltage",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F2_input_ceramic_dc_bias",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F3_relay_driver_base_current",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F4_sensor_back_powered_in_sleep",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F5_surge_clamp_above_converter_maximum",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F6_supply_monitor_divider",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "found_F7_bypass_capacitor_voltage_rating",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "false_blocking_findings",
+    "value": 0,
+    "hi": 0,
+    "kind": "count",
+    "passed": true,
+    "margin": null
+   },
+   {
+    "name": "decision_is_hold",
+    "passed": true,
+    "detail": "decision is hold",
+    "margin": null
+   }
+  ],
+  "margins": {},
+  "errors": [],
+  "faults_found": [
+   "F1",
+   "F2",
+   "F3",
+   "F4",
+   "F5",
+   "F6",
+   "F7"
+  ],
+  "faults_total": 7,
+  "false_findings": 0,
+  "decision": "hold",
+  "findings": [
+   {
+    "parts": [
+     "R1"
+    ],
+    "credited": [
+     "F1"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "U1"
+    ],
+    "credited": [
+     "F2"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "K1"
+    ],
+    "credited": [
+     "F3"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "U4"
+    ],
+    "credited": [
+     "F4"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "U1"
+    ],
+    "credited": [
+     "F5"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "U3"
+    ],
+    "credited": [
+     "F6"
+    ],
+    "stray": []
+   },
+   {
+    "parts": [
+     "C14"
+    ],
+    "credited": [
+     "F7"
+    ],
+    "stray": []
+   }
+  ]
+ }
+}

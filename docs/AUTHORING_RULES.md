@@ -100,3 +100,25 @@ the run that taught it is in brackets. Put this page, not long guides, into an a
     Kintex pair). Use the cited figure itself: 5 mil is 0.127 mm, not 0.10.
 34. `build.py` writes the starter and gold to `$PCB_TASK_OUT` and nowhere else (Kria's wrote to /sandbox/scratch),
     and grading copies go under `/sandbox/scratch`, not `/tmp` (1 GiB; CM4's authoring pod was evicted there).
+
+## Frontier breakers (12-04 to 12-06: CYNTHION-SLOT-1, CM4-SLOT-1, CM4-CSI0-3L, CM4-HDMI-SW)
+Record as of 12-06: frontier models passed 12 of 13 attempts on Ergo's eight tasks (NANO-HDMI-1, CM4-CSI1-D0,
+KINTEX-PCIE-TX0, KRIA-USB3-TX, JETSON-PCIE-1, CYNTHION-USBC-TARGET, CYNTHION-SLOT-1, CM4-SLOT-1). The one miss was
+Fable running out of budget on CYNTHION-SLOT-1, where Astra, Opus high and Neon high all passed. Kimi failed at least one
+attempt on every task it ran (it passed one of two on KINTEX-PCIE-TX0), and Muse failed every task it ran. So these tasks separate frontier from challenger models, but none breaks a frontier model. The
+only frontier rule fails so far came from CM4-CSI0-3L's hidden pair spacing (rule 35).
+35. The lever that broke frontier models is a hidden rule that gold already satisfies and that a clean, short,
+    DRC-clean route breaks without looking wrong: pair-to-pair spacing on a multi-pair blackout (TI SPRAAR7: 30 mil
+    between pairs, with a short allowance near the pads). On CM4-CSI0-3L it failed Opus high, Astra and a resumed
+    Fable high; only one of four finished routes passed. Plane slots (CYNTHION-SLOT-1, CM4-SLOT-1) and a 1 mm keep-out
+    from a buck switch node (CM4-HDMI-SW) failed nobody, because a single plot of the board shows them, or gold's
+    route is far away anyway.
+36. Survey before building: run a straight or naive route against the new check in code. Build the lever only if
+    the naive route fails it and gold passes with margin. Report both numbers.
+37. Measure what is physical: count copper that lies on top of other copper once, read arcs as arcs, and exempt the
+    pad-escape region. CM4-HDMI-SW's first skew check double-counted 0.405 mm of stacked supplied copper; it failed a
+    correctly matched route and passed gold only because gold had matched the double count.
+38. Running out of budget is not a lever. Fable at high and xhigh ran out of the $8.25 budget in five runs on three
+    breakers, mostly with nothing routed, then passed two of those tasks at 3x budget. Report budget stops apart from rule fails.
+39. Start each new task from an open design not used before, and say why its target suits the lever: several
+    long high-speed pairs routed side by side over more than one layer give spacing rules something to catch.

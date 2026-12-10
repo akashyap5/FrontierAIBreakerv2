@@ -1,0 +1,8 @@
+| # | Version, model | What failed | Value | Limit | Note |
+|---|---|---|---|---|---|
+| 1 | v1, Opus 5.5 | GND return via distance | **0.400 mm** | <= 0.30 mm | Its only failure. The same-span GND via sits one 0.4 mm channel pitch away; other-span GND vias at 0.15-0.32 mm. Impedance, reference, skew all clean. |
+| 2 | v1, Fable 5.2 (two runs) | GND return via distance | **0.335-0.447 mm** | <= 0.30 mm | Run 1 also had 6 of 1,516 sample points over its own launch antipads. Otherwise an expert-looking design (deliberate antipad compensation). |
+| 3 | v1, Astra (2nd run) | GND via-to-via jogs; impedance band edge | jogs 0.40-0.45 mm; median 100.15 ohm with 3.2 mm just above 100 ohm | jogs <= 0.3 mm (stated); <= 100 ohm | Models derived 100 ohm from the stated termination; the band's top edge equalled it, so solver noise decided this. |
+| 4 | v1, Neon (3 runs) | return vias; corner; voids | return vias 0.400 mm (all runs); one 90-degree bend on L3 at the die breakout (one run); 5 sample points over plane voids (one run) | as above | The 90-degree corner is the least contested item here. |
+| 7 | v3, Fable 5.2 | trace metal over a void | pair kept coupled along one L4 vent slot for ~0.5 mm (L2-only reference there), widened (17/43 um) to hold 100 ohm | no trace metal over adjacent-plane voids | Also stopped by the budget. Engineered, impedance-compensated. |
+| 8 | v3, Neon (high and extra-high reasoning, 3 runs) | trace metal over a void | crossed the vent field coupled, ~0.5 mm of metal over slots on one plane, widths compensated for impedance | same | Same engineered crossing each time; the other plane stays solid there because the slots alternate. |

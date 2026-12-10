@@ -1,0 +1,5 @@
+{
+  "reference": "pass",
+  "alternate": "pass",
+  "neg_stub": "fail: single_chain_TX0_P"
+}

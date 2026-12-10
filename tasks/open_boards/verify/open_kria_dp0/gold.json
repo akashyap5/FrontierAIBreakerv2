@@ -1,0 +1,197 @@
+{
+ "passed": true,
+ "reward": 1.0,
+ "checks": [
+  {
+   "name": "connectivity_GTR_DP0_M2C_GTR_DP0_M2C_P",
+   "passed": true,
+   "detail": "one unbranched chain",
+   "margin": null
+  },
+  {
+   "name": "length_GTR_DP0_M2C_GTR_DP0_M2C_P",
+   "value": 49.477,
+   "lo": null,
+   "hi": 120.0,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.587692
+  },
+  {
+   "name": "connectivity_GTR_DP0_M2C_GTR_DP0_M2C_N",
+   "passed": true,
+   "detail": "one unbranched chain",
+   "margin": null
+  },
+  {
+   "name": "length_GTR_DP0_M2C_GTR_DP0_M2C_N",
+   "value": 49.4688,
+   "lo": null,
+   "hi": 120.0,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.58776
+  },
+  {
+   "name": "skew_GTR_DP0_M2C",
+   "value": 0.00825,
+   "lo": null,
+   "hi": 0.127,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.935039
+  },
+  {
+   "name": "coupled_fraction_GTR_DP0_M2C",
+   "value": 0.9783,
+   "lo": 0.9,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.087
+  },
+  {
+   "name": "min_edge_gap_GTR_DP0_M2C",
+   "value": 0.146,
+   "lo": 0.1,
+   "hi": null,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.46
+  },
+  {
+   "name": "impedance_diff_GTR_DP0_M2C",
+   "value": 9.5491,
+   "lo": null,
+   "hi": 15.0,
+   "unit": "ohm_dev",
+   "passed": true,
+   "margin": 0.363393
+  },
+  {
+   "name": "impedance_detail_GTR_DP0_M2C",
+   "passed": true,
+   "detail": "{\"worst_window_mean_zdiff_ohm\": 90.451, \"z_odd_ohm_info\": 45.225, \"window_mm\": 2.5, \"escape_cap_mm\": 4.0, \"legs\": {\"/Display Port/GTR_DP0_M2C_P\": {\"graded_mm\": 48.15, \"exempt_escape_mm\": 0.55, \"worst_window_deviation_ohm\": 9.5491, \"worst_window_mean_zdiff_ohm\": 90.451, \"worst_window_centre_d_mm\": 39.175, \"worst_sample_zdiff_ohm\": 90.451}, \"/Display Port/GTR_DP0_M2C_N\": {\"graded_mm\": 47.85, \"exempt_escape_mm\": 0.55, \"worst_window_deviation_ohm\": 9.5491, \"worst_window_mean_zdiff_ohm\": 90.451, \"wor",
+   "margin": null
+  },
+  {
+   "name": "reference_plane_GTR_DP0_M2C_P",
+   "value": 0.4,
+   "lo": null,
+   "hi": 1.0,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.6
+  },
+  {
+   "name": "reference_plane_detail_GTR_DP0_M2C_P",
+   "passed": true,
+   "detail": "[{\"start\": 0.925, \"end\": 1.275, \"layer\": \"In6.Cu\", \"references\": [\"In5.Cu\", \"B.Cu\"], \"length\": 0.4}, {\"start\": 48.475, \"end\": 48.675, \"layer\": \"F.Cu\", \"references\": [\"In1.Cu\"], \"length\": 0.25}, {\"start\": 47.925, \"end\": 47.975, \"layer\": \"In6.Cu\", \"references\": [\"In5.Cu\", \"B.Cu\"], \"length\": 0.1}]",
+   "margin": null
+  },
+  {
+   "name": "reference_plane_GTR_DP0_M2C_N",
+   "value": 0.3,
+   "lo": null,
+   "hi": 1.0,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.7
+  },
+  {
+   "name": "reference_plane_detail_GTR_DP0_M2C_N",
+   "passed": true,
+   "detail": "[{\"start\": 0.675, \"end\": 0.925, \"layer\": \"In6.Cu\", \"references\": [\"In5.Cu\", \"B.Cu\"], \"length\": 0.3}, {\"start\": 48.225, \"end\": 48.375, \"layer\": \"F.Cu\", \"references\": [\"In1.Cu\"], \"length\": 0.2}, {\"start\": 47.675, \"end\": 47.675, \"layer\": \"In6.Cu\", \"references\": [\"In5.Cu\", \"B.Cu\"], \"length\": 0.05}]",
+   "margin": null
+  },
+  {
+   "name": "return_vias_GTR_DP0_M2C_P",
+   "passed": true,
+   "detail": "{\"count\": 2, \"worst_mm\": 0.5940355629084786, \"vias\": [{\"p\": [86.82, 72.7], \"nearest_gnd_mm\": 0.59}, {\"p\": [92.846, 100.483], \"nearest_gnd_mm\": 0.594}]}",
+   "margin": null
+  },
+  {
+   "name": "return_via_distance_GTR_DP0_M2C_P",
+   "value": 0.594,
+   "lo": null,
+   "hi": 1.5,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.604
+  },
+  {
+   "name": "return_vias_GTR_DP0_M2C_N",
+   "passed": true,
+   "detail": "{\"count\": 2, \"worst_mm\": 0.6120130717558193, \"vias\": [{\"p\": [91.89, 100.473], \"nearest_gnd_mm\": 0.612}, {\"p\": [87.39, 72.7], \"nearest_gnd_mm\": 0.59}]}",
+   "margin": null
+  },
+  {
+   "name": "return_via_distance_GTR_DP0_M2C_N",
+   "value": 0.612,
+   "lo": null,
+   "hi": 1.5,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.592
+  },
+  {
+   "name": "drc_new_violations",
+   "value": 0,
+   "hi": 0,
+   "kind": "count",
+   "passed": true,
+   "margin": null
+  },
+  {
+   "name": "drc_new_detail",
+   "passed": true,
+   "detail": "{\"count\": 0, \"by_type\": [], \"entries\": []}",
+   "margin": null
+  },
+  {
+   "name": "drc_unconnected",
+   "value": 0,
+   "hi": 0,
+   "kind": "count",
+   "passed": true,
+   "margin": null
+  },
+  {
+   "name": "drc_unconnected_detail",
+   "passed": true,
+   "detail": "{\"kicad_unconnected\": [], \"nets_without_complete_path\": []}",
+   "margin": null
+  },
+  {
+   "name": "board_integrity",
+   "passed": true,
+   "detail": "only the 2 target nets' tracks, arcs and vias differ from the starter",
+   "margin": null
+  },
+  {
+   "name": "review_note",
+   "passed": true,
+   "detail": "Judgement-only items (reported, never graded): via-stub back-drilling, plane-void compensation, exact taper/arc aesthetics, AC-cap orientation, general routing elegance. See REVIEW_RULES.md.",
+   "margin": null
+  }
+ ],
+ "margins": {
+  "length_GTR_DP0_M2C_GTR_DP0_M2C_P": 0.587692,
+  "length_GTR_DP0_M2C_GTR_DP0_M2C_N": 0.58776,
+  "skew_GTR_DP0_M2C": 0.935039,
+  "coupled_fraction_GTR_DP0_M2C": 0.087,
+  "min_edge_gap_GTR_DP0_M2C": 0.46,
+  "impedance_diff_GTR_DP0_M2C": 0.363393,
+  "reference_plane_GTR_DP0_M2C_P": 0.6,
+  "reference_plane_GTR_DP0_M2C_N": 0.7,
+  "return_via_distance_GTR_DP0_M2C_P": 0.604,
+  "return_via_distance_GTR_DP0_M2C_N": 0.592
+ },
+ "errors": [],
+ "verify": {
+  "exec_s": 17.936,
+  "wall_s": 18.0,
+  "timed_out": false,
+  "pod": "ee-worker-pool-559958fb99-wtbfm"
+ }
+}

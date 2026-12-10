@@ -1,0 +1,112 @@
+{
+  "method": "Exact cross-section at each via row; pad radius + clearance + half trace width.",
+  "via_pad_mm": 0.45,
+  "via_pitch_mm": 1.0,
+  "trace_width_mm": 0.07,
+  "clearance_mm": 0.1,
+  "channels": [
+    {
+      "via_gap_centre_mm": 7.5,
+      "centre_interval_mm": [
+        7.36,
+        7.64
+      ],
+      "width_mm": 0.27999999999999936,
+      "single_trace_fits": true,
+      "nominal_clearance_mm": 0.24000000000000002
+    },
+    {
+      "via_gap_centre_mm": 8.5,
+      "centre_interval_mm": [
+        8.36,
+        8.64
+      ],
+      "width_mm": 0.28000000000000114,
+      "single_trace_fits": true,
+      "nominal_clearance_mm": 0.24000000000000002
+    },
+    {
+      "via_gap_centre_mm": 9.5,
+      "centre_interval_mm": [
+        9.36,
+        9.64
+      ],
+      "width_mm": 0.28000000000000114,
+      "single_trace_fits": true,
+      "nominal_clearance_mm": 0.24000000000000002
+    },
+    {
+      "via_gap_centre_mm": 10.5,
+      "centre_interval_mm": [
+        10.36,
+        10.64
+      ],
+      "width_mm": 0.28000000000000114,
+      "single_trace_fits": true,
+      "nominal_clearance_mm": 0.24000000000000002
+    },
+    {
+      "via_gap_centre_mm": 11.5,
+      "centre_interval_mm": [
+        11.36,
+        11.64
+      ],
+      "width_mm": 0.28000000000000114,
+      "single_trace_fits": true,
+      "nominal_clearance_mm": 0.24000000000000002
+    },
+    {
+      "via_gap_centre_mm": 12.5,
+      "centre_interval_mm": [
+        12.36,
+        12.64
+      ],
+      "width_mm": 0.28000000000000114,
+      "single_trace_fits": true,
+      "nominal_clearance_mm": 0.24000000000000002
+    },
+    {
+      "via_gap_centre_mm": 13.5,
+      "centre_interval_mm": [
+        13.36,
+        13.64
+      ],
+      "width_mm": 0.28000000000000114,
+      "single_trace_fits": true,
+      "nominal_clearance_mm": 0.24000000000000002
+    },
+    {
+      "via_gap_centre_mm": 14.5,
+      "centre_interval_mm": [
+        14.36,
+        14.64
+      ],
+      "width_mm": 0.28000000000000114,
+      "single_trace_fits": true,
+      "nominal_clearance_mm": 0.24000000000000002
+    },
+    {
+      "via_gap_centre_mm": 15.5,
+      "centre_interval_mm": [
+        15.36,
+        15.64
+      ],
+      "width_mm": 0.28000000000000114,
+      "single_trace_fits": true,
+      "nominal_clearance_mm": 0.24000000000000002
+    }
+  ],
+  "single_trace_reachable": true,
+  "reachable_channel_count_per_column": [
+    9,
+    9,
+    9
+  ],
+  "coupled_pair": {
+    "available_copper_span_mm": 0.35000000000000003,
+    "required_copper_span_mm": 0.44,
+    "fits": false,
+    "shortfall_mm": 0.08999999999999997
+  },
+  "conclusion": "Each column is reachable by one trace per channel; a coupled pair cannot fit any channel. Splitting is necessary, not a stylistic preference."
+}

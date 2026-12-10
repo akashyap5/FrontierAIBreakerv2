@@ -1,0 +1,84 @@
+{
+ "passed": false,
+ "reward": 0.0,
+ "checks": [
+  {
+   "name": "connectivity_GTR_DP0_M2C_GTR_DP0_M2C_P",
+   "passed": false,
+   "detail": "pad J_SOM240_1.B57 unconnected; pad C8.1 unconnected",
+   "margin": null
+  },
+  {
+   "name": "connectivity_GTR_DP0_M2C_GTR_DP0_M2C_N",
+   "passed": false,
+   "detail": "pad J_SOM240_1.B58 unconnected; pad C9.1 unconnected",
+   "margin": null
+  },
+  {
+   "name": "pair_geometry_GTR_DP0_M2C",
+   "passed": false,
+   "detail": "both legs must be complete before pair geometry can be measured",
+   "margin": null
+  },
+  {
+   "name": "return_vias_GTR_DP0_M2C_P",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_GTR_DP0_M2C_N",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "drc_new_violations",
+   "value": 0,
+   "hi": 0,
+   "kind": "count",
+   "passed": true,
+   "margin": null
+  },
+  {
+   "name": "drc_new_detail",
+   "passed": true,
+   "detail": "{\"count\": 0, \"by_type\": [], \"entries\": []}",
+   "margin": null
+  },
+  {
+   "name": "drc_unconnected",
+   "value": 4,
+   "hi": 0,
+   "kind": "count",
+   "passed": false,
+   "margin": null
+  },
+  {
+   "name": "drc_unconnected_detail",
+   "passed": false,
+   "detail": "{\"kicad_unconnected\": [{\"type\": \"unconnected_items\", \"severity\": \"error\", \"description\": \"Missing connection between items\", \"items\": [\"Pad 1 [/Display Port/GTR_DP0_M2C_P] of C8 on F.Cu @ {\\\"x\\\": 86.6, \\\"y\\\": 71.801}\", \"Pad B57 [/Display Port/GTR_DP0_M2C_P] of J_SOM240_1 on F.Cu @ {\\\"x\\\": 92.3675, \\\"y\\\": 100.7935}\"]}, {\"type\": \"unconnected_items\", \"severity\": \"error\", \"description\": \"Missing connection between items\", \"items\": [\"Pad 1 [/Display Port/GTR_DP0_M2C_N] of C9 on F.Cu @ {\\\"x\\\": 87.59, ",
+   "margin": null
+  },
+  {
+   "name": "board_integrity",
+   "passed": true,
+   "detail": "only the 2 target nets' tracks, arcs and vias differ from the starter",
+   "margin": null
+  },
+  {
+   "name": "review_note",
+   "passed": true,
+   "detail": "Judgement-only items (reported, never graded): via-stub back-drilling, plane-void compensation, exact taper/arc aesthetics, AC-cap orientation, general routing elegance. See REVIEW_RULES.md.",
+   "margin": null
+  }
+ ],
+ "margins": {},
+ "errors": [],
+ "verify": {
+  "exec_s": 16.312,
+  "wall_s": 16.4,
+  "timed_out": false,
+  "pod": "ee-worker-pool-559958fb99-wtbfm"
+ }
+}

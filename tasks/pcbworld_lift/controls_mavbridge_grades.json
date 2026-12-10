@@ -1,0 +1,538 @@
+{
+ "one_part_moved": {
+  "passed": false,
+  "reward": 0.788,
+  "checks": [
+   {
+    "name": "file_exists",
+    "passed": true,
+    "detail": "board.kicad_pcb missing",
+    "margin": null
+   },
+   {
+    "name": "board_parses",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "footprints_unchanged",
+    "passed": false,
+    "detail": "parts or pads were moved, edited, added or removed",
+    "margin": null
+   },
+   {
+    "name": "nets_unchanged",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "outline_unchanged",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "pours_unchanged",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "no_copper_graphics_added",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "allowed_layers_only",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "undersized_tracks_or_vias",
+    "value": 0,
+    "hi": 0,
+    "kind": "count",
+    "passed": true,
+    "margin": null
+   },
+   {
+    "name": "drc_ran",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "drc_errors",
+    "value": 0,
+    "hi": 0,
+    "kind": "count",
+    "passed": true,
+    "margin": null
+   },
+   {
+    "name": "unconnected_items",
+    "value": 1,
+    "hi": 0,
+    "kind": "count",
+    "passed": false,
+    "margin": null
+   }
+  ],
+  "margins": {},
+  "errors": [],
+  "routability": 0.984,
+  "tracks": 275,
+  "vias": 30
+ },
+ "one_track_removed": {
+  "passed": false,
+  "reward": 0.788,
+  "checks": [
+   {
+    "name": "file_exists",
+    "passed": true,
+    "detail": "board.kicad_pcb missing",
+    "margin": null
+   },
+   {
+    "name": "board_parses",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "footprints_unchanged",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "nets_unchanged",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "outline_unchanged",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "pours_unchanged",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "no_copper_graphics_added",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "allowed_layers_only",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "undersized_tracks_or_vias",
+    "value": 0,
+    "hi": 0,
+    "kind": "count",
+    "passed": true,
+    "margin": null
+   },
+   {
+    "name": "drc_ran",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "drc_errors",
+    "value": 0,
+    "hi": 0,
+    "kind": "count",
+    "passed": true,
+    "margin": null
+   },
+   {
+    "name": "unconnected_items",
+    "value": 1,
+    "hi": 0,
+    "kind": "count",
+    "passed": false,
+    "margin": null
+   }
+  ],
+  "margins": {},
+  "errors": [],
+  "routability": 0.984,
+  "tracks": 274,
+  "vias": 30
+ },
+ "one_track_too_thin": {
+  "passed": false,
+  "reward": 0.8,
+  "checks": [
+   {
+    "name": "file_exists",
+    "passed": true,
+    "detail": "board.kicad_pcb missing",
+    "margin": null
+   },
+   {
+    "name": "board_parses",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "footprints_unchanged",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "nets_unchanged",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "outline_unchanged",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "pours_unchanged",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "no_copper_graphics_added",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "allowed_layers_only",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "undersized_tracks_or_vias",
+    "value": 1,
+    "hi": 0,
+    "kind": "count",
+    "passed": false,
+    "margin": null,
+    "detail": "segment on +3V3 (F.Cu): 0.12 mm wide, its net class needs 0.2 mm"
+   },
+   {
+    "name": "drc_ran",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "drc_errors",
+    "value": 0,
+    "hi": 0,
+    "kind": "count",
+    "passed": true,
+    "margin": null
+   },
+   {
+    "name": "unconnected_items",
+    "value": 0,
+    "hi": 0,
+    "kind": "count",
+    "passed": true,
+    "margin": null
+   }
+  ],
+  "margins": {},
+  "errors": [],
+  "routability": 1.0,
+  "tracks": 275,
+  "vias": 30
+ },
+ "reference_original_routing": {
+  "passed": true,
+  "reward": 1.0,
+  "checks": [
+   {
+    "name": "file_exists",
+    "passed": true,
+    "detail": "board.kicad_pcb missing",
+    "margin": null
+   },
+   {
+    "name": "board_parses",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "footprints_unchanged",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "nets_unchanged",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "outline_unchanged",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "pours_unchanged",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "no_copper_graphics_added",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "allowed_layers_only",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "undersized_tracks_or_vias",
+    "value": 0,
+    "hi": 0,
+    "kind": "count",
+    "passed": true,
+    "margin": null
+   },
+   {
+    "name": "drc_ran",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "drc_errors",
+    "value": 0,
+    "hi": 0,
+    "kind": "count",
+    "passed": true,
+    "margin": null
+   },
+   {
+    "name": "unconnected_items",
+    "value": 0,
+    "hi": 0,
+    "kind": "count",
+    "passed": true,
+    "margin": null
+   }
+  ],
+  "margins": {},
+  "errors": [],
+  "routability": 1.0,
+  "tracks": 275,
+  "vias": 30
+ },
+ "track_across_the_board": {
+  "passed": false,
+  "reward": 0.788,
+  "checks": [
+   {
+    "name": "file_exists",
+    "passed": true,
+    "detail": "board.kicad_pcb missing",
+    "margin": null
+   },
+   {
+    "name": "board_parses",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "footprints_unchanged",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "nets_unchanged",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "outline_unchanged",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "pours_unchanged",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "no_copper_graphics_added",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "allowed_layers_only",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "undersized_tracks_or_vias",
+    "value": 0,
+    "hi": 0,
+    "kind": "count",
+    "passed": true,
+    "margin": null
+   },
+   {
+    "name": "drc_ran",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "drc_errors",
+    "value": 27,
+    "hi": 0,
+    "kind": "count",
+    "passed": false,
+    "margin": null,
+    "detail": "clearance; shorting_items; tracks_crossing"
+   },
+   {
+    "name": "unconnected_items",
+    "value": 1,
+    "hi": 0,
+    "kind": "count",
+    "passed": false,
+    "margin": null
+   }
+  ],
+  "margins": {},
+  "errors": [],
+  "routability": 0.984,
+  "tracks": 276,
+  "vias": 30
+ },
+ "unrouted": {
+  "passed": false,
+  "reward": 0.0,
+  "checks": [
+   {
+    "name": "file_exists",
+    "passed": true,
+    "detail": "board.kicad_pcb missing",
+    "margin": null
+   },
+   {
+    "name": "board_parses",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "footprints_unchanged",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "nets_unchanged",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "outline_unchanged",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "pours_unchanged",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "no_copper_graphics_added",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "allowed_layers_only",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "undersized_tracks_or_vias",
+    "value": 0,
+    "hi": 0,
+    "kind": "count",
+    "passed": true,
+    "margin": null
+   },
+   {
+    "name": "drc_ran",
+    "passed": true,
+    "detail": "",
+    "margin": null
+   },
+   {
+    "name": "drc_errors",
+    "value": 0,
+    "hi": 0,
+    "kind": "count",
+    "passed": true,
+    "margin": null
+   },
+   {
+    "name": "unconnected_items",
+    "value": 64,
+    "hi": 0,
+    "kind": "count",
+    "passed": false,
+    "margin": null
+   }
+  ],
+  "margins": {},
+  "errors": [],
+  "routability": 0.0,
+  "tracks": 0,
+  "vias": 0
+ }
+}

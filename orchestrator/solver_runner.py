@@ -48,6 +48,8 @@ FAILED_CHECKS_KEPT = 8
 GRADER_ERRORS_KEPT = 3
 FAILURE_TEXT_CHARS = 2500
 ORACLE_OUTPUT_TAIL_CHARS = 600
+FINAL_GRADE_ATTEMPTS = 3                  # a grade with no result is retried on fresh pods before the attempt is void
+GRADER_NOISE_MARK = "Debug:"              # KiCad debug lines; dropped so the failure text keeps the real error
 SOLVED_WITHIN_TURNS = (15, 30, 60)        # "would it have passed with this many turns" milestones
 # Graders raise errors starting with this when the grade itself could not run (simulator time-out under pod load,
 # a killed process): the attempt is void and rerun, not a failure of the submission.
@@ -310,6 +312,19 @@ def _progress_label(curve):
 
 
 # --- one solver attempt --------------------------------------------------------------------------------------------
+
+def has_usable_grade(grade_result):
+    """A grade that says something about the design: present and not an infrastructure error."""
+    return grade_result is not None and not is_infrastructure_void(grade_result)
+
+
+def grader_output_tail(raw):
+    """The end of the grader's output without KiCad debug lines, with its exit code and time-out flag."""
+    lines = [line for line in (raw.get("stdout", "") + raw.get("stderr", "")).splitlines()
+             if line.strip() and GRADER_NOISE_MARK not in line]
+    return (f"exit={raw.get('exit_code')} timed_out={raw.get('timed_out')} seconds={raw.get('seconds')}: "
+            + "\n".join(lines)[-ORACLE_OUTPUT_TAIL_CHARS:])
+
 
 def is_infrastructure_void(grade):
     """True when the grader reported that it could not run (its errors carry GRADER_INFRASTRUCTURE_MARK)."""
@@ -650,9 +665,14 @@ class SolverAttempt:
         """Grade in a fresh pod that never ran solver code, then derive pass/fail, the progress curve and the
         solved-within-N-turns milestones."""
         record, cfg = self.record, self.cfg
+        for grade_attempt in range(1, FINAL_GRADE_ATTEMPTS + 1):
+            with self.pool.claim() as grading_sandbox:
+                final = grade(grading_sandbox, self.bundle, self.bundle.submission(record["final_files"]),
+                              f"final{grade_attempt}", cfg.GRADE_TIMEOUT_S)
+                if has_usable_grade(final["grade"]) or grade_attempt == FINAL_GRADE_ATTEMPTS:
+                    break
+            record.setdefault("final_grade_retries", []).append(grader_output_tail(final["raw"]))
         with self.pool.claim() as grading_sandbox:
-            final = grade(grading_sandbox, self.bundle, self.bundle.submission(record["final_files"]), "final",
-                          cfg.GRADE_TIMEOUT_S)
             final_seconds = (final.get("raw") or {}).get("seconds")
             record["progress"], record["progress_label"] = grade_progress(grading_sandbox, self.bundle, cfg,
                                                                           self.snapshots, final["grade"], final_seconds)
@@ -675,9 +695,8 @@ class SolverAttempt:
         if final_grade is None:
             # A grader that prints no result (killed, pod lost, time-out) says nothing about the design.
             record["error"] = True       # excluded from the pass rate; a resume reruns it
-            oracle_output = final["raw"]["stdout"] + final["raw"]["stderr"]
-            record["failure"] = ("oracle produced no result on this submission (grade void, rerun): "
-                                 + oracle_output[-ORACLE_OUTPUT_TAIL_CHARS:])
+            record["failure"] = (f"oracle produced no result on this submission after {FINAL_GRADE_ATTEMPTS} grades "
+                                 "(grade void, rerun): " + grader_output_tail(final["raw"]))
             return
         if is_infrastructure_void(final_grade):
             record["error"] = True       # excluded from the pass rate; a resume reruns it

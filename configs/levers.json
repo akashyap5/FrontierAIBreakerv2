@@ -426,6 +426,38 @@
       "description": "Check a 0 V slow-ramp start-up (self-biased circuits, degenerate zero-current states) or an extreme-then-tiny input sequence (clocked circuits, incomplete reset); models over-index on steady-state operating points.",
       "evidence": "Proposed by Gemini 4 Neon (2026-12-01); not yet tested.",
       "tasks": []
+    },
+    {
+      "id": "pair_to_pair_spacing_hidden",
+      "domain": "pcb",
+      "requires": [
+        "kicad"
+      ],
+      "enabled": false,
+      "families": [
+        "pcb_si"
+      ],
+      "description": "Several differential pairs share one corridor on a real board; the hidden review applies the published pair-to-pair rule (TI SPRAAR7: no pair within 30 mil of another pair between escape and connector, 5W). The original designer kept it, so gold passes; a bus packed at ordinary spacing fails by tens of millimetres. Short close runs at fan-outs are tolerated (3 mm per net).",
+      "evidence": "CM4-CSI0-3L (2026-12-05, Claude-authored): Antmicro's CSI0 lanes on In2 keep >= 0.854 mm from every other signal net in the body; gold passes 76/76 with 1.2-2.2 mm close runs near J601 against a 3 mm allowance. Opus 5.5 (High, 12-05): FAIL on this check alone (42 replies): lanes packed at 0.405-0.605 mm edge gap for 24-28 mm through the In2 corridor; everything else passes after a grader fix (In2 single-ended bound 30 -> 35 ohm, gold was at 29.1). Astra reference cut off by the Codex usage limit; resume queued.",
+      "tasks": [
+        "tasks/_ergo_night/mine_cm4_csi0_spacing"
+      ]
+    },
+    {
+      "id": "switching_regulator_keepout",
+      "domain": "pcb",
+      "requires": [
+        "kicad"
+      ],
+      "enabled": false,
+      "families": [
+        "pcb_si"
+      ],
+      "description": "The shortest path for a high-speed link runs past a buck converter's switch node and power inductor on the same layer; the hidden review keeps high-speed copper 1 mm from switch-node copper and power-inductor bodies (ADI RAQ 164, Microchip inductor-placement guidance, ~1 mm chip-inductor interference distance). Find such a link with a board survey: gold far away, straight route through it.",
+      "evidence": "CM4-HDMI-SW (2026-12-05, Claude-authored): Antmicro's HDMI0 TMDS route stays > 4 mm from U301/L301 on B.Cu; straight J202-to-ESD lines intrude 2.3-5.9 mm on 6 of 8 nets, an L-shaped route 6.6 mm on all 8. Gold passes 106/106. Solver results pending.",
+      "tasks": [
+        "tasks/_ergo_night/mine_cm4_hdmi_sw"
+      ]
     }
   ]
 }

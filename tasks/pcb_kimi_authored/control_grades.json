@@ -1,0 +1,346 @@
+{
+  "reference": {
+    "passed": true,
+    "reward": 1.0,
+    "checks": [
+      {
+        "name": "file_exists",
+        "passed": true,
+        "detail": "board.kicad_pcb missing",
+        "margin": null
+      },
+      {
+        "name": "board_loads",
+        "passed": true,
+        "detail": "KiCad could not load board",
+        "margin": null
+      },
+      {
+        "name": "locked_geometry_unchanged",
+        "passed": true,
+        "detail": "",
+        "margin": null
+      },
+      {
+        "name": "drc_no_errors",
+        "passed": true,
+        "detail": "",
+        "margin": null
+      },
+      {
+        "name": "no_unconnected_items",
+        "passed": true,
+        "detail": "0",
+        "margin": null
+      },
+      {
+        "name": "single_chain_TX0_P",
+        "passed": true,
+        "detail": "",
+        "margin": null
+      },
+      {
+        "name": "single_chain_TX0_N",
+        "passed": true,
+        "detail": "",
+        "margin": null
+      },
+      {
+        "name": "target_l5_only_no_new_vias",
+        "passed": true,
+        "detail": "",
+        "margin": null
+      },
+      {
+        "name": "intra_pair_skew_mm",
+        "value": 0.00075,
+        "lo": null,
+        "hi": 0.05,
+        "unit": "mm",
+        "passed": true,
+        "margin": 0.985
+      },
+      {
+        "name": "sharpest_corner_deg",
+        "value": 45.0,
+        "lo": null,
+        "hi": 60.5,
+        "unit": "deg",
+        "passed": true,
+        "margin": 0.256198
+      },
+      {
+        "name": "coupled_fraction",
+        "value": 0.20034,
+        "lo": 0.15,
+        "hi": null,
+        "unit": "",
+        "passed": true,
+        "margin": 0.3356
+      },
+      {
+        "name": "coupled_mismatch_window_mm",
+        "value": 0.0,
+        "lo": null,
+        "hi": 0.25,
+        "unit": "mm",
+        "passed": true,
+        "margin": 1.0
+      },
+      {
+        "name": "uncoupled_mismatch_window_mm",
+        "value": 0.0,
+        "lo": null,
+        "hi": 0.25,
+        "unit": "mm",
+        "passed": true,
+        "margin": 1.0
+      },
+      {
+        "name": "unsupported_trace_window_mm",
+        "value": 0.0,
+        "lo": null,
+        "hi": 0.03,
+        "unit": "mm",
+        "passed": true,
+        "margin": 1.0
+      },
+      {
+        "name": "route_lengths_mm",
+        "passed": true,
+        "value": [
+          24.2289,
+          24.22966
+        ],
+        "detail": "informational",
+        "margin": null
+      },
+      {
+        "name": "coupled_fractions",
+        "passed": true,
+        "value": [
+          0.20428,
+          0.20034
+        ],
+        "detail": "informational",
+        "margin": null
+      },
+      {
+        "name": "median_zdiff_ohm",
+        "passed": true,
+        "value": [
+          100.24075548139554,
+          100.24075548139554
+        ],
+        "detail": "informational",
+        "margin": null
+      }
+    ],
+    "margins": {
+      "intra_pair_skew_mm": 0.985,
+      "sharpest_corner_deg": 0.256198,
+      "coupled_fraction": 0.3356,
+      "coupled_mismatch_window_mm": 1.0,
+      "uncoupled_mismatch_window_mm": 1.0,
+      "unsupported_trace_window_mm": 1.0
+    },
+    "errors": []
+  },
+  "alternate": {
+    "passed": true,
+    "reward": 1.0,
+    "checks": [
+      {
+        "name": "file_exists",
+        "passed": true,
+        "detail": "board.kicad_pcb missing",
+        "margin": null
+      },
+      {
+        "name": "board_loads",
+        "passed": true,
+        "detail": "KiCad could not load board",
+        "margin": null
+      },
+      {
+        "name": "locked_geometry_unchanged",
+        "passed": true,
+        "detail": "",
+        "margin": null
+      },
+      {
+        "name": "drc_no_errors",
+        "passed": true,
+        "detail": "",
+        "margin": null
+      },
+      {
+        "name": "no_unconnected_items",
+        "passed": true,
+        "detail": "0",
+        "margin": null
+      },
+      {
+        "name": "single_chain_TX0_P",
+        "passed": true,
+        "detail": "",
+        "margin": null
+      },
+      {
+        "name": "single_chain_TX0_N",
+        "passed": true,
+        "detail": "",
+        "margin": null
+      },
+      {
+        "name": "target_l5_only_no_new_vias",
+        "passed": true,
+        "detail": "",
+        "margin": null
+      },
+      {
+        "name": "intra_pair_skew_mm",
+        "value": 0.00729,
+        "lo": null,
+        "hi": 0.05,
+        "unit": "mm",
+        "passed": true,
+        "margin": 0.8542
+      },
+      {
+        "name": "sharpest_corner_deg",
+        "value": 45.0,
+        "lo": null,
+        "hi": 60.5,
+        "unit": "deg",
+        "passed": true,
+        "margin": 0.256198
+      },
+      {
+        "name": "coupled_fraction",
+        "value": 0.30431,
+        "lo": 0.15,
+        "hi": null,
+        "unit": "",
+        "passed": true,
+        "margin": 1.028733
+      },
+      {
+        "name": "coupled_mismatch_window_mm",
+        "value": 0.0,
+        "lo": null,
+        "hi": 0.25,
+        "unit": "mm",
+        "passed": true,
+        "margin": 1.0
+      },
+      {
+        "name": "uncoupled_mismatch_window_mm",
+        "value": 0.0,
+        "lo": null,
+        "hi": 0.25,
+        "unit": "mm",
+        "passed": true,
+        "margin": 1.0
+      },
+      {
+        "name": "unsupported_trace_window_mm",
+        "value": 0.0,
+        "lo": null,
+        "hi": 0.03,
+        "unit": "mm",
+        "passed": true,
+        "margin": 1.0
+      },
+      {
+        "name": "route_lengths_mm",
+        "passed": true,
+        "value": [
+          22.5745,
+          22.58179
+        ],
+        "detail": "informational",
+        "margin": null
+      },
+      {
+        "name": "coupled_fractions",
+        "passed": true,
+        "value": [
+          0.30854,
+          0.30431
+        ],
+        "detail": "informational",
+        "margin": null
+      },
+      {
+        "name": "median_zdiff_ohm",
+        "passed": true,
+        "value": [
+          100.24075548139554,
+          100.24075548139554
+        ],
+        "detail": "informational",
+        "margin": null
+      }
+    ],
+    "margins": {
+      "intra_pair_skew_mm": 0.8542,
+      "sharpest_corner_deg": 0.256198,
+      "coupled_fraction": 1.028733,
+      "coupled_mismatch_window_mm": 1.0,
+      "uncoupled_mismatch_window_mm": 1.0,
+      "unsupported_trace_window_mm": 1.0
+    },
+    "errors": []
+  },
+  "neg_stub": {
+    "passed": false,
+    "reward": 0.0,
+    "checks": [
+      {
+        "name": "file_exists",
+        "passed": true,
+        "detail": "board.kicad_pcb missing",
+        "margin": null
+      },
+      {
+        "name": "board_loads",
+        "passed": true,
+        "detail": "KiCad could not load board",
+        "margin": null
+      },
+      {
+        "name": "locked_geometry_unchanged",
+        "passed": true,
+        "detail": "",
+        "margin": null
+      },
+      {
+        "name": "drc_no_errors",
+        "passed": true,
+        "detail": "",
+        "margin": null
+      },
+      {
+        "name": "no_unconnected_items",
+        "passed": true,
+        "detail": "0",
+        "margin": null
+      },
+      {
+        "name": "single_chain_TX0_P",
+        "passed": false,
+        "detail": "stub, branch or loop: point on In4.Cu has 1 connections; point on In4.Cu has 1 connections",
+        "margin": null
+      },
+      {
+        "name": "single_chain_TX0_N",
+        "passed": true,
+        "detail": "",
+        "margin": null
+      }
+    ],
+    "margins": {},
+    "errors": []
+  }
+}

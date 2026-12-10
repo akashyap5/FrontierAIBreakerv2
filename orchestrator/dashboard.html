@@ -112,6 +112,20 @@ td.num { font-family: var(--mono); white-space: nowrap; }
 .empty { color: var(--muted); padding: 30px; text-align: center; }
 details { margin: 4px 0; } summary { cursor: pointer; }
 ul.tl { list-style: none; margin: 0; padding: 0; font-size: 12.5px; } ul.tl li { padding: 2px 0; } ul.tl time { font-family: var(--mono); color: var(--muted); margin-right: 8px; }
+.attnote { font-size: 12.5px; margin: 6px 0; padding: 6px 10px; border-left: 3px solid var(--line); background: var(--soft); white-space: pre-wrap; }
+.attnote.gfail { border-left-color: var(--warn, #9a6700); }
+.diagbtn { width: auto; margin: 0 0 0 10px; padding: 1px 9px; font-size: 12px; border-radius: 6px; background: transparent; color: var(--accent); border: 1px solid var(--accent); cursor: pointer; }
+.diag { position: fixed; top: 0; right: 0; width: min(520px, 100vw); height: 100vh; background: var(--panel); border-left: 1px solid var(--line); box-shadow: -6px 0 24px rgba(0,0,0,.18); display: flex; flex-direction: column; z-index: 50; }
+.diag[hidden] { display: none; }
+.diaghead { padding: 10px 14px; border-bottom: 1px solid var(--line); display: flex; gap: 8px; align-items: center; }
+.diaghead b { flex: 1; font-size: 13.5px; } .diaghead button { width: auto; margin: 0; padding: 3px 10px; font-size: 12px; }
+.diaglog { flex: 1; overflow: auto; padding: 12px 14px; font-size: 13px; }
+.diagmsg { white-space: pre-wrap; margin: 0 0 12px; padding: 8px 10px; border-radius: 8px; line-height: 1.45; }
+.diagmsg.user { background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.diagmsg.claude { background: var(--soft); } .diagmsg.error { color: var(--bad); border: 1px solid var(--bad); }
+.diagform { border-top: 1px solid var(--line); padding: 10px 14px; display: flex; gap: 8px; }
+.diagform textarea { flex: 1; min-height: 64px; font: inherit; font-size: 13px; resize: vertical; }
+.diagform button { width: auto; margin: 0; align-self: flex-end; }
 </style>
 </head>
 <body>
@@ -141,6 +155,11 @@ ul.tl { list-style: none; margin: 0; padding: 0; font-size: 12.5px; } ul.tl li {
   </aside>
   <main id="main"><div class="empty">loading…</div></main>
 </div>
+<aside class="diag" id="diagnose" hidden>
+  <div class="diaghead"><b id="diagTitle">Diagnose</b><button id="diagNew">New chat</button><button id="diagClose">Close</button></div>
+  <div class="diaglog" id="diagLog"></div>
+  <form class="diagform" id="diagForm"><textarea id="diagInput" placeholder="Ask about this attempt (Enter sends, Shift+Enter for a new line)"></textarea><button id="diagSend">Send</button></form>
+</aside>
 <script>
 // ---- constants ---------------------------------------------------------------------------------------------
 const REFRESH_INTERVAL_MS = 3000;                 // how often the page polls /api/state
@@ -278,9 +297,9 @@ function pipelineSteps(task, runMode) {
 /** An outside run has no build pipeline (the task was built elsewhere): one cell per attempt with its outcome. */
 function outsideAttemptSteps(task) {
   const attemptCell = attempt => {
-    const outcome = attempt.void ? "void" : !attempt.done ? "running…" : attempt.passed ? "pass" : "fail";
+    const outcome = attempt.is_grader_fail ? "grader fail (not counted)" : attempt.void ? "void" : !attempt.done ? "running…" : attempt.passed ? "pass" : "fail";
     const classSuffix = attempt.void ? " skip" : !attempt.done ? " active" : attempt.passed ? " done" : " fail";
-    return element("div", { class: "step" + classSuffix }, shortModelName(attempt.model) + " + " + (attempt.harness || "?") + " · " + outcome,
+    return element("div", { class: "step" + classSuffix, title: attempt.note || null }, shortModelName(attempt.model) + " + " + (attempt.harness || "?") + " · " + outcome,
       element("small", {}, [attempt.turns != null && attempt.turns + " turns", attempt.cost_usd != null && "$" + attempt.cost_usd.toFixed(2),
         attempt.done && attempt.stop && attempt.stop.slice(0, STOP_REASON_MAX_CHARS)].filter(Boolean).join(" · ")));
   };
@@ -612,10 +631,10 @@ function attemptRows({ run, task, attempt }) {
 function attemptResult(task, attempt) {
   if (!attempt) return element("span", { class: "att prog" }, task.stage ? "stage: " + task.stage : "no attempts");
   const outcomeClass = !attempt.done ? "prog" : attempt.void ? "void" : attempt.passed ? "pass" : "fail";
-  const outcomeText = !attempt.done ? "in progress" : outcomeClass;
+  const outcomeText = !attempt.done ? "in progress" : attempt.is_grader_fail ? "grader fail (not counted)" : outcomeClass;
   const turnsText = attempt.done && attempt.turns != null ? ` · ${attempt.turns} turns` : "";
   const costText = attempt.done && attempt.cost_usd != null ? ` · $${attempt.cost_usd.toFixed(2)}` : "";
-  return element("span", { class: "att " + outcomeClass }, outcomeText + turnsText + costText);
+  return element("span", { class: "att " + outcomeClass, title: attempt.note || null }, outcomeText + turnsText + costText);
 }
 
 // ---- run card (runs view, and inside a selected lookup row) --------------------------------------------------
@@ -761,17 +780,21 @@ function attemptDetails(rollout) {
   const openKey = selectedTaskKey + "/" + rollout.name;
   const hasNoThinking = !rollout.steps.some(step => step.reasoning) && rollout.steps.length;
   return element("details", { open: openAttemptKeys.has(openKey) ? "" : null, on: { toggle: event => { event.target.open ? openAttemptKeys.add(openKey) : openAttemptKeys.delete(openKey); } } },
-    attemptSummary(rollout), rollout.failure && element("pre", {}, rollout.failure), failedChecksBlock(rollout.failed_checks),
+    attemptSummary(rollout), rollout.note && element("div", { class: "attnote" + (rollout.is_grader_fail ? " gfail" : "") }, "Reviewer note: " + rollout.note),
+    rollout.failure && element("pre", {}, rollout.failure), failedChecksBlock(rollout.failed_checks),
     rollout.steps.map(turnBlock),
     hasNoThinking ? element("div", { class: "hint" }, "No thinking text recorded for this attempt (the model did not return any, or the run predates reasoning capture).") : null);
 }
 function attemptSummary(rollout) {
   return element("summary", {}, element("b", {}, "Attempt " + ((rollout.idx ?? 0) + 1)), " ",
-    element("span", { class: "chip " + attemptChipClass(rollout) }, attemptChipText(rollout)), attemptFacts(rollout));
+    element("span", { class: "chip " + attemptChipClass(rollout) }, attemptChipText(rollout)), attemptFacts(rollout),
+    rollout.live ? null : element("button", { class: "diagbtn", title: "Chat with Claude about this attempt",
+      on: { click: event => { event.preventDefault(); event.stopPropagation(); openDiagnose(rollout); } } }, "Diagnose"));
 }
-const attemptChipClass = rollout => rollout.live ? "run" : rollout.error ? "warn" : rollout.passed ? "ok" : "bad";
+const attemptChipClass = rollout => rollout.live ? "run" : rollout.error || rollout.is_grader_fail ? "warn" : rollout.passed ? "ok" : "bad";
 function attemptChipText(rollout) {
   if (rollout.live) return "running";
+  if (rollout.is_grader_fail) return "grader fail · not counted";
   if (rollout.error) return "infra error";
   if (rollout.passed) return "passed";
   return rollout.label === "no_candidate" ? "failed · never changed the deliverable" : "failed";
@@ -805,7 +828,10 @@ function toolCallBlock(call) {
 
 // ---- polling and launcher buttons --------------------------------------------------------------------------
 /** Poll the server and redraw, unless the user is mid-interaction (a dropdown or an expanded section) that a redraw would undo. */
+let isRefreshing = false;                          // a poll still waiting for the server: skip the next tick
 async function refresh() {
+  if (isRefreshing) return;
+  isRefreshing = true;
   try {
     dashboardState = await (await fetch("/api/state")).json();
     const scrollPosition = scrollY;
@@ -816,6 +842,7 @@ async function refresh() {
     if (dashboardState.launcher.started) byId("log").textContent = (await (await fetch("/api/log")).json()).log || "(starting…)";
     if (selectedTaskKey && detailTab !== "files" && detailTab !== "prompt" && isRedrawSafe) { await loadSelectedTaskDetail(); scrollTo(0, scrollPosition); }
   } catch (e) { byId("sub").textContent = "dashboard server not reachable"; }
+  finally { isRefreshing = false; }
 }
 async function startRun() {
   byId("go").disabled = true;
@@ -831,6 +858,52 @@ async function stopRun() { await fetch("/api/stop", { method: "POST" }); refresh
 byId("go").addEventListener("click", startRun);
 byId("stop").addEventListener("click", stopRun);
 refresh(); setInterval(refresh, REFRESH_INTERVAL_MS);
+
+// ---- Diagnose chat (Claude Code, read-only, on the local subscription) -------------------------------------
+const DIAGNOSE_FIRST_QUESTION = "Why did this attempt fail? For each failed check, is it a real engineering problem or a grader artifact, and what evidence shows it?";
+const DIAGNOSE_PASSED_QUESTION = "Summarize how this attempt solved the task and anything a reviewer should double-check.";
+let diagnoseChat = null;   // { run, task, attempt, label, sessionId, messages: [{ who, text }], isBusy }
+function openDiagnose(rollout) {
+  const [run, task] = selectedTaskKey.split("/");
+  const label = `${rollout.model || rollout.step} · attempt ${(rollout.idx ?? 0) + 1}`;
+  if (!diagnoseChat || diagnoseChat.run !== run || diagnoseChat.task !== task || diagnoseChat.attempt !== rollout.name)
+    diagnoseChat = { run, task, attempt: rollout.name, label, sessionId: null, messages: [], isBusy: false };
+  byId("diagnose").hidden = false;
+  if (!diagnoseChat.messages.length) byId("diagInput").value = rollout.passed ? DIAGNOSE_PASSED_QUESTION : DIAGNOSE_FIRST_QUESTION;
+  renderDiagnose();
+  byId("diagInput").focus();
+}
+function renderDiagnose() {
+  if (!diagnoseChat) return;
+  byId("diagTitle").textContent = `Diagnose · ${diagnoseChat.label} · ${diagnoseChat.run}`;
+  const log = byId("diagLog");
+  log.replaceChildren(...diagnoseChat.messages.map(message => element("div", { class: "diagmsg " + message.who }, message.text)),
+    diagnoseChat.isBusy ? element("div", { class: "hint" }, "Claude is reading the attempt's files… (a first answer can take a few minutes)") : "",
+    diagnoseChat.messages.length || diagnoseChat.isBusy ? "" : element("div", { class: "hint" },
+      "Claude (high effort, read-only: it can open the run's files but not change anything) answers about this attempt. Edit the question or send it as is."));
+  log.scrollTop = log.scrollHeight;
+  byId("diagSend").disabled = diagnoseChat.isBusy;
+}
+async function sendDiagnose(event) {
+  event.preventDefault();
+  const text = byId("diagInput").value.trim();
+  if (!text || !diagnoseChat || diagnoseChat.isBusy) return;
+  const chat = diagnoseChat;
+  chat.messages.push({ who: "user", text }); chat.isBusy = true; byId("diagInput").value = ""; renderDiagnose();
+  try {
+    const response = await fetch("/api/diagnose", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ run: chat.run, task: chat.task, attempt: chat.attempt, message: text, session_id: chat.sessionId }) });
+    const result = await response.json();
+    if (!response.ok) chat.messages.push({ who: "error", text: result.error || "request failed" });
+    else { chat.sessionId = result.session_id; chat.messages.push({ who: "claude", text: result.reply }); }
+  } catch (error) { chat.messages.push({ who: "error", text: String(error) }); }
+  chat.isBusy = false;
+  if (chat === diagnoseChat) renderDiagnose();
+}
+byId("diagForm").addEventListener("submit", sendDiagnose);
+byId("diagInput").addEventListener("keydown", event => { if (event.key === "Enter" && !event.shiftKey) sendDiagnose(event); });
+byId("diagClose").addEventListener("click", () => { byId("diagnose").hidden = true; });
+byId("diagNew").addEventListener("click", () => { if (diagnoseChat && !diagnoseChat.isBusy) { diagnoseChat.sessionId = null; diagnoseChat.messages = []; byId("diagInput").value = DIAGNOSE_FIRST_QUESTION; renderDiagnose(); } });
 </script>
 </body>
 </html>

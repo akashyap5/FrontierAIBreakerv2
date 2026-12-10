@@ -6,10 +6,13 @@ Shows every run under ./runs, each task's live pipeline stage (from status.json 
 gate results, the task bundle and solver rollouts — and can launch a new run for a chosen tool,
 difficulty and mode. Binds to 127.0.0.1 only; it starts local processes, so do not expose it.
 """
-import argparse, glob, json, os, re, signal, subprocess, sys, time
+import argparse, glob, json, os, re, signal, subprocess, sys, threading, time
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
+
+from orchestrator import diagnose
+from orchestrator.errors import DiagnoseError
 
 # ---- paths -------------------------------------------------------------------------------------------------
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -35,6 +38,7 @@ TRAINING_RUN_SUFFIX = "train"               # run folders made before run.json e
 VOID_NOTE_PREFIXES = ("VOID", "NOT RUN")    # curation.json notes that void an attempt (e.g. a paused clock)
 # curation.json note on an attempt whose rollout was graded fail by a grader bug since fixed, and passes on regrade
 REGRADED_PASS_NOTE_PREFIX = "REGRADED PASS"
+GRADER_FAIL_NOTE_PREFIX = "GRADER FAIL"     # graded fail caused by the grader, not the board: left out of the tallies
 INFRA_ERROR_LABEL = "infra_error"
 EXTERNAL_RUN_KEY = "run"                    # curation.json external entry -> run folder it was imported as
 BROKEN_TASK_STATES = ("interrupted", "error")
@@ -64,7 +68,10 @@ BIND_HOST = "127.0.0.1"
 DEFAULT_PORT = 8787
 LOCAL_ORIGIN_HOSTS = ("127.0.0.1", "localhost")
 SAFE_ID_PATTERN = re.compile(r"^[\w.-]+$")  # run and task ids: no slashes, so no path traversal
+SESSION_ID_PATTERN = re.compile(r"^[0-9a-f-]{8,64}$")   # Claude Code session ids (UUIDs)
+DIAGNOSE_MESSAGE_MAX_CHARS = 8000
 JSON_CONTENT_TYPE = "application/json"
+STATE_REUSE_S = 2.0                         # a state built this recently is served again instead of rebuilt
 HTML_CONTENT_TYPE = "text/html; charset=utf-8"
 
 env_file = DEFAULT_ENV_FILE                 # the env file dashboard-launched runs use; set once from --env
@@ -200,16 +207,18 @@ def tools_for_levers(lever_ids):
 def apply_attempt_notes(attempts, run_id, attempt_notes, is_run_live):
     """Copies of `attempts` with void=True on those hand-voided in curation.json and, once the run has ended,
     on those cut off with it (killed, crashed): such an attempt is void, not a fail. Attempts noted as a regraded
-    pass count as passed."""
+    pass count as passed; those noted as a grader fail are left out like a void one. Each keeps its note."""
     marked = []
     for attempt in attempts:
         note = str(attempt_notes.get(f"{run_id}/{attempt.get('name')}", ""))
         is_cut_off = not is_run_live and not attempt["done"]
-        if note.startswith(VOID_NOTE_PREFIXES) or is_cut_off:
+        if note.startswith(GRADER_FAIL_NOTE_PREFIX):
+            attempt = dict(attempt, void=True, is_grader_fail=True)
+        elif note.startswith(VOID_NOTE_PREFIXES) or is_cut_off:
             attempt = dict(attempt, void=True)
         elif note.startswith(REGRADED_PASS_NOTE_PREFIX):
             attempt = dict(attempt, passed=True)
-        marked.append(attempt)
+        marked.append(dict(attempt, note=note) if note else attempt)
     return marked
 
 
@@ -275,7 +284,20 @@ def default_run_info(run_name):
     return {"run_id": run_name, "mode": "training" if run_name.endswith(TRAINING_RUN_SUFFIX) else "generation"}
 
 
+_state_lock = threading.Lock()
+_last_state = {"built_at": 0.0, "body": None}
+
+
 def state():
+    """The polled state, built by one request at a time: requests that arrive while it is being built (the first
+    build after a start reads every attempt file and takes about a minute) wait and get the same result."""
+    with _state_lock:
+        if _last_state["body"] is None or time.time() - _last_state["built_at"] > STATE_REUSE_S:
+            _last_state["body"], _last_state["built_at"] = build_state(), time.time()
+        return _last_state["body"]
+
+
+def build_state():
     """Everything the page polls: visible runs with their tasks, launcher options and launcher status."""
     curation = load_curation()
     runs = [run for run in (load_run(run_name, curation) for run_name in list_run_names()) if run is not None]
@@ -306,7 +328,16 @@ def task_detail(run, task):
             "summary": read_json(os.path.join(task_dir, TASK_SUMMARY_FILE)),
             "files": read_bundle_files(os.path.join(task_dir, "bundle")),
             "gates": read_gate_reports(os.path.join(task_dir, "gates")),
-            "rollouts": read_rollouts(os.path.join(task_dir, "rollouts"))}
+            "rollouts": attach_attempt_notes(read_rollouts(os.path.join(task_dir, "rollouts")), run)}
+
+
+def attach_attempt_notes(rollouts, run_id):
+    """The rollouts with their curation.json note (and whether it marks a grader fail) added."""
+    attempt_notes = load_curation().get("notes", {})
+    for rollout in rollouts:
+        note = attempt_notes.get(f"{run_id}/{rollout['name']}")
+        rollout["note"], rollout["is_grader_fail"] = note, bool(note) and note.startswith(GRADER_FAIL_NOTE_PREFIX)
+    return rollouts
 
 
 def read_bundle_files(bundle_dir):
@@ -505,6 +536,23 @@ def launch_log_tail():
         return ""
 
 
+# ---- Diagnose chat -----------------------------------------------------------------------------------------
+def diagnose_reply(body):
+    """(status, body) for one Diagnose chat message about a solver attempt."""
+    run_id, task_id, attempt = body.get("run", ""), body.get("task", ""), body.get("attempt", "")
+    message, session_id = str(body.get("message", "")).strip(), body.get("session_id") or None
+    if not all(SAFE_ID_PATTERN.match(value) for value in (run_id, task_id, attempt)):
+        return HTTPStatus.BAD_REQUEST, {"error": "bad id"}
+    if session_id and not SESSION_ID_PATTERN.match(session_id):
+        return HTTPStatus.BAD_REQUEST, {"error": "bad session id"}
+    if not message or len(message) > DIAGNOSE_MESSAGE_MAX_CHARS:
+        return HTTPStatus.BAD_REQUEST, {"error": f"message must be 1-{DIAGNOSE_MESSAGE_MAX_CHARS} characters"}
+    try:
+        return HTTPStatus.OK, diagnose.answer(run_id, task_id, attempt, message, session_id)
+    except DiagnoseError as e:
+        return HTTPStatus.BAD_GATEWAY, {"error": str(e)}
+
+
 # ---- HTTP server -------------------------------------------------------------------------------------------
 class DashboardRequestHandler(BaseHTTPRequestHandler):
     """Serves the page and its JSON API."""
@@ -544,7 +592,7 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
         self.send_body(HTTPStatus.OK, task_detail(run_id, task_id))
 
     def do_POST(self):
-        """/api/launch and /api/stop, from this page only."""
+        """/api/launch, /api/stop and /api/diagnose, from this page only."""
         if self.is_cross_origin():
             return self.send_body(HTTPStatus.FORBIDDEN, {"error": "cross-origin request refused"})
         body_length = int(self.headers.get("Content-Length") or 0)
@@ -556,6 +604,8 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
             return self.send_body(*launch(body))
         if self.path == "/api/stop":
             return self.send_body(*stop())
+        if self.path == "/api/diagnose":
+            return self.send_body(*diagnose_reply(body))
         self.send_body(HTTPStatus.NOT_FOUND, {"error": "not found"})
 
     def is_cross_origin(self):
@@ -573,6 +623,7 @@ def main():
     args = parser.parse_args()
     env_file = args.env
     print(f"EE RLVR dashboard: http://{BIND_HOST}:{args.port}", flush=True)
+    threading.Thread(target=state, daemon=True).start()    # read every attempt file now, not on the first page load
     ThreadingHTTPServer((BIND_HOST, args.port), DashboardRequestHandler).serve_forever()
 
 
