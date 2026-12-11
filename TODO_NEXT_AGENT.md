@@ -109,7 +109,22 @@ report. The user is not an EE expert and reads plain status notes.
    Its run ids are in the repo; check its paths after section 3.
 
 ## 5. Open decisions for the user (ask; do not decide)
-- [ ] **EE rules vs the real board (blocks the Jetson breaker loop).** The real Antmicro Jetson board, used as gold,
+- [x] **DECIDED 2026-12-10: no gold.** The user (on a friend's advice: the EE limits are industry standard, so a human
+  can meet them) dropped the gold-pass requirement for breaker tasks. New recipe: black out the pairs, grade by the EE
+  rules, the starter must fail, nothing has to pass beforehand; loosen a limit a little only if every model fails.
+  Work this needs (draft, show the user, they approve before `masterPrompt/` changes):
+  - Prompt/rules: drop the gold-must-pass parts of rules 1/5/10 and the rule-8 conflict; forbid the author from
+    loosening the EE numbers; state how impedance is computed (stack-up from the board file + the named 2-D field
+    solver; 1% is a calculation target, not a fab tolerance); add a breakout-zone exemption for 2x-height spacing near
+    connector/BGA pins; reword rule 15 so the grader does not load/compare the whole board as text (memory).
+  - Replace the lost grader-bug check with a calibration report on the original routing (not pass/fail): pair
+    lengths match KiCad / Antmicro's portal (e.g. PCIE1_TX0 73.300 / 73.288 mm), connectivity/clearance/return-via
+    checks pass, and it fails only on the known EE rules.
+  - Code: `orchestrator.gates.stage1` / `bundle.validate()` and the loop's package gate assume an oracle (gold) pass.
+    Add a no-gold mode (starter must fail; no reference pass required).
+  - When every model fails: check why before loosening. One rule failed by tiny margins at the same pin field means
+    the rule is infeasible there; varied real mistakes mean a genuine break (have the EE look at one or two boards).
+- [ ] *(Background for the decision above.)* **EE rules vs the real board.** The real Antmicro Jetson board, used as gold,
   fails the EE expert's rules: impedance 78.5 ohm (In3) / 97.5 ohm (F.Cu) against "within 1% of 85"; lane-1 skew
   0.22 mm against 0.1% (~0.07 mm); spacing ~0.2 mm against 2x height (0.40-0.48 mm). Rules 19/20/23 also contradict
   rules 1/5/10 (gold passes with 10% room) and 8 (one-sided limits). Ergo quietly loosened the limits (70-121 ohm).
