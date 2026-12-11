@@ -34,7 +34,8 @@ The tracks and vias of these four nets have been removed; every other part of th
 | In6.Cu | 0.12 mm prepreg PR2116, Er 4.3 |
 | B.Cu | - |
 
-  All copper 35 um; solder mask 10 um on both sides; loss tangent 0.02.
+  All copper 35 um; solder mask 10 um on both sides; loss tangent 0.02. Impedance is evaluated with a 2-D field
+  solve of this stack-up at nominal values (thicknesses and Er as listed, no solder mask, no etch or tolerance).
 - `jetson-orin-baseboard.kicad_pro`, `jetson-orin-baseboard.kicad_dru`: the board's design rules. `kicad-cli` and
   `pcbnew` read them from the files that share the board's name; keep the names.
 - `LICENSE`, `ATTRIBUTION.md`: the board is Antmicro's open hardware design (Apache-2.0).
@@ -65,7 +66,7 @@ and scikit-rf, and openEMS with its Python interface.
 - The workspace described above (`/sandbox/workspace`: `jetson-orin-baseboard.kicad_pcb`,
   `jetson-orin-baseboard.kicad_pro`, `jetson-orin-baseboard.kicad_dru`, `LICENSE`, `ATTRIBUTION.md`) is **not on this
   computer**. It is the working directory of a Linux container with KiCad 9 (`kicad-cli` and the `pcbnew` Python
-  module), openEMS / CSXCAD, and Python 3 (numpy, scipy, scikit-rf). The container has 2 CPU cores, 2 GB of memory
+  module), openEMS / CSXCAD, and Python 3 (numpy, scipy, scikit-rf). The container has 2 CPU cores, 3 GB of memory
   and no network.
 - Run a shell command there with `./pod 'command'` (prefer single quotes; it returns the exit code, the last 20,000
   characters of stdout and the last 5,000 of stderr; a command is killed after 300 s). Copy a local file into the
