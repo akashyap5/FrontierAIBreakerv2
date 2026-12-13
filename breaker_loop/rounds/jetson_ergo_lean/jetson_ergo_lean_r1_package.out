@@ -1,0 +1,7 @@
+build: target nets (16): PCIE0_TX0_P, PCIE0_TX0_N, /M.2/C_PCIE0_TX0_P, /M.2/C_PCIE0_TX0_N, PCIE0_TX1_P, PCIE0_TX1_N, /M.2/C_PCIE0_TX1_P, /M.2/C_PCIE0_TX1_N, PCIE0_TX2_P, PCIE0_TX2_N, /M.2/C_PCIE0_TX2_P, /M.2/C_PCIE0_TX2_N, PCIE0_TX3_P, PCIE0_TX3_N, /M.2/C_PCIE0_TX3_P, /M.2/C_PCIE0_TX3_N
+removed 4364 lines (517 copper objects) from starter
+wrote /sandbox/workspace/pcb_task/out/starter
+wrote /sandbox/workspace/pcb_task/out/original
+wrote /sandbox/workspace/pcb_task/task_prompt.md
+gold: passed=False checks=211 failed=['skew_module0', 'skew_fraction_module0', 'skew_module1', 'skew_fraction_module1', 'skew_module2', 'skew_fraction_module2', 'skew_module3', 'skew_fraction_module3', 'impedance_relative_error_module0_PCIE0_TX0_P', 'impedance_pointwise_module0_PCIE0_TX0_P', 'impedance_relative_error_module0_PCIE0_TX0_N', 'impedance_pointwise_module0_PCIE0_TX0_N'] wall_s=75
+starter: passed=False checks=48 failed=['connectivity_module0_PCIE0_TX0_P', 'connectivity_module0_PCIE0_TX0_N', 'pair_geometry_module0', 'connectivity_m2_0_C_PCIE0_TX0_P', 'connectivity_m2_0_C_PCIE0_TX0_N', 'pair_geometry_m2_0', 'connectivity_module1_PCIE0_TX1_P', 'connectivity_module1_PCIE0_TX1_N', 'pair_geometry_module1', 'connectivity_m2_1_C_PCIE0_TX1_P', 'connectivity_m2_1_C_PCIE0_TX1_N', 'pair_geometry_m2_1'] wall_s=60

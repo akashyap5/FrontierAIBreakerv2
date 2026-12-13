@@ -32,7 +32,7 @@ POD_EXEC_CURL_TIMEOUT_S=340                        # a little over the bridge's 
 POD_PUT_CURL_TIMEOUT_S=60
 BRIDGE_READY_ATTEMPTS=40
 BRIDGE_READY_POLL_S=2
-MAX_OUTPUT_TOKENS_PER_TURN=32000
+MAX_OUTPUT_TOKENS_PER_TURN=32000                   # recorded only: Codex 0.177 removed the model_max_output_tokens setting
 COMMAND_TIMEOUT_S=300
 WATCHDOG_START_DELAY_S=4                           # give the CLI time to create the event log
 LIMITER_START_DELAY_S=6
@@ -88,7 +88,7 @@ write_run_watchdog() {
 
 start_agent() {
   "$CODEX_BIN_PATH" exec -m "$MODEL" -c model_reasoning_effort="$REASONING_EFFORT" \
-    -c model_max_output_tokens="$MAX_OUTPUT_TOKENS_PER_TURN" -s workspace-write \
+    -s workspace-write \
     -c sandbox_workspace_write.network_access=true --skip-git-repo-check -C "$WORK_DIR" --json \
     -o "$OUT_DIR/last_message.txt" "$AGENT_PROMPT" < /dev/null > "$OUT_DIR/events.jsonl" 2> "$OUT_DIR/stderr.txt" &
   AGENT_PID=$!

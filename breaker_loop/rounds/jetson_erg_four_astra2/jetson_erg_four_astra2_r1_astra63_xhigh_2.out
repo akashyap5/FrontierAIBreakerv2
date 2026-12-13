@@ -1,0 +1,11 @@
+RUN jetson_erg_four_astra2_r1_astra63_xhigh_2 | limits: {'turns': 131, 'output_tokens': 51136, 'largest_reply_tokens': 2287, 'api_equivalent_usd': 10.82, 'elapsed_s': 1797, 'plan_5h_percent': 61.0, 'stopped_by': None} | leak: none
+GRADE passed = None reward = None
+GRADE VOID: the grader produced no result or an infrastructure error; regrade, do not count as a fail
+FINAL: Routed all 16 PCIe TX nets and saved the completed board at `/sandbox/workspace/jetson-orin-baseboard.kicad_pcb`, alongside the unchanged `.kicad_pro` and `.kicad_dru` files.
+
+- **Connectivity:** Zero unconnected items.
+- **KiCad 9 DRC:** Zero new errors after zone refill. All 12 pre-existing errors remain unchanged.
+- **Impedance:** The 2-D field solve estimates 85.03 Ω for the main buried runs and 85.02 Ω for the coupled outer runs.
+- **Length matching:** All eight differential pairs have less than 0.001 mm of geometric P/N mismatch.
+
+The routing uses `In3.Cu` between two ground planes, with through vias only. Impedance estimates are nominal and exclude full-wave modeling of connector and via discontinuities.

@@ -1,0 +1,14 @@
+RUN jetson_erg_any_r1_fable | status=infra_error | main_turns=64 handin_turns=0 stop_main=completed stop_handin=none wall_s=3812 flags=9 leak=none
+TOKENS in=132 out=305507 max_reply=64000 cache_w5m=0 cache_w1h=369104 cache_read=9729882
+COST api_equivalent_usd=$20.0730 reported_total_cost_usd=$20.4883
+GRADE passed=False reward=0.0
+FINAL: I routed lane **TX1** and saved it as the deliverable at `/sandbox/workspace/jetson-orin-baseboard.kicad_pcb`, with the `.kicad_pro` and `.kicad_dru` beside it byte-identical to the starter. It passes my own DRC and connectivity checks; the signal-integrity review criteria are unknown to me, so that part is unconfirmed.
+
+## What was routed
+- **Module side (`PCIE0_TX1_P/N`):** about 4.5 mm on F.Cu south from the J15 pads, a through-via pair, about 64 mm on In3, a second via pair, then 0.8 mm B.Cu stubs into the AC capacitors.
+- **M.2 side (`/M.2/C_PCIE0_TX1_P/N`):** 1.9 mm straight B.Cu tracks from the capacitors to the J2 pads, no vias.
+- **Return path:** one GND via added at (128.62, 87.15) beside the capacitor-side signal vias; the socket-side vias sit next to existing GND vias.
+- **Other lanes:** TX0, TX2 and TX3 are left unrouted, with no copper on them.
+
+## Impedance
+The widths come

@@ -29,6 +29,7 @@ STDERR_TAIL_CHARS = 5000
 SNAPSHOT_ERROR_PREVIEW_CHARS = 200
 BRIDGE_ERROR_PREVIEW_CHARS = 500
 COMMAND_LOG_FILE = "commands.jsonl"
+BUNDLE_DIR_FILE = "bundle_dir.txt"     # read by scripts/render_board.py to find the starter board
 DELIVERABLE_DIR, DELIVERABLE_STAGING_DIR, DELIVERABLE_PREVIOUS_DIR = "deliverable", "deliverable.new", "deliverable.old"
 HTTP_OK = 200
 
@@ -37,6 +38,7 @@ def main():
     """Claim the pod, upload the workspace and serve agent calls until /finish."""
     repo_root, bundle_dir, out_dir, port = sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4])
     pod_name = sys.argv[5] if len(sys.argv) > 5 else ""
+    record_bundle_dir(bundle_dir, out_dir)
     workspace_files = read_directory(os.path.join(bundle_dir, POD_WORKSPACE_DIR))
     with open(os.path.join(bundle_dir, "meta.json")) as meta_file:
         submission_files = json.load(meta_file)["submission_files"]
@@ -47,6 +49,12 @@ def main():
     server.bridge = bridge
     print("ready", sandbox.pod, flush=True)
     server.serve_forever()
+
+
+def record_bundle_dir(bundle_dir, out_dir):
+    """Note which task bundle this attempt ran, next to its other run records."""
+    with open(os.path.join(out_dir, BUNDLE_DIR_FILE), "w") as handle:
+        handle.write(os.path.abspath(bundle_dir) + "\n")
 
 
 def read_directory(directory):

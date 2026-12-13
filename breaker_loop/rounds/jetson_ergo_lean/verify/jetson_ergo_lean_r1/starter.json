@@ -1,0 +1,303 @@
+{
+ "passed": false,
+ "reward": 0.0,
+ "checks": [
+  {
+   "name": "board_integrity",
+   "passed": true,
+   "detail": "only target copper and GND vias changed",
+   "margin": null
+  },
+  {
+   "name": "connectivity_module0_PCIE0_TX0_P",
+   "passed": false,
+   "detail": "pad J15.136 unconnected; pad C13.2 unconnected",
+   "margin": null
+  },
+  {
+   "name": "connectivity_module0_PCIE0_TX0_N",
+   "passed": false,
+   "detail": "pad J15.134 unconnected; pad C17.2 unconnected",
+   "margin": null
+  },
+  {
+   "name": "pair_geometry_module0",
+   "passed": false,
+   "detail": "both legs must be complete before pair geometry can be measured",
+   "margin": null
+  },
+  {
+   "name": "connectivity_m2_0_C_PCIE0_TX0_P",
+   "passed": false,
+   "detail": "pad C13.1 unconnected; pad J2.49 unconnected",
+   "margin": null
+  },
+  {
+   "name": "connectivity_m2_0_C_PCIE0_TX0_N",
+   "passed": false,
+   "detail": "pad C17.1 unconnected; pad J2.47 unconnected",
+   "margin": null
+  },
+  {
+   "name": "pair_geometry_m2_0",
+   "passed": false,
+   "detail": "both legs must be complete before pair geometry can be measured",
+   "margin": null
+  },
+  {
+   "name": "connectivity_module1_PCIE0_TX1_P",
+   "passed": false,
+   "detail": "pad J15.142 unconnected; pad C14.2 unconnected",
+   "margin": null
+  },
+  {
+   "name": "connectivity_module1_PCIE0_TX1_N",
+   "passed": false,
+   "detail": "pad J15.140 unconnected; pad C18.2 unconnected",
+   "margin": null
+  },
+  {
+   "name": "pair_geometry_module1",
+   "passed": false,
+   "detail": "both legs must be complete before pair geometry can be measured",
+   "margin": null
+  },
+  {
+   "name": "connectivity_m2_1_C_PCIE0_TX1_P",
+   "passed": false,
+   "detail": "pad C14.1 unconnected; pad J2.37 unconnected",
+   "margin": null
+  },
+  {
+   "name": "connectivity_m2_1_C_PCIE0_TX1_N",
+   "passed": false,
+   "detail": "pad C18.1 unconnected; pad J2.35 unconnected",
+   "margin": null
+  },
+  {
+   "name": "pair_geometry_m2_1",
+   "passed": false,
+   "detail": "both legs must be complete before pair geometry can be measured",
+   "margin": null
+  },
+  {
+   "name": "connectivity_module2_PCIE0_TX2_P",
+   "passed": false,
+   "detail": "pad J15.150 unconnected; pad C15.2 unconnected",
+   "margin": null
+  },
+  {
+   "name": "connectivity_module2_PCIE0_TX2_N",
+   "passed": false,
+   "detail": "pad J15.148 unconnected; pad C19.2 unconnected",
+   "margin": null
+  },
+  {
+   "name": "pair_geometry_module2",
+   "passed": false,
+   "detail": "both legs must be complete before pair geometry can be measured",
+   "margin": null
+  },
+  {
+   "name": "connectivity_m2_2_C_PCIE0_TX2_P",
+   "passed": false,
+   "detail": "pad C15.1 unconnected; pad J2.25 unconnected",
+   "margin": null
+  },
+  {
+   "name": "connectivity_m2_2_C_PCIE0_TX2_N",
+   "passed": false,
+   "detail": "pad C19.1 unconnected; pad J2.23 unconnected",
+   "margin": null
+  },
+  {
+   "name": "pair_geometry_m2_2",
+   "passed": false,
+   "detail": "both legs must be complete before pair geometry can be measured",
+   "margin": null
+  },
+  {
+   "name": "connectivity_module3_PCIE0_TX3_P",
+   "passed": false,
+   "detail": "pad J15.156 unconnected; pad C16.2 unconnected",
+   "margin": null
+  },
+  {
+   "name": "connectivity_module3_PCIE0_TX3_N",
+   "passed": false,
+   "detail": "pad J15.154 unconnected; pad C20.2 unconnected",
+   "margin": null
+  },
+  {
+   "name": "pair_geometry_module3",
+   "passed": false,
+   "detail": "both legs must be complete before pair geometry can be measured",
+   "margin": null
+  },
+  {
+   "name": "connectivity_m2_3_C_PCIE0_TX3_P",
+   "passed": false,
+   "detail": "pad C16.1 unconnected; pad J2.13 unconnected",
+   "margin": null
+  },
+  {
+   "name": "connectivity_m2_3_C_PCIE0_TX3_N",
+   "passed": false,
+   "detail": "pad C20.1 unconnected; pad J2.11 unconnected",
+   "margin": null
+  },
+  {
+   "name": "pair_geometry_m2_3",
+   "passed": false,
+   "detail": "both legs must be complete before pair geometry can be measured",
+   "margin": null
+  },
+  {
+   "name": "return_vias_PCIE0_TX0_P",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_PCIE0_TX0_N",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_C_PCIE0_TX0_P",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_C_PCIE0_TX0_N",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_PCIE0_TX1_P",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_PCIE0_TX1_N",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_C_PCIE0_TX1_P",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_C_PCIE0_TX1_N",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_PCIE0_TX2_P",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_PCIE0_TX2_N",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_C_PCIE0_TX2_P",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_C_PCIE0_TX2_N",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_PCIE0_TX3_P",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_PCIE0_TX3_N",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_C_PCIE0_TX3_P",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_C_PCIE0_TX3_N",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "drc_target_errors",
+   "value": 0,
+   "hi": 0,
+   "kind": "count",
+   "passed": true,
+   "margin": null
+  },
+  {
+   "name": "drc_new_errors",
+   "value": 0,
+   "hi": 0,
+   "kind": "count",
+   "passed": true,
+   "margin": null
+  },
+  {
+   "name": "drc_new_errors_detail",
+   "passed": true,
+   "detail": "{\"new\": [], \"starter_errors\": 36, \"submitted_errors\": 36}",
+   "margin": null
+  },
+  {
+   "name": "drc_unconnected",
+   "value": 16,
+   "hi": 0,
+   "kind": "count",
+   "passed": false,
+   "margin": null
+  },
+  {
+   "name": "drc_unconnected_detail",
+   "passed": false,
+   "detail": "{\"kicad_unconnected\": [{\"description\": \"Missing connection between items\", \"items\": [{\"description\": \"Pad 49 [/M.2/C_PCIE0_TX0_P] of J2 on B.Cu\", \"pos\": {\"x\": 124.366, \"y\": 84.002}, \"uuid\": \"1f3a97b3-bb4e-40ac-ae0d-8324bf4eb11d\"}, {\"description\": \"Pad 1 [/M.2/C_PCIE0_TX0_P] of C13 on B.Cu\", \"pos\": {\"x\": 126.255, \"y\": 83.75}, \"uuid\": \"ce975f5b-5f38-4363-a1c3-1a09e88ffb9c\"}], \"severity\": \"error\", \"type\": \"unconnected_items\"}, {\"description\": \"Missing connection between items\", \"items\": [{\"descript",
+   "margin": null
+  },
+  {
+   "name": "drc_board_other_errors",
+   "passed": true,
+   "detail": "{\"count\": 19, \"note\": \"reported only; baseline is the starter DRC\", \"examples\": [{\"type\": \"hole_clearance\", \"severity\": \"error\", \"description\": \"Hole clearance violation (rule 'clearance3' clearance 0.2500 mm; actual 0.0000 mm)\", \"graded_family\": true, \"key\": [\"hole_clearance\", \"error\", \"Hole clearance violation (rule 'clearance3' clearance 0.2500 mm; actual 0.0000 mm)\", [[\"NPTH pad of J3\", 50.7, 122.314], [\"Pad MP [GND] of J12 on F.Cu\", 50.075, 124.24]]], \"items\": [{\"description\": \"Pad MP [GND]",
+   "margin": null
+  },
+  {
+   "name": "review_note",
+   "passed": true,
+   "detail": "Review-only judgement items (reported, never graded): via-stub/back-drilling, plane-void compensation, taper/arc aesthetics, AC-cap orientation and general routing elegance. See REVIEW_RULES.md.",
+   "margin": null
+  }
+ ],
+ "margins": {},
+ "errors": [],
+ "wall_s": 60
+}

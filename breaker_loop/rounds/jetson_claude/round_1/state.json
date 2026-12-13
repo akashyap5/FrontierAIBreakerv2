@@ -1,0 +1,40 @@
+{
+ "summary": {
+  "bundle": "/Users/user/ee-rlvr-project/tasks/_ergo_night/jetson_brk_r1_summary/bundle",
+  "attempts": 6,
+  "run_id": "20261209-231236-train",
+  "turns": 17,
+  "cost_usd": 0,
+  "stop_reason": "submitted",
+  "is_filed": true,
+  "folder": "jetson_brk_r1_summary",
+  "note": "reused from loop jetson_brk (paid there)"
+ },
+ "author": {
+  "bundle": "/Users/user/ee-rlvr-project/tasks/_ergo_night/jetson_claude_r1/bundle",
+  "folder": "jetson_claude_r1",
+  "run_id": "local",
+  "turns": 0,
+  "cost_usd": 0
+ },
+ "package": {
+  "is_ok": true,
+  "bundle": "/Users/user/ee-rlvr-project/tasks/_ergo_night/jetson_claude_r1/task_bundle",
+  "title": "[BREAKER LOOP jetson_claude] JETSON-CLA-1 (authored by Claude, round 1)",
+  "original_failing": "['impedance_off_target_tx0', 'crosstalk_spacing_tx0', 'reference_planes_PCIE0_TX0_N', 'impedance_off_target_tx1', 'crosstalk_spacing_tx1', 'reference_planes_PCIE0_TX1_N', 'impedance_off_target_tx2', 'crosstalk_spacing_tx2', 'impedance_off_target_tx3', 'crosstalk_spacing_tx3', 'reference_planes_PCIE0_TX3_P']"
+ },
+ "ladder": [
+  {
+   "label": "FABLE",
+   "tag": "jetson_claude_r1_fable",
+   "out_dir": "/Users/user/ee-rlvr-project/breaker_loop/rounds/jetson_claude/runs/jetson_claude_r1_fable/out",
+   "run_id": "20261211-004430-outside-jetson_claude_r1_fable",
+   "rollout": "fable_0",
+   "verdict": "FAIL",
+   "failing_checks": [
+    "budget: $8.32 at 24 of 80 replies, board unchanged (starter)"
+   ],
+   "note": "finish request failed after the cost cap; deliverable = unmodified starter; fair budget fail (Claude, 12-11)"
+  }
+ ]
+}

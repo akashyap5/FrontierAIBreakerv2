@@ -1,0 +1,46 @@
+{
+ "ladder": [
+  {
+   "label": "FABLE_XHIGH_2",
+   "tag": "jetson_erg_four_fable2_r1_fable_xhigh_2",
+   "out_dir": "/Users/user/ee-rlvr-project/breaker_loop/rounds/jetson_erg_four_fable2/runs/jetson_erg_four_fable2_r1_fable_xhigh_2/out",
+   "run_id": "20261213-010354-outside-jetson_erg_four_fable2_r1_fable_xhigh_2",
+   "rollout": "fable_0",
+   "verdict": "FAIL",
+   "failing_checks": [
+    "reference_plane_PCIE0_TX0_P",
+    "reference_plane_PCIE0_TX0_N",
+    "reference_plane_PCIE0_TX1_P",
+    "reference_plane_PCIE0_TX1_N",
+    "reference_plane_PCIE0_TX2_P",
+    "reference_plane_PCIE0_TX2_N",
+    "reference_plane_PCIE0_TX3_P",
+    "reference_plane_PCIE0_TX3_N",
+    "impedance_relative_error_module0_PCIE0_TX0_P",
+    "impedance_pointwise_module0_PCIE0_TX0_P",
+    "impedance_relative_error_module0_PCIE0_TX0_N",
+    "impedance_pointwise_module0_PCIE0_TX0_N",
+    "impedance_relative_error_module1_PCIE0_TX1_P",
+    "impedance_pointwise_module1_PCIE0_TX1_P",
+    "impedance_relative_error_module1_PCIE0_TX1_N",
+    "impedance_pointwise_module1_PCIE0_TX1_N",
+    "impedance_relative_error_module2_PCIE0_TX2_P",
+    "impedance_pointwise_module2_PCIE0_TX2_P",
+    "impedance_relative_error_module2_PCIE0_TX2_N",
+    "impedance_pointwise_module2_PCIE0_TX2_N",
+    "impedance_relative_error_module3_PCIE0_TX3_P",
+    "impedance_pointwise_module3_PCIE0_TX3_P",
+    "impedance_relative_error_module3_PCIE0_TX3_N",
+    "impedance_pointwise_module3_PCIE0_TX3_N"
+   ],
+   "lane_score": 0.0,
+   "lanes_passed": {
+    "0": false,
+    "1": false,
+    "2": false,
+    "3": false
+   },
+   "stop_reason": "completed"
+  }
+ ]
+}

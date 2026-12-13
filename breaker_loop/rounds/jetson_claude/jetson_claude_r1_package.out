@@ -1,0 +1,6 @@
+build: target nets: PCIE0_TX0_N, PCIE0_TX0_P, PCIE0_TX1_N, PCIE0_TX1_P, PCIE0_TX2_N, PCIE0_TX2_P, PCIE0_TX3_N, PCIE0_TX3_P
+removed 3892 lines of target copper from starter
+wrote /sandbox/workspace/pcb_task/out/starter
+wrote /sandbox/workspace/pcb_task/out/original
+gold: passed=False checks=54 failed=['impedance_off_target_tx0', 'crosstalk_spacing_tx0', 'reference_planes_PCIE0_TX0_N', 'impedance_off_target_tx1', 'crosstalk_spacing_tx1', 'reference_planes_PCIE0_TX1_N', 'impedance_off_target_tx2', 'crosstalk_spacing_tx2', 'impedance_off_target_tx3', 'crosstalk_spacing_tx3', 'reference_planes_PCIE0_TX3_P'] wall_s=120
+starter: passed=False checks=16 failed=['drc_unconnected', 'connectivity_PCIE0_TX0_P', 'connectivity_PCIE0_TX0_N', 'lane_complete_tx0', 'connectivity_PCIE0_TX1_P', 'connectivity_PCIE0_TX1_N', 'lane_complete_tx1', 'connectivity_PCIE0_TX2_P', 'connectivity_PCIE0_TX2_N', 'lane_complete_tx2', 'connectivity_PCIE0_TX3_P', 'connectivity_PCIE0_TX3_N'] wall_s=60

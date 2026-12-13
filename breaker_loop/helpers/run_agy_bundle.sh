@@ -2,6 +2,9 @@
 # One outside-harness attempt with the Antigravity CLI (agy) on any bundle, same setup as run_codex_local.sh:
 #   bash run_agy_bundle.sh BUNDLE_DIR PORT TAG MAX_REPLIES MAX_OUT_TOKENS TIMEOUT_S ENV_SECTION_FILE [MODEL]
 set -u
+# A file breaker_loop/holds/<TAG> stops this attempt before it starts (the loop then records it as void).
+HOLD_FILE="$(cd "$(dirname "$0")/.." && pwd)/holds/$3"
+if [ -f "$HOLD_FILE" ]; then echo "held by $HOLD_FILE"; exit 3; fi
 B=$1; PORT=$2; TAG=$3; MR=$4; MO=$5; TO=$6; ENVF=$7; MODEL=${8:-Gemini 3.8 Flash (High)}
 S="$(cd "$(dirname "$0")" && pwd)"
 P=/Users/user/ee-rlvr-project

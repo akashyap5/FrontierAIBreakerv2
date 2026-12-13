@@ -1,0 +1,5 @@
+RUN jetson_claude_r1_fable | status=infra_error | main_turns=24 handin_turns=0 stop_main=max_budget_usd stop_handin=none wall_s=1667 flags=9 leak=none
+TOKENS in=48 out=120858 max_reply=18506 cache_w5m=0 cache_w1h=189861 cache_read=2212885
+COST api_equivalent_usd=$8.3151 reported_total_cost_usd=n/a
+GRADE passed=False reward=0.0
+FINAL: In5 turned out to be fully congested, and In3 is crossed by other PCIe pairs between x=104 and x=122. I'm listing exactly which pairs block that stretch so I can find where four new lanes can pass.

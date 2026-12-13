@@ -1,0 +1,53 @@
+RUN jetson_ergo_lean_r1_fable | status=fail | main_turns=19 handin_turns=0 stop_main=max_budget_usd stop_handin=none wall_s=1491 flags=3 leak=none
+TOKENS in=38 out=134798 max_reply=48593 cache_w5m=0 cache_w1h=201615 cache_read=1398240
+COST api_equivalent_usd=$8.8977 reported_total_cost_usd=n/a
+GRADE passed=False reward=0.0
+    board_integrity value=None passed=True | only target copper and GND vias changed
+    connectivity_module0_PCIE0_TX0_P value=None passed=False | pad J15.136 unconnected; pad C13.2 unconnected
+    connectivity_module0_PCIE0_TX0_N value=None passed=False | pad J15.134 unconnected; pad C17.2 unconnected
+    pair_geometry_module0 value=None passed=False | both legs must be complete before pair geometry can be measured
+    connectivity_m2_0_C_PCIE0_TX0_P value=None passed=False | pad C13.1 unconnected; pad J2.49 unconnected
+    connectivity_m2_0_C_PCIE0_TX0_N value=None passed=False | pad C17.1 unconnected; pad J2.47 unconnected
+    pair_geometry_m2_0 value=None passed=False | both legs must be complete before pair geometry can be measured
+    connectivity_module1_PCIE0_TX1_P value=None passed=False | pad J15.142 unconnected; pad C14.2 unconnected
+    connectivity_module1_PCIE0_TX1_N value=None passed=False | pad J15.140 unconnected; pad C18.2 unconnected
+    pair_geometry_module1 value=None passed=False | both legs must be complete before pair geometry can be measured
+    connectivity_m2_1_C_PCIE0_TX1_P value=None passed=False | pad C14.1 unconnected; pad J2.37 unconnected
+    connectivity_m2_1_C_PCIE0_TX1_N value=None passed=False | pad C18.1 unconnected; pad J2.35 unconnected
+    pair_geometry_m2_1 value=None passed=False | both legs must be complete before pair geometry can be measured
+    connectivity_module2_PCIE0_TX2_P value=None passed=False | pad J15.150 unconnected; pad C15.2 unconnected
+    connectivity_module2_PCIE0_TX2_N value=None passed=False | pad J15.148 unconnected; pad C19.2 unconnected
+    pair_geometry_module2 value=None passed=False | both legs must be complete before pair geometry can be measured
+    connectivity_m2_2_C_PCIE0_TX2_P value=None passed=False | pad C15.1 unconnected; pad J2.25 unconnected
+    connectivity_m2_2_C_PCIE0_TX2_N value=None passed=False | pad C19.1 unconnected; pad J2.23 unconnected
+    pair_geometry_m2_2 value=None passed=False | both legs must be complete before pair geometry can be measured
+    connectivity_module3_PCIE0_TX3_P value=None passed=False | pad J15.156 unconnected; pad C16.2 unconnected
+    connectivity_module3_PCIE0_TX3_N value=None passed=False | pad J15.154 unconnected; pad C20.2 unconnected
+    pair_geometry_module3 value=None passed=False | both legs must be complete before pair geometry can be measured
+    connectivity_m2_3_C_PCIE0_TX3_P value=None passed=False | pad C16.1 unconnected; pad J2.13 unconnected
+    connectivity_m2_3_C_PCIE0_TX3_N value=None passed=False | pad C20.1 unconnected; pad J2.11 unconnected
+    pair_geometry_m2_3 value=None passed=False | both legs must be complete before pair geometry can be measured
+    return_vias_PCIE0_TX0_P value=None passed=True | no vias on this net
+    return_vias_PCIE0_TX0_N value=None passed=True | no vias on this net
+    return_vias_C_PCIE0_TX0_P value=None passed=True | no vias on this net
+    return_vias_C_PCIE0_TX0_N value=None passed=True | no vias on this net
+    return_vias_PCIE0_TX1_P value=None passed=True | no vias on this net
+    return_vias_PCIE0_TX1_N value=None passed=True | no vias on this net
+    return_vias_C_PCIE0_TX1_P value=None passed=True | no vias on this net
+    return_vias_C_PCIE0_TX1_N value=None passed=True | no vias on this net
+    return_vias_PCIE0_TX2_P value=None passed=True | no vias on this net
+    return_vias_PCIE0_TX2_N value=None passed=True | no vias on this net
+    return_vias_C_PCIE0_TX2_P value=None passed=True | no vias on this net
+    return_vias_C_PCIE0_TX2_N value=None passed=True | no vias on this net
+    return_vias_PCIE0_TX3_P value=None passed=True | no vias on this net
+    return_vias_PCIE0_TX3_N value=None passed=True | no vias on this net
+    return_vias_C_PCIE0_TX3_P value=None passed=True | no vias on this net
+    return_vias_C_PCIE0_TX3_N value=None passed=True | no vias on this net
+    drc_target_errors value=0 passed=True | 
+    drc_new_errors value=0 passed=True | 
+    drc_new_errors_detail value=None passed=True | {"new": [], "starter_errors": 36, "submitted_errors": 36}
+    drc_unconnected value=16 passed=False | 
+    drc_unconnected_detail value=None passed=False | {"kicad_unconnected": [{"description": "Missing connection between items", "items": [{"description": "Pad 49 [/M.2/C_PCIE0_TX0_P] of J2 on B.Cu", "pos": {"x": 124.366, "y
+    drc_board_other_errors value=None passed=True | {"count": 19, "note": "reported only; baseline is the starter DRC", "examples": [{"type": "hole_clearance", "severity": "error", "description": "Hole clearance violation 
+    review_note value=None passed=True | Review-only judgement items (reported, never graded): via-stub/back-drilling, plane-void compensation, taper/arc aesthetics, AC-cap orientation and general routing elegan
+FINAL: Status: toolkit built; only two via-pair sites near the module socket fit my first template, so I'm scanning for sites with a diagonal exit before fixing the four lanes' geometry.

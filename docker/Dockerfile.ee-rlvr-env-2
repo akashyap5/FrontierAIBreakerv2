@@ -1,0 +1,9 @@
+# Worker image ee-rlvr-env-2: the current worker (ee-worker:local-adb46) plus engineer-style PCB tools for solvers.
+# The `pcb` command (docker/pcbtools/) views, queries, routes differential pairs, tunes lengths and checks a KiCad board.
+# Build:  docker build -f docker/Dockerfile.ee-rlvr-env-2 -t ee-rlvr-env-2:latest docker
+FROM ee-worker:local-adb46
+USER root
+RUN pip3 install --no-cache-dir --break-system-packages "shapely>=2,<3"
+COPY pcbtools /opt/pcbtools
+RUN chmod 755 /opt/pcbtools/pcb && ln -sf /opt/pcbtools/pcb /usr/local/bin/pcb
+USER 1000:1000

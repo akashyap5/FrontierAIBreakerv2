@@ -1,0 +1,109 @@
+{
+ "passed": false,
+ "reward": 0.0,
+ "checks": [
+  {
+   "name": "drc_new_errors",
+   "value": 0,
+   "hi": 0,
+   "kind": "count",
+   "passed": true,
+   "margin": null
+  },
+  {
+   "name": "drc_unconnected",
+   "value": 8,
+   "hi": 0,
+   "kind": "count",
+   "passed": false,
+   "margin": null
+  },
+  {
+   "name": "drc_detail",
+   "passed": true,
+   "detail": "{\"new_errors\": [], \"unconnected\": [{\"type\": \"unconnected_items\", \"description\": \"Missing connection between items\", \"items\": [\"Pad 134 [PCIE0_TX0_N] of J15 on F.Cu\", \"Pad 2 [PCIE0_TX0_N] of C17 on B.Cu\"]}, {\"type\": \"unconnected_items\", \"description\": \"Missing connection between items\", \"items\": [\"Pad 136 [PCIE0_TX0_P] of J15 on F.Cu\", \"Pad 2 [PCIE0_TX0_P] of C13 on B.Cu\"]}, {\"type\": \"unconnected_items\", \"description\": \"Missing connection between items\", \"items\": [\"Pad 140 [PCIE0_TX1_N] of J15 on",
+   "margin": null
+  },
+  {
+   "name": "board_integrity",
+   "passed": true,
+   "detail": "only target copper and GND vias changed",
+   "margin": null
+  },
+  {
+   "name": "connectivity_PCIE0_TX0_P",
+   "passed": false,
+   "detail": "pad J15.136 unconnected; pad C13.2 unconnected",
+   "margin": null
+  },
+  {
+   "name": "connectivity_PCIE0_TX0_N",
+   "passed": false,
+   "detail": "pad J15.134 unconnected; pad C17.2 unconnected",
+   "margin": null
+  },
+  {
+   "name": "lane_complete_tx0",
+   "passed": false,
+   "detail": "both legs must be routed before the lane can be measured",
+   "margin": null
+  },
+  {
+   "name": "connectivity_PCIE0_TX1_P",
+   "passed": false,
+   "detail": "pad J15.142 unconnected; pad C14.2 unconnected",
+   "margin": null
+  },
+  {
+   "name": "connectivity_PCIE0_TX1_N",
+   "passed": false,
+   "detail": "pad J15.140 unconnected; pad C18.2 unconnected",
+   "margin": null
+  },
+  {
+   "name": "lane_complete_tx1",
+   "passed": false,
+   "detail": "both legs must be routed before the lane can be measured",
+   "margin": null
+  },
+  {
+   "name": "connectivity_PCIE0_TX2_P",
+   "passed": false,
+   "detail": "pad J15.150 unconnected; pad C15.2 unconnected",
+   "margin": null
+  },
+  {
+   "name": "connectivity_PCIE0_TX2_N",
+   "passed": false,
+   "detail": "pad J15.148 unconnected; pad C19.2 unconnected",
+   "margin": null
+  },
+  {
+   "name": "lane_complete_tx2",
+   "passed": false,
+   "detail": "both legs must be routed before the lane can be measured",
+   "margin": null
+  },
+  {
+   "name": "connectivity_PCIE0_TX3_P",
+   "passed": false,
+   "detail": "pad J15.156 unconnected; pad C16.2 unconnected",
+   "margin": null
+  },
+  {
+   "name": "connectivity_PCIE0_TX3_N",
+   "passed": false,
+   "detail": "pad J15.154 unconnected; pad C20.2 unconnected",
+   "margin": null
+  },
+  {
+   "name": "lane_complete_tx3",
+   "passed": false,
+   "detail": "both legs must be routed before the lane can be measured",
+   "margin": null
+  }
+ ],
+ "margins": {},
+ "errors": [],
+ "wall_s": 60
+}

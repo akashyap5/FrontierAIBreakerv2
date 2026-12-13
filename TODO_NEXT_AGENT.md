@@ -120,8 +120,10 @@ report. The user is not an EE expert and reads plain status notes.
   - Replace the lost grader-bug check with a calibration report on the original routing (not pass/fail): pair
     lengths match KiCad / Antmicro's portal (e.g. PCIE1_TX0 73.300 / 73.288 mm), connectivity/clearance/return-via
     checks pass, and it fails only on the known EE rules.
-  - Code: `orchestrator.gates.stage1` / `bundle.validate()` and the loop's package gate assume an oracle (gold) pass.
-    Add a no-gold mode (starter must fail; no reference pass required).
+  - DONE 12-11 on the Mac: the loop's authoring check and package gate no longer need a gold pass (starter must
+    fail; the original routing is graded as calibration). The harness needed no change. `--env` flag added;
+    `package_handin.py` / `make_learn_bundle.py` find the repo themselves; resume message fixed. The loop now also
+    runs an Ergo review after the ladder that writes break write-ups into `DOCUMENTED_FRONTIER_BREAKS.md`.
   - When every model fails: check why before loosening. One rule failed by tiny margins at the same pin field means
     the rule is infeasible there; varied real mistakes mean a genuine break (have the EE look at one or two boards).
 - [ ] *(Background for the decision above.)* **EE rules vs the real board.** The real Antmicro Jetson board, used as gold,

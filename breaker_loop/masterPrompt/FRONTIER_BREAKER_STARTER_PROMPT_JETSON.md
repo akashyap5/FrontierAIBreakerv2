@@ -10,7 +10,8 @@ We want PCB routing tasks on real open designs that today's frontier models fail
 
 List the levers you use in the `## Levers` section of your strategy report (not a separate file), each with an id (B1, B2, ... new ones get the next free id; a changed setting of an
   earlier one is a sub-version such as B1.1) and a one-line definition.
-- Size: each model gets 80 replies (Neon 160), 300,000 output tokens and $8.25 at list prices. A strong model
+- Size: each model gets $8.25 at list prices; Fable 80 replies and 300,000 output tokens, Neon and Astra 160 replies
+  and 600,000 output tokens. The loop tells each solver its own budget, so leave budgets out of the task prompt. A strong model
   should be able to finish the route in about 50 replies if it notices what an engineer would check.
 
 ## Keep it fair

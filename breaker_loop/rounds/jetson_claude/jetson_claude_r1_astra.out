@@ -1,0 +1,19 @@
+RUN jetson_claude_r1_astra | limits: {'turns': 35, 'output_tokens': 21583, 'largest_reply_tokens': 3371, 'api_equivalent_usd': 1.97, 'elapsed_s': 720, 'plan_5h_percent': 98.0, 'stopped_by': None} | leak: none
+GRADE passed = False reward = 0.0
+    drc_new_errors 0 True | None
+    drc_unconnected 8 False | None
+    drc_detail None True | {"new_errors": [], "unconnected": [{"type": "unconnected_items", "description": "Missing connection between items", "items": ["Pad 134 [PCIE0_TX0_N] of J15 on F.Cu", "Pad
+    board_integrity None True | only target copper and GND vias changed
+    connectivity_PCIE0_TX0_P None False | pad J15.136 unconnected; pad C13.2 unconnected
+    connectivity_PCIE0_TX0_N None False | pad J15.134 unconnected; pad C17.2 unconnected
+    lane_complete_tx0 None False | both legs must be routed before the lane can be measured
+    connectivity_PCIE0_TX1_P None False | pad J15.142 unconnected; pad C14.2 unconnected
+    connectivity_PCIE0_TX1_N None False | pad J15.140 unconnected; pad C18.2 unconnected
+    lane_complete_tx1 None False | both legs must be routed before the lane can be measured
+    connectivity_PCIE0_TX2_P None False | pad J15.150 unconnected; pad C15.2 unconnected
+    connectivity_PCIE0_TX2_N None False | pad J15.148 unconnected; pad C19.2 unconnected
+    lane_complete_tx2 None False | both legs must be routed before the lane can be measured
+    connectivity_PCIE0_TX3_P None False | pad J15.156 unconnected; pad C16.2 unconnected
+    connectivity_PCIE0_TX3_N None False | pad J15.154 unconnected; pad C20.2 unconnected
+    lane_complete_tx3 None False | both legs must be routed before the lane can be measured
+FINAL: 

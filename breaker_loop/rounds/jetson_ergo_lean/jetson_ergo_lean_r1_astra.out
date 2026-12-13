@@ -1,0 +1,51 @@
+RUN jetson_ergo_lean_r1_astra | limits: {'turns': 68, 'output_tokens': 38303, 'largest_reply_tokens': 3818, 'api_equivalent_usd': 3.94, 'elapsed_s': 1293, 'plan_5h_percent': 98.0, 'stopped_by': None} | leak: none
+GRADE passed = False reward = 0.0
+    board_integrity None True | only target copper and GND vias changed
+    connectivity_module0_PCIE0_TX0_P None False | pad J15.136 unconnected; pad C13.2 unconnected
+    connectivity_module0_PCIE0_TX0_N None False | pad J15.134 unconnected; pad C17.2 unconnected
+    pair_geometry_module0 None False | both legs must be complete before pair geometry can be measured
+    connectivity_m2_0_C_PCIE0_TX0_P None False | pad C13.1 unconnected; pad J2.49 unconnected
+    connectivity_m2_0_C_PCIE0_TX0_N None False | pad C17.1 unconnected; pad J2.47 unconnected
+    pair_geometry_m2_0 None False | both legs must be complete before pair geometry can be measured
+    connectivity_module1_PCIE0_TX1_P None False | pad J15.142 unconnected; pad C14.2 unconnected
+    connectivity_module1_PCIE0_TX1_N None False | pad J15.140 unconnected; pad C18.2 unconnected
+    pair_geometry_module1 None False | both legs must be complete before pair geometry can be measured
+    connectivity_m2_1_C_PCIE0_TX1_P None False | pad C14.1 unconnected; pad J2.37 unconnected
+    connectivity_m2_1_C_PCIE0_TX1_N None False | pad C18.1 unconnected; pad J2.35 unconnected
+    pair_geometry_m2_1 None False | both legs must be complete before pair geometry can be measured
+    connectivity_module2_PCIE0_TX2_P None False | pad J15.150 unconnected; pad C15.2 unconnected
+    connectivity_module2_PCIE0_TX2_N None False | pad J15.148 unconnected; pad C19.2 unconnected
+    pair_geometry_module2 None False | both legs must be complete before pair geometry can be measured
+    connectivity_m2_2_C_PCIE0_TX2_P None False | pad C15.1 unconnected; pad J2.25 unconnected
+    connectivity_m2_2_C_PCIE0_TX2_N None False | pad C19.1 unconnected; pad J2.23 unconnected
+    pair_geometry_m2_2 None False | both legs must be complete before pair geometry can be measured
+    connectivity_module3_PCIE0_TX3_P None False | pad J15.156 unconnected; pad C16.2 unconnected
+    connectivity_module3_PCIE0_TX3_N None False | pad J15.154 unconnected; pad C20.2 unconnected
+    pair_geometry_module3 None False | both legs must be complete before pair geometry can be measured
+    connectivity_m2_3_C_PCIE0_TX3_P None False | pad C16.1 unconnected; pad J2.13 unconnected
+    connectivity_m2_3_C_PCIE0_TX3_N None False | pad C20.1 unconnected; pad J2.11 unconnected
+    pair_geometry_m2_3 None False | both legs must be complete before pair geometry can be measured
+    return_vias_PCIE0_TX0_P None True | no vias on this net
+    return_vias_PCIE0_TX0_N None True | no vias on this net
+    return_vias_C_PCIE0_TX0_P None True | no vias on this net
+    return_vias_C_PCIE0_TX0_N None True | no vias on this net
+    return_vias_PCIE0_TX1_P None True | no vias on this net
+    return_vias_PCIE0_TX1_N None True | no vias on this net
+    return_vias_C_PCIE0_TX1_P None True | no vias on this net
+    return_vias_C_PCIE0_TX1_N None True | no vias on this net
+    return_vias_PCIE0_TX2_P None True | no vias on this net
+    return_vias_PCIE0_TX2_N None True | no vias on this net
+    return_vias_C_PCIE0_TX2_P None True | no vias on this net
+    return_vias_C_PCIE0_TX2_N None True | no vias on this net
+    return_vias_PCIE0_TX3_P None True | no vias on this net
+    return_vias_PCIE0_TX3_N None True | no vias on this net
+    return_vias_C_PCIE0_TX3_P None True | no vias on this net
+    return_vias_C_PCIE0_TX3_N None True | no vias on this net
+    drc_target_errors 0 True | None
+    drc_new_errors 0 True | None
+    drc_new_errors_detail None True | {"new": [], "starter_errors": 36, "submitted_errors": 36}
+    drc_unconnected 16 False | None
+    drc_unconnected_detail None False | {"kicad_unconnected": [{"description": "Missing connection between items", "items": [{"description": "Pad 49 [/M.2/C_PCIE0_TX0_P] of J2 on B.Cu", "pos": {"x": 124.366, "y
+    drc_board_other_errors None True | {"count": 19, "note": "reported only; baseline is the starter DRC", "examples": [{"type": "hole_clearance", "severity": "error", "description": "Hole clearance violation 
+    review_note None True | Review-only judgement items (reported, never graded): via-stub/back-drilling, plane-void compensation, taper/arc aesthetics, AC-cap orientation and general routing elegan
+FINAL: 

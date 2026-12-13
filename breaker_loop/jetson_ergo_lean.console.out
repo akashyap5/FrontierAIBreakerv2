@@ -1,0 +1,40 @@
+12-11 00:22 loop jetson_ergo_lean: 1 round(s), author prompt /Users/user/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
+12-11 01:02 round 1: author 20261211-002213-train, 59 turns, $0.92
+12-11 01:03 round 1: package FAILED; original routing fails (no grade) (calibration)
+12-11 01:03 round 1: no task (packaging failed); loop stopped
+12-11 01:03 loop jetson_ergo_lean: done; Ergo spent $0.92 in all
+12-11 01:04 loop jetson_ergo_lean: 1 round(s), author prompt /Users/user/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
+12-11 01:04 round 1: author 20261211-002213-train, 59 turns, $0.92
+12-11 01:06 round 1: package ok: starter fails; original routing fails ['skew_module0', 'skew_fraction_module0', 'skew_module1', 'skew_fraction_module1', 'skew_module2', 'skew_fraction_module2', 'skew_module3', 'skew_fraction_module3', 'impedance_relative_error_module0_PCIE0_TX0_P', 'impedance_pointwise_module0_PCIE0_TX0_P', 'impedance_relative_error_module0_PCIE0_TX0_N', 'impedance_pointwise_module0_PCIE0_TX0_N'] (calibration)
+12-11 01:32 round 1: FABLE FAIL ['connectivity_module0_PCIE0_TX0_P', 'connectivity_module0_PCIE0_TX0_N', 'pair_geometry_module0', 'connectivity_m2_0_C_PCIE0_TX0_P', 'connectivity_m2_0_C_PCIE0_TX0_N', 'pair_geometry_m2_0']
+12-11 01:55 round 1: ASTRA FAIL ['connectivity_module0_PCIE0_TX0_P', 'connectivity_module0_PCIE0_TX0_N', 'pair_geometry_module0', 'connectivity_m2_0_C_PCIE0_TX0_P', 'connectivity_m2_0_C_PCIE0_TX0_N', 'pair_geometry_m2_0']
+12-11 01:55 round 1: recorded; frontier not broken
+12-11 01:55 loop jetson_ergo_lean: done; Ergo spent $0.92 in all
+Traceback (most recent call last):
+  File "/private/tmp/claude-501/-Users-user-ee-rlvr-project/098d63fb-7a98-4f00-8e64-2159970dc060/scratchpad/run_erg_rung.py", line 17, in <module>
+    packaged = json.load(open(state_path))["package"]
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/user/ee-rlvr-project/breaker_loop/run_breaker_loop.py", line 517, in run_rung
+    run_agy(loop, rung, tag, packaged["bundle"], env_path, title)
+  File "/Users/user/ee-rlvr-project/breaker_loop/run_breaker_loop.py", line 563, in run_agy
+    run_command(command, env, (), os.path.join(loop.state_dir, tag + ".out"))
+  File "/Users/user/ee-rlvr-project/breaker_loop/run_breaker_loop.py", line 147, in run_command
+    result = subprocess.run(command, cwd=REPO, env=environment, capture_output=True, text=True)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/subprocess.py", line 550, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/subprocess.py", line 1209, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/subprocess.py", line 2115, in _communicate
+    ready = selector.select(timeout)
+            ^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.12/selectors.py", line 415, in select
+    fd_event_list = self._selector.poll(timeout)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+KeyboardInterrupt
+12-11 07:04 round 1: NEON (160 replies) VOID []
+NEON VOID []
+12-11 08:52 round 1: FABLE_XHIGH (160 replies) FAIL ['board_integrity', 'skew_module0', 'skew_fraction_module0', 'coupled_fraction_m2_0', 'skew_m2_0', 'skew_fraction_m2_0']
+FABLE_XHIGH FAIL ['board_integrity', 'skew_module0', 'skew_fraction_module0', 'coupled_fraction_m2_0', 'skew_m2_0', 'skew_fraction_m2_0']

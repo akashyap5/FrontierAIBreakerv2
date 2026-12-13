@@ -25,6 +25,10 @@ RUN_INFO_FILE = "run.json"
 TASK_STATUS_FILE = "status.json"
 TASK_SUMMARY_FILE = "summary.json"
 BUNDLE_META_FILE = os.path.join("bundle", "meta.json")
+BOARD_RENDER_DIR = "board_render"           # KiCad renders of a handed-in board (scripts/render_board.py)
+BOARD_RENDER_INFO_FILE = "render.json"
+BOARD_RENDER_FILE_PATTERN = re.compile(r"^[A-Za-z0-9_]+\.svg$")
+SVG_CONTENT_TYPE = "image/svg+xml"
 ROLLOUT_FILE_GLOB = os.path.join("rollouts", "*_[0-9]*.json")  # <ladder step>_<attempt index>.json
 JSON_SUFFIX = ".json"
 LAUNCH_LOG_NAME_FORMAT = "ui_%Y%m%d-%H%M%S.log"                # time.strftime format, under runs/
@@ -328,6 +332,7 @@ def task_detail(run, task):
             "summary": read_json(os.path.join(task_dir, TASK_SUMMARY_FILE)),
             "files": read_bundle_files(os.path.join(task_dir, "bundle")),
             "gates": read_gate_reports(os.path.join(task_dir, "gates")),
+            "board_render": read_json(os.path.join(task_dir, BOARD_RENDER_DIR, BOARD_RENDER_INFO_FILE)),
             "rollouts": attach_attempt_notes(read_rollouts(os.path.join(task_dir, "rollouts")), run)}
 
 
@@ -571,7 +576,7 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
         self.wfile.write(payload)
 
     def do_GET(self):
-        """/ (the page), /api/state, /api/task?run=&task=, /api/log."""
+        """/ (the page), /api/state, /api/task?run=&task=, /api/render?run=&task=&file=, /api/log."""
         url = urlparse(self.path)
         query = {key: values[0] for key, values in parse_qs(url.query).items()}
         if url.path == "/":
@@ -581,6 +586,8 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
             return self.send_body(HTTPStatus.OK, state())
         if url.path == "/api/task":
             return self.send_task_detail(query.get("run", ""), query.get("task", ""))
+        if url.path == "/api/render":
+            return self.send_board_render(query.get("run", ""), query.get("task", ""), query.get("file", ""))
         if url.path == "/api/log":
             return self.send_body(HTTPStatus.OK, {"log": launch_log_tail()})
         self.send_body(HTTPStatus.NOT_FOUND, {"error": "not found"})
@@ -590,6 +597,17 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
         if not (SAFE_ID_PATTERN.match(run_id) and SAFE_ID_PATTERN.match(task_id)):
             return self.send_body(HTTPStatus.BAD_REQUEST, {"error": "bad id"})
         self.send_body(HTTPStatus.OK, task_detail(run_id, task_id))
+
+    def send_board_render(self, run_id, task_id, file_name):
+        """One SVG from a task's board_render folder, after checking every part of the path is a plain name."""
+        if not (SAFE_ID_PATTERN.match(run_id) and SAFE_ID_PATTERN.match(task_id)
+                and BOARD_RENDER_FILE_PATTERN.match(file_name)):
+            return self.send_body(HTTPStatus.BAD_REQUEST, {"error": "bad name"})
+        path = os.path.join(RUNS_DIR, run_id, "tasks", task_id, BOARD_RENDER_DIR, file_name)
+        if not os.path.isfile(path):
+            return self.send_body(HTTPStatus.NOT_FOUND, {"error": "not found"})
+        with open(path, "rb") as handle:
+            self.send_body(HTTPStatus.OK, handle.read(), SVG_CONTENT_TYPE)
 
     def do_POST(self):
         """/api/launch, /api/stop and /api/diagnose, from this page only."""

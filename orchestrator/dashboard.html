@@ -98,6 +98,7 @@ table { border-collapse: collapse; width: 100%; font-size: 12.5px; }
 th, td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
 th { color: var(--muted); font-weight: 500; }
 td.num { font-family: var(--mono); white-space: nowrap; }
+.boardimg { width: 100%; max-width: 1400px; border: 1px solid #333; }
 .files { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 12px; }
 @media (max-width: 900px) { .files { grid-template-columns: minmax(0, 1fr); } }
 .flist div { font: 12px var(--mono); padding: 4px 8px; border-radius: 6px; cursor: pointer; word-break: break-all; }
@@ -689,8 +690,9 @@ function taskDetailPanel(run) {
   const detail = selectedTaskDetail;
   if (!detail) { panel.append("loading…"); return panel; }
   const tabs = [["overview", "Overview"], ["prompt", "Task prompt"], ["files", `Files (${Object.keys(detail.files).length})`], ["gates", `Gates (${detail.gates.length})`], ["rollouts", `Solver attempts (${detail.rollouts.length})`]];
+  if (detail.board_render) tabs.push(["board", "Board"]);
   panel.append(element("div", { class: "tabs" }, tabs.map(([tabId, label]) => element("div", { class: "tab" + (detailTab === tabId ? " on" : ""), on: { click: () => { detailTab = tabId; render(); } } }, label))));
-  const tabContent = { overview: overviewTab, prompt: promptTab, files: filesTab, gates: gatesTab, rollouts: attemptsTab }[detailTab];
+  const tabContent = { overview: overviewTab, prompt: promptTab, files: filesTab, gates: gatesTab, rollouts: attemptsTab, board: boardTab }[detailTab];
   if (tabContent) panel.append(...tabContent(detail, run));
   return panel;
 }
@@ -731,6 +733,19 @@ function filesTab(detail) {
     on: { click: () => { selectedFileName = name; render(); } } }, (isSolverVisible(name) ? "" : "🔒 ") + name);
   return [element("div", { class: "files" }, element("div", { class: "flist" }, fileNames.map(fileEntry), element("div", { class: "hint" }, "🔒 = hidden from the solver")),
     element("pre", {}, fileNames.length ? detail.files[selectedFileName] : "(bundle not written yet)"))];
+}
+/** KiCad plots of each copper layer the solver added tracks to, cropped to that copper, which is highlighted. */
+function boardTab(detail) {
+  const render = detail.board_render, [runId, taskId] = selectedTaskKey.split("/");
+  const nodes = [element("p", {}, `Handed-in board: ${render.added_tracks} track pieces and ${render.added_vias} vias added `
+    + `on ${render.nets.length} nets (${render.nets.join(", ")}). Added copper is highlighted yellow; open an image for full size.`)];
+  if (!render.images.length) nodes.push(element("div", { class: "hint" }, "No copper was added to the starter board."));
+  for (const image of render.images) {
+    const url = `/api/render?run=${encodeURIComponent(runId)}&task=${encodeURIComponent(taskId)}&file=${encodeURIComponent(image.file)}`;
+    nodes.push(element("div", { class: "sec" }, image.layer),
+      element("a", { href: url, target: "_blank" }, element("img", { class: "boardimg", src: url, alt: image.layer + " plot" })));
+  }
+  return nodes;
 }
 function gatesTab(detail) {
   if (!detail.gates.length) return [element("div", { class: "hint" }, "No gate reports yet.")];

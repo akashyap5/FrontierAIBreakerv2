@@ -19,6 +19,9 @@
 #   CLAUDE_BIN           Claude Code binary (default: `claude` on PATH, else the desktop app's newest copy)
 #   ANTHROPIC_API_KEY    when set, the CLI login check is skipped
 set -uo pipefail
+# A file breaker_loop/holds/<TAG> stops this attempt before it starts (the loop then records it as void).
+HOLD_FILE="$(cd "$(dirname "$0")/.." && pwd)/holds/$3"
+if [ -f "$HOLD_FILE" ]; then echo "held by $HOLD_FILE"; exit 3; fi
 
 USAGE="Usage: bash run_claude_local.sh BUNDLE_DIR PORT TAG [COST_CAP] [MAX_TURNS] [HAND_IN_TURNS] [MAX_TOKENS] [TIMEOUT_S] [ENV_FILE] [MODEL] [EFFORT]"
 MIN_ARGUMENT_COUNT=3
@@ -65,11 +68,12 @@ WATCHDOG_START_DELAY_S=2                           # give the CLI time to create
 LIMITER_START_DELAY_S=4
 DELIVERABLE_SETTLE_S=3                             # let the agent's last upload land before /finish
 GRADE_TIMEOUT_S=900
-AGENT_TOOLS="Bash,Read,Write,Edit"
+# Experiments may widen these (e.g. web access); solver ladder runs keep the defaults.
+AGENT_TOOLS="${SOLVER_AGENT_TOOLS:-Bash,Read,Write,Edit}"
 # The agent's shell runs on this computer: process-killing commands are denied after Opus's `pkill -f cat` (12-02)
 # took down its own bridge, Docker Desktop and every other run. Hung pod commands end at the bridge's per-command cap.
 HOST_PROCESS_KILL_RULES="Bash(kill:*),Bash(pkill:*),Bash(killall:*)"
-DISALLOWED_TOOLS="WebSearch,WebFetch,Agent,Task,$HOST_PROCESS_KILL_RULES"
+DISALLOWED_TOOLS="${SOLVER_DISALLOWED_TOOLS:-WebSearch,WebFetch,Agent,Task},$HOST_PROCESS_KILL_RULES"
 AGENT_PROMPT="Read TASK.md in this directory and carry out the task it describes."
 HANDIN_PROMPT="Your main budget is used up. You have ${HAND_IN_TURNS} final hand-in replies for one purpose only: stop exploring and immediately write/upload your best current result into the deliverable via ./pod or ./pod-put now, even if it is incomplete or imperfect, then summarize what you delivered. Partial work is graded for progress; an untouched deliverable shows none."
 # Start the CLI in its own session (process group) so the watchdog and limiter can stop it with all its children.
@@ -282,7 +286,7 @@ start_claude_session() {
       --permission-mode dontAsk \
       --tools "$AGENT_TOOLS" \
       --disallowedTools "$DISALLOWED_TOOLS" \
-      --allowedTools "Read,Write,Edit,Bash" \
+      --allowedTools "$AGENT_TOOLS" \
       --disable-slash-commands \
       --strict-mcp-config \
       --setting-sources "" \

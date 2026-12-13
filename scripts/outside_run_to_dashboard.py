@@ -12,6 +12,8 @@ It also reads the histories each CLI keeps on its own (a Claude Code session tra
 agy conversation database), which scripts/import_outside_history.py uses for runs whose out/ folder has no events.
 """
 import argparse, glob, json, os, re, shlex, sqlite3, subprocess, sys, tempfile, time
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import render_board
 from datetime import datetime
 
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -23,6 +25,7 @@ CODEX_SESSIONS_DIR = os.path.expanduser("~/.codex/sessions")
 # ---- files in an outside run's out/ folder and in the dashboard's run layout --------------------------------
 EVENTS_FILE, LIMITS_STATE_FILE, LIMITS_FILE = "events.jsonl", "limits_state.json", "limits.json"
 GRADE_FILE, START_EPOCH_FILE, PID_FILE, SOLVER_PROMPT_FILE = "grade.json", "start_epoch", "pid", "TASK.md"
+BOARD_RENDER_DIR = "board_render"          # per-task folder the dashboard serves board images from
 RUN_INFO_FILE, TASK_STATUS_FILE, PROMPT_FILE, META_FILE = "run.json", "status.json", "task_prompt.md", "meta.json"
 RUN_ID_FORMAT = "%Y%m%d-%H%M%S"             # time.strftime format of the run folder's timestamp
 RUN_ID_TEMPLATE = "{stamp}-outside-{tag}"   # matches the hand-copied outside runs already under runs/
@@ -97,6 +100,7 @@ def main():
     run_id = args.run_id or default_run_id(out_dir)
     if not args.follow:
         write_dashboard_run(out_dir, run_id, args.title, args.step, is_live=False)
+        print(render_hand_in(out_dir, run_id))
         return print(f"wrote runs/{run_id}")
     follow(out_dir, run_id, args.title, args.step)
 
@@ -129,7 +133,17 @@ def follow(out_dir, run_id, title, step):
         write_dashboard_run(out_dir, run_id, title, step, is_live=True)
         time.sleep(FOLLOW_INTERVAL_S)
     write_dashboard_run(out_dir, run_id, title, step, is_live=False)
+    print(render_hand_in(out_dir, run_id))
     print(f"wrote runs/{run_id} (final)")
+
+
+def render_hand_in(out_dir, run_id):
+    """KiCad renders of the handed-in board's added copper into the task folder (valid, graded hand-ins only)."""
+    task_dir = os.path.join(RUNS_DIR, run_id, "tasks", run_id + TASK_ID_SUFFIX)
+    try:
+        return "board render: " + render_board.render_attempt(out_dir, os.path.join(task_dir, BOARD_RENDER_DIR))
+    except (OSError, subprocess.SubprocessError) as e:
+        return f"board render failed: {e}"
 
 
 # ---- writing the dashboard run folder ----------------------------------------------------------------------
