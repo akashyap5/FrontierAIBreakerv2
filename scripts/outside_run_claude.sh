@@ -94,7 +94,7 @@ start_bridge() {
 # Start headless Claude Code with a clean environment, allowed only ./pod, ./pod-put and its own folder.
 start_agent() {
   echo "$AGENT_PROMPT" | env -i HOME="$HOME" PATH="$AGENT_PATH" USER="$USER" \
-    CLAUDE_CODE_MAX_OUTPUT_TOKENS="$MAX_OUTPUT_TOKENS_PER_TURN" "$CLAUDE_BIN_PATH" -p --model "$MODEL" \
+    CLAUDE_CODE_DISABLE_AUTO_MEMORY=1 CLAUDE_CODE_DISABLE_GIT_INSTRUCTIONS=1 CLAUDE_CODE_MAX_OUTPUT_TOKENS="$MAX_OUTPUT_TOKENS_PER_TURN" "$CLAUDE_BIN_PATH" -p --model "$MODEL" \
     --effort "$REASONING_EFFORT" --tools "Bash,Read,Write,Edit" --permission-mode dontAsk \
     --allowedTools "Bash(./pod:*)" "Bash(./pod-put:*)" "Read(/$WORK_DIR/**)" "Edit(/$WORK_DIR/**)" "Write(/$WORK_DIR/**)" \
     --strict-mcp-config --setting-sources "" --output-format stream-json --verbose \

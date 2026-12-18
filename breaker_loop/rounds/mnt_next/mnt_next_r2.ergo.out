@@ -1,0 +1,10 @@
+[21:10:24] resume data dropped from 2 attempt files of runs older than the last 20
+[21:10:24] run 20261214-211018-train: mode=training generator=z-ai/glm-5.3 judge=google/gemini-3.8-flash solvers=[('ergo', 'amazon/ergo-1.0', 1)] prompt=v0 artifacts=file://./runs/20261214-211018-train
+[21:10:24] task 20261214-211018-train-t000: recheck of existing bundle 11f697d622b69e87 levers=[]
+[21:10:52]     stage1: PASS
+[21:11:23]     stage2: UNFAIR (3 issues) ['[static] task_prompt.md never names the file the solver must edit: pcb_task/oracle_src/oracle_grade.py', '[static] task_prompt.md never names the file the solver must edit: pcb_task/oracle_src/si_checks.py']
+[21:43:43]     ergo (amazon/ergo-1.0): pass@1 = 1.000 -> stop
+[21:43:43]     decided by ergo: pass@1 = 1.000 (too_easy); failure modes: {}
+[21:43:43]     => valid (repairs=0, cost=$1.441)
+[21:43:44] done: {'valid': 1}; LLM spend $1.441 over 77 calls {'judge': 0.199, 'solver': 1.242}
+[21:43:44] lever weights: {'esr_esl_antiresonance': 0.5, 'coupled_parasitic_injection': 0.5, 'tolerance_corner_tightening': 0.45, 'multi_constraint_packing': 0.5, 'eseries_value_restriction': 0.45, 'loop_stability_compensation': 0.365, 'damping_network_design': 0.5}

@@ -1,0 +1,20 @@
+{
+ "_about": "12-18 user: 'Yes do MNT next 1 with the economy run.' MNT-NEXT-1-ECON (MNT-NEXT-1 plus the economical-routing line, nothing else changed), Neon xhigh, run with helpers/run_single_rung.py, no authoring.",
+ "code_prefix": "MNT-NEXT",
+ "history_name": "none",
+ "author_prompt": "masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md",
+ "author_budget_usd": 0.01,
+ "ladder": [
+  {
+   "label": "NEON_XHIGH",
+   "runner": "agy",
+   "model": "gemini-4-neon-xhigh",
+   "effort": "xhigh",
+   "port": 8921,
+   "cost_cap_usd": 60.0,
+   "max_replies": 320,
+   "max_output_tokens": 1500000,
+   "timeout_s": 21600
+  }
+ ]
+}

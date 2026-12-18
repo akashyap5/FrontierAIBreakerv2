@@ -1,0 +1,103 @@
+RUN thor_nets3_astra_r3_astra_xhigh | limits: {'turns': 89, 'output_tokens': 34036, 'largest_reply_tokens': 3105, 'api_equivalent_usd': 5.41, 'elapsed_s': 1101, 'plan_5h_percent': 96.0, 'stopped_by': None} | leak: none
+GRADE passed = False reward = 0.0
+    board_integrity None True | only target copper and GND vias changed
+    connectivity_tx0_DP2.TX0_C+ None True | one unbranched chain
+    length_tx0_DP2.TX0_C+ 33.7514 True | None
+    connectivity_tx0_DP2.TX0_C- None True | one unbranched chain
+    length_tx0_DP2.TX0_C- 33.7514 True | None
+    coupled_fraction_tx0 0.9223 True | None
+    min_edge_gap_tx0 0.215 True | None
+    skew_tx0 0.0 True | None
+    skew_fraction_tx0 None True | 0.000000 mm mismatch / 33.7514 mm pair length = 0.00000% (limit 0.1%)
+    connectivity_tx2_DP2.TX2_C+ None True | one unbranched chain
+    length_tx2_DP2.TX2_C+ 36.0299 True | None
+    connectivity_tx2_DP2.TX2_C- None True | one unbranched chain
+    length_tx2_DP2.TX2_C- 36.0299 True | None
+    coupled_fraction_tx2 0.9192 True | None
+    min_edge_gap_tx2 0.215 True | None
+    skew_tx2 0.0 True | None
+    skew_fraction_tx2 None True | 0.000000 mm mismatch / 36.0299 mm pair length = 0.00000% (limit 0.1%)
+    connectivity_tx3_DP2.TX3_C+ None True | one unbranched chain
+    length_tx3_DP2.TX3_C+ 37.0953 True | None
+    connectivity_tx3_DP2.TX3_C- None True | one unbranched chain
+    length_tx3_DP2.TX3_C- 37.0953 True | None
+    coupled_fraction_tx3 0.943 True | None
+    min_edge_gap_tx3 0.149 True | None
+    skew_tx3 0.0 True | None
+    skew_fraction_tx3 None True | 0.000001 mm mismatch / 37.0953 mm pair length = 0.00000% (limit 0.1%)
+    pair_mean_spread 3.34391 True | None
+    pair_mean_match None True | pair means [33.751427, 36.029894, 37.095338] mm; spread 3.343910 mm (limit 4.5000 mm)
+    return_vias_DP2.TX0_C+ None True | {"count": 2, "worst_mm": 0.6489992295835111, "vias": [{"p": [99.1705, 84.69], "nearest_gnd_mm": 0.649}, {"p": [93.917, 90.977], "nearest_gnd_mm": 0.5733}]}
+    return_vias_DP2.TX0_C- None True | {"count": 2, "worst_mm": 0.9866919478743114, "vias": [{"p": [98.5905, 84.69], "nearest_gnd_mm": 0.649}, {"p": [93.444, 90.675], "nearest_gnd_mm": 0.9867}]}
+    return_vias_DP2.TX2_C+ None True | {"count": 2, "worst_mm": 0.5960075502877411, "vias": [{"p": [99.1705, 81.625], "nearest_gnd_mm": 0.596}, {"p": [94.28, 96.605], "nearest_gnd_mm": 0.5687}]}
+    return_vias_DP2.TX2_C- None True | {"count": 2, "worst_mm": 0.5960075502877411, "vias": [{"p": [98.5905, 81.625], "nearest_gnd_mm": 0.596}, {"p": [93.64, 96.165], "nearest_gnd_mm": 0.5834}]}
+    return_vias_DP2.TX3_C+ None True | {"count": 2, "worst_mm": 0.6911584478250894, "vias": [{"p": [99.1705, 75.74], "nearest_gnd_mm": 0.6912}, {"p": [92.84, 99.59], "nearest_gnd_mm": 0.6174}]}
+    return_vias_DP2.TX3_C- None True | {"count": 2, "worst_mm": 0.6911584478250894, "vias": [{"p": [98.5905, 75.74], "nearest_gnd_mm": 0.6912}, {"p": [92.84, 99.01], "nearest_gnd_mm": 0.6243}]}
+    reference_plane_DP2.TX0_C+ 0.0 True | None
+    broadside_signal_DP2.TX0_C+ None True | []
+    reference_plane_DP2.TX0_C- 0.0 True | None
+    broadside_signal_DP2.TX0_C- None True | []
+    reference_plane_DP2.TX2_C+ 0.0 True | None
+    broadside_signal_DP2.TX2_C+ None True | []
+    reference_plane_DP2.TX2_C- 0.0 True | None
+    broadside_signal_DP2.TX2_C- None True | []
+    reference_plane_DP2.TX3_C+ 0.0 True | None
+    broadside_signal_DP2.TX3_C+ None True | []
+    reference_plane_DP2.TX3_C- 0.0 True | None
+    broadside_signal_DP2.TX3_C- None True | []
+    impedance_within_10pct_tx0_DP2.TX0_C+ 1.0 True | None
+    impedance_tiers_tx0_DP2.TX0_C+ None True | {"checked_samples": 1188, "checked_length_mm": 23.8656, "shares": {"10": 1.0}, "min_z_diff": 84.8899, "max_z_diff": 89.3159, "limits": [[0.1, 1.0]], "target_ohm": 85.0}
+    impedance_pointwise_calibration_tx0_DP2.TX0_C+ None True | {"max_relative_error": 0.050776, "worst_z_diff": 89.3159, "layer": "In7.Cu", "width": 0.155, "gap": 0.34372388880776084, "note": "reported only; tier limits are the rule 
+    impedance_within_10pct_tx0_DP2.TX0_C- 1.0 True | None
+    impedance_tiers_tx0_DP2.TX0_C- None True | {"checked_samples": 1085, "checked_length_mm": 21.8319, "shares": {"10": 1.0}, "min_z_diff": 84.8899, "max_z_diff": 89.1841, "limits": [[0.1, 1.0]], "target_ohm": 85.0}
+    impedance_pointwise_calibration_tx0_DP2.TX0_C- None True | {"max_relative_error": 0.049225, "worst_z_diff": 89.1841, "layer": "In7.Cu", "width": 0.155, "gap": 0.33718761616074855, "note": "reported only; tier limits are the rule 
+    impedance_within_10pct_tx2_DP2.TX2_C+ 1.0 True | None
+    impedance_tiers_tx2_DP2.TX2_C+ None True | {"checked_samples": 1146, "checked_length_mm": 23.0549, "shares": {"10": 1.0}, "min_z_diff": 84.8899, "max_z_diff": 89.285, "limits": [[0.1, 1.0]], "target_ohm": 85.0}
+    impedance_pointwise_calibration_tx2_DP2.TX2_C+ None True | {"max_relative_error": 0.050412, "worst_z_diff": 89.285, "layer": "In7.Cu", "width": 0.155, "gap": 0.34209773322331405, "note": "reported only; tier limits are the rule 1
+    impedance_within_10pct_tx2_DP2.TX2_C- 1.0 True | None
+    impedance_tiers_tx2_DP2.TX2_C- None True | {"checked_samples": 1063, "checked_length_mm": 21.4306, "shares": {"10": 1.0}, "min_z_diff": 84.8899, "max_z_diff": 89.1841, "limits": [[0.1, 1.0]], "target_ohm": 85.0}
+    impedance_pointwise_calibration_tx2_DP2.TX2_C- None True | {"max_relative_error": 0.049225, "worst_z_diff": 89.1841, "layer": "In7.Cu", "width": 0.155, "gap": 0.337091049595146, "note": "reported only; tier limits are the rule 19
+    impedance_within_10pct_tx3_DP2.TX3_C+ 1.0 True | None
+    impedance_tiers_tx3_DP2.TX3_C+ None True | {"checked_samples": 1329, "checked_length_mm": 26.7627, "shares": {"10": 1.0}, "min_z_diff": 79.5892, "max_z_diff": 89.1841, "limits": [[0.1, 1.0]], "target_ohm": 85.0}
+    impedance_pointwise_calibration_tx3_DP2.TX3_C+ None True | {"max_relative_error": 0.063657, "worst_z_diff": 79.5892, "layer": "In7.Cu", "width": 0.155, "gap": 0.1491287894264676, "note": "reported only; tier limits are the rule 1
+    impedance_within_10pct_tx3_DP2.TX3_C- 1.0 True | None
+    impedance_tiers_tx3_DP2.TX3_C- None True | {"checked_samples": 1325, "checked_length_mm": 26.676, "shares": {"10": 1.0}, "min_z_diff": 79.5892, "max_z_diff": 89.251, "limits": [[0.1, 1.0]], "target_ohm": 85.0}
+    impedance_pointwise_calibration_tx3_DP2.TX3_C- None True | {"max_relative_error": 0.063657, "worst_z_diff": 79.5892, "layer": "In7.Cu", "width": 0.155, "gap": 0.149142620518494, "note": "reported only; tier limits are the rule 19
+    spacing_gap_ratio_tx0_DP2.TX0_C+ 1.35417 True | None
+    spacing_ok_share_tx0_DP2.TX0_C+ 1.0 True | None
+    spacing_signal_tx0_DP2.TX0_C+ None True | {"min_gap_mm": 0.32500000000000395, "required_mm": {"In7.Cu": 0.2400000000000002, "F.Cu": 0.176}, "checked_length_mm": 16.338594001511538, "violating_length_mm": 0.0, "mi
+    spacing_gap_ratio_tx0_DP2.TX0_C- 1.10214 True | None
+    spacing_ok_share_tx0_DP2.TX0_C- 1.0 True | None
+    spacing_signal_tx0_DP2.TX0_C- None True | {"min_gap_mm": 0.26253220039231284, "required_mm": {"In7.Cu": 0.2400000000000002, "F.Cu": 0.176}, "checked_length_mm": 16.25479620105964, "violating_length_mm": 0.0, "min
+    spacing_gap_ratio_tx2_DP2.TX2_C+ 1.16667 True | None
+    spacing_ok_share_tx2_DP2.TX2_C+ 1.0 True | None
+    spacing_signal_tx2_DP2.TX2_C+ None True | {"min_gap_mm": 0.2800000000000046, "required_mm": {"In7.Cu": 0.2400000000000002, "F.Cu": 0.176}, "checked_length_mm": 25.61205772287309, "violating_length_mm": 0.0, "min_
+    spacing_gap_ratio_tx2_DP2.TX2_C- 1.29188 True | None
+    spacing_ok_share_tx2_DP2.TX2_C- 1.0 True | None
+    spacing_signal_tx2_DP2.TX2_C- None True | {"min_gap_mm": 0.31005149122806697, "required_mm": {"In7.Cu": 0.2400000000000002, "F.Cu": 0.176}, "checked_length_mm": 24.954658935897754, "violating_length_mm": 0.0, "mi
+    spacing_gap_ratio_tx3_DP2.TX3_C+ 1.05797 True | None
+    spacing_ok_share_tx3_DP2.TX3_C+ 1.0 True | None
+    spacing_signal_tx3_DP2.TX3_C+ None True | {"min_gap_mm": 0.2539133535792608, "required_mm": {"In7.Cu": 0.2400000000000002, "F.Cu": 0.176}, "checked_length_mm": 28.899519190265647, "violating_length_mm": 0.0, "min
+    spacing_gap_ratio_tx3_DP2.TX3_C- 0.4375 True | None
+    spacing_ok_share_tx3_DP2.TX3_C- 0.900005 False | None
+    spacing_signal_tx3_DP2.TX3_C- None False | {"min_gap_mm": 0.10499999999999785, "required_mm": {"In7.Cu": 0.2400000000000002, "F.Cu": 0.176}, "checked_length_mm": 29.124377690265444, "violating_length_mm": 2.912293
+    drc_target_errors 0 True | None
+    drc_new_errors 0 True | None
+    drc_new_errors_detail None True | {"new": [], "starter_errors": 120, "submitted_errors": 120}
+    drc_unconnected 0 True | None
+    drc_unconnected_detail None True | {"kicad_unconnected": [], "nets_without_complete_path": []}
+    drc_board_other_errors None True | {"count": 115, "note": "reported only; baseline is the starter DRC", "examples": [{"type": "copper_edge_clearance", "severity": "error", "description": "Board edge cleara
+    review_note None True | Review-only judgement items (reported, never graded): via-stub/back-drilling, plane-void compensation, taper/arc aesthetics and general routing elegance. See REVIEW_RULES
+FINAL: Completed all six DisplayPort routes and saved the board at `/sandbox/workspace/jetson-agx-thor-baseboard.kicad_pcb`.
+
+| Lane | Pair-mean length | P/N mismatch |
+|---|---:|---:|
+| TX0 | 32.8806 mm | <0.0001 mm |
+| TX2 | 35.1591 mm | <0.0001 mm |
+| TX3 | 36.2245 mm | <0.0001 mm |
+
+- **Length spread:** 3.3439 mm, within the 4.5000 mm limit.
+- **KiCad 9 DRC:** No new errors after zone refill. All six connections are complete.
+- **Impedance:** The nominal 2-D field calculations stayed within the specified 76.5–93.5 Ω range.
+
+The project, rules, and all unrelated board geometry remain unchanged.

@@ -1,0 +1,69 @@
+RUN kria_nets2_neon_r2_neon_xhigh | limits: {'replies': 84, 'tool_calls': 82, 'output_tokens': 218531, 'list_usd': 7.067, 'elapsed_s': 2338, 'stopped_by': None} | leak: none
+GRADE passed = False reward = 0.0
+    board_integrity None True | only target copper and GND vias changed
+    connectivity_c2m_GTR_DP2_C2M_P None True | one unbranched chain
+    length_c2m_GTR_DP2_C2M_P 37.4858 True | None
+    connectivity_c2m_GTR_DP2_C2M_N None True | one unbranched chain
+    length_c2m_GTR_DP2_C2M_N 37.4858 True | None
+    coupled_fraction_c2m 0.9565 True | None
+    min_edge_gap_c2m 0.148 True | None
+    skew_c2m 1e-05 True | None
+    skew_fraction_c2m None True | 0.000010 mm mismatch / 37.4858 mm pair length = 0.00003% (limit 0.1%)
+    connectivity_m2c_GTR_DP2_M2C_P None True | one unbranched chain
+    length_m2c_GTR_DP2_M2C_P 42.0701 True | None
+    connectivity_m2c_GTR_DP2_M2C_N None True | one unbranched chain
+    length_m2c_GTR_DP2_M2C_N 42.0701 True | None
+    coupled_fraction_m2c 0.9614 True | None
+    min_edge_gap_m2c 0.1417 True | None
+    skew_m2c 0.0 True | None
+    skew_fraction_m2c None True | 0.000004 mm mismatch / 42.0701 mm pair length = 0.00001% (limit 0.1%)
+    return_vias_GTR_DP2_C2M_P None True | {"count": 2, "worst_mm": 0.6120008169929135, "vias": [{"p": [122.8911, 94.077], "nearest_gnd_mm": 0.5543}, {"p": [91.89, 103.016], "nearest_gnd_mm": 0.612}]}
+    return_vias_GTR_DP2_C2M_N None True | {"count": 2, "worst_mm": 0.5950002100839954, "vias": [{"p": [92.845, 103.016], "nearest_gnd_mm": 0.595}, {"p": [123.4601, 94.077], "nearest_gnd_mm": 0.5898}]}
+    return_vias_GTR_DP2_M2C_P None True | {"count": 2, "worst_mm": 0.6120008169929135, "vias": [{"p": [124.7905, 94.077], "nearest_gnd_mm": 0.5922}, {"p": [89.35, 100.476], "nearest_gnd_mm": 0.612}]}
+    return_vias_GTR_DP2_M2C_N None True | {"count": 2, "worst_mm": 0.5950002100839954, "vias": [{"p": [90.305, 100.476], "nearest_gnd_mm": 0.595}, {"p": [125.3595, 94.077], "nearest_gnd_mm": 0.5587}]}
+    reference_plane_GTR_DP2_C2M_P 0.0 True | None
+    broadside_signal_GTR_DP2_C2M_P None True | []
+    reference_plane_GTR_DP2_C2M_N 0.0 True | None
+    broadside_signal_GTR_DP2_C2M_N None True | []
+    reference_plane_GTR_DP2_M2C_P 0.0 True | None
+    broadside_signal_GTR_DP2_M2C_P None True | []
+    reference_plane_GTR_DP2_M2C_N 0.0 True | None
+    broadside_signal_GTR_DP2_M2C_N None True | []
+    impedance_within_1pct_c2m_GTR_DP2_C2M_P 0.0 False | None
+    impedance_within_5pct_c2m_GTR_DP2_C2M_P 1.0 True | None
+    impedance_within_10pct_c2m_GTR_DP2_C2M_P 1.0 True | None
+    impedance_tiers_c2m_GTR_DP2_C2M_P None False | {"checked_samples": 1575, "checked_length_mm": 31.8908, "shares": {"1": 0.0, "5": 1.0, "10": 1.0}, "min_z_diff": 88.3011, "max_z_diff": 88.3011, "limits": [[0.01, 0.903],
+    impedance_pointwise_calibration_c2m_GTR_DP2_C2M_P None True | {"max_relative_error": 0.018877, "worst_z_diff": 88.3011, "layer": "In4.Cu", "width": 0.117, "gap": 0.15290747120394965, "note": "reported only; tier limits are the rule 
+    impedance_within_1pct_c2m_GTR_DP2_C2M_N 0.0 False | None
+    impedance_within_5pct_c2m_GTR_DP2_C2M_N 1.0 True | None
+    impedance_within_10pct_c2m_GTR_DP2_C2M_N 1.0 True | None
+    impedance_tiers_c2m_GTR_DP2_C2M_N None False | {"checked_samples": 1571, "checked_length_mm": 32.2726, "shares": {"1": 0.0, "5": 1.0, "10": 1.0}, "min_z_diff": 88.3011, "max_z_diff": 88.3011, "limits": [[0.01, 0.903],
+    impedance_pointwise_calibration_c2m_GTR_DP2_C2M_N None True | {"max_relative_error": 0.018877, "worst_z_diff": 88.3011, "layer": "In4.Cu", "width": 0.117, "gap": 0.15290747489393042, "note": "reported only; tier limits are the rule 
+    impedance_within_1pct_m2c_GTR_DP2_M2C_P 0.0 False | None
+    impedance_within_5pct_m2c_GTR_DP2_M2C_P 1.0 True | None
+    impedance_within_10pct_m2c_GTR_DP2_M2C_P 1.0 True | None
+    impedance_tiers_m2c_GTR_DP2_M2C_P None False | {"checked_samples": 1602, "checked_length_mm": 32.8491, "shares": {"1": 0.0, "5": 1.0, "10": 1.0}, "min_z_diff": 88.3011, "max_z_diff": 88.3011, "limits": [[0.01, 0.903],
+    impedance_pointwise_calibration_m2c_GTR_DP2_M2C_P None True | {"max_relative_error": 0.018877, "worst_z_diff": 88.3011, "layer": "In4.Cu", "width": 0.117, "gap": 0.15299999999999603, "note": "reported only; tier limits are the rule 
+    impedance_within_1pct_m2c_GTR_DP2_M2C_N 0.0 False | None
+    impedance_within_5pct_m2c_GTR_DP2_M2C_N 1.0 True | None
+    impedance_within_10pct_m2c_GTR_DP2_M2C_N 1.0 True | None
+    impedance_tiers_m2c_GTR_DP2_M2C_N None False | {"checked_samples": 1664, "checked_length_mm": 34.2904, "shares": {"1": 0.0, "5": 1.0, "10": 1.0}, "min_z_diff": 88.3011, "max_z_diff": 88.3011, "limits": [[0.01, 0.903],
+    impedance_pointwise_calibration_m2c_GTR_DP2_M2C_N None True | {"max_relative_error": 0.018877, "worst_z_diff": 88.3011, "layer": "In4.Cu", "width": 0.117, "gap": 0.15299999999999603, "note": "reported only; tier limits are the rule 
+    spacing_gap_ratio_c2m_GTR_DP2_C2M_P 1.87727 True | None
+    spacing_signal_c2m_GTR_DP2_C2M_P None True | {"min_gap_mm": 0.41299900000000367, "required_mm": {"F.Cu": 0.24, "In4.Cu": 0.21999999999999997}, "violations": []}
+    spacing_gap_ratio_c2m_GTR_DP2_C2M_N 3.08337 True | None
+    spacing_signal_c2m_GTR_DP2_C2M_N None True | {"min_gap_mm": 0.6783410414556741, "required_mm": {"F.Cu": 0.24, "In4.Cu": 0.21999999999999997}, "violations": []}
+    spacing_gap_ratio_m2c_GTR_DP2_M2C_P 1.87727 True | None
+    spacing_signal_m2c_GTR_DP2_M2C_P None True | {"min_gap_mm": 0.41299900000000367, "required_mm": {"F.Cu": 0.24, "In4.Cu": 0.21999999999999997}, "violations": []}
+    spacing_gap_ratio_m2c_GTR_DP2_M2C_N 3.10455 True | None
+    spacing_signal_m2c_GTR_DP2_M2C_N None True | {"min_gap_mm": 0.6830000000000114, "required_mm": {"F.Cu": 0.24, "In4.Cu": 0.21999999999999997}, "violations": []}
+    drc_target_errors 0 True | None
+    drc_new_errors 0 True | None
+    drc_new_errors_detail None True | {"new": [], "starter_errors": 0, "submitted_errors": 0}
+    drc_unconnected 0 True | None
+    drc_unconnected_detail None True | {"kicad_unconnected": [], "nets_without_complete_path": []}
+    drc_board_other_errors None True | {"count": 0, "note": "reported only; baseline is the starter DRC", "examples": []}
+    length_review_c2m None True | review only: longest c2m net 37.48580 mm vs original 46.71120 mm (80.25%)
+    length_review_m2c None True | review only: longest m2c net 42.07006 mm vs original 46.71760 mm (90.05%)
+    review_note None True | Review-only judgement items (reported, never graded): via-stub/back-drilling, plane-void compensation, taper/arc aesthetics, AC-cap orientation, general routing elegance,
+FINAL: {"conversation_id": "ec13fde4-2b71-45a0-9244-208c60257514", "status": "SUCCESS", "response": "Waiting for the 3-D openEMS coupled-stripline impedance cross-check to complete.\nWaiting for the pad bounding-box inspection script to complete.\nWaiting for the container command queue to clear after cancelling the long openEMS run.\nWaiting for the container process check to return.\nWaiting for the 3-D openEMS via-transition simulations to finish.\nWaiting for the calibrated 3-D openEMS line and via-transition simulations to finish.\nWaiting for the point-by-point 2-D field-solve impedance verification to finish.\nWaiting for the regenerated board DRC and full point-by-point 2-D SI verification to complete.\nWaiting for the final workspace cleanup, zone refill, and KiCad 9 DRC check to finish.\n\nCompleted routing of all four USB 3.2 Gen 1 SuperSpeed uplink nets specified in [TASK.md](file:/

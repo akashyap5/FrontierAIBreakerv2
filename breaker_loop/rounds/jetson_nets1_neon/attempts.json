@@ -1,0 +1,29 @@
+{
+ "ladder": [
+  {
+   "label": "NEON_XHIGH_NETS1",
+   "tag": "jetson_nets1_neon_r1_neon_xhigh_nets1",
+   "out_dir": "/Users/user/ee-rlvr-project/breaker_loop/rounds/jetson_nets1_neon/runs/jetson_nets1_neon_r1_neon_xhigh_nets1/out",
+   "run_id": "20261214-120640-outside-jetson_nets1_neon_r1_neon_xhigh_nets1",
+   "rollout": "neon_0",
+   "verdict": "FAIL",
+   "failing_checks": [
+    "skew_rx2",
+    "skew_fraction_rx2",
+    "spacing_gap_ratio_rx1_PCIE0_RX1_N",
+    "spacing_signal_rx1_PCIE0_RX1_N",
+    "spacing_gap_ratio_rx2_PCIE0_RX2_P",
+    "spacing_signal_rx2_PCIE0_RX2_P",
+    "spacing_gap_ratio_rx2_PCIE0_RX2_N",
+    "spacing_signal_rx2_PCIE0_RX2_N",
+    "spacing_gap_ratio_rx3_PCIE0_RX3_P",
+    "spacing_signal_rx3_PCIE0_RX3_P",
+    "spacing_gap_ratio_rx3_PCIE0_RX3_N",
+    "spacing_signal_rx3_PCIE0_RX3_N"
+   ],
+   "lane_score": null,
+   "lanes_passed": {},
+   "stop_reason": null
+  }
+ ]
+}

@@ -1,0 +1,5 @@
+START astra_xhigh turn limit 140
+RESULT {"solver": "astra_xhigh", "run_id": "20261216-234157-train", "passed": true, "turns": 125, "cost_usd": 15.53863, "stop_reason": "submitted"}
+turn limit for the other models: 188
+START kimi_high turn limit 188
+STOPPED: kimi_high left no attempt; see breaker_loop/rounds/mnt_api_check/kimi_high.out

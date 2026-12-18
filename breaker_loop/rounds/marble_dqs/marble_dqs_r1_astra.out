@@ -1,0 +1,124 @@
+RUN marble_dqs_r1_astra | limits: {'turns': 76, 'output_tokens': 36042, 'largest_reply_tokens': 3659, 'api_equivalent_usd': 5.46, 'elapsed_s': 1254, 'plan_5h_percent': 31.0, 'stopped_by': None} | leak: none
+GRADE passed = False reward = 0.0
+    board_integrity None True | starter inventory unavailable; not graded
+    connectivity_dqs0_DDR3_DQS0_P None True | one unbranched chain
+    length_dqs0_DDR3_DQS0_P 39.9372 True | None
+    connectivity_dqs0_DDR3_DQS0_N None True | one unbranched chain
+    length_dqs0_DDR3_DQS0_N 39.9372 True | None
+    coupled_fraction_dqs0 0.8803 True | None
+    min_edge_gap_dqs0 0.177 True | None
+    skew_dqs0 0.0 True | None
+    skew_fraction_dqs0 None True | 0.000000 mm mismatch / 39.9372 mm pair length = 0.00000% (limit 0.1%)
+    connectivity_dqs1_DDR3_DQS1_P None True | one unbranched chain
+    length_dqs1_DDR3_DQS1_P 37.2165 True | None
+    connectivity_dqs1_DDR3_DQS1_N None True | one unbranched chain
+    length_dqs1_DDR3_DQS1_N 37.2165 True | None
+    coupled_fraction_dqs1 0.9278 True | None
+    min_edge_gap_dqs1 0.19 True | None
+    skew_dqs1 0.0 True | None
+    skew_fraction_dqs1 None True | 0.000000 mm mismatch / 37.2165 mm pair length = 0.00000% (limit 0.1%)
+    connectivity_dqs7_DDR3_DQS7_P None True | one unbranched chain
+    length_dqs7_DDR3_DQS7_P 55.168 True | None
+    connectivity_dqs7_DDR3_DQS7_N None True | one unbranched chain
+    length_dqs7_DDR3_DQS7_N 55.168 True | None
+    coupled_fraction_dqs7 0.9165 True | None
+    min_edge_gap_dqs7 0.19 True | None
+    skew_dqs7 0.0 True | None
+    skew_fraction_dqs7 None True | 0.000000 mm mismatch / 55.1680 mm pair length = 0.00000% (limit 0.1%)
+    return_vias_DDR3_DQS0_P None True | {"count": 2, "worst_mm": 1.4142135623730951, "vias": [{"p": [209.43, 102.426], "nearest_gnd_mm": 1.1228}, {"p": [223.77, 130.5], "nearest_gnd_mm": 1.4142}]}
+    return_vias_DDR3_DQS0_N None True | {"count": 2, "worst_mm": 1.398837502499853, "vias": [{"p": [223.77, 129.5], "nearest_gnd_mm": 0.83}, {"p": [208.9401, 102.13], "nearest_gnd_mm": 1.3988}]}
+    return_vias_DDR3_DQS1_P None True | {"count": 2, "worst_mm": 1.4142135623730951, "vias": [{"p": [216.018, 106.32], "nearest_gnd_mm": 0.6807}, {"p": [223.77, 136.5], "nearest_gnd_mm": 1.4142}]}
+    return_vias_DDR3_DQS1_N None True | {"count": 2, "worst_mm": 1.0, "vias": [{"p": [215.418, 106.32], "nearest_gnd_mm": 0.6163}, {"p": [222.77, 136.5], "nearest_gnd_mm": 1.0}]}
+    return_vias_DDR3_DQS7_P None True | {"count": 2, "worst_mm": 1.4142135623730951, "vias": [{"p": [265.925, 102.1], "nearest_gnd_mm": 0.668}, {"p": [236.77, 136.5], "nearest_gnd_mm": 1.4142}]}
+    return_vias_DDR3_DQS7_N None True | {"count": 2, "worst_mm": 1.0, "vias": [{"p": [237.77, 136.5], "nearest_gnd_mm": 1.0}, {"p": [265.795, 102.8508], "nearest_gnd_mm": 0.633}]}
+    reference_plane_DDR3_DQS0_P 0.0 True | None
+    broadside_signal_DDR3_DQS0_P None True | []
+    reference_plane_DDR3_DQS0_N 0.0 True | None
+    broadside_signal_DDR3_DQS0_N None True | []
+    reference_plane_DDR3_DQS1_P 0.2203 True | None
+    reference_plane_detail_DDR3_DQS1_P None True | [{"start": 1.86, "end": 1.9602, "layer": "In9.Cu", "references": ["GND8.Cu", "GND10.Cu"], "samples": 12}, {"start": 2.7412, "end": 2.9615, "layer": "In9.Cu", "references"
+    broadside_signal_DDR3_DQS1_P None True | []
+    reference_plane_DDR3_DQS1_N 0.2203 True | None
+    reference_plane_detail_DDR3_DQS1_N None True | [{"start": 2.7412, "end": 2.9615, "layer": "In9.Cu", "references": ["GND8.Cu", "GND10.Cu"], "samples": 24}, {"start": 3.7426, "end": 3.9629, "layer": "In9.Cu", "reference
+    broadside_signal_DDR3_DQS1_N None True | []
+    reference_plane_DDR3_DQS7_P 0.3006 True | None
+    reference_plane_detail_DDR3_DQS7_P None True | [{"start": 1.8536, "end": 1.9939, "layer": "In9.Cu", "references": ["GND8.Cu", "GND10.Cu"], "samples": 25}, {"start": 3.6972, "end": 3.9978, "layer": "In9.Cu", "reference
+    broadside_signal_DDR3_DQS7_P None True | []
+    reference_plane_DDR3_DQS7_N 0.3007 True | None
+    reference_plane_detail_DDR3_DQS7_N None True | [{"start": 1.8674, "end": 1.9075, "layer": "In9.Cu", "references": ["GND8.Cu", "GND10.Cu"], "samples": 3}, {"start": 2.8296, "end": 2.9098, "layer": "In9.Cu", "references
+    broadside_signal_DDR3_DQS7_N None True | []
+    impedance_within_1pct_dqs0_DDR3_DQS0_P 0.982766 True | None
+    impedance_within_5pct_dqs0_DDR3_DQS0_P 0.997534 True | None
+    impedance_within_10pct_dqs0_DDR3_DQS0_P 1.0 True | None
+    impedance_tiers_dqs0_DDR3_DQS0_P None True | {"checked_samples": 1631, "checked_length_mm": 32.685, "shares": {"1": 0.982766, "5": 0.997534, "10": 1.0}, "min_z_diff": 94.344, "max_z_diff": 101.44, "limits": [[0.01, 
+    impedance_pointwise_calibration_dqs0_DDR3_DQS0_P None True | {"max_relative_error": 0.05656, "worst_z_diff": 94.344, "layer": "In7.Cu", "width": 0.113, "gap": 0.17717490586679818, "note": "reported only; tier limits are the rule 19
+    impedance_within_1pct_dqs0_DDR3_DQS0_N 0.978085 True | None
+    impedance_within_5pct_dqs0_DDR3_DQS0_N 0.997485 True | None
+    impedance_within_10pct_dqs0_DDR3_DQS0_N 1.0 True | None
+    impedance_tiers_dqs0_DDR3_DQS0_N None True | {"checked_samples": 1630, "checked_length_mm": 32.7032, "shares": {"1": 0.978085, "5": 0.997485, "10": 1.0}, "min_z_diff": 94.8174, "max_z_diff": 105.218, "limits": [[0.0
+    impedance_pointwise_calibration_dqs0_DDR3_DQS0_N None True | {"max_relative_error": 0.05218, "worst_z_diff": 105.218, "layer": "In7.Cu", "width": 0.1, "gap": 0.38987999999999945, "note": "reported only; tier limits are the rule 19 
+    impedance_within_1pct_dqs1_DDR3_DQS1_P 0.996889 True | None
+    impedance_within_5pct_dqs1_DDR3_DQS1_P 1.0 True | None
+    impedance_within_10pct_dqs1_DDR3_DQS1_P 1.0 True | None
+    impedance_tiers_dqs1_DDR3_DQS1_P None True | {"checked_samples": 1286, "checked_length_mm": 25.7318, "shares": {"1": 0.996889, "5": 1.0, "10": 1.0}, "min_z_diff": 100.2955, "max_z_diff": 101.4397, "limits": [[0.01, 
+    impedance_pointwise_calibration_dqs1_DDR3_DQS1_P None True | {"max_relative_error": 0.014397, "worst_z_diff": 101.4397, "layer": "In9.Cu", "width": 0.1, "gap": 0.21019965675248584, "note": "reported only; tier limits are the rule 1
+    impedance_within_1pct_dqs1_DDR3_DQS1_N 0.996955 True | None
+    impedance_within_5pct_dqs1_DDR3_DQS1_N 1.0 True | None
+    impedance_within_10pct_dqs1_DDR3_DQS1_N 1.0 True | None
+    impedance_tiers_dqs1_DDR3_DQS1_N None True | {"checked_samples": 1313, "checked_length_mm": 26.2725, "shares": {"1": 0.996955, "5": 1.0, "10": 1.0}, "min_z_diff": 100.2955, "max_z_diff": 101.4397, "limits": [[0.01, 
+    impedance_pointwise_calibration_dqs1_DDR3_DQS1_N None True | {"max_relative_error": 0.014397, "worst_z_diff": 101.4397, "layer": "In9.Cu", "width": 0.1, "gap": 0.2102044939897019, "note": "reported only; tier limits are the rule 19
+    impedance_within_1pct_dqs7_DDR3_DQS7_P 0.988765 True | None
+    impedance_within_5pct_dqs7_DDR3_DQS7_P 1.0 True | None
+    impedance_within_10pct_dqs7_DDR3_DQS7_P 1.0 True | None
+    impedance_tiers_dqs7_DDR3_DQS7_P None True | {"checked_samples": 2408, "checked_length_mm": 48.2629, "shares": {"1": 0.988765, "5": 1.0, "10": 1.0}, "min_z_diff": 98.8613, "max_z_diff": 104.2705, "limits": [[0.01, 0
+    impedance_pointwise_calibration_dqs7_DDR3_DQS7_P None True | {"max_relative_error": 0.042705, "worst_z_diff": 104.2705, "layer": "In9.Cu", "width": 0.1, "gap": 0.3025265514665746, "note": "reported only; tier limits are the rule 19
+    impedance_within_1pct_dqs7_DDR3_DQS7_N 0.990755 True | None
+    impedance_within_5pct_dqs7_DDR3_DQS7_N 1.0 True | None
+    impedance_within_10pct_dqs7_DDR3_DQS7_N 1.0 True | None
+    impedance_tiers_dqs7_DDR3_DQS7_N None True | {"checked_samples": 2391, "checked_length_mm": 47.9176, "shares": {"1": 0.990755, "5": 1.0, "10": 1.0}, "min_z_diff": 95.1835, "max_z_diff": 101.4397, "limits": [[0.01, 0
+    impedance_pointwise_calibration_dqs7_DDR3_DQS7_N None True | {"max_relative_error": 0.048165, "worst_z_diff": 95.1835, "layer": "In9.Cu", "width": 0.113, "gap": 0.19064168831082143, "note": "reported only; tier limits are the rule 
+    spacing_gap_ratio_dqs0_DDR3_DQS0_P 0.86443 True | None
+    spacing_signal_dqs0_DDR3_DQS0_P None True | {"min_gap_mm": 0.19017402343655654, "required_mm": {"In7.Cu": 0.21999999999999975, "F.Cu": 0.21999999999999997}, "compliant_share": 0.990284755304005, "share_limit": 0.94
+    spacing_share_2h_dqs0_DDR3_DQS0_P 0.990285 True | None
+    spacing_closest_dqs0_DDR3_DQS0_P 1.598101 True | None
+    spacing_closest_detail_dqs0_DDR3_DQS0_P None True | {"layer_min_gaps": {"In7.Cu": 0.19017402343655654, "F.Cu": 0.9507569774918353}, "limit_by_layer": {"In7.Cu": 0.119, "In9.Cu": 0.102}, "violations": []}
+    spacing_gap_ratio_dqs0_DDR3_DQS0_N 1.0786 True | None
+    spacing_signal_dqs0_DDR3_DQS0_N None True | {"min_gap_mm": 0.2372930179975114, "required_mm": {"In7.Cu": 0.21999999999999975, "F.Cu": 0.21999999999999997}, "compliant_share": 1.0, "share_limit": 0.977, "violations"
+    spacing_share_2h_dqs0_DDR3_DQS0_N 1.0 True | None
+    spacing_closest_dqs0_DDR3_DQS0_N 1.994059 True | None
+    spacing_closest_detail_dqs0_DDR3_DQS0_N None True | {"layer_min_gaps": {"In7.Cu": 0.2372930179975114, "F.Cu": 0.6339102408851717}, "limit_by_layer": {"In7.Cu": 0.119, "In9.Cu": 0.102}, "violations": []}
+    spacing_gap_ratio_dqs1_DDR3_DQS1_P 0.59124 True | None
+    spacing_signal_dqs1_DDR3_DQS1_P None True | {"min_gap_mm": 0.1300737133425327, "required_mm": {"In9.Cu": 0.21999999999999975}, "compliant_share": 0.9587500349400089, "share_limit": 0.925, "violations": [{"layer": "
+    spacing_share_2h_dqs1_DDR3_DQS1_P 0.95875 True | None
+    spacing_closest_dqs1_DDR3_DQS1_P 1.275232 True | None
+    spacing_closest_detail_dqs1_DDR3_DQS1_P None True | {"layer_min_gaps": {"In9.Cu": 0.1300737133425327}, "limit_by_layer": {"In7.Cu": 0.119, "In9.Cu": 0.102}, "violations": []}
+    spacing_gap_ratio_dqs1_DDR3_DQS1_N 0.59124 True | None
+    spacing_signal_dqs1_DDR3_DQS1_N None True | {"min_gap_mm": 0.1300738372630615, "required_mm": {"In9.Cu": 0.21999999999999975}, "compliant_share": 0.9397793742477324, "share_limit": 0.922, "violations": [{"layer": "
+    spacing_share_2h_dqs1_DDR3_DQS1_N 0.939779 True | None
+    spacing_closest_dqs1_DDR3_DQS1_N 1.275234 True | None
+    spacing_closest_detail_dqs1_DDR3_DQS1_N None True | {"layer_min_gaps": {"In9.Cu": 0.1300738372630615}, "limit_by_layer": {"In7.Cu": 0.119, "In9.Cu": 0.102}, "violations": []}
+    spacing_gap_ratio_dqs7_DDR3_DQS7_P 0.5046 True | None
+    spacing_signal_dqs7_DDR3_DQS7_P None False | {"min_gap_mm": 0.11101268757278554, "required_mm": {"In9.Cu": 0.21999999999999975, "F.Cu": 0.21999999999999997}, "compliant_share": 0.9411929105669891, "share_limit": 0.9
+    spacing_share_2h_dqs7_DDR3_DQS7_P 0.941193 False | None
+    spacing_closest_dqs7_DDR3_DQS7_P 1.08836 True | None
+    spacing_closest_detail_dqs7_DDR3_DQS7_P None True | {"layer_min_gaps": {"In9.Cu": 0.11101268757278554, "F.Cu": 0.9734999999999886}, "limit_by_layer": {"In7.Cu": 0.119, "In9.Cu": 0.102}, "violations": []}
+    spacing_gap_ratio_dqs7_DDR3_DQS7_N 0.50594 True | None
+    spacing_signal_dqs7_DDR3_DQS7_N None False | {"min_gap_mm": 0.11130681833771333, "required_mm": {"In9.Cu": 0.21999999999999975, "F.Cu": 0.21999999999999997}, "compliant_share": 0.9429191672270179, "share_limit": 0.9
+    spacing_share_2h_dqs7_DDR3_DQS7_N 0.942919 False | None
+    spacing_closest_dqs7_DDR3_DQS7_N 1.091243 True | None
+    spacing_closest_detail_dqs7_DDR3_DQS7_N None True | {"layer_min_gaps": {"In9.Cu": 0.11130681833771333, "F.Cu": 0.9664060429767553}, "limit_by_layer": {"In7.Cu": 0.119, "In9.Cu": 0.102}, "violations": []}
+    drc_unconnected 0 True | None
+    drc_unconnected_detail None True | {"kicad_unconnected": [], "nets_without_complete_path": []}
+    drc_board_other_errors None True | {"count": 28, "note": "reported only; baseline is the starter DRC", "examples": [{"type": "copper_edge_clearance", "severity": "error", "description": "Board edge clearan
+    review_note None True | Review-only judgement items (reported, never graded): via-stub/back-drilling, plane-void compensation, taper/arc aesthetics and general routing elegance. See REVIEW_RULES
+FINAL: Completed all three DDR3 differential pairs in `/sandbox/workspace/Marble.kicad_pcb`. The project and rules files remain unchanged.
+
+| Pair | Length per leg | P/N mismatch |
+|---|---:|---:|
+| DQS0 | 39.932 mm | <0.001 mm |
+| DQS1 | 37.212 mm | <0.001 mm |
+| DQS7 | 55.163 mm | <0.001 mm |
+
+**Verification passed.** KiCad 9 reported zero unconnected items and no new DRC errors after zone refill. All 49 pre-existing errors remain unchanged.
+
+An independent 2-D field calculation estimated that every leg exceeds all three impedance acceptance thresholds. The grading environment’s own impedance evaluation remains unverified.

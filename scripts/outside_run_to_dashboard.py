@@ -140,10 +140,21 @@ def follow(out_dir, run_id, title, step):
 def render_hand_in(out_dir, run_id):
     """KiCad renders of the handed-in board's added copper into the task folder (valid, graded hand-ins only)."""
     task_dir = os.path.join(RUNS_DIR, run_id, "tasks", run_id + TASK_ID_SUFFIX)
+    dest_dir = os.path.join(task_dir, BOARD_RENDER_DIR)
     try:
-        return "board render: " + render_board.render_attempt(out_dir, os.path.join(task_dir, BOARD_RENDER_DIR))
+        gold_path = gold_board(out_dir)
+        if gold_path:
+            return "board render: " + render_board.render_attempt_with_gold(out_dir, dest_dir, gold_path)
+        return "board render: " + render_board.render_attempt(out_dir, dest_dir)
     except (OSError, subprocess.SubprocessError) as e:
         return f"board render failed: {e}"
+
+
+def gold_board(out_dir):
+    """The original routing matching the handed-in board's file name, so the dashboard can show it alongside."""
+    deliverable_dir = os.path.join(out_dir, render_board.DELIVERABLE_DIR)
+    boards = [name for name in os.listdir(deliverable_dir) if name.endswith(".kicad_pcb")] if os.path.isdir(deliverable_dir) else []
+    return render_board.reference_board(out_dir, boards[0]) if boards else None
 
 
 # ---- writing the dashboard run folder ----------------------------------------------------------------------

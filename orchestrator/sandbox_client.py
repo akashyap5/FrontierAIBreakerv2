@@ -18,7 +18,7 @@ from kubernetes import client, config
 from kubernetes.client.rest import ApiException
 
 SANDBOX_DAEMON_PORT = 8080
-MAX_TAR_FILE_BYTES = 64_000_000          # real boards run to tens of MB (the Jetson baseboard is 36 MB); a pull skips larger files
+MAX_TAR_FILE_BYTES = 200_000_000         # real boards run to tens of MB (Jetson Orin 36 MB, Jetson AGX Thor 86 MB); a pull skips larger files
 TAR_FILE_MODE = 0o644
 
 HTTP_OK = 200

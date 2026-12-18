@@ -1,0 +1,7 @@
+build: pcb_text = apply_stackup(read(STEM + ".kicad_pcb"))
+                             ~~~~^^^^^^^^^^^^^^^^^^^^^
+  File "/sandbox/workspace/pcb_task/build.py", line 60, in read
+    with open(os.path.join(BOARD_DIR, name), encoding="utf-8") as handle:
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/sandbox/workspace/board/jetson-agx-thor-baseboard.kicad_pcb'
+package error: SandboxError('GET /download -> HTTP 404: {"error": "no such dir"}')

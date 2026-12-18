@@ -1,0 +1,18 @@
+{
+  "providers": {
+    "amazon-bedrock": {
+      "models": [
+        {
+          "id": "us.amazon.ergo-1.0",
+          "name": "Amazon Ergo 1.0 (Bedrock, US routing)",
+          "reasoning": true,
+          "input": [
+            "text"
+          ],
+          "contextWindow": 1048576,
+          "maxTokens": 131072
+        }
+      ]
+    }
+  }
+}

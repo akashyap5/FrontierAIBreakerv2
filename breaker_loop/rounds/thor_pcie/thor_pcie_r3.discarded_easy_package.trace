@@ -1,0 +1,7 @@
+build: target nets (10): /Expansion connector/PCIe_{C2x1}.RX0+, /Expansion connector/PCIe_{C2x1}.RX0-, /Expansion connector/PCIe_{C2x1}.TX0+, /Expansion connector/PCIe_{C2x1}.TX0-, /Expansion connector/PCIe_{C2x1}.CLK+, /Expansion connector/PCIe_{C2x1}.CLK-, /Expansion connector/PCIe_{C3x2}.RX0+, /Expansion connector/PCIe_{C3x2}.RX0-, /Expansion connector/PCIe_{C3x2}.RX1+, /Expansion connector/PCIe_{C3x2}.RX1-
+removed 1952 lines (242 copper objects) from starter
+wrote /sandbox/workspace/pcb_task/out/starter
+wrote /sandbox/workspace/pcb_task/out/original
+wrote /sandbox/workspace/pcb_task/task_prompt.md
+gold: passed=True checks=148 failed=[] wall_s=180
+starter: passed=False checks=33 failed=['connectivity_c2rx_PCIe_{C2x1}.RX0+', 'connectivity_c2rx_PCIe_{C2x1}.RX0-', 'pair_geometry_c2rx', 'connectivity_c2tx_PCIe_{C2x1}.TX0+', 'connectivity_c2tx_PCIe_{C2x1}.TX0-', 'pair_geometry_c2tx', 'connectivity_c3rx0_PCIe_{C3x2}.RX0+', 'connectivity_c3rx0_PCIe_{C3x2}.RX0-', 'pair_geometry_c3rx0', 'connectivity_c3rx1_PCIe_{C3x2}.RX1+', 'connectivity_c3rx1_PCIe_{C3x2}.RX1-', 'pair_geometry_c3rx1'] wall_s=91

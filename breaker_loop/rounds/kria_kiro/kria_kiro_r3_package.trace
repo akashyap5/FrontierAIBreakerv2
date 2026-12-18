@@ -1,0 +1,7 @@
+build: target nets (6): /Display Port/GTR_DP0_M2C_P, /Display Port/GTR_DP0_M2C_N, /Display Port/GTR_DP1_M2C_P, /Display Port/GTR_DP1_M2C_N, /Camera interface/HPA06_P, /Camera interface/HPA06_N
+removed 4004 lines (497 copper objects) from starter
+wrote /sandbox/workspace/pcb_task/out/starter
+wrote /sandbox/workspace/pcb_task/out/original
+wrote /sandbox/workspace/pcb_task/task_prompt.md
+gold: passed=True checks=95 failed=[] wall_s=556
+starter: passed=False checks=26 failed=['connectivity_dp0_GTR_DP0_M2C_P', 'connectivity_dp0_GTR_DP0_M2C_N', 'pair_geometry_dp0', 'connectivity_dp1_GTR_DP1_M2C_P', 'connectivity_dp1_GTR_DP1_M2C_N', 'pair_geometry_dp1', 'connectivity_hpa06_HPA06_P', 'connectivity_hpa06_HPA06_N', 'pair_geometry_hpa06', 'length_review_dp0', 'length_review_dp1', 'length_review_hpa06'] wall_s=45

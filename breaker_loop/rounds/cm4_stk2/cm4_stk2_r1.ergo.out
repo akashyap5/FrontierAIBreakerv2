@@ -1,0 +1,9 @@
+[20:35:14] run 20261213-203509-train: mode=training generator=z-ai/glm-5.3 judge=google/gemini-3.8-flash solvers=[('ergo', 'amazon/ergo-1.0', 1)] prompt=v0 artifacts=file://./runs/20261213-203509-train
+[20:35:14] task 20261213-203509-train-t000: recheck of existing bundle 5aab646e61dd9c01 levers=[]
+[20:35:29]     stage1: PASS
+[20:35:55]     stage2: UNFAIR (3 issues) ['[static] task_prompt.md never names the file the solver must edit: pcb_task/oracle_src/oracle_grade.py', '[static] task_prompt.md never names the file the solver must edit: pcb_task/oracle_src/si_checks.py']
+[21:16:53]     ergo (amazon/ergo-1.0): pass@1 = 1.000 -> stop
+[21:16:53]     decided by ergo: pass@1 = 1.000 (too_easy); failure modes: {}
+[21:16:53]     => valid (repairs=0, cost=$1.296)
+[21:16:53] done: {'valid': 1}; LLM spend $1.296 over 95 calls {'judge': 0.116, 'solver': 1.18}
+[21:16:53] lever weights: {'esr_esl_antiresonance': 0.5, 'coupled_parasitic_injection': 0.5, 'tolerance_corner_tightening': 0.45, 'multi_constraint_packing': 0.5, 'eseries_value_restriction': 0.45, 'loop_stability_compensation': 0.365, 'damping_network_design': 0.5}

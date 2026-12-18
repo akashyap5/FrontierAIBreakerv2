@@ -1,0 +1,7 @@
+build: target nets (6): /SDRAM/DDR3_DQS0_P, /SDRAM/DDR3_DQS0_N, /SDRAM/DDR3_DQS1_P, /SDRAM/DDR3_DQS1_N, /SDRAM/DDR3_DQS7_P, /SDRAM/DDR3_DQS7_N
+removed 5696 lines (712 copper objects) from starter
+wrote /sandbox/workspace/pcb_task/out/starter
+wrote /sandbox/workspace/pcb_task/out/original
+wrote /sandbox/workspace/pcb_task/task_prompt.md
+gold: passed=True checks=111 failed=[] wall_s=181
+starter: passed=False checks=20 failed=['connectivity_dqs0_DDR3_DQS0_P', 'connectivity_dqs0_DDR3_DQS0_N', 'pair_geometry_dqs0', 'connectivity_dqs1_DDR3_DQS1_P', 'connectivity_dqs1_DDR3_DQS1_N', 'pair_geometry_dqs1', 'connectivity_dqs7_DDR3_DQS7_P', 'connectivity_dqs7_DDR3_DQS7_N', 'pair_geometry_dqs7', 'drc_unconnected', 'drc_unconnected_detail'] wall_s=92

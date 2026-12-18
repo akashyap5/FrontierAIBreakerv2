@@ -1,0 +1,149 @@
+{
+ "passed": false,
+ "reward": 0.0,
+ "checks": [
+  {
+   "name": "board_integrity",
+   "passed": true,
+   "detail": "only target copper and GND vias changed",
+   "margin": null
+  },
+  {
+   "name": "connectivity_c2m_GTR_DP2_C2M_P",
+   "passed": false,
+   "detail": "pad C52.1 unconnected; pad J_SOM240_1.B53 unconnected",
+   "margin": null
+  },
+  {
+   "name": "connectivity_c2m_GTR_DP2_C2M_N",
+   "passed": false,
+   "detail": "pad C53.1 unconnected; pad J_SOM240_1.B54 unconnected",
+   "margin": null
+  },
+  {
+   "name": "pair_geometry_c2m",
+   "passed": false,
+   "detail": "both legs must be complete before pair geometry can be measured",
+   "margin": null
+  },
+  {
+   "name": "connectivity_m2c_GTR_DP2_M2C_P",
+   "passed": false,
+   "detail": "pad C54.1 unconnected; pad J_SOM240_1.D57 unconnected",
+   "margin": null
+  },
+  {
+   "name": "connectivity_m2c_GTR_DP2_M2C_N",
+   "passed": false,
+   "detail": "pad C55.1 unconnected; pad J_SOM240_1.D58 unconnected",
+   "margin": null
+  },
+  {
+   "name": "pair_geometry_m2c",
+   "passed": false,
+   "detail": "both legs must be complete before pair geometry can be measured",
+   "margin": null
+  },
+  {
+   "name": "return_vias_GTR_DP2_C2M_P",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_GTR_DP2_C2M_N",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_GTR_DP2_M2C_P",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_GTR_DP2_M2C_N",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "drc_target_errors",
+   "value": 0,
+   "hi": 0,
+   "kind": "count",
+   "passed": true,
+   "margin": null
+  },
+  {
+   "name": "drc_new_errors",
+   "value": 0,
+   "hi": 0,
+   "kind": "count",
+   "passed": true,
+   "margin": null
+  },
+  {
+   "name": "drc_new_errors_detail",
+   "passed": true,
+   "detail": "{\"new\": [], \"starter_errors\": 0, \"submitted_errors\": 0}",
+   "margin": null
+  },
+  {
+   "name": "drc_unconnected",
+   "value": 4,
+   "hi": 0,
+   "kind": "count",
+   "passed": false,
+   "margin": null
+  },
+  {
+   "name": "drc_unconnected_detail",
+   "passed": false,
+   "detail": "{\"kicad_unconnected\": [{\"description\": \"Missing connection between items\", \"items\": [{\"description\": \"Pad B53 [/USB/GTR_DP2_C2M_P] of J_SOM240_1 on F.Cu\", \"pos\": {\"x\": 92.3675, \"y\": 103.3335}, \"uuid\": \"73bd566a-ed2f-48dd-9344-5b2ad9f2810c\"}, {\"description\": \"Pad 1 [/USB/GTR_DP2_C2M_P] of C52 on F.Cu\", \"pos\": {\"x\": 122.701223, \"y\": 93.394}, \"uuid\": \"4fb7c041-31d4-45bb-b467-ee88d9950582\"}], \"severity\": \"error\", \"type\": \"unconnected_items\"}, {\"description\": \"Missing connection between items\", \"item",
+   "margin": null
+  },
+  {
+   "name": "drc_board_other_errors",
+   "passed": true,
+   "detail": "{\"count\": 0, \"note\": \"reported only; baseline is the starter DRC\", \"examples\": []}",
+   "margin": null
+  },
+  {
+   "name": "length_review_c2m",
+   "passed": true,
+   "review": true,
+   "flagged": true,
+   "complete": false,
+   "measured_mm": 0.0,
+   "original_mm": 46.7112,
+   "ratio": 0.0,
+   "limit_ratio": 1.05,
+   "margin": null,
+   "detail": "review only: longest c2m net 0.00000 mm vs original 46.71120 mm (0.00%); route incomplete"
+  },
+  {
+   "name": "length_review_m2c",
+   "passed": true,
+   "review": true,
+   "flagged": true,
+   "complete": false,
+   "measured_mm": 0.0,
+   "original_mm": 46.7176,
+   "ratio": 0.0,
+   "limit_ratio": 1.05,
+   "margin": null,
+   "detail": "review only: longest m2c net 0.00000 mm vs original 46.71760 mm (0.00%); route incomplete"
+  },
+  {
+   "name": "review_note",
+   "passed": true,
+   "detail": "Review-only judgement items (reported, never graded): via-stub/back-drilling, plane-void compensation, taper/arc aesthetics, AC-cap orientation, general routing elegance, and the economical-length review flags. See REVIEW_RULES.md.",
+   "margin": null
+  }
+ ],
+ "margins": {},
+ "errors": [],
+ "wall_s": 45
+}

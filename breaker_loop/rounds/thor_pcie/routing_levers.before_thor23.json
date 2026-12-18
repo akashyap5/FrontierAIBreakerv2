@@ -1,0 +1,393 @@
+{
+ "_doc": "Catalog of the levers used in the routing frontier breakers, deduplicated across tasks (each task numbers its own levers B1, B2, ...; the same lever has different numbers in different tasks). kind 'difficulty' makes the task harder; kind 'grading' keeps the grade fair and ungameable and is not a difficulty lever. Ids already in configs/levers.json are reused. tasks maps a task code (as in MODEL_HISTORY.md) to its lever ids; sources name each task's lever file. Maintained by hand; scripts/model_history.py renders it. checks: which grader check names enforce the lever (name starts with a prefix, or contains a fragment); used to say which lever a failed run broke on. unfinished_check_prefixes: failures that mean the route was not finished, which no lever causes.",
+ "levers": {
+  "split_pair_obstacle_field": {
+   "kind": "difficulty",
+   "name": "Split-pair obstacle field",
+   "what": "Plane slots or antipads leave lands narrower than any in-band coupled pair across a region every route must cross."
+  },
+  "universal_rule_slip_under_load": {
+   "kind": "difficulty",
+   "name": "Universal rule slip under load",
+   "what": "A demanding geometric lever paired with hygiene rules a reviewer always checks (no acute or 90-degree corners, one unbranched chain)."
+  },
+  "pair_to_pair_spacing_hidden": {
+   "kind": "difficulty",
+   "name": "Hidden published pair-to-pair spacing",
+   "what": "Pairs share a corridor; the hidden review applies a published pair-to-pair rule (TI 30 mil, NXP 20 mil) that the original meets."
+  },
+  "switching_regulator_keepout": {
+   "kind": "difficulty",
+   "name": "Switcher keep-out",
+   "what": "The short path passes a buck switch node and inductor; the hidden review keeps high-speed copper 1 mm away."
+  },
+  "whole_link_blackout": {
+   "kind": "difficulty",
+   "name": "Whole-link blackout",
+   "what": "Every lane of the link (and its clock) is removed together, so no finished sister lane or cleared channel shows the answer."
+  },
+  "target_recipe_removed": {
+   "kind": "difficulty",
+   "name": "Target recipe removed",
+   "what": "Net-class width/gap, impedance-class names and DRU rules for the target are stripped; geometry must be derived from the stack-up."
+  },
+  "long_clock_in_blackout": {
+   "kind": "difficulty",
+   "name": "Long reference clock in the blackout",
+   "what": "The 100 MHz reference clock is a fifth pair in the same blackout, longest route and most layer changes, held to the same skew.",
+   "checks": {
+    "contains": [
+     "_clk"
+    ]
+   }
+  },
+  "pointwise_impedance_1pct": {
+   "kind": "difficulty",
+   "name": "Pointwise impedance within 1%",
+   "what": "Differential impedance within 1% of target at every sampled point outside breakout zones (EE rule 19, strict form).",
+   "checks": {
+    "prefixes": [
+     "impedance_pointwise",
+     "impedance_relative_error"
+    ]
+   }
+  },
+  "recovered_stackup_tiered_impedance": {
+   "kind": "difficulty",
+   "name": "Recovered fab stack-up, tiered impedance",
+   "what": "The board file's generic stack-up is replaced by the fab build; impedance tiers (1/5/10%) come from the original's worst net on it, so file-based geometry misses.",
+   "checks": {
+    "prefixes": [
+     "impedance_tiers",
+     "impedance_within_1pct"
+    ]
+   }
+  },
+  "intra_pair_skew_0p1pct": {
+   "kind": "difficulty",
+   "name": "Intra-pair skew 0.1% with via barrels",
+   "what": "P/N lengths matched to 0.1% of pair length, pad to pad, via barrels included (EE rule 22).",
+   "checks": {
+    "prefixes": [
+     "skew"
+    ]
+   }
+  },
+  "per_segment_intra_pair_skew": {
+   "kind": "difficulty",
+   "name": "Per-segment intra-pair skew (hidden)",
+   "what": "Skew checked separately on each segment (connector to AC caps, caps to module), so compensating at one end fails."
+  },
+  "bus_length_matching": {
+   "kind": "difficulty",
+   "name": "Bus-level length matching",
+   "what": "All pairs of the link matched to each other, not just P to N; the original leaves no length slack.",
+   "checks": {
+    "prefixes": [
+     "inter_lane_skew"
+    ]
+   }
+  },
+  "hidden_dielectric_spacing_2h": {
+   "kind": "difficulty",
+   "name": "Hidden 2h signal spacing",
+   "what": "Edge gap to any other signal at least 2 x dielectric height to the reference plane, unless stitched ground lies between (EE rule 18), not stated in the prompt.",
+   "checks": {
+    "prefixes": [
+     "spacing_gap_ratio",
+     "spacing_signal"
+    ]
+   }
+  },
+  "reference_plane_and_return_vias": {
+   "kind": "difficulty",
+   "name": "Continuous reference and return vias",
+   "what": "Filled ground under the whole route and a same-span ground via at every signal via (EE rules 20-21), hidden.",
+   "checks": {
+    "prefixes": [
+     "reference_plane",
+     "return_via",
+     "gnd_via"
+    ]
+   }
+  },
+  "broadside_signal_hidden": {
+   "kind": "difficulty",
+   "name": "Hidden broadside rule",
+   "what": "No other signal directly above or below on the adjacent layer without ground between (EE rule 20). Dead on CM4 CSI0 (straight routes overlap nothing); bit on Thor, where the free In4 layer sits over In5 signals.",
+   "checks": {
+    "prefixes": [
+     "broadside"
+    ]
+   }
+  },
+  "multi_terminal_chain": {
+   "kind": "difficulty",
+   "name": "Multi-terminal chain (ESD or shunt pads)",
+   "what": "Each net must run through off-line ESD or shunt pads as one chain; a point-to-point route leaves pads unconnected."
+  },
+  "forced_layer_transition": {
+   "kind": "difficulty",
+   "name": "Forced layer transition",
+   "what": "The endpoints sit on different outer layers, so the route must change layers with a nearby ground via."
+  },
+  "tight_edge_coupling_2w": {
+   "kind": "difficulty",
+   "name": "Tight edge coupling (2x width)",
+   "what": "A pair counts as coupled only where its edge gap is at most 2x the trace width; loose-but-100-ohm pairs fail."
+  },
+  "coupling_continuity_window": {
+   "kind": "difficulty",
+   "name": "Coupling continuity per 3 mm window",
+   "what": "The coupling test is applied in every 3 mm window, not as a whole-route average."
+  },
+  "local_tight_coupling_continuity": {
+   "kind": "difficulty",
+   "name": "Local tight-coupling continuity",
+   "what": "Both of the above: 2x-width coupling in every 4 mm window."
+  },
+  "coupled_geometry_physical_sampling": {
+   "kind": "grading",
+   "name": "Physical sampling and coupled-geometry windows",
+   "what": "Fixed physical sampling, arcs by chord, breakout exemption; the verdict does not depend on how copper is segmented.",
+   "checks": {
+    "prefixes": [
+     "coupled_fraction",
+     "pair_coupling"
+    ]
+   }
+  },
+  "starter_relative_drc_and_integrity": {
+   "kind": "grading",
+   "name": "Starter-relative DRC and board integrity",
+   "what": "New DRC errors anywhere counted against the refilled starter; every non-target object compared, so moving other copper is not a solution.",
+   "checks": {
+    "prefixes": [
+     "board_integrity",
+     "drc_new",
+     "drc_errors"
+    ]
+   }
+  },
+  "facts_stated_limits_hidden": {
+   "kind": "grading",
+   "name": "Facts stated, review limits hidden",
+   "what": "Prompt generated from the board: interface, endpoints, stack-up and tiers stated; no hidden numbers, routing hints or grader given."
+  },
+  "refill_zones_no_via_voids": {
+   "kind": "grading",
+   "name": "Zones refilled after blackout",
+   "what": "Zones refilled and saved after removing the target, so old via voids do not leak the answer's path."
+  }
+ },
+ "tasks": {
+  "PKG-SI-1": [
+   "split_pair_obstacle_field",
+   "universal_rule_slip_under_load"
+  ],
+  "CYNTHION-SLOT-1": [
+   "split_pair_obstacle_field"
+  ],
+  "CM4-CSI0-3L": [
+   "pair_to_pair_spacing_hidden"
+  ],
+  "CM4-NVME-3L": [
+   "pair_to_pair_spacing_hidden"
+  ],
+  "CM4-NVME-L12": [
+   "pair_to_pair_spacing_hidden"
+  ],
+  "CM4-HDMI-SW": [
+   "switching_regulator_keepout"
+  ],
+  "JETSON-PCIE-1": [
+   "per_segment_intra_pair_skew"
+  ],
+  "BUTTERSTICK-BRK-1": [
+   "tight_edge_coupling_2w"
+  ],
+  "BUTTERSTICK-BRK-2": [
+   "coupling_continuity_window"
+  ],
+  "BUTTERSTICK-BRK-3": [
+   "local_tight_coupling_continuity"
+  ],
+  "JETSON-CLA-1": [
+   "whole_link_blackout",
+   "pointwise_impedance_1pct",
+   "intra_pair_skew_0p1pct",
+   "hidden_dielectric_spacing_2h",
+   "reference_plane_and_return_vias",
+   "starter_relative_drc_and_integrity"
+  ],
+  "JETSON-ERG-1": [
+   "whole_link_blackout",
+   "target_recipe_removed",
+   "pointwise_impedance_1pct",
+   "recovered_stackup_tiered_impedance",
+   "intra_pair_skew_0p1pct",
+   "hidden_dielectric_spacing_2h",
+   "reference_plane_and_return_vias",
+   "coupled_geometry_physical_sampling",
+   "starter_relative_drc_and_integrity",
+   "facts_stated_limits_hidden"
+  ],
+  "JETSON-ERG": [
+   "whole_link_blackout",
+   "target_recipe_removed",
+   "recovered_stackup_tiered_impedance",
+   "intra_pair_skew_0p1pct",
+   "hidden_dielectric_spacing_2h",
+   "reference_plane_and_return_vias",
+   "coupled_geometry_physical_sampling",
+   "starter_relative_drc_and_integrity",
+   "facts_stated_limits_hidden"
+  ],
+  "JETSON-ERG-1-ANY": [
+   "target_recipe_removed",
+   "pointwise_impedance_1pct",
+   "intra_pair_skew_0p1pct",
+   "hidden_dielectric_spacing_2h",
+   "reference_plane_and_return_vias",
+   "coupled_geometry_physical_sampling",
+   "starter_relative_drc_and_integrity",
+   "facts_stated_limits_hidden"
+  ],
+  "CM4-STK-1": [
+   "whole_link_blackout",
+   "target_recipe_removed",
+   "multi_terminal_chain",
+   "forced_layer_transition",
+   "recovered_stackup_tiered_impedance",
+   "intra_pair_skew_0p1pct",
+   "hidden_dielectric_spacing_2h",
+   "starter_relative_drc_and_integrity",
+   "coupled_geometry_physical_sampling",
+   "refill_zones_no_via_voids"
+  ],
+  "CM4-STK-H-1": [
+   "whole_link_blackout",
+   "target_recipe_removed",
+   "multi_terminal_chain",
+   "forced_layer_transition",
+   "recovered_stackup_tiered_impedance",
+   "intra_pair_skew_0p1pct",
+   "bus_length_matching",
+   "hidden_dielectric_spacing_2h",
+   "reference_plane_and_return_vias",
+   "starter_relative_drc_and_integrity",
+   "coupled_geometry_physical_sampling",
+   "refill_zones_no_via_voids",
+   "facts_stated_limits_hidden"
+  ],
+  "JETSON-NETS-1": [
+   "whole_link_blackout",
+   "target_recipe_removed",
+   "long_clock_in_blackout",
+   "intra_pair_skew_0p1pct",
+   "recovered_stackup_tiered_impedance",
+   "hidden_dielectric_spacing_2h",
+   "reference_plane_and_return_vias",
+   "coupled_geometry_physical_sampling",
+   "starter_relative_drc_and_integrity",
+   "facts_stated_limits_hidden"
+  ],
+  "JETSON-NETS-2": [
+   "whole_link_blackout",
+   "target_recipe_removed",
+   "long_clock_in_blackout",
+   "intra_pair_skew_0p1pct",
+   "recovered_stackup_tiered_impedance",
+   "hidden_dielectric_spacing_2h",
+   "reference_plane_and_return_vias",
+   "multi_terminal_chain",
+   "coupled_geometry_physical_sampling",
+   "starter_relative_drc_and_integrity",
+   "facts_stated_limits_hidden",
+   "refill_zones_no_via_voids"
+  ],
+  "THOR-PCIE-1": [
+   "whole_link_blackout",
+   "target_recipe_removed",
+   "long_clock_in_blackout",
+   "intra_pair_skew_0p1pct",
+   "recovered_stackup_tiered_impedance",
+   "hidden_dielectric_spacing_2h",
+   "reference_plane_and_return_vias",
+   "broadside_signal_hidden",
+   "bus_length_matching",
+   "coupled_geometry_physical_sampling",
+   "starter_relative_drc_and_integrity",
+   "facts_stated_limits_hidden"
+  ],
+  "MNT-NEXT-1": [
+   "whole_link_blackout",
+   "target_recipe_removed",
+   "intra_pair_skew_0p1pct",
+   "recovered_stackup_tiered_impedance",
+   "hidden_dielectric_spacing_2h",
+   "reference_plane_and_return_vias",
+   "coupled_geometry_physical_sampling",
+   "starter_relative_drc_and_integrity",
+   "facts_stated_limits_hidden"
+  ],
+  "MNT-NEXT-2": [
+   "whole_link_blackout",
+   "target_recipe_removed",
+   "intra_pair_skew_0p1pct",
+   "recovered_stackup_tiered_impedance",
+   "hidden_dielectric_spacing_2h",
+   "reference_plane_and_return_vias",
+   "coupled_geometry_physical_sampling",
+   "starter_relative_drc_and_integrity",
+   "facts_stated_limits_hidden"
+  ]
+ },
+ "sources": {
+  "Ergo-authored tasks": "tasks/_ergo_night/<loop>_r<n>/handin/pcb_task/LEARNABLE_STRATEGY.md, section Levers",
+  "Claude-authored tasks (CM4-CSI0-3L, CM4-NVME-*, CM4-HDMI-SW)": "docs/claude_experiment/CLAUDE_EXPERIMENT_STRATEGIES.md",
+  "Earlier tasks (PKG-SI-1, CYNTHION-SLOT-1, JETSON-PCIE-1)": "docs/LEVER_HISTORY.md and configs/levers.json"
+ },
+ "since_jetson_break": {
+  "_doc": "Tasks from the first frontier break on Jetson onward: JETSON-ERG-1 (Ergo lean, 12-11; Fable high and xhigh failed, then Astra 6.2 high and 6.3 xhigh). JETSON-CLA-1 (Claude-authored, run alongside on 12-11) and earlier tasks are left out. introduced_in names the task in this line where each lever first appeared. run_weight_cap_per_model: in the lever-break counts, each model (with effort) counts at most this many runs on the task; more runs share that weight equally (user 12-14: JETSON-ERG-1 was rerun many times).",
+  "tasks": [
+   "JETSON-ERG-1",
+   "JETSON-ERG-1-ANY",
+   "JETSON-ERG",
+   "CM4-STK-1",
+   "CM4-STK-H-1",
+   "JETSON-NETS-1",
+   "JETSON-NETS-2",
+   "THOR-PCIE-1",
+   "MNT-NEXT-1",
+   "MNT-NEXT-2"
+  ],
+  "introduced_in": {
+   "whole_link_blackout": "JETSON-ERG-1",
+   "target_recipe_removed": "JETSON-ERG-1",
+   "pointwise_impedance_1pct": "JETSON-ERG-1",
+   "intra_pair_skew_0p1pct": "JETSON-ERG-1",
+   "hidden_dielectric_spacing_2h": "JETSON-ERG-1",
+   "reference_plane_and_return_vias": "JETSON-ERG-1",
+   "coupled_geometry_physical_sampling": "JETSON-ERG-1",
+   "starter_relative_drc_and_integrity": "JETSON-ERG-1",
+   "facts_stated_limits_hidden": "JETSON-ERG-1",
+   "recovered_stackup_tiered_impedance": "JETSON-ERG (stack-up variants) and CM4-STK-1, 12-13",
+   "multi_terminal_chain": "CM4-STK-1",
+   "forced_layer_transition": "CM4-STK-1",
+   "refill_zones_no_via_voids": "CM4-STK-1",
+   "bus_length_matching": "CM4-STK-H-1",
+   "long_clock_in_blackout": "JETSON-NETS-1",
+   "broadside_signal_hidden": "THOR-PCIE-1"
+  },
+  "run_weight_cap_per_model": {
+   "JETSON-ERG-1": 2
+  }
+ },
+ "unfinished_check_prefixes": [
+  "connectivity",
+  "pair_geometry",
+  "drc_unconnected",
+  "board_file"
+ ]
+}

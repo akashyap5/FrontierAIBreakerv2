@@ -1,0 +1,2 @@
+[01:34:56] run 20261217-013452-train: mode=training generator=z-ai/glm-5.3 judge=google/gemini-3.8-flash solvers=[('kimi_high', 'moonshotai/kimi-k3.1-pro', 1)] prompt=v0 artifacts=file://./runs/20261217-013452-train
+[01:34:56] task 20261217-013452-train-t000: recheck of existing bundle 9b1ccd9e08db3ba1 levers=[]

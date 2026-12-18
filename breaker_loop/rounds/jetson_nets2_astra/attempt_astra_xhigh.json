@@ -1,0 +1,37 @@
+{
+ "label": "ASTRA_XHIGH",
+ "tag": "jetson_nets2_astra_r2_astra_xhigh",
+ "out_dir": "/Users/user/ee-rlvr-project/breaker_loop/rounds/jetson_nets2_astra/runs/jetson_nets2_astra_r2_astra_xhigh/out",
+ "run_id": "20261215-203120-outside-jetson_nets2_astra_r2_astra_xhigh",
+ "rollout": "astra_0",
+ "verdict": "FAIL",
+ "failing_checks": [
+  "connectivity_module_rx0_PCIE2_RX0_P",
+  "connectivity_module_rx0_PCIE2_RX0_N",
+  "pair_geometry_module_rx0",
+  "connectivity_module_rx1_PCIE2_RX1_P",
+  "connectivity_module_rx1_PCIE2_RX1_N",
+  "pair_geometry_module_rx1",
+  "reference_plane_PCIE2_CLK_P",
+  "spacing_gap_ratio_module_tx0_PCIE2_TX0_P",
+  "spacing_signal_module_tx0_PCIE2_TX0_P",
+  "spacing_gap_ratio_module_tx0_PCIE2_TX0_N",
+  "spacing_signal_module_tx0_PCIE2_TX0_N",
+  "spacing_gap_ratio_module_tx1_PCIE2_TX1_P",
+  "spacing_signal_module_tx1_PCIE2_TX1_P",
+  "spacing_gap_ratio_module_tx1_PCIE2_TX1_N",
+  "spacing_signal_module_tx1_PCIE2_TX1_N",
+  "spacing_gap_ratio_clk_PCIE2_CLK_P",
+  "spacing_signal_clk_PCIE2_CLK_P",
+  "spacing_gap_ratio_clk_PCIE2_CLK_N",
+  "spacing_signal_clk_PCIE2_CLK_N",
+  "drc_unconnected",
+  "drc_unconnected_detail"
+ ],
+ "lane_score": 0.0,
+ "lanes_passed": {
+  "0": false,
+  "1": false
+ },
+ "stop_reason": null
+}

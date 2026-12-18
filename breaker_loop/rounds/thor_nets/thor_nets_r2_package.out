@@ -1,0 +1,7 @@
+build: target nets (6): /CSI/CAM0.CSI2_CLK+, /CSI/CAM0.CSI2_CLK-, /CSI/CAM0.CSI2_D1+, /CSI/CAM0.CSI2_D1-, /CSI/CAM0.CSI3_D0+, /CSI/CAM0.CSI3_D0-
+removed 5412 lines (648 copper objects) from starter
+wrote /sandbox/workspace/pcb_task/out/starter
+wrote /sandbox/workspace/pcb_task/out/original
+wrote /sandbox/workspace/pcb_task/task_prompt.md
+gold: passed=True checks=84 failed=[] wall_s=240
+starter: passed=False checks=25 failed=['connectivity_CSI2_CLK_CAM0.CSI2_CLK+', 'connectivity_CSI2_CLK_CAM0.CSI2_CLK-', 'pair_geometry_CSI2_CLK', 'connectivity_CSI2_D1_CAM0.CSI2_D1+', 'connectivity_CSI2_D1_CAM0.CSI2_D1-', 'pair_geometry_CSI2_D1', 'connectivity_CSI3_D0_CAM0.CSI3_D0+', 'connectivity_CSI3_D0_CAM0.CSI3_D0-', 'pair_geometry_CSI3_D0', 'pair_to_pair_spread', 'pair_to_pair_spread_detail', 'drc_unconnected'] wall_s=105

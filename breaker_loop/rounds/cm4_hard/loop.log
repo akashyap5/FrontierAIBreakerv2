@@ -1,0 +1,7 @@
+12-14 05:40 loop cm4_hard: 1 round(s), author prompt /Users/user/ee-rlvr-project/tasks/_ergo_night/cm4_harder_source/AUTHOR_PROMPT.md
+12-14 05:58 round 1: author 20261214-054055-train, 46 turns, $0.58
+12-14 06:01 round 1: package FAILED; original routing fails [] (calibration)
+12-14 06:01 round 1: no task (packaging failed); loop stopped
+12-14 06:01 loop cm4_hard: done; Ergo spent $0.58 in all
+12-14 06:10 round 1: package's starter grade crashed on the pod (passed=None, 0 checks); hand-grade: gold PASS 140/140, starter FAIL 19/35 (connectivity, inter-lane skew). Fable xhigh launched by hand (cm4_hard_fable).
+12-14 07:39 Neon xhigh started on CM4-STK-H-1 by the user's word (regardless of Fable). User: Fable's button-line spacing fail counts as a fail.

@@ -1,0 +1,43 @@
+{
+ "author": {
+  "bundle": "/Users/user/ee-rlvr-project/tasks/_ergo_night/marble_dqsb_r1/bundle",
+  "folder": "marble_dqsb_r1",
+  "run_id": "20261215-102435-train",
+  "turns": 144,
+  "cost_usd": 2.83248,
+  "stop_reason": "submitted",
+  "is_void": false
+ },
+ "package": {
+  "is_ok": true,
+  "bundle": "/Users/user/ee-rlvr-project/tasks/_ergo_night/marble_dqsb_r1/task_bundle",
+  "title": "[BREAKER LOOP marble_dqsb] MARBLE-DQSB-1 (authored by Ergo, round 1)",
+  "original_failing": "[]"
+ },
+ "recorded": true,
+ "ladder": [
+  {
+   "label": "OPUS",
+   "tag": "marble_dqsb_r1_opus",
+   "out_dir": "/Users/user/ee-rlvr-project/breaker_loop/rounds/marble_dqsb/runs/marble_dqsb_r1_opus/out",
+   "run_id": "20261215-130325-outside-marble_dqsb_r1_opus",
+   "rollout": "opus_0",
+   "verdict": "FAIL",
+   "failing_checks": [
+    "skew_dqs0",
+    "skew_fraction_dqs0",
+    "impedance_within_1pct_dqs0_DDR3_DQS0_P",
+    "impedance_within_5pct_dqs0_DDR3_DQS0_P",
+    "impedance_within_10pct_dqs0_DDR3_DQS0_P",
+    "impedance_tiers_dqs0_DDR3_DQS0_P",
+    "impedance_within_1pct_dqs0_DDR3_DQS0_N",
+    "impedance_within_5pct_dqs0_DDR3_DQS0_N",
+    "impedance_within_10pct_dqs0_DDR3_DQS0_N",
+    "impedance_tiers_dqs0_DDR3_DQS0_N"
+   ],
+   "lane_score": null,
+   "lanes_passed": {},
+   "stop_reason": "completed"
+  }
+ ]
+}

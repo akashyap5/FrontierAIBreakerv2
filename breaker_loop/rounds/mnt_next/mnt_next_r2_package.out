@@ -1,0 +1,7 @@
+build: target nets (8): HDMI_TX0P, HDMI_TX0N, HDMI_TX1P, HDMI_TX1N, HDMI_TX2P, HDMI_TX2N, HDMI_CLKP, HDMI_CLKN
+removed 2468 lines (303 copper objects) from starter
+wrote /sandbox/workspace/pcb_task/out/starter
+wrote /sandbox/workspace/pcb_task/out/original
+wrote /sandbox/workspace/pcb_task/task_prompt.md
+gold: passed=True checks=121 failed=[] wall_s=90
+starter: passed=False checks=28 failed=['connectivity_hdmi0_HDMI_TX0P', 'connectivity_hdmi0_HDMI_TX0N', 'pair_geometry_hdmi0', 'connectivity_hdmi1_HDMI_TX1P', 'connectivity_hdmi1_HDMI_TX1N', 'pair_geometry_hdmi1', 'connectivity_hdmi2_HDMI_TX2P', 'connectivity_hdmi2_HDMI_TX2N', 'pair_geometry_hdmi2', 'connectivity_hdmi3_HDMI_CLKP', 'connectivity_hdmi3_HDMI_CLKN', 'pair_geometry_hdmi3'] wall_s=30

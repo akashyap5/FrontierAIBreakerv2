@@ -1,0 +1,35 @@
+{
+ "author": {
+  "bundle": "/Users/user/ee-rlvr-project/tasks/_ergo_night/marble_dqs_r1/bundle",
+  "folder": "marble_dqs_r1",
+  "run_id": "local",
+  "turns": 0,
+  "cost_usd": 0
+ },
+ "package": {
+  "is_ok": true,
+  "bundle": "/Users/user/ee-rlvr-project/tasks/_ergo_night/marble_dqs_r1/task_bundle",
+  "title": "[BREAKER LOOP marble_dqs] MARBLE-DQS-1 (authored by Claude, round 1)",
+  "original_failing": "[]"
+ },
+ "ladder": [
+  {
+   "label": "ASTRA",
+   "tag": "marble_dqs_r1_astra",
+   "out_dir": "/Users/user/ee-rlvr-project/breaker_loop/rounds/marble_dqs/runs/marble_dqs_r1_astra/out",
+   "run_id": "20261215-104528-outside-marble_dqs_r1_astra",
+   "rollout": "astra_0",
+   "verdict": "FAIL",
+   "failing_checks": [
+    "spacing_signal_dqs7_DDR3_DQS7_P",
+    "spacing_share_2h_dqs7_DDR3_DQS7_P",
+    "spacing_signal_dqs7_DDR3_DQS7_N",
+    "spacing_share_2h_dqs7_DDR3_DQS7_N"
+   ],
+   "lane_score": null,
+   "lanes_passed": {},
+   "stop_reason": null
+  }
+ ],
+ "recorded": true
+}

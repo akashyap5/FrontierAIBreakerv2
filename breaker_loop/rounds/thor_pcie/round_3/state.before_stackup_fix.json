@@ -1,0 +1,19 @@
+{
+ "author": {
+  "bundle": "/Users/user/ee-rlvr-project/tasks/_ergo_night/thor_pcie_r3/bundle",
+  "folder": "thor_pcie_r3",
+  "run_id": "20261215-082251-train",
+  "turns": 207,
+  "cost_usd": 3.68326,
+  "stop_reason": "submitted",
+  "is_void": false,
+  "note": "12-15 paused for a Mac update; resume"
+ },
+ "package": {
+  "is_ok": true,
+  "bundle": "/Users/user/ee-rlvr-project/tasks/_ergo_night/thor_pcie_r3/task_bundle",
+  "title": "[BREAKER LOOP thor_pcie] THOR-PCIE-3 (authored by Ergo, round 3)",
+  "original_failing": "[]"
+ },
+ "recorded": true
+}

@@ -1,0 +1,31 @@
+{
+ "_about": "12-15 user: 'Run a Fable xhigh on MNT ... the harder one ... also run neon'. One blind attempt each on MNT-NEXT-2 (HDMI); run with helpers/run_single_rung.py, no authoring.",
+ "code_prefix": "MNT-NEXT",
+ "history_name": "none",
+ "author_prompt": "masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md",
+ "author_budget_usd": 0.01,
+ "ladder": [
+  {
+   "label": "FABLE_XHIGH",
+   "runner": "claude",
+   "model": "claude-fable-5-2",
+   "effort": "xhigh",
+   "port": 8907,
+   "cost_cap_usd": 60.0,
+   "max_replies": 160,
+   "max_output_tokens": 1500000,
+   "timeout_s": 21600
+  },
+  {
+   "label": "NEON_XHIGH",
+   "runner": "agy",
+   "model": "gemini-4-neon-xhigh",
+   "effort": "xhigh",
+   "port": 8908,
+   "cost_cap_usd": 60.0,
+   "max_replies": 320,
+   "max_output_tokens": 1500000,
+   "timeout_s": 21600
+  }
+ ]
+}

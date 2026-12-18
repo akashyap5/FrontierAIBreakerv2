@@ -1,0 +1,243 @@
+{
+ "passed": false,
+ "reward": 0.0,
+ "checks": [
+  {
+   "name": "board_integrity",
+   "passed": true,
+   "detail": "only target copper and GND vias changed",
+   "margin": null
+  },
+  {
+   "name": "connectivity_la2_FMC1_LA_2_P",
+   "passed": false,
+   "detail": "pad U1.K20 unconnected; pad P1.H7 unconnected",
+   "margin": null
+  },
+  {
+   "name": "connectivity_la2_FMC1_LA_2_N",
+   "passed": false,
+   "detail": "pad U1.J20 unconnected; pad P1.H8 unconnected",
+   "margin": null
+  },
+  {
+   "name": "pair_geometry_la2",
+   "passed": false,
+   "detail": "both legs must be complete before pair geometry can be measured",
+   "margin": null
+  },
+  {
+   "name": "connectivity_la5_FMC1_LA_5_P",
+   "passed": false,
+   "detail": "pad U1.F19 unconnected; pad P1.D11 unconnected",
+   "margin": null
+  },
+  {
+   "name": "connectivity_la5_FMC1_LA_5_N",
+   "passed": false,
+   "detail": "pad U1.E20 unconnected; pad P1.D12 unconnected",
+   "margin": null
+  },
+  {
+   "name": "pair_geometry_la5",
+   "passed": false,
+   "detail": "both legs must be complete before pair geometry can be measured",
+   "margin": null
+  },
+  {
+   "name": "connectivity_la10_FMC1_LA_10_P",
+   "passed": false,
+   "detail": "pad U1.H16 unconnected; pad P1.C14 unconnected",
+   "margin": null
+  },
+  {
+   "name": "connectivity_la10_FMC1_LA_10_N",
+   "passed": false,
+   "detail": "pad U1.G16 unconnected; pad P1.C15 unconnected",
+   "margin": null
+  },
+  {
+   "name": "pair_geometry_la10",
+   "passed": false,
+   "detail": "both legs must be complete before pair geometry can be measured",
+   "margin": null
+  },
+  {
+   "name": "connectivity_la12_FMC1_LA_12_P",
+   "passed": false,
+   "detail": "pad U1.G15 unconnected; pad P1.G15 unconnected",
+   "margin": null
+  },
+  {
+   "name": "connectivity_la12_FMC1_LA_12_N",
+   "passed": false,
+   "detail": "pad U1.F15 unconnected; pad P1.G16 unconnected",
+   "margin": null
+  },
+  {
+   "name": "pair_geometry_la12",
+   "passed": false,
+   "detail": "both legs must be complete before pair geometry can be measured",
+   "margin": null
+  },
+  {
+   "name": "connectivity_la23_FMC1_LA_23_P",
+   "passed": false,
+   "detail": "pad U1.G12 unconnected; pad P1.D23 unconnected",
+   "margin": null
+  },
+  {
+   "name": "connectivity_la23_FMC1_LA_23_N",
+   "passed": false,
+   "detail": "pad U1.F12 unconnected; pad P1.D24 unconnected",
+   "margin": null
+  },
+  {
+   "name": "pair_geometry_la23",
+   "passed": false,
+   "detail": "both legs must be complete before pair geometry can be measured",
+   "margin": null
+  },
+  {
+   "name": "connectivity_la26_FMC1_LA_26_P",
+   "passed": false,
+   "detail": "pad U1.E13 unconnected; pad P1.D26 unconnected",
+   "margin": null
+  },
+  {
+   "name": "connectivity_la26_FMC1_LA_26_N",
+   "passed": false,
+   "detail": "pad U1.E12 unconnected; pad P1.D27 unconnected",
+   "margin": null
+  },
+  {
+   "name": "pair_geometry_la26",
+   "passed": false,
+   "detail": "both legs must be complete before pair geometry can be measured",
+   "margin": null
+  },
+  {
+   "name": "return_vias_FMC1_LA_2_P",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_FMC1_LA_2_N",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_FMC1_LA_5_P",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_FMC1_LA_5_N",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_FMC1_LA_10_P",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_FMC1_LA_10_N",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_FMC1_LA_12_P",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_FMC1_LA_12_N",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_FMC1_LA_23_P",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_FMC1_LA_23_N",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_FMC1_LA_26_P",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_FMC1_LA_26_N",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "drc_target_errors",
+   "value": 0,
+   "hi": 0,
+   "kind": "count",
+   "passed": true,
+   "margin": null
+  },
+  {
+   "name": "drc_new_errors",
+   "value": 0,
+   "hi": 0,
+   "kind": "count",
+   "passed": true,
+   "margin": null
+  },
+  {
+   "name": "drc_new_errors_detail",
+   "passed": true,
+   "detail": "{\"new\": [], \"starter_errors\": 51, \"submitted_errors\": 51}",
+   "margin": null
+  },
+  {
+   "name": "drc_unconnected",
+   "value": 12,
+   "hi": 0,
+   "kind": "count",
+   "passed": false,
+   "margin": null
+  },
+  {
+   "name": "drc_unconnected_detail",
+   "passed": false,
+   "detail": "{\"kicad_unconnected\": [{\"description\": \"Missing connection between items\", \"items\": [{\"description\": \"Pad H8 [FMC1_LA_2_N] of P1 on F.Cu\", \"pos\": {\"x\": 187.9727, \"y\": 161.2519}, \"uuid\": \"05696115-dbeb-46ee-8025-1ae8c280097d\"}, {\"description\": \"Pad J20 [FMC1_LA_2_N] of U1 on F.Cu\", \"pos\": {\"x\": 222.27, \"y\": 147.0}, \"uuid\": \"37187187-5796-4b4f-98a3-e05f2b7712d9\"}], \"severity\": \"error\", \"type\": \"unconnected_items\"}, {\"description\": \"Missing connection between items\", \"items\": [{\"description\": \"Pad ",
+   "margin": null
+  },
+  {
+   "name": "drc_board_other_errors",
+   "passed": true,
+   "detail": "{\"count\": 28, \"note\": \"reported only; baseline is the starter DRC\", \"examples\": [{\"type\": \"copper_edge_clearance\", \"severity\": \"error\", \"description\": \"Board edge clearance violation (board setup constraints edge clearance 0.0999 mm; actual 0.0000 mm)\", \"graded_family\": true, \"key\": [\"copper_edge_clearance\", \"error\", \"Board edge clearance violation (board setup constraints edge clearance 0.0999 mm; actual 0.0000 mm)\", [[\"Pad 6 [GND] of J10 on B.Cu\", 124.828, 116.987], [\"Segment on Edge.Cuts\", 12",
+   "margin": null
+  },
+  {
+   "name": "review_note",
+   "passed": true,
+   "detail": "Review-only judgement items (reported, never graded): via-stub/back-drilling, plane-void compensation, taper/arc aesthetics and general routing elegance. See REVIEW_RULES.md.",
+   "margin": null
+  }
+ ],
+ "margins": {},
+ "errors": [],
+ "wall_s": 105
+}

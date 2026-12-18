@@ -1,0 +1,16 @@
+{
+ "ladder": [
+  {
+   "label": "FABLE_HIGH_MNT1",
+   "tag": "mnt_next1_fable_high_r1_fable_high_mnt1",
+   "out_dir": "/Users/user/ee-rlvr-project/breaker_loop/rounds/mnt_next1_fable_high/runs/mnt_next1_fable_high_r1_fable_high_mnt1/out",
+   "run_id": "20261214-195722-outside-mnt_next1_fable_high_r1_fable_high_mnt1",
+   "rollout": "fable_0",
+   "verdict": "PASS",
+   "failing_checks": [],
+   "lane_score": null,
+   "lanes_passed": {},
+   "stop_reason": "completed"
+  }
+ ]
+}

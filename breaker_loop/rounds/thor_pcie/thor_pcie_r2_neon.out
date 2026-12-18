@@ -1,0 +1,157 @@
+RUN thor_pcie_r2_neon | limits: {'replies': 243, 'tool_calls': 287, 'output_tokens': 805112, 'list_usd': 28.194, 'elapsed_s': 7641, 'stopped_by': None} | leak: none
+GRADE passed = False reward = 0.0
+    board_integrity None True | only target copper and GND vias changed
+    connectivity_tx0_PCIe_{C5x4}.TX0+ None True | one unbranched chain
+    length_tx0_PCIe_{C5x4}.TX0+ 44.5631 True | None
+    connectivity_tx0_PCIe_{C5x4}.TX0- None True | one unbranched chain
+    length_tx0_PCIe_{C5x4}.TX0- 44.5635 True | None
+    coupled_fraction_tx0 0.9002 True | None
+    min_edge_gap_tx0 0.1815 True | None
+    skew_tx0 0.00041 True | None
+    skew_fraction_tx0 None True | 0.000414 mm mismatch / 44.5635 mm pair length = 0.00093% (limit 0.1%)
+    connectivity_tx1_PCIe_{C5x4}.TX1+ None True | one unbranched chain
+    length_tx1_PCIe_{C5x4}.TX1+ 43.2199 True | None
+    connectivity_tx1_PCIe_{C5x4}.TX1- None True | one unbranched chain
+    length_tx1_PCIe_{C5x4}.TX1- 43.2195 True | None
+    coupled_fraction_tx1 0.9187 True | None
+    min_edge_gap_tx1 0.101 True | None
+    skew_tx1 0.00041 True | None
+    skew_fraction_tx1 None True | 0.000415 mm mismatch / 43.2199 mm pair length = 0.00096% (limit 0.1%)
+    connectivity_tx2_PCIe_{C5x4}.TX2+ None True | one unbranched chain
+    length_tx2_PCIe_{C5x4}.TX2+ 42.5639 True | None
+    connectivity_tx2_PCIe_{C5x4}.TX2- None True | one unbranched chain
+    length_tx2_PCIe_{C5x4}.TX2- 42.5165 True | None
+    coupled_fraction_tx2 0.744 False | None
+    min_edge_gap_tx2 0.101 True | None
+    skew_tx2 0.04732 False | None
+    skew_fraction_tx2 None False | 0.047323 mm mismatch / 42.5639 mm pair length = 0.11118% (limit 0.1%)
+    connectivity_tx3_PCIe_{C5x4}.TX3+ None True | one unbranched chain
+    length_tx3_PCIe_{C5x4}.TX3+ 33.6054 True | None
+    connectivity_tx3_PCIe_{C5x4}.TX3- None True | one unbranched chain
+    length_tx3_PCIe_{C5x4}.TX3- 33.6054 True | None
+    coupled_fraction_tx3 0.8623 True | None
+    min_edge_gap_tx3 0.1015 True | None
+    skew_tx3 0.0 True | None
+    skew_fraction_tx3 None True | 0.000001 mm mismatch / 33.6054 mm pair length = 0.00000% (limit 0.1%)
+    connectivity_clk_PCIe_{C5x4}.CLK+ None True | one unbranched chain
+    length_clk_PCIe_{C5x4}.CLK+ 41.657 True | None
+    connectivity_clk_PCIe_{C5x4}.CLK- None True | one unbranched chain
+    length_clk_PCIe_{C5x4}.CLK- 41.6557 True | None
+    coupled_fraction_clk 0.8357 False | None
+    min_edge_gap_clk 0.1316 True | None
+    skew_clk 0.00136 True | None
+    skew_fraction_clk None True | 0.001365 mm mismatch / 41.6570 mm pair length = 0.00328% (limit 0.1%)
+    return_vias_PCIe_{C5x4}.TX0+ None True | {"count": 1, "worst_mm": 0.8770503081488673, "vias": [{"p": [108.59, 75.85], "nearest_gnd_mm": 0.8771}]}
+    return_vias_PCIe_{C5x4}.TX0- None True | {"count": 1, "worst_mm": 0.8774869360987732, "vias": [{"p": [109.17, 75.85], "nearest_gnd_mm": 0.8775}]}
+    return_vias_PCIe_{C5x4}.TX1+ None True | {"count": 1, "worst_mm": 0.5797413216254298, "vias": [{"p": [109.17, 72.9], "nearest_gnd_mm": 0.5797}]}
+    return_vias_PCIe_{C5x4}.TX1- None True | {"count": 1, "worst_mm": 0.831695402791193, "vias": [{"p": [108.59, 72.9], "nearest_gnd_mm": 0.8317}]}
+    return_vias_PCIe_{C5x4}.TX2+ None True | {"count": 3, "worst_mm": 1.5768956845650872, "vias": [{"p": [111.16, 77.5], "nearest_gnd_mm": 0.7482}, {"p": [108.3, 103.25], "nearest_gnd_mm": 1.5769}, {"p": [108.45, 10
+    return_vias_PCIe_{C5x4}.TX2- None True | {"count": 3, "worst_mm": 1.7507141400011597, "vias": [{"p": [108.95, 100.5], "nearest_gnd_mm": 1.7507}, {"p": [108.88, 103.25], "nearest_gnd_mm": 1.5769}, {"p": [110.58, 
+    return_vias_PCIe_{C5x4}.TX3+ None True | {"count": 3, "worst_mm": 1.147192224520372, "vias": [{"p": [110.59, 74.4], "nearest_gnd_mm": 0.8317}, {"p": [108.85, 98.19], "nearest_gnd_mm": 0.5797}, {"p": [105.7, 92.6
+    return_vias_PCIe_{C5x4}.TX3- None True | {"count": 3, "worst_mm": 0.8299999999999983, "vias": [{"p": [106.11, 92.19], "nearest_gnd_mm": 0.5762}, {"p": [111.17, 74.4], "nearest_gnd_mm": 0.83}, {"p": [108.85, 97.6
+    return_vias_PCIe_{C5x4}.CLK+ None True | {"count": 1, "worst_mm": 0.8177526539388292, "vias": [{"p": [112.4, 77.45], "nearest_gnd_mm": 0.8178}]}
+    return_vias_PCIe_{C5x4}.CLK- None True | {"count": 1, "worst_mm": 0.7737764296125809, "vias": [{"p": [112.86, 77.1], "nearest_gnd_mm": 0.7738}]}
+    reference_plane_PCIe_{C5x4}.TX0+ 0.3431 False | None
+    reference_plane_detail_PCIe_{C5x4}.TX0+ None True | [{"start": 42.9026, "end": 43.2458, "layer": "B.Cu", "references": ["In8.Cu"], "samples": 277}]
+    broadside_signal_PCIe_{C5x4}.TX0+ None True | []
+    reference_plane_PCIe_{C5x4}.TX0- 0.3431 False | None
+    reference_plane_detail_PCIe_{C5x4}.TX0- None True | [{"start": 42.9041, "end": 43.2472, "layer": "B.Cu", "references": ["In8.Cu"], "samples": 279}]
+    broadside_signal_PCIe_{C5x4}.TX0- None True | []
+    reference_plane_PCIe_{C5x4}.TX1+ 0.3735 False | None
+    reference_plane_detail_PCIe_{C5x4}.TX1+ None True | [{"start": 41.5703, "end": 41.9439, "layer": "B.Cu", "references": ["In8.Cu"], "samples": 330}]
+    broadside_signal_PCIe_{C5x4}.TX1+ None True | []
+    reference_plane_PCIe_{C5x4}.TX1- 0.415 False | None
+    reference_plane_detail_PCIe_{C5x4}.TX1- None True | [{"start": 41.5274, "end": 41.9425, "layer": "B.Cu", "references": ["In8.Cu"], "samples": 344}]
+    broadside_signal_PCIe_{C5x4}.TX1- None True | []
+    reference_plane_PCIe_{C5x4}.TX2+ 0.4316 False | None
+    reference_plane_detail_PCIe_{C5x4}.TX2+ None True | [{"start": 38.379, "end": 38.8105, "layer": "B.Cu", "references": ["In8.Cu"], "samples": 418}]
+    broadside_signal_PCIe_{C5x4}.TX2+ None True | []
+    reference_plane_PCIe_{C5x4}.TX2- 0.2912 True | None
+    reference_plane_detail_PCIe_{C5x4}.TX2- None True | [{"start": 38.7103, "end": 39.0015, "layer": "B.Cu", "references": ["In8.Cu"], "samples": 330}]
+    broadside_signal_PCIe_{C5x4}.TX2- None True | []
+    reference_plane_PCIe_{C5x4}.TX3+ 0.0 True | None
+    broadside_signal_PCIe_{C5x4}.TX3+ None True | []
+    reference_plane_PCIe_{C5x4}.TX3- 0.0 True | None
+    broadside_signal_PCIe_{C5x4}.TX3- None True | []
+    reference_plane_PCIe_{C5x4}.CLK+ 0.0 True | None
+    broadside_signal_PCIe_{C5x4}.CLK+ None True | []
+    reference_plane_PCIe_{C5x4}.CLK- 0.0 True | None
+    broadside_signal_PCIe_{C5x4}.CLK- None True | []
+    impedance_within_1pct_tx0_PCIe_{C5x4}.TX0+ 0.994193 True | None
+    impedance_within_5pct_tx0_PCIe_{C5x4}.TX0+ 1.0 True | None
+    impedance_within_10pct_tx0_PCIe_{C5x4}.TX0+ 1.0 True | None
+    impedance_tiers_tx0_PCIe_{C5x4}.TX0+ None True | {"checked_samples": 1880, "checked_length_mm": 38.1135, "shares": {"1": 0.994193, "5": 1.0, "10": 1.0}, "min_z_diff": 84.593, "max_z_diff": 86.0309, "limits": [[0.01, 0.9
+    impedance_pointwise_calibration_tx0_PCIe_{C5x4}.TX0+ None True | {"max_relative_error": 0.012128, "worst_z_diff": 86.0309, "layer": "B.Cu", "width": 0.1905, "gap": 0.2084159075055783, "note": "reported only; tier limits are the rule 19
+    impedance_within_1pct_tx0_PCIe_{C5x4}.TX0- 0.990331 True | None
+    impedance_within_5pct_tx0_PCIe_{C5x4}.TX0- 1.0 True | None
+    impedance_within_10pct_tx0_PCIe_{C5x4}.TX0- 1.0 True | None
+    impedance_tiers_tx0_PCIe_{C5x4}.TX0- None True | {"checked_samples": 1821, "checked_length_mm": 36.734, "shares": {"1": 0.990331, "5": 1.0, "10": 1.0}, "min_z_diff": 83.6567, "max_z_diff": 86.0515, "limits": [[0.01, 0.9
+    impedance_pointwise_calibration_tx0_PCIe_{C5x4}.TX0- None True | {"max_relative_error": 0.015803, "worst_z_diff": 83.6567, "layer": "B.Cu", "width": 0.2001, "gap": 0.20693211193932684, "note": "reported only; tier limits are the rule 1
+    impedance_within_1pct_tx1_PCIe_{C5x4}.TX1+ 0.944893 True | None
+    impedance_within_5pct_tx1_PCIe_{C5x4}.TX1+ 1.0 True | None
+    impedance_within_10pct_tx1_PCIe_{C5x4}.TX1+ 1.0 True | None
+    impedance_tiers_tx1_PCIe_{C5x4}.TX1+ None True | {"checked_samples": 1610, "checked_length_mm": 32.7123, "shares": {"1": 0.944893, "5": 1.0, "10": 1.0}, "min_z_diff": 83.4483, "max_z_diff": 89.0752, "limits": [[0.01, 0.
+    impedance_pointwise_calibration_tx1_PCIe_{C5x4}.TX1+ None True | {"max_relative_error": 0.047944, "worst_z_diff": 89.0752, "layer": "B.Cu", "width": 0.151, "gap": 0.11304707767404373, "note": "reported only; tier limits are the rule 19
+    impedance_within_1pct_tx1_PCIe_{C5x4}.TX1- 0.953476 True | None
+    impedance_within_5pct_tx1_PCIe_{C5x4}.TX1- 1.0 True | None
+    impedance_within_10pct_tx1_PCIe_{C5x4}.TX1- 1.0 True | None
+    impedance_tiers_tx1_PCIe_{C5x4}.TX1- None True | {"checked_samples": 1654, "checked_length_mm": 33.9018, "shares": {"1": 0.953476, "5": 1.0, "10": 1.0}, "min_z_diff": 83.679, "max_z_diff": 89.0752, "limits": [[0.01, 0.9
+    impedance_pointwise_calibration_tx1_PCIe_{C5x4}.TX1- None True | {"max_relative_error": 0.047944, "worst_z_diff": 89.0752, "layer": "B.Cu", "width": 0.151, "gap": 0.11292738285453288, "note": "reported only; tier limits are the rule 19
+    impedance_within_1pct_tx2_PCIe_{C5x4}.TX2+ 0.932851 False | None
+    impedance_within_5pct_tx2_PCIe_{C5x4}.TX2+ 1.0 True | None
+    impedance_within_10pct_tx2_PCIe_{C5x4}.TX2+ 1.0 True | None
+    impedance_tiers_tx2_PCIe_{C5x4}.TX2+ None False | {"checked_samples": 1293, "checked_length_mm": 26.8114, "shares": {"1": 0.932851, "5": 1.0, "10": 1.0}, "min_z_diff": 83.601, "max_z_diff": 87.959, "limits": [[0.01, 0.93
+    impedance_pointwise_calibration_tx2_PCIe_{C5x4}.TX2+ None True | {"max_relative_error": 0.034811, "worst_z_diff": 87.959, "layer": "B.Cu", "width": 0.151, "gap": 0.10565759582220849, "note": "reported only; tier limits are the rule 19 
+    impedance_within_1pct_tx2_PCIe_{C5x4}.TX2- 0.948346 True | None
+    impedance_within_5pct_tx2_PCIe_{C5x4}.TX2- 1.0 True | None
+    impedance_within_10pct_tx2_PCIe_{C5x4}.TX2- 1.0 True | None
+    impedance_tiers_tx2_PCIe_{C5x4}.TX2- None True | {"checked_samples": 1345, "checked_length_mm": 28.7664, "shares": {"1": 0.948346, "5": 1.0, "10": 1.0}, "min_z_diff": 83.679, "max_z_diff": 87.959, "limits": [[0.01, 0.93
+    impedance_pointwise_calibration_tx2_PCIe_{C5x4}.TX2- None True | {"max_relative_error": 0.034811, "worst_z_diff": 87.959, "layer": "B.Cu", "width": 0.151, "gap": 0.10565759582220849, "note": "reported only; tier limits are the rule 19 
+    impedance_within_1pct_tx3_PCIe_{C5x4}.TX3+ 0.977668 True | None
+    impedance_within_5pct_tx3_PCIe_{C5x4}.TX3+ 1.0 True | None
+    impedance_within_10pct_tx3_PCIe_{C5x4}.TX3+ 1.0 True | None
+    impedance_tiers_tx3_PCIe_{C5x4}.TX3+ None True | {"checked_samples": 958, "checked_length_mm": 19.9585, "shares": {"1": 0.977668, "5": 1.0, "10": 1.0}, "min_z_diff": 83.5477, "max_z_diff": 87.1653, "limits": [[0.01, 0.9
+    impedance_pointwise_calibration_tx3_PCIe_{C5x4}.TX3+ None True | {"max_relative_error": 0.025474, "worst_z_diff": 87.1653, "layer": "B.Cu", "width": 0.1605, "gap": 0.11796468035112315, "note": "reported only; tier limits are the rule 1
+    impedance_within_1pct_tx3_PCIe_{C5x4}.TX3- 0.970138 True | None
+    impedance_within_5pct_tx3_PCIe_{C5x4}.TX3- 1.0 True | None
+    impedance_within_10pct_tx3_PCIe_{C5x4}.TX3- 1.0 True | None
+    impedance_tiers_tx3_PCIe_{C5x4}.TX3- None True | {"checked_samples": 925, "checked_length_mm": 18.9127, "shares": {"1": 0.970138, "5": 1.0, "10": 1.0}, "min_z_diff": 83.4483, "max_z_diff": 87.1653, "limits": [[0.01, 0.9
+    impedance_pointwise_calibration_tx3_PCIe_{C5x4}.TX3- None True | {"max_relative_error": 0.025474, "worst_z_diff": 87.1653, "layer": "B.Cu", "width": 0.1605, "gap": 0.117949007532797, "note": "reported only; tier limits are the rule 19 
+    impedance_within_1pct_clk_PCIe_{C5x4}.CLK+ 0.966856 True | None
+    impedance_within_5pct_clk_PCIe_{C5x4}.CLK+ 1.0 True | None
+    impedance_within_10pct_clk_PCIe_{C5x4}.CLK+ 1.0 True | None
+    impedance_tiers_clk_PCIe_{C5x4}.CLK+ None True | {"checked_samples": 1514, "checked_length_mm": 30.5513, "shares": {"1": 0.966856, "5": 1.0, "10": 1.0}, "min_z_diff": 82.7812, "max_z_diff": 86.7119, "limits": [[0.01, 0.
+    impedance_pointwise_calibration_clk_PCIe_{C5x4}.CLK+ None True | {"max_relative_error": 0.026104, "worst_z_diff": 82.7812, "layer": "B.Cu", "width": 0.1971, "gap": 0.17311657545241185, "note": "reported only; tier limits are the rule 1
+    impedance_within_1pct_clk_PCIe_{C5x4}.CLK- 0.984089 True | None
+    impedance_within_5pct_clk_PCIe_{C5x4}.CLK- 1.0 True | None
+    impedance_within_10pct_clk_PCIe_{C5x4}.CLK- 1.0 True | None
+    impedance_tiers_clk_PCIe_{C5x4}.CLK- None True | {"checked_samples": 1555, "checked_length_mm": 31.706, "shares": {"1": 0.984089, "5": 1.0, "10": 1.0}, "min_z_diff": 83.4078, "max_z_diff": 86.4708, "limits": [[0.01, 0.9
+    impedance_pointwise_calibration_clk_PCIe_{C5x4}.CLK- None True | {"max_relative_error": 0.018731, "worst_z_diff": 83.4078, "layer": "B.Cu", "width": 0.181, "gap": 0.1303814243136956, "note": "reported only; tier limits are the rule 19 
+    spacing_gap_ratio_tx0_PCIe_{C5x4}.TX0+ 1.34075 True | None
+    spacing_signal_tx0_PCIe_{C5x4}.TX0+ None True | {"min_gap_mm": 0.23597204768726213, "required_mm": {"B.Cu": 0.17600000000000016}, "violations": []}
+    spacing_gap_ratio_tx0_PCIe_{C5x4}.TX0- 0.74645 False | None
+    spacing_signal_tx0_PCIe_{C5x4}.TX0- None False | {"min_gap_mm": 0.13137464819026093, "required_mm": {"B.Cu": 0.17600000000000016}, "violations": [{"layer": "B.Cu", "net": "/M.2/PCIe_{C5x4}.RX0+", "required_mm": 0.176, "
+    spacing_gap_ratio_tx1_PCIe_{C5x4}.TX1+ 0.57398 False | None
+    spacing_signal_tx1_PCIe_{C5x4}.TX1+ None False | {"min_gap_mm": 0.1010204181285225, "required_mm": {"B.Cu": 0.17600000000000016}, "violations": [{"layer": "B.Cu", "net": "/M.2/PCIe_{C5x4}.TX2-", "required_mm": 0.176, "g
+    spacing_gap_ratio_tx1_PCIe_{C5x4}.TX1- 0.59369 False | None
+    spacing_signal_tx1_PCIe_{C5x4}.TX1- None False | {"min_gap_mm": 0.10448878956062269, "required_mm": {"B.Cu": 0.17600000000000016}, "violations": [{"layer": "B.Cu", "net": "/M.2/PCIe_{C5x4}.RX0-", "required_mm": 0.176, "
+    spacing_gap_ratio_tx2_PCIe_{C5x4}.TX2+ 0.59886 False | None
+    spacing_signal_tx2_PCIe_{C5x4}.TX2+ None False | {"min_gap_mm": 0.10539892388335625, "required_mm": {"B.Cu": 0.17600000000000016, "F.Cu": 0.176}, "violations": [{"layer": "B.Cu", "net": "/M.2/PCIe_{C5x4}.RX1-", "require
+    spacing_gap_ratio_tx2_PCIe_{C5x4}.TX2- 0.56574 False | None
+    spacing_signal_tx2_PCIe_{C5x4}.TX2- None False | {"min_gap_mm": 0.0995702745666853, "required_mm": {"B.Cu": 0.17600000000000016, "F.Cu": 0.176}, "violations": [{"layer": "B.Cu", "net": "/M.2/PCIe_{C5x4}.TX1+", "required
+    spacing_gap_ratio_tx3_PCIe_{C5x4}.TX3+ 1.64723 True | None
+    spacing_signal_tx3_PCIe_{C5x4}.TX3+ None True | {"min_gap_mm": 0.28991247729374947, "required_mm": {"B.Cu": 0.17600000000000016, "F.Cu": 0.176}, "violations": []}
+    spacing_gap_ratio_tx3_PCIe_{C5x4}.TX3- 1.27167 True | None
+    spacing_signal_tx3_PCIe_{C5x4}.TX3- None True | {"min_gap_mm": 0.22381401165772585, "required_mm": {"B.Cu": 0.17600000000000016, "F.Cu": 0.176}, "violations": []}
+    spacing_gap_ratio_clk_PCIe_{C5x4}.CLK+ 1.29042 True | None
+    spacing_signal_clk_PCIe_{C5x4}.CLK+ None True | {"min_gap_mm": 0.22711343354745223, "required_mm": {"F.Cu": 0.176, "B.Cu": 0.17600000000000016}, "violations": []}
+    spacing_gap_ratio_clk_PCIe_{C5x4}.CLK- 2.25334 True | None
+    spacing_signal_clk_PCIe_{C5x4}.CLK- None True | {"min_gap_mm": 0.39658752954109233, "required_mm": {"F.Cu": 0.176, "B.Cu": 0.17600000000000016}, "violations": []}
+    drc_target_errors 0 True | None
+    drc_new_errors 0 True | None
+    drc_new_errors_detail None True | {"new": [], "starter_errors": 127, "submitted_errors": 127}
+    drc_unconnected 0 True | None
+    drc_unconnected_detail None True | {"kicad_unconnected": [], "nets_without_complete_path": []}
+    drc_board_other_errors None True | {"count": 114, "note": "reported only; baseline is the starter DRC", "examples": [{"type": "copper_edge_clearance", "severity": "error", "description": "Board edge cleara
+    review_note None True | Review-only judgement items (reported, never graded): via-stub/back-drilling, plane-void compensation, taper/arc aesthetics and general routing elegance. See REVIEW_RULES
+FINAL: {"conversation_id": "26585ccf-66b9-4624-9ab9-1aa4efc7e230", "status": "ERROR", "response": "Waiting for the inner-layer zone and impedance inspection script to finish.\nWaiting for the high-resolution 5-pair routing verification to finish.\nWaiting for the 5-pair simultaneous routing verification to complete.\nWaiting for the calibrated `openEMS` via sweep and the 1-via `CLK` island search to finish.\nWaiting for the calibrated `openEMS` via sweep to finish before running the `CLK` island search.\nWaiting for the 1-via `CLK` island search to finish.\nWaiting for the `CLK` bridge vs Option Alpha analysis to finish.\nWaiting for the 4x 1-via `TX` plus 3-via `CLK` routing test to finish.\nWaiting for the calibrated `openEMS` via sweep to complete.\nWaiting for the calibrated `openEMS` via sweep to finish.\nWaiting for the stabilized `openEMS` via pitch sweep to complete.\n\nWaiting for the 

@@ -1,0 +1,7 @@
+build: target nets (10): /M.2/PCIe_{C5x4}.TX0+, /M.2/PCIe_{C5x4}.TX0-, /M.2/PCIe_{C5x4}.TX1+, /M.2/PCIe_{C5x4}.TX1-, /M.2/PCIe_{C5x4}.TX2+, /M.2/PCIe_{C5x4}.TX2-, /M.2/PCIe_{C5x4}.TX3+, /M.2/PCIe_{C5x4}.TX3-, /M.2/PCIe_{C5x4}.CLK+, /M.2/PCIe_{C5x4}.CLK-
+removed 2652 lines (328 copper objects) from starter
+wrote /sandbox/workspace/pcb_task/out/starter
+wrote /sandbox/workspace/pcb_task/out/original
+wrote /sandbox/workspace/pcb_task/task_prompt.md
+gold: passed=True checks=152 failed=[] wall_s=180
+starter: passed=False checks=33 failed=['connectivity_tx0_PCIe_{C5x4}.TX0+', 'connectivity_tx0_PCIe_{C5x4}.TX0-', 'pair_geometry_tx0', 'connectivity_tx1_PCIe_{C5x4}.TX1+', 'connectivity_tx1_PCIe_{C5x4}.TX1-', 'pair_geometry_tx1', 'connectivity_tx2_PCIe_{C5x4}.TX2+', 'connectivity_tx2_PCIe_{C5x4}.TX2-', 'pair_geometry_tx2', 'connectivity_tx3_PCIe_{C5x4}.TX3+', 'connectivity_tx3_PCIe_{C5x4}.TX3-', 'pair_geometry_tx3'] wall_s=105

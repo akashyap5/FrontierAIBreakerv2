@@ -1,0 +1,20 @@
+{
+ "_about": "12-15 user: 'Yes run on NETS-2' (Astra). One attempt on JETSON-NETS-2 (rounds/jetson_nets round 2); run with helpers/run_single_rung.py, no authoring.",
+ "code_prefix": "JETSON-NETS",
+ "history_name": "none",
+ "author_prompt": "masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md",
+ "author_budget_usd": 0.01,
+ "ladder": [
+  {
+   "label": "ASTRA_XHIGH",
+   "runner": "codex",
+   "model": "gpt-6.3-astra",
+   "effort": "xhigh",
+   "port": 8910,
+   "cost_cap_usd": 60.0,
+   "max_replies": 300,
+   "max_output_tokens": 1500000,
+   "timeout_s": 21600
+  }
+ ]
+}

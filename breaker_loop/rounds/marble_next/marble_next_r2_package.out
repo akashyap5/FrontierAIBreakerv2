@@ -1,0 +1,7 @@
+build: target nets (12): FMC2_HA05_P, FMC2_HA05_N, FMC2_HA06_P, FMC2_HA06_N, FMC2_HA09_P, FMC2_HA09_N, FMC2_HA11_P, FMC2_HA11_N, FMC2_HA12_P, FMC2_HA12_N, FMC2_HA13_P, FMC2_HA13_N
+removed 2648 lines (331 copper objects) from starter
+wrote /sandbox/workspace/pcb_task/out/starter
+wrote /sandbox/workspace/pcb_task/out/original
+wrote /sandbox/workspace/pcb_task/task_prompt.md
+gold: passed=True checks=212 failed=[] wall_s=151
+starter: passed=False checks=38 failed=['connectivity_ha05_FMC2_HA05_P', 'connectivity_ha05_FMC2_HA05_N', 'pair_geometry_ha05', 'connectivity_ha06_FMC2_HA06_P', 'connectivity_ha06_FMC2_HA06_N', 'pair_geometry_ha06', 'connectivity_ha09_FMC2_HA09_P', 'connectivity_ha09_FMC2_HA09_N', 'pair_geometry_ha09', 'connectivity_ha11_FMC2_HA11_P', 'connectivity_ha11_FMC2_HA11_N', 'pair_geometry_ha11'] wall_s=105

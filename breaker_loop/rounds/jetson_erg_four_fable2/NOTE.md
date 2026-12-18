@@ -7,6 +7,7 @@
   - impedance on all 8 module-side nets: 6 In3 sections at w 0.135 / gap ~0.36 mm = 100.8 ohm.
     These are Fable's own skew-tuning bumps on the N track; its final message says its solver put them near 100 ohm.
   - reference_plane on all 8 module-side nets: 0.497 mm unreferenced against a 0.3 mm limit.
-    This is the F.Cu/B.Cu stretch over the starter's pad voids before the first via (J15 side).
+    This is the B.Cu stretch from the last via to the AC capacitor (x ~127.2-127.6 mm), over the starter's
+    capacitor-pad voids. (Corrected: an earlier version said the J15 side.)
     Other boards in this round passed this check, so the via could have been placed closer.
     Whether fan-out stretches over pad voids get an exemption is still the user's open policy question.

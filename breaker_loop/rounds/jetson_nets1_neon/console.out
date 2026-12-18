@@ -1,0 +1,2 @@
+12-14 13:11 NEON_XHIGH_NETS1: FAIL lane score None stop None
+NEON_XHIGH_NETS1 FAIL lane score None {} stop None ['skew_rx2', 'skew_fraction_rx2', 'spacing_gap_ratio_rx1_PCIE0_RX1_N', 'spacing_signal_rx1_PCIE0_RX1_N', 'spacing_gap_ratio_rx2_PCIE0_RX2_P', 'spacing_signal_rx2_PCIE0_RX2_P', 'spacing_gap_ratio_rx2_PCIE0_RX2_N', 'spacing_signal_rx2_PCIE0_RX2_N', 'spacing_gap_ratio_rx3_PCIE0_RX3_P', 'spacing_signal_rx3_PCIE0_RX3_P']

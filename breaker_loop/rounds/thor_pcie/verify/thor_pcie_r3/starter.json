@@ -1,0 +1,183 @@
+{
+ "passed": false,
+ "reward": 0.0,
+ "checks": [
+  {
+   "name": "board_integrity",
+   "passed": true,
+   "detail": "only target copper and GND vias changed",
+   "margin": null
+  },
+  {
+   "name": "connectivity_tx0_DP1.TX0_C+",
+   "passed": false,
+   "detail": "pad J1.H49 unconnected; pad C324.2 unconnected",
+   "margin": null
+  },
+  {
+   "name": "connectivity_tx0_DP1.TX0_C-",
+   "passed": false,
+   "detail": "pad J1.H48 unconnected; pad C328.2 unconnected",
+   "margin": null
+  },
+  {
+   "name": "pair_geometry_tx0",
+   "passed": false,
+   "detail": "both legs must be complete before pair geometry can be measured",
+   "margin": null
+  },
+  {
+   "name": "connectivity_tx1_DP1.TX1_C+",
+   "passed": false,
+   "detail": "pad J1.G51 unconnected; pad C325.2 unconnected",
+   "margin": null
+  },
+  {
+   "name": "connectivity_tx1_DP1.TX1_C-",
+   "passed": false,
+   "detail": "pad J1.G50 unconnected; pad C329.2 unconnected",
+   "margin": null
+  },
+  {
+   "name": "pair_geometry_tx1",
+   "passed": false,
+   "detail": "both legs must be complete before pair geometry can be measured",
+   "margin": null
+  },
+  {
+   "name": "connectivity_tx2_DP1.TX2_C+",
+   "passed": false,
+   "detail": "pad J1.J47 unconnected; pad C326.2 unconnected",
+   "margin": null
+  },
+  {
+   "name": "connectivity_tx2_DP1.TX2_C-",
+   "passed": false,
+   "detail": "pad J1.J48 unconnected; pad C330.2 unconnected",
+   "margin": null
+  },
+  {
+   "name": "pair_geometry_tx2",
+   "passed": false,
+   "detail": "both legs must be complete before pair geometry can be measured",
+   "margin": null
+  },
+  {
+   "name": "connectivity_tx3_DP1.TX3_C+",
+   "passed": false,
+   "detail": "pad J1.K46 unconnected; pad C327.2 unconnected",
+   "margin": null
+  },
+  {
+   "name": "connectivity_tx3_DP1.TX3_C-",
+   "passed": false,
+   "detail": "pad J1.K47 unconnected; pad C331.2 unconnected",
+   "margin": null
+  },
+  {
+   "name": "pair_geometry_tx3",
+   "passed": false,
+   "detail": "both legs must be complete before pair geometry can be measured",
+   "margin": null
+  },
+  {
+   "name": "return_vias_DP1.TX0_C+",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_DP1.TX0_C-",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_DP1.TX1_C+",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_DP1.TX1_C-",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_DP1.TX2_C+",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_DP1.TX2_C-",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_DP1.TX3_C+",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_DP1.TX3_C-",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "drc_target_errors",
+   "value": 0,
+   "hi": 0,
+   "kind": "count",
+   "passed": true,
+   "margin": null
+  },
+  {
+   "name": "drc_new_errors",
+   "value": 0,
+   "hi": 0,
+   "kind": "count",
+   "passed": true,
+   "margin": null
+  },
+  {
+   "name": "drc_new_errors_detail",
+   "passed": true,
+   "detail": "{\"new\": [], \"starter_errors\": 124, \"submitted_errors\": 124}",
+   "margin": null
+  },
+  {
+   "name": "drc_unconnected",
+   "value": 8,
+   "hi": 0,
+   "kind": "count",
+   "passed": false,
+   "margin": null
+  },
+  {
+   "name": "drc_unconnected_detail",
+   "passed": false,
+   "detail": "{\"kicad_unconnected\": [{\"description\": \"Missing connection between items\", \"items\": [{\"description\": \"Pad 2 [/SoM_IO2/DP1.TX0_C+] of C324 on B.Cu\", \"pos\": {\"x\": 93.680001, \"y\": 105.98}, \"uuid\": \"8aa4a29f-829e-4caf-b65d-d0810f417bde\"}, {\"description\": \"Pad H49 [/SoM_IO2/DP1.TX0_C+] of J1 on F.Cu\", \"pos\": {\"x\": 132.530532, \"y\": 75.15}, \"uuid\": \"59e1acfc-8651-4c18-827f-ccce0efc7866\"}], \"severity\": \"error\", \"type\": \"unconnected_items\"}, {\"description\": \"Missing connection between items\", \"items\": [{",
+   "margin": null
+  },
+  {
+   "name": "drc_board_other_errors",
+   "passed": true,
+   "detail": "{\"count\": 123, \"note\": \"reported only; baseline is the starter DRC\", \"examples\": [{\"type\": \"copper_edge_clearance\", \"severity\": \"error\", \"description\": \"Board edge clearance violation (board setup constraints edge clearance 0.4000 mm; actual 0.3000 mm)\", \"graded_family\": true, \"key\": [\"copper_edge_clearance\", \"error\", \"Board edge clearance violation (board setup constraints edge clearance 0.4000 mm; actual 0.3000 mm)\", [[\"PTH pad 1 [GND] of H5\", 76.931, 149.71], [\"Segment on Edge.Cuts\", 59.931, ",
+   "margin": null
+  },
+  {
+   "name": "review_note",
+   "passed": true,
+   "detail": "Review-only judgement items (reported, never graded): via-stub/back-drilling, plane-void compensation, taper/arc aesthetics and general routing elegance. See REVIEW_RULES.md.",
+   "margin": null
+  }
+ ],
+ "margins": {},
+ "errors": [],
+ "wall_s": 122
+}

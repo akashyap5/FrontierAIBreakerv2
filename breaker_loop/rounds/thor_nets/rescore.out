@@ -1,0 +1,16 @@
+JETSON_NETS2   nets 10  old score 45.2  corrected 45.3
+JETSON_NETS1   nets 10  old score 49.8  corrected 49.8
+JETSON_CLA     nets  8  old score 45.3  corrected 45.3
+JETSON_ERG     nets 16  old score 45.3  corrected 45.3
+THOR_PCIE2     nets 10  old score 41.0  corrected 42.0
+THOR_PCIE3     nets  8  old score 47.1  corrected 47.1
+MARBLE1        nets 12  old score 50.2  corrected 50.4
+MARBLE_DQSA    nets  6  old score 29.6  corrected 39.6
+MARBLE_DQSB    nets  8  old score 27.8  corrected 35.8
+MARBLE_NEXT1   nets 12  old score 54.8  corrected 54.8
+MARBLE_NEXT2   nets 12  old score 35.4  corrected 36.9
+MNT1           nets  8  old score 64.8  corrected 64.8
+MNT2           nets  8  old score 57.4  corrected 57.6
+THOR_CAM1      nets  6  old score 2.5  corrected 27.2
+THOR_CAM0      nets  6  old score 2.0  corrected 44.9
+DP2 nets ['/Expansion connector/DP2.AUX+', '/Expansion connector/DP2.AUX-', '/Expansion connector/DP2.TX0+', '/Expansion connector/DP2.TX0-', '/Expansion connector/DP2.TX1+', '/Expansion connector/DP2.TX1-', '/Expansion connector/DP2.TX2+', '/Expansion connector/DP2.TX2-', '/Expansion connector/DP2.TX3+', '/Expansion connector/DP2.TX3-', '/SoM_IO2/DP2.AUX_C+', '/SoM_IO2/DP2.AUX_C-', '/SoM_IO2/DP2.TX0_C+', '/SoM_IO2/DP2.TX0_C-']

@@ -1,0 +1,7 @@
+build: target nets (10): PCIE0_RX0_P, PCIE0_RX0_N, PCIE0_RX1_P, PCIE0_RX1_N, PCIE0_RX2_P, PCIE0_RX2_N, PCIE0_RX3_P, PCIE0_RX3_N, PCIE0_CLK_P, PCIE0_CLK_N
+removed 4990 lines (592 copper objects) from starter
+wrote /sandbox/workspace/pcb_task/out/starter
+wrote /sandbox/workspace/pcb_task/out/original
+wrote /sandbox/workspace/pcb_task/task_prompt.md
+gold: passed=True checks=148 failed=[] wall_s=120
+starter: passed=False checks=33 failed=['connectivity_rx0_PCIE0_RX0_P', 'connectivity_rx0_PCIE0_RX0_N', 'pair_geometry_rx0', 'connectivity_rx1_PCIE0_RX1_P', 'connectivity_rx1_PCIE0_RX1_N', 'pair_geometry_rx1', 'connectivity_rx2_PCIE0_RX2_P', 'connectivity_rx2_PCIE0_RX2_N', 'pair_geometry_rx2', 'connectivity_rx3_PCIE0_RX3_P', 'connectivity_rx3_PCIE0_RX3_N', 'pair_geometry_rx3'] wall_s=60

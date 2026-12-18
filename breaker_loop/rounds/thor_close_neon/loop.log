@@ -1,0 +1,2 @@
+12-18 09:49 NEON_XHIGH: starting on thor_close round 1
+12-18 11:08 NEON_XHIGH FAIL stop None ['spacing_gap_share_cam1_csi0_clk_CAM1.CSI0_CLK-', 'spacing_signal_cam1_csi0_clk_CAM1.CSI0_CLK-', 'spacing_gap_share_cam1_csi1_d0_CAM1.CSI1_D0+', 'spacing_signal_cam1_csi1_d0_CAM1.CSI1_D0+', 'spacing_gap_share_cam1_csi1_d0_CAM1.CSI1_D0-', 'spacing_signal_cam1_csi1_d0_CAM1.CSI1_D0-', 'spacing_gap_share_cam1_csi1_d1_CAM1.CSI1_D1+', 'spacing_signal_cam1_csi1_d1_CAM1.CSI1_D1+', 'spacing_gap_share_cam1_csi1_d1_CAM1.CSI1_D1-', 'spacing_signal_cam1_csi1_d1_CAM1.CSI1_D1-']

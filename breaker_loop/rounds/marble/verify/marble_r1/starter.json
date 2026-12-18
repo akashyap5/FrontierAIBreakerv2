@@ -1,0 +1,221 @@
+{
+ "passed": false,
+ "reward": 0.0,
+ "checks": [
+  {
+   "name": "board_integrity",
+   "passed": true,
+   "detail": "starter inventory unavailable; not graded",
+   "margin": null
+  },
+  {
+   "name": "connectivity_ha15_FMC2_HA15_P",
+   "passed": false,
+   "detail": "pad U1.R25 unconnected; pad P2.F16 unconnected",
+   "margin": null
+  },
+  {
+   "name": "connectivity_ha15_FMC2_HA15_N",
+   "passed": false,
+   "detail": "pad U1.P25 unconnected; pad P2.F17 unconnected",
+   "margin": null
+  },
+  {
+   "name": "pair_geometry_ha15",
+   "passed": false,
+   "detail": "both legs must be complete before pair geometry can be measured",
+   "margin": null
+  },
+  {
+   "name": "connectivity_ha16_FMC2_HA16_P",
+   "passed": false,
+   "detail": "pad U1.R26 unconnected; pad P2.E15 unconnected",
+   "margin": null
+  },
+  {
+   "name": "connectivity_ha16_FMC2_HA16_N",
+   "passed": false,
+   "detail": "pad U1.P26 unconnected; pad P2.E16 unconnected",
+   "margin": null
+  },
+  {
+   "name": "pair_geometry_ha16",
+   "passed": false,
+   "detail": "both legs must be complete before pair geometry can be measured",
+   "margin": null
+  },
+  {
+   "name": "connectivity_ha20_FMC2_HA20_P",
+   "passed": false,
+   "detail": "pad U1.P23 unconnected; pad P2.E18 unconnected",
+   "margin": null
+  },
+  {
+   "name": "connectivity_ha20_FMC2_HA20_N",
+   "passed": false,
+   "detail": "pad U1.N23 unconnected; pad P2.E19 unconnected",
+   "margin": null
+  },
+  {
+   "name": "pair_geometry_ha20",
+   "passed": false,
+   "detail": "both legs must be complete before pair geometry can be measured",
+   "margin": null
+  },
+  {
+   "name": "connectivity_ha21_FMC2_HA21_P",
+   "passed": false,
+   "detail": "pad U1.P24 unconnected; pad P2.K19 unconnected",
+   "margin": null
+  },
+  {
+   "name": "connectivity_ha21_FMC2_HA21_N",
+   "passed": false,
+   "detail": "pad U1.N24 unconnected; pad P2.K20 unconnected",
+   "margin": null
+  },
+  {
+   "name": "pair_geometry_ha21",
+   "passed": false,
+   "detail": "both legs must be complete before pair geometry can be measured",
+   "margin": null
+  },
+  {
+   "name": "connectivity_ha22_FMC2_HA22_P",
+   "passed": false,
+   "detail": "pad U1.N26 unconnected; pad P2.J21 unconnected",
+   "margin": null
+  },
+  {
+   "name": "connectivity_ha22_FMC2_HA22_N",
+   "passed": false,
+   "detail": "pad U1.M26 unconnected; pad P2.J22 unconnected",
+   "margin": null
+  },
+  {
+   "name": "pair_geometry_ha22",
+   "passed": false,
+   "detail": "both legs must be complete before pair geometry can be measured",
+   "margin": null
+  },
+  {
+   "name": "connectivity_ha23_FMC2_HA23_P",
+   "passed": false,
+   "detail": "pad U1.M25 unconnected; pad P2.K22 unconnected",
+   "margin": null
+  },
+  {
+   "name": "connectivity_ha23_FMC2_HA23_N",
+   "passed": false,
+   "detail": "pad U1.L25 unconnected; pad P2.K23 unconnected",
+   "margin": null
+  },
+  {
+   "name": "pair_geometry_ha23",
+   "passed": false,
+   "detail": "both legs must be complete before pair geometry can be measured",
+   "margin": null
+  },
+  {
+   "name": "return_vias_FMC2_HA15_P",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_FMC2_HA15_N",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_FMC2_HA16_P",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_FMC2_HA16_N",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_FMC2_HA20_P",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_FMC2_HA20_N",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_FMC2_HA21_P",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_FMC2_HA21_N",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_FMC2_HA22_P",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_FMC2_HA22_N",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_FMC2_HA23_P",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_FMC2_HA23_N",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "drc_unconnected",
+   "value": 12,
+   "hi": 0,
+   "kind": "count",
+   "passed": false,
+   "margin": null
+  },
+  {
+   "name": "drc_unconnected_detail",
+   "passed": false,
+   "detail": "{\"kicad_unconnected\": [{\"description\": \"Missing connection between items\", \"items\": [{\"description\": \"Pad K23 [FMC2_HA23_N] of P2 on F.Cu\", \"pos\": {\"x\": 185.4327, \"y\": 110.2995}, \"uuid\": \"2c354685-38cd-4e6a-b1e8-bb3a44978653\"}, {\"description\": \"Pad L25 [FMC2_HA23_N] of U1 on F.Cu\", \"pos\": {\"x\": 217.27, \"y\": 145.0}, \"uuid\": \"bdfaf629-73d7-476f-ac19-7d3214242e13\"}], \"severity\": \"error\", \"type\": \"unconnected_items\"}, {\"description\": \"Missing connection between items\", \"items\": [{\"description\": \"Pad",
+   "margin": null
+  },
+  {
+   "name": "drc_board_other_errors",
+   "passed": true,
+   "detail": "{\"count\": 28, \"note\": \"reported only; baseline is the starter DRC\", \"examples\": [{\"type\": \"copper_edge_clearance\", \"severity\": \"error\", \"description\": \"Board edge clearance violation (board setup constraints edge clearance 0.0999 mm; actual 0.0000 mm)\", \"graded_family\": true, \"key\": [\"copper_edge_clearance\", \"error\", \"Board edge clearance violation (board setup constraints edge clearance 0.0999 mm; actual 0.0000 mm)\", [[\"Pad 6 [GND] of J10 on B.Cu\", 124.828, 116.987], [\"Segment on Edge.Cuts\", 12",
+   "margin": null
+  },
+  {
+   "name": "review_note",
+   "passed": true,
+   "detail": "Review-only judgement items (reported, never graded): via-stub/back-drilling, plane-void compensation, taper/arc aesthetics and general routing elegance. See REVIEW_RULES.md.",
+   "margin": null
+  }
+ ],
+ "margins": {},
+ "errors": [],
+ "wall_s": 108
+}

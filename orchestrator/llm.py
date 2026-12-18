@@ -7,7 +7,8 @@ import time
 
 import requests
 
-from .errors import BudgetExceeded, ReplyTimeout, RetryableProviderError
+from .errors import BudgetExceeded, NoZeroDataRetentionHost, ReplyTimeout, RetryableProviderError
+from .zdr_hosts import ZdrDirectory
 
 API_KEY_ENV_VAR = "OPENROUTER_API_KEY"
 CHAT_COMPLETIONS_PATH = "/chat/completions"
@@ -44,6 +45,8 @@ class LLM:
         self.run_spend_usd = 0.0               # every reply's cost this run, usable or not
         self.successful_call_count = 0         # calls that returned a usable reply
         self.spend_usd_by_purpose = {}         # e.g. {"generate": 0.41, "solve:screen": 1.2}: the `tag` of each call
+        self.models_without_zdr_host = set()   # models already seen to have no ZDR host this run
+        self.zdr_directory = ZdrDirectory(cfg.OPENROUTER_BASE_URL)
         self._lock = threading.Lock()
 
     def chat(self, model, messages, tools=None, temperature=None, max_tokens=DEFAULT_REPLY_MAX_TOKENS, tag="misc",
@@ -59,7 +62,7 @@ class LLM:
         self._refuse_if_over_budget()
         request_body = build_request_body(model, messages, tools, temperature, max_tokens, reasoning, provider,
                                           max_price)
-        reply = self._call_with_retries(request_body, deadline, retry_timeouts, allow_empty)
+        reply = self._call_preferring_zero_data_retention(request_body, deadline, retry_timeouts, allow_empty)
         self._record_successful_call(tag, reply["_cost"])
         return reply
 
@@ -76,6 +79,36 @@ class LLM:
         with self._lock:
             self.successful_call_count += 1
             self.spend_usd_by_purpose[tag] = self.spend_usd_by_purpose.get(tag, 0.0) + cost_usd
+
+    def _call_preferring_zero_data_retention(self, request_body, deadline, retry_timeouts, allow_empty):
+        """Call with a ZDR host required; a model without one that is not a task generator is retried without ZDR
+        (once per run: later calls for that model skip the ZDR attempt)."""
+        model = request_body["model"]
+        request_body["provider"]["zdr"] = self._should_request_zero_data_retention(model, request_body["provider"])
+        try:
+            return self._call_with_retries(request_body, deadline, retry_timeouts, allow_empty)
+        except NoZeroDataRetentionHost:
+            if requires_zero_data_retention(model):
+                raise
+            print(ZDR_FALLBACK_WARNING.format(model=model), flush=True)
+            self.models_without_zdr_host.add(model)
+            request_body["provider"]["zdr"] = False
+            return self._call_with_retries(request_body, deadline, retry_timeouts, allow_empty)
+
+    def _should_request_zero_data_retention(self, model, provider_options):
+        """Decide the request's ZDR setting from OpenRouter's ZDR list before calling: ask for ZDR when a ZDR host
+        exists (or the list cannot be read); a task generator with none fails here; any other model goes without."""
+        if model in self.models_without_zdr_host:
+            return False
+        pinned = provider_options.get("order")
+        if self.zdr_directory.has_zdr_host(model, pinned) is not False:
+            return True
+        pinned_text = f" on {', '.join(pinned)}" if pinned else ""
+        if requires_zero_data_retention(model):
+            raise NoZeroDataRetentionHost(f"OpenRouter lists no ZDR host for task generator {model}{pinned_text}")
+        print(ZDR_UNLISTED_WARNING.format(model=model, pinned=pinned_text), flush=True)
+        self.models_without_zdr_host.add(model)
+        return False
 
     def _call_with_retries(self, request_body, deadline, retry_timeouts, allow_empty):
         """Up to MAX_CALL_ATTEMPTS tries; transient provider and network errors back off and retry."""
@@ -184,6 +217,14 @@ class StreamedReply:
         return message
 
 
+# Every request first asks for a zero-data-retention (ZDR) host. Task-generator models must get one (the call fails
+# otherwise); any other model falls back to a host that may keep prompts when OpenRouter has no ZDR host for it.
+ZDR_REQUIRED_MODEL_PREFIXES = ("amazon/ergo",)
+HTTP_NOT_FOUND = 404
+ZDR_ROUTING_FAILURE_MARK = "Filter by Data Policy"      # OpenRouter's failed routing step when no ZDR host exists
+ZDR_FALLBACK_WARNING = "WARNING: no zero-data-retention host for {model}; retrying without ZDR"
+ZDR_UNLISTED_WARNING = "WARNING: OpenRouter lists no zero-data-retention host for {model}{pinned}; calling without ZDR"
+
 def build_request_body(model, messages, tools, temperature, max_tokens, reasoning, provider, max_price):
     """OpenRouter request JSON with only the options that were given."""
     if model.startswith(ANTHROPIC_MODEL_PREFIX):
@@ -199,12 +240,20 @@ def build_request_body(model, messages, tools, temperature, max_tokens, reasonin
         body["provider"] = {"order": list(provider), "allow_fallbacks": False}
     if max_price:       # default routing, but skip hosts dearer than (input, output) $ per million tokens
         body.setdefault("provider", {})["max_price"] = {"prompt": max_price[0], "completion": max_price[1]}
+    body.setdefault("provider", {})["zdr"] = True
     return body
+
+
+def requires_zero_data_retention(model):
+    """True for models that generate tasks: their requests never go to a host that may keep prompts."""
+    return model.startswith(ZDR_REQUIRED_MODEL_PREFIXES)
 
 
 def raise_for_http_status(response, model):
     """Transient statuses raise RetryableProviderError; any other non-200 status is fatal."""
     status = response.status_code
+    if status == HTTP_NOT_FOUND and ZDR_ROUTING_FAILURE_MARK in response.text:
+        raise NoZeroDataRetentionHost(f"OpenRouter has no ZDR host for {model}: {response.text[:ERROR_TEXT_CHARS]}")
     if status in RETRYABLE_HTTP_STATUSES or status >= FIRST_SERVER_ERROR_STATUS:
         raise RetryableProviderError(f"HTTP {status}: {response.text[:ERROR_TEXT_CHARS]}")
     if status != HTTP_OK:

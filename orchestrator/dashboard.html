@@ -99,6 +99,8 @@ th, td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--line
 th { color: var(--muted); font-weight: 500; }
 td.num { font-family: var(--mono); white-space: nowrap; }
 .boardimg { width: 100%; max-width: 1400px; border: 1px solid #333; }
+.boardpair { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; }
+.boardpair .cap { font-size: 12px; color: var(--muted); margin-bottom: 2px; }
 .files { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 12px; }
 @media (max-width: 900px) { .files { grid-template-columns: minmax(0, 1fr); } }
 .flist div { font: 12px var(--mono); padding: 4px 8px; border-radius: 6px; cursor: pointer; word-break: break-all; }
@@ -739,13 +741,50 @@ function boardTab(detail) {
   const render = detail.board_render, [runId, taskId] = selectedTaskKey.split("/");
   const nodes = [element("p", {}, `Handed-in board: ${render.added_tracks} track pieces and ${render.added_vias} vias added `
     + `on ${render.nets.length} nets (${render.nets.join(", ")}). Added copper is highlighted yellow; open an image for full size.`)];
+  if (render.failures) nodes.push(...boardFailureNodes(render.failures));
   if (!render.images.length) nodes.push(element("div", { class: "hint" }, "No copper was added to the starter board."));
+  if (render.gold) {
+    nodes.push(element("div", { class: "hint" }, (render.input
+      ? "Each layer, left to right: the board the solver was given (pads to connect in yellow), its hand-in, and the original routing, "
+      : "Each layer: the hand-in (left) beside the original routing (right), ")
+      + "drawn in the same frame. Yellow on the right is the original's copper on the target nets."));
+    nodes.push(...boardComparisonNodes(render, runId, taskId));
+    return nodes;
+  }
   for (const image of render.images) {
-    const url = `/api/render?run=${encodeURIComponent(runId)}&task=${encodeURIComponent(taskId)}&file=${encodeURIComponent(image.file)}`;
-    nodes.push(element("div", { class: "sec" }, image.layer),
-      element("a", { href: url, target: "_blank" }, element("img", { class: "boardimg", src: url, alt: image.layer + " plot" })));
+    nodes.push(element("div", { class: "sec" }, image.layer), boardImageLink(renderUrl(runId, taskId, image.file), image.layer));
   }
   return nodes;
+}
+/** One row per layer, all in the same frame: the input (when rendered), the submitted board and the original routing. */
+function boardComparisonNodes(render, runId, taskId) {
+  const byLayer = images => Object.fromEntries(images.map(image => [image.layer, image]));
+  const goldByLayer = byLayer(render.gold.images), inputByLayer = render.input && byLayer(render.input.images);
+  const cell = (caption, image) => element("div", {}, element("div", { class: "cap" }, caption),
+    image ? boardImageLink(renderUrl(runId, taskId, image.file), image.layer) : element("div", { class: "hint" }, "nothing on this layer"));
+  return render.images.flatMap(image => [element("div", { class: "sec" }, image.layer),
+    element("div", { class: "boardpair" }, inputByLayer ? cell("Input (starter)", inputByLayer[image.layer]) : null,
+      cell("Submitted", image), cell("Gold (original routing)", goldByLayer[image.layer]))]);
+}
+function renderUrl(runId, taskId, file) {
+  return `/api/render?run=${encodeURIComponent(runId)}&task=${encodeURIComponent(taskId)}&file=${encodeURIComponent(file)}`;
+}
+function boardImageLink(url, layer) {
+  return element("a", { href: url, target: "_blank" }, element("img", { class: "boardimg", src: url, alt: layer + " plot" }));
+}
+/** The failing checks drawn on the board images: cyan circles where the grader records a place, cyan halos on nets. */
+function boardFailureNodes(failures) {
+  if (!failures.length) return [element("div", { class: "hint" }, "Every check passed: nothing is marked.")];
+  const shortNet = net => net.split("/").pop();
+  const where = failure => failure.located ? `circled at ${failure.located} place(s)`
+    : failure.nets.length ? "halo on " + failure.nets.map(shortNet).join(", ") : "not drawn (no place or net)";
+  return [element("div", { class: "sec" }, `Failing checks (${failures.length}), marked in cyan`),
+    element("table", {}, element("tr", {}, element("th", {}, "Check"), element("th", {}, "Value"), element("th", {}, "Limit"),
+        element("th", {}, "Detail"), element("th", {}, "On the images")),
+      failures.map(failure => element("tr", {}, element("td", {}, failure.check),
+        element("td", {}, failure.value === null || failure.value === undefined ? "" : String(failure.value)),
+        element("td", {}, failure.limit || ""), element("td", {}, failure.summary || ""),
+        element("td", {}, where(failure)))))];
 }
 function gatesTab(detail) {
   if (!detail.gates.length) return [element("div", { class: "hint" }, "No gate reports yet.")];

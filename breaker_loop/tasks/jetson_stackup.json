@@ -1,0 +1,78 @@
+{
+ "_about": "JETSON-STK (12-13): Ergo authors from the four-lane Jetson task on the modified stack-up (gold passes 227/227 there). Source board tasks/_ergo_night/jetson_stackup_source/board; grader from jetson_erg_four_stackup. Ladder: Fable xhigh, then Astra xhigh only if Fable fails.",
+ "code_prefix": "JETSON-STK",
+ "board_label": "Antmicro Jetson Orin (8 copper layers)",
+ "history_name": "JETSON-PCIE-1",
+ "board_stem": "jetson-orin-baseboard",
+ "author_prompt": "masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md",
+ "summary_prompt": "masterPrompt/SUMMARIZATION_PROMPT.md",
+ "workspace_root_files": [
+  "masterPrompt/JETSON_STARTER_PROMPT.md",
+  "masterPrompt/MASTER_AUTHORING_RULES.md",
+  "masterPrompt/SYSTEM_PROMPT.md"
+ ],
+ "documented_breaks": "masterPrompt/DOCUMENTED_FRONTIER_BREAKS.md",
+ "source_board_dir": "tasks/_ergo_night/jetson_stackup_source/board",
+ "source_task_code": "tasks/_ergo_night/jetson_ergo_lean_r1/handin/pcb_task",
+ "source_grader": "tasks/_ergo_night/jetson_erg_four_stackup/task_bundle/oracle/pcb_task/oracle_src",
+ "pod_notes": "tasks/_ergo_night/brk_butterstick_v3/bundle/workspace/POD_NOTES.md",
+ "history_prompt": "tasks/jetson_pcie_route/bundle/task_prompt.md",
+ "history_attempts": [
+  {
+   "label": "OPUS",
+   "run_id": "20261202-123455-outside-opus_jetson1_r3",
+   "rollout": "opus_0"
+  },
+  {
+   "label": "FABLE",
+   "run_id": "20261202-131600-outside-fable_jetson1",
+   "rollout": "fable_0"
+  },
+  {
+   "label": "FABLE",
+   "run_id": "20261202-221854-outside-fable_jetson_r2",
+   "rollout": "fable_0"
+  },
+  {
+   "label": "FABLE",
+   "run_id": "20261202-232901-outside-fable_jetson_r3",
+   "rollout": "fable_0"
+  },
+  {
+   "label": "NEON",
+   "run_id": "20261202-131545-outside-neon_agy_jetson1",
+   "rollout": "neon_0"
+  },
+  {
+   "label": "NEON",
+   "run_id": "20261203-104414-outside-neon_xhigh_jetson",
+   "rollout": "neon_0"
+  }
+ ],
+ "summary_budget_usd": 1.5,
+ "author_budget_usd": 4.0,
+ "ladder": [
+  {
+   "label": "FABLE",
+   "runner": "claude",
+   "model": "claude-fable-5-2",
+   "effort": "xhigh",
+   "port": 8881,
+   "cost_cap_usd": 60.0,
+   "max_replies": 160,
+   "max_output_tokens": 1500000,
+   "timeout_s": 21600
+  },
+  {
+   "label": "ASTRA",
+   "runner": "codex",
+   "model": "gpt-6.3-astra",
+   "effort": "xhigh",
+   "port": 8882,
+   "cost_cap_usd": 60.0,
+   "max_replies": 300,
+   "max_output_tokens": 1500000,
+   "timeout_s": 21600
+  }
+ ]
+}

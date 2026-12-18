@@ -1,0 +1,214 @@
+RUN marble_next1_neon_r1_neon_xhigh | limits: {'replies': 65, 'tool_calls': 63, 'output_tokens': 187233, 'list_usd': 5.614, 'elapsed_s': 2105, 'stopped_by': None} | leak: none
+GRADE passed = True reward = 1.0
+    board_integrity None True | only target copper and GND vias changed
+    connectivity_la2_FMC1_LA_2_P None True | one unbranched chain
+    length_la2_FMC1_LA_2_P 48.2092 True | None
+    connectivity_la2_FMC1_LA_2_N None True | one unbranched chain
+    length_la2_FMC1_LA_2_N 48.2091 True | None
+    coupled_fraction_la2 0.9532 True | None
+    min_edge_gap_la2 0.1897 True | None
+    skew_la2 2e-05 True | None
+    skew_fraction_la2 None True | 0.000016 mm mismatch / 48.2092 mm pair length = 0.00003% (limit 0.10%)
+    connectivity_la5_FMC1_LA_5_P None True | one unbranched chain
+    length_la5_FMC1_LA_5_P 43.8514 True | None
+    connectivity_la5_FMC1_LA_5_N None True | one unbranched chain
+    length_la5_FMC1_LA_5_N 43.8511 True | None
+    coupled_fraction_la5 0.9438 True | None
+    min_edge_gap_la5 0.1899 True | None
+    skew_la5 0.00024 True | None
+    skew_fraction_la5 None True | 0.000244 mm mismatch / 43.8514 mm pair length = 0.00056% (limit 0.16%)
+    connectivity_la10_FMC1_LA_10_P None True | one unbranched chain
+    length_la10_FMC1_LA_10_P 46.9336 True | None
+    connectivity_la10_FMC1_LA_10_N None True | one unbranched chain
+    length_la10_FMC1_LA_10_N 46.9336 True | None
+    coupled_fraction_la10 0.9518 True | None
+    min_edge_gap_la10 0.1899 True | None
+    skew_la10 0.0 True | None
+    skew_fraction_la10 None True | 0.000000 mm mismatch / 46.9336 mm pair length = 0.00000% (limit 0.10%)
+    connectivity_la12_FMC1_LA_12_P None True | one unbranched chain
+    length_la12_FMC1_LA_12_P 52.9519 True | None
+    connectivity_la12_FMC1_LA_12_N None True | one unbranched chain
+    length_la12_FMC1_LA_12_N 52.9519 True | None
+    coupled_fraction_la12 0.9575 True | None
+    min_edge_gap_la12 0.1899 True | None
+    skew_la12 0.0 True | None
+    skew_fraction_la12 None True | 0.000000 mm mismatch / 52.9519 mm pair length = 0.00000% (limit 0.10%)
+    connectivity_la23_FMC1_LA_23_P None True | one unbranched chain
+    length_la23_FMC1_LA_23_P 58.2275 True | None
+    connectivity_la23_FMC1_LA_23_N None True | one unbranched chain
+    length_la23_FMC1_LA_23_N 58.2281 True | None
+    coupled_fraction_la23 0.9617 True | None
+    min_edge_gap_la23 0.1898 True | None
+    skew_la23 0.0006 True | None
+    skew_fraction_la23 None True | 0.000597 mm mismatch / 58.2281 mm pair length = 0.00102% (limit 0.10%)
+    connectivity_la26_FMC1_LA_26_P None True | one unbranched chain
+    length_la26_FMC1_LA_26_P 58.676 True | None
+    connectivity_la26_FMC1_LA_26_N None True | one unbranched chain
+    length_la26_FMC1_LA_26_N 58.6759 True | None
+    coupled_fraction_la26 0.9628 True | None
+    min_edge_gap_la26 0.1897 True | None
+    skew_la26 2e-05 True | None
+    skew_fraction_la26 None True | 0.000020 mm mismatch / 58.6760 mm pair length = 0.00003% (limit 0.14%)
+    return_vias_FMC1_LA_2_P None True | {"count": 2, "worst_mm": 1.0, "vias": [{"p": [188.6077, 159.3469], "nearest_gnd_mm": 0.8983}, {"p": [221.77, 146.5], "nearest_gnd_mm": 1.0}]}
+    return_vias_FMC1_LA_2_N None True | {"count": 2, "worst_mm": 1.4142135623730951, "vias": [{"p": [188.6077, 160.6169], "nearest_gnd_mm": 1.2579}, {"p": [221.77, 147.5], "nearest_gnd_mm": 1.4142}]}
+    return_vias_FMC1_LA_5_P None True | {"count": 2, "worst_mm": 1.413669195002836, "vias": [{"p": [222.77, 150.5], "nearest_gnd_mm": 1.4137}, {"p": [193.6877, 165.6969], "nearest_gnd_mm": 1.2579}]}
+    return_vias_FMC1_LA_5_N None True | {"count": 2, "worst_mm": 1.4406791097496403, "vias": [{"p": [221.79, 151.52], "nearest_gnd_mm": 1.4407}, {"p": [192.4177, 165.6969], "nearest_gnd_mm": 1.2082}]}
+    return_vias_FMC1_LA_10_P None True | {"count": 2, "worst_mm": 1.207101429043978, "vias": [{"p": [194.9577, 168.2369], "nearest_gnd_mm": 1.2071}, {"p": [225.77, 148.5], "nearest_gnd_mm": 1.0}]}
+    return_vias_FMC1_LA_10_N None True | {"count": 2, "worst_mm": 1.4142135623730951, "vias": [{"p": [194.9577, 169.5069], "nearest_gnd_mm": 1.2071}, {"p": [225.77, 149.5], "nearest_gnd_mm": 1.4142}]}
+    return_vias_FMC1_LA_12_P None True | {"count": 2, "worst_mm": 1.231965462178218, "vias": [{"p": [226.77, 149.5], "nearest_gnd_mm": 1.0}, {"p": [189.8777, 169.5069], "nearest_gnd_mm": 1.232}]}
+    return_vias_FMC1_LA_12_N None True | {"count": 2, "worst_mm": 1.4142135623730951, "vias": [{"p": [189.8777, 170.7769], "nearest_gnd_mm": 1.3155}, {"p": [226.77, 150.5], "nearest_gnd_mm": 1.4142}]}
+    return_vias_FMC1_LA_23_P None True | {"count": 2, "worst_mm": 1.4142135623730951, "vias": [{"p": [230.77, 149.5], "nearest_gnd_mm": 1.4142}, {"p": [193.726, 179.7069], "nearest_gnd_mm": 1.2729}]}
+    return_vias_FMC1_LA_23_N None True | {"count": 2, "worst_mm": 1.1975069519631363, "vias": [{"p": [230.77, 150.5], "nearest_gnd_mm": 1.0}, {"p": [193.6877, 180.9369], "nearest_gnd_mm": 1.1975}]}
+    return_vias_FMC1_LA_26_P None True | {"count": 2, "worst_mm": 1.9601020381602667, "vias": [{"p": [193.6877, 183.4769], "nearest_gnd_mm": 1.232}, {"p": [229.81, 150.52], "nearest_gnd_mm": 1.9601}]}
+    return_vias_FMC1_LA_26_N None True | {"count": 2, "worst_mm": 2.020396000787946, "vias": [{"p": [229.79, 151.54], "nearest_gnd_mm": 2.0204}, {"p": [193.6877, 184.7469], "nearest_gnd_mm": 1.2209}]}
+    reference_plane_FMC1_LA_2_P 0.201 True | None
+    reference_plane_detail_FMC1_LA_2_P None True | [{"start": 1.8681, "end": 1.8681, "layer": "In4.Cu", "references": ["GND3.Cu", "GND5.Cu"], "samples": 1}, {"start": 3.8586, "end": 4.0093, "layer": "In4.Cu", "references"
+    broadside_signal_FMC1_LA_2_P None True | []
+    reference_plane_FMC1_LA_2_N 0.201 True | None
+    reference_plane_detail_FMC1_LA_2_N None True | [{"start": 1.8752, "end": 1.9282, "layer": "In4.Cu", "references": ["GND3.Cu", "GND5.Cu"], "samples": 3}, {"start": 2.405, "end": 2.5558, "layer": "In4.Cu", "references":
+    broadside_signal_FMC1_LA_2_N None True | []
+    reference_plane_FMC1_LA_5_P 0.2019 True | None
+    reference_plane_detail_FMC1_LA_5_P None True | [{"start": 2.8201, "end": 2.8706, "layer": "In4.Cu", "references": ["GND3.Cu", "GND5.Cu"], "samples": 5}, {"start": 3.6781, "end": 3.88, "layer": "In4.Cu", "references": 
+    broadside_signal_FMC1_LA_5_P None True | []
+    reference_plane_FMC1_LA_5_N 0.2019 True | None
+    reference_plane_detail_FMC1_LA_5_N None True | [{"start": 2.7785, "end": 2.829, "layer": "In4.Cu", "references": ["GND3.Cu", "GND5.Cu"], "samples": 5}, {"start": 4.646, "end": 4.8479, "layer": "In4.Cu", "references": 
+    broadside_signal_FMC1_LA_5_N None True | []
+    reference_plane_FMC1_LA_10_P 0.2009 True | None
+    reference_plane_detail_FMC1_LA_10_P None True | [{"start": 1.8717, "end": 1.9247, "layer": "In4.Cu", "references": ["GND3.Cu", "GND5.Cu"], "samples": 5}, {"start": 4.8659, "end": 5.0166, "layer": "In4.Cu", "references"
+    broadside_signal_FMC1_LA_10_P None True | []
+    reference_plane_FMC1_LA_10_N 0.2009 True | None
+    reference_plane_detail_FMC1_LA_10_N None True | [{"start": 1.8717, "end": 1.9247, "layer": "In4.Cu", "references": ["GND3.Cu", "GND5.Cu"], "samples": 5}, {"start": 4.3602, "end": 4.5611, "layer": "In4.Cu", "references"
+    broadside_signal_FMC1_LA_10_N None True | []
+    reference_plane_FMC1_LA_12_P 0.2017 True | None
+    reference_plane_detail_FMC1_LA_12_P None True | [{"start": 2.8572, "end": 3.0085, "layer": "In4.Cu", "references": ["GND3.Cu", "GND5.Cu"], "samples": 10}, {"start": 3.8151, "end": 4.0168, "layer": "In4.Cu", "references
+    broadside_signal_FMC1_LA_12_P None True | []
+    reference_plane_FMC1_LA_12_N 0.2017 True | None
+    reference_plane_detail_FMC1_LA_12_N None True | [{"start": 2.4017, "end": 2.553, "layer": "In4.Cu", "references": ["GND3.Cu", "GND5.Cu"], "samples": 10}, {"start": 3.3597, "end": 3.5613, "layer": "In4.Cu", "references"
+    broadside_signal_FMC1_LA_12_N None True | []
+    reference_plane_FMC1_LA_23_P 0.2001 True | None
+    reference_plane_detail_FMC1_LA_23_P None True | [{"start": 5.9603, "end": 6.0104, "layer": "In4.Cu", "references": ["GND3.Cu", "GND5.Cu"], "samples": 5}, {"start": 6.8108, "end": 7.0109, "layer": "In4.Cu", "references"
+    broadside_signal_FMC1_LA_23_P None True | []
+    reference_plane_FMC1_LA_23_N 0.2001 True | None
+    reference_plane_detail_FMC1_LA_23_N None True | [{"start": 6.4033, "end": 6.5533, "layer": "In4.Cu", "references": ["GND3.Cu", "GND5.Cu"], "samples": 7}, {"start": 7.4038, "end": 7.5539, "layer": "In4.Cu", "references"
+    broadside_signal_FMC1_LA_23_N None True | []
+    reference_plane_FMC1_LA_26_P 0.1512 True | None
+    reference_plane_detail_FMC1_LA_26_P None True | [{"start": 3.0409, "end": 3.0913, "layer": "In4.Cu", "references": ["GND3.Cu", "GND5.Cu"], "samples": 3}, {"start": 3.9481, "end": 4.0993, "layer": "In4.Cu", "references"
+    broadside_signal_FMC1_LA_26_P None True | []
+    reference_plane_FMC1_LA_26_N 0.0 True | None
+    broadside_signal_FMC1_LA_26_N None True | []
+    impedance_within_1pct_la2_FMC1_LA_2_P 1.0 True | None
+    impedance_within_5pct_la2_FMC1_LA_2_P 1.0 True | None
+    impedance_within_10pct_la2_FMC1_LA_2_P 1.0 True | None
+    impedance_tiers_la2_FMC1_LA_2_P None True | {"checked_samples": 868, "checked_length_mm": 42.2271, "shares": {"1": 1.0, "5": 1.0, "10": 1.0}, "min_z_diff": 92.5284, "max_z_diff": 92.5284, "limits": [[0.01, 1.0], [0
+    impedance_pointwise_calibration_la2_FMC1_LA_2_P None True | {"max_relative_error": 0.000308, "worst_z_diff": 92.5284, "layer": "In4.Cu", "width": 0.1, "gap": 0.18999999999999204, "note": "reported only; tier limits are the rule 19
+    impedance_within_1pct_la2_FMC1_LA_2_N 1.0 True | None
+    impedance_within_5pct_la2_FMC1_LA_2_N 1.0 True | None
+    impedance_within_10pct_la2_FMC1_LA_2_N 1.0 True | None
+    impedance_tiers_la2_FMC1_LA_2_N None True | {"checked_samples": 866, "checked_length_mm": 42.227, "shares": {"1": 1.0, "5": 1.0, "10": 1.0}, "min_z_diff": 92.5284, "max_z_diff": 92.5284, "limits": [[0.01, 1.0], [0.
+    impedance_pointwise_calibration_la2_FMC1_LA_2_N None True | {"max_relative_error": 0.000308, "worst_z_diff": 92.5284, "layer": "In4.Cu", "width": 0.1, "gap": 0.18999999999999204, "note": "reported only; tier limits are the rule 19
+    impedance_within_1pct_la5_FMC1_LA_5_P 1.0 True | None
+    impedance_within_5pct_la5_FMC1_LA_5_P 1.0 True | None
+    impedance_within_10pct_la5_FMC1_LA_5_P 1.0 True | None
+    impedance_tiers_la5_FMC1_LA_5_P None True | {"checked_samples": 702, "checked_length_mm": 35.3694, "shares": {"1": 1.0, "5": 1.0, "10": 1.0}, "min_z_diff": 92.5284, "max_z_diff": 92.5284, "limits": [[0.01, 1.0], [0
+    impedance_pointwise_calibration_la5_FMC1_LA_5_P None True | {"max_relative_error": 0.000308, "worst_z_diff": 92.5284, "layer": "In4.Cu", "width": 0.1, "gap": 0.18999999999999204, "note": "reported only; tier limits are the rule 19
+    impedance_within_1pct_la5_FMC1_LA_5_N 1.0 True | None
+    impedance_within_5pct_la5_FMC1_LA_5_N 1.0 True | None
+    impedance_within_10pct_la5_FMC1_LA_5_N 1.0 True | None
+    impedance_tiers_la5_FMC1_LA_5_N None True | {"checked_samples": 711, "checked_length_mm": 35.3641, "shares": {"1": 1.0, "5": 1.0, "10": 1.0}, "min_z_diff": 92.5284, "max_z_diff": 92.5284, "limits": [[0.01, 1.0], [0
+    impedance_pointwise_calibration_la5_FMC1_LA_5_N None True | {"max_relative_error": 0.000308, "worst_z_diff": 92.5284, "layer": "In4.Cu", "width": 0.1, "gap": 0.18999999999999204, "note": "reported only; tier limits are the rule 19
+    impedance_within_1pct_la10_FMC1_LA_10_P 1.0 True | None
+    impedance_within_5pct_la10_FMC1_LA_10_P 1.0 True | None
+    impedance_within_10pct_la10_FMC1_LA_10_P 1.0 True | None
+    impedance_tiers_la10_FMC1_LA_10_P None True | {"checked_samples": 782, "checked_length_mm": 38.6177, "shares": {"1": 1.0, "5": 1.0, "10": 1.0}, "min_z_diff": 92.5284, "max_z_diff": 92.5284, "limits": [[0.01, 1.0], [0
+    impedance_pointwise_calibration_la10_FMC1_LA_10_P None True | {"max_relative_error": 0.000308, "worst_z_diff": 92.5284, "layer": "In4.Cu", "width": 0.1, "gap": 0.19000000000002046, "note": "reported only; tier limits are the rule 19
+    impedance_within_1pct_la10_FMC1_LA_10_N 1.0 True | None
+    impedance_within_5pct_la10_FMC1_LA_10_N 1.0 True | None
+    impedance_within_10pct_la10_FMC1_LA_10_N 1.0 True | None
+    impedance_tiers_la10_FMC1_LA_10_N None True | {"checked_samples": 785, "checked_length_mm": 39.1273, "shares": {"1": 1.0, "5": 1.0, "10": 1.0}, "min_z_diff": 92.5284, "max_z_diff": 92.5284, "limits": [[0.01, 1.0], [0
+    impedance_pointwise_calibration_la10_FMC1_LA_10_N None True | {"max_relative_error": 0.000308, "worst_z_diff": 92.5284, "layer": "In4.Cu", "width": 0.1, "gap": 0.19000000000002046, "note": "reported only; tier limits are the rule 19
+    impedance_within_1pct_la12_FMC1_LA_12_P 1.0 True | None
+    impedance_within_5pct_la12_FMC1_LA_12_P 1.0 True | None
+    impedance_within_10pct_la12_FMC1_LA_12_P 1.0 True | None
+    impedance_tiers_la12_FMC1_LA_12_P None True | {"checked_samples": 877, "checked_length_mm": 43.3302, "shares": {"1": 1.0, "5": 1.0, "10": 1.0}, "min_z_diff": 92.5284, "max_z_diff": 92.5284, "limits": [[0.01, 1.0], [0
+    impedance_pointwise_calibration_la12_FMC1_LA_12_P None True | {"max_relative_error": 0.000308, "worst_z_diff": 92.5284, "layer": "In4.Cu", "width": 0.1, "gap": 0.18990697576658497, "note": "reported only; tier limits are the rule 19
+    impedance_within_1pct_la12_FMC1_LA_12_N 1.0 True | None
+    impedance_within_5pct_la12_FMC1_LA_12_N 1.0 True | None
+    impedance_within_10pct_la12_FMC1_LA_12_N 1.0 True | None
+    impedance_tiers_la12_FMC1_LA_12_N None True | {"checked_samples": 875, "checked_length_mm": 43.5885, "shares": {"1": 1.0, "5": 1.0, "10": 1.0}, "min_z_diff": 92.5284, "max_z_diff": 92.5284, "limits": [[0.01, 1.0], [0
+    impedance_pointwise_calibration_la12_FMC1_LA_12_N None True | {"max_relative_error": 0.000308, "worst_z_diff": 92.5284, "layer": "In4.Cu", "width": 0.1, "gap": 0.18990697166423068, "note": "reported only; tier limits are the rule 19
+    impedance_within_1pct_la23_FMC1_LA_23_P 1.0 True | None
+    impedance_within_5pct_la23_FMC1_LA_23_P 1.0 True | None
+    impedance_within_10pct_la23_FMC1_LA_23_P 1.0 True | None
+    impedance_tiers_la23_FMC1_LA_23_P None True | {"checked_samples": 990, "checked_length_mm": 48.2185, "shares": {"1": 1.0, "5": 1.0, "10": 1.0}, "min_z_diff": 92.5284, "max_z_diff": 92.5284, "limits": [[0.01, 1.0], [0
+    impedance_pointwise_calibration_la23_FMC1_LA_23_P None True | {"max_relative_error": 0.000308, "worst_z_diff": 92.5284, "layer": "In4.Cu", "width": 0.1, "gap": 0.19000000000002046, "note": "reported only; tier limits are the rule 19
+    impedance_within_1pct_la23_FMC1_LA_23_N 1.0 True | None
+    impedance_within_5pct_la23_FMC1_LA_23_N 1.0 True | None
+    impedance_within_10pct_la23_FMC1_LA_23_N 1.0 True | None
+    impedance_tiers_la23_FMC1_LA_23_N None True | {"checked_samples": 989, "checked_length_mm": 48.6739, "shares": {"1": 1.0, "5": 1.0, "10": 1.0}, "min_z_diff": 92.5284, "max_z_diff": 92.5284, "limits": [[0.01, 1.0], [0
+    impedance_pointwise_calibration_la23_FMC1_LA_23_N None True | {"max_relative_error": 0.000308, "worst_z_diff": 92.5284, "layer": "In4.Cu", "width": 0.1, "gap": 0.19000000000002046, "note": "reported only; tier limits are the rule 19
+    impedance_within_1pct_la26_FMC1_LA_26_P 1.0 True | None
+    impedance_within_5pct_la26_FMC1_LA_26_P 1.0 True | None
+    impedance_within_10pct_la26_FMC1_LA_26_P 1.0 True | None
+    impedance_tiers_la26_FMC1_LA_26_P None True | {"checked_samples": 1052, "checked_length_mm": 51.5273, "shares": {"1": 1.0, "5": 1.0, "10": 1.0}, "min_z_diff": 92.5284, "max_z_diff": 92.5284, "limits": [[0.01, 1.0], [
+    impedance_pointwise_calibration_la26_FMC1_LA_26_P None True | {"max_relative_error": 0.000308, "worst_z_diff": 92.5284, "layer": "In4.Cu", "width": 0.1, "gap": 0.19000000000002046, "note": "reported only; tier limits are the rule 19
+    impedance_within_1pct_la26_FMC1_LA_26_N 1.0 True | None
+    impedance_within_5pct_la26_FMC1_LA_26_N 1.0 True | None
+    impedance_within_10pct_la26_FMC1_LA_26_N 1.0 True | None
+    impedance_tiers_la26_FMC1_LA_26_N None True | {"checked_samples": 1050, "checked_length_mm": 51.9827, "shares": {"1": 1.0, "5": 1.0, "10": 1.0}, "min_z_diff": 92.5284, "max_z_diff": 92.5284, "limits": [[0.01, 1.0], [
+    impedance_pointwise_calibration_la26_FMC1_LA_26_N None True | {"max_relative_error": 0.000308, "worst_z_diff": 92.5284, "layer": "In4.Cu", "width": 0.1, "gap": 0.19000000000002046, "note": "reported only; tier limits are the rule 19
+    spacing_share_la2_FMC1_LA_2_P 1.0 True | None
+    spacing_share_ok_la2_FMC1_LA_2_P None True | {"share": 1.0, "minimum": 1.0, "checked_length_mm": 42.2271}
+    spacing_min_gap_la2_FMC1_LA_2_P_In4.Cu 0.25552 True | None
+    spacing_signal_la2_FMC1_LA_2_P None True | {"min_gap_mm": 0.25551700935562227, "min_gap_floor_mm": {"In4.Cu": 0.22}, "required_mm": {"In4.Cu": 0.21999999999999997}, "worst_ratio": 1.161440951616465, "violations": 
+    spacing_share_la2_FMC1_LA_2_N 1.0 True | None
+    spacing_share_ok_la2_FMC1_LA_2_N None True | {"share": 1.0, "minimum": 1.0, "checked_length_mm": 42.227}
+    spacing_min_gap_la2_FMC1_LA_2_N_In4.Cu 0.53487 True | None
+    spacing_signal_la2_FMC1_LA_2_N None True | {"min_gap_mm": 0.5348666311001932, "min_gap_floor_mm": {"In4.Cu": 0.22}, "required_mm": {"In4.Cu": 0.21999999999999997}, "worst_ratio": 2.431211959546333, "violations": [
+    spacing_share_la5_FMC1_LA_5_P 1.0 True | None
+    spacing_share_ok_la5_FMC1_LA_5_P None True | {"share": 1.0, "minimum": 1.0, "checked_length_mm": 35.3694}
+    spacing_min_gap_la5_FMC1_LA_5_P_In4.Cu 0.52853 True | None
+    spacing_signal_la5_FMC1_LA_5_P None True | {"min_gap_mm": 0.5285316614475197, "min_gap_floor_mm": {"In4.Cu": 0.22}, "required_mm": {"In4.Cu": 0.21999999999999997}, "worst_ratio": 2.4024166429432716, "violations": 
+    spacing_share_la5_FMC1_LA_5_N 1.0 True | None
+    spacing_share_ok_la5_FMC1_LA_5_N None True | {"share": 1.0, "minimum": 1.0, "checked_length_mm": 35.3641}
+    spacing_min_gap_la5_FMC1_LA_5_N_In4.Cu 0.58709 True | None
+    spacing_signal_la5_FMC1_LA_5_N None True | {"min_gap_mm": 0.5870903406700745, "min_gap_floor_mm": {"In4.Cu": 0.22}, "required_mm": {"In4.Cu": 0.21999999999999997}, "worst_ratio": 2.668592457591248, "violations": [
+    spacing_share_la10_FMC1_LA_10_P 1.0 True | None
+    spacing_share_ok_la10_FMC1_LA_10_P None True | {"share": 1.0, "minimum": 1.0, "checked_length_mm": 38.6177}
+    spacing_min_gap_la10_FMC1_LA_10_P_In4.Cu 0.52853 True | None
+    spacing_signal_la10_FMC1_LA_10_P None True | {"min_gap_mm": 0.5285316614475398, "min_gap_floor_mm": {"In4.Cu": 0.22}, "required_mm": {"In4.Cu": 0.21999999999999997}, "worst_ratio": 2.402416642943363, "violations": [
+    spacing_share_la10_FMC1_LA_10_N 1.0 True | None
+    spacing_share_ok_la10_FMC1_LA_10_N None True | {"share": 1.0, "minimum": 1.0, "checked_length_mm": 39.1273}
+    spacing_min_gap_la10_FMC1_LA_10_N_In4.Cu 0.61 True | None
+    spacing_signal_la10_FMC1_LA_10_N None True | {"min_gap_mm": 0.610000000000008, "min_gap_floor_mm": {"In4.Cu": 0.22}, "required_mm": {"In4.Cu": 0.21999999999999997}, "worst_ratio": 2.7727272727273093, "violations": [
+    spacing_share_la12_FMC1_LA_12_P 1.0 True | None
+    spacing_share_ok_la12_FMC1_LA_12_P None True | {"share": 1.0, "minimum": 1.0, "checked_length_mm": 43.3302}
+    spacing_min_gap_la12_FMC1_LA_12_P_In4.Cu 0.54482 True | None
+    spacing_signal_la12_FMC1_LA_12_P None True | {"min_gap_mm": 0.5448151688535275, "min_gap_floor_mm": {"In4.Cu": 0.22}, "required_mm": {"In4.Cu": 0.21999999999999997}, "worst_ratio": 2.476432585697853, "violations": [
+    spacing_share_la12_FMC1_LA_12_N 1.0 True | None
+    spacing_share_ok_la12_FMC1_LA_12_N None True | {"share": 1.0, "minimum": 1.0, "checked_length_mm": 43.5885}
+    spacing_min_gap_la12_FMC1_LA_12_N_In4.Cu 0.2551 True | None
+    spacing_signal_la12_FMC1_LA_12_N None True | {"min_gap_mm": 0.25510076178452556, "min_gap_floor_mm": {"In4.Cu": 0.22}, "required_mm": {"In4.Cu": 0.21999999999999997}, "worst_ratio": 1.1595489172023892, "violations":
+    spacing_share_la23_FMC1_LA_23_P 1.0 True | None
+    spacing_share_ok_la23_FMC1_LA_23_P None True | {"share": 1.0, "minimum": 1.0, "checked_length_mm": 48.2185}
+    spacing_min_gap_la23_FMC1_LA_23_P_In4.Cu 0.25404 True | None
+    spacing_signal_la23_FMC1_LA_23_P None True | {"min_gap_mm": 0.25404476809890464, "min_gap_floor_mm": {"In4.Cu": 0.22}, "required_mm": {"In4.Cu": 0.21999999999999997}, "worst_ratio": 1.154748945904112, "violations": 
+    spacing_share_la23_FMC1_LA_23_N 1.0 True | None
+    spacing_share_ok_la23_FMC1_LA_23_N None True | {"share": 1.0, "minimum": 1.0, "checked_length_mm": 48.6739}
+    spacing_min_gap_la23_FMC1_LA_23_N_In4.Cu 0.25769 True | None
+    spacing_signal_la23_FMC1_LA_23_N None True | {"min_gap_mm": 0.25769406377783655, "min_gap_floor_mm": {"In4.Cu": 0.22}, "required_mm": {"In4.Cu": 0.21999999999999997}, "worst_ratio": 1.1713366535356209, "violations":
+    spacing_share_la26_FMC1_LA_26_P 1.0 True | None
+    spacing_share_ok_la26_FMC1_LA_26_P None True | {"share": 1.0, "minimum": 1.0, "checked_length_mm": 51.5273}
+    spacing_min_gap_la26_FMC1_LA_26_P_In4.Cu 0.26527 True | None
+    spacing_signal_la26_FMC1_LA_26_P None True | {"min_gap_mm": 0.26526843553903434, "min_gap_floor_mm": {"In4.Cu": 0.22}, "required_mm": {"In4.Cu": 0.21999999999999997}, "worst_ratio": 1.2057656160865198, "violations":
+    spacing_share_la26_FMC1_LA_26_N 1.0 True | None
+    spacing_share_ok_la26_FMC1_LA_26_N None True | {"share": 1.0, "minimum": 1.0, "checked_length_mm": 51.9827}
+    spacing_min_gap_la26_FMC1_LA_26_N_In4.Cu 0.55515 True | None
+    spacing_signal_la26_FMC1_LA_26_N None True | {"min_gap_mm": 0.5551496241326476, "min_gap_floor_mm": {"In4.Cu": 0.22}, "required_mm": {"In4.Cu": 0.21999999999999997}, "worst_ratio": 2.5234073824211256, "violations": 
+    drc_target_errors 0 True | None
+    drc_new_errors 0 True | None
+    drc_new_errors_detail None True | {"new": [], "starter_errors": 51, "submitted_errors": 51}
+    drc_unconnected 0 True | None
+    drc_unconnected_detail None True | {"kicad_unconnected": [], "nets_without_complete_path": []}
+    drc_board_other_errors None True | {"count": 28, "note": "reported only; baseline is the starter DRC", "examples": [{"type": "copper_edge_clearance", "severity": "error", "description": "Board edge clearan
+    review_note None True | Review-only judgement items (reported, never graded): via-stub/back-drilling, plane-void compensation, taper/arc aesthetics and general routing elegance. See REVIEW_RULES
+FINAL: {"conversation_id": "175d04fd-9464-41d2-88a1-4df5f5db4b85", "status": "SUCCESS", "response": "I'm waiting for the detailed U1/P1 breakout and via-clearance scan to finish.\nRouting all six pairs on `In4.Cu`, refilling zones, and running KiCad 9 DRC against the starter baseline now. I'll review the results as soon as it finishes.\nRe-running the router with the LA12, LA23, and LA26 clearance adjustments around the `+2V5` power vias and checking KiCad 9 DRC.\nRunning the independent Signal Integrity audit on the saved board (checking topology, exact clipped lengths/electrical skew, point-by-point 2D impedance under multiple exclusion rules, `GND3`/`GND5` plane continuity, crosstalk spacing, and GND return-via proximity). I'll review the findings as soon as it finishes.\nScanning for clean GND stitching via sites around all 12 U1 and P1 signal via transitions across all 12 copper layers. I'

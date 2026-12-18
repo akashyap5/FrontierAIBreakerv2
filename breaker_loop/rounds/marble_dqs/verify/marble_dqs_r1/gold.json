@@ -1,0 +1,906 @@
+{
+ "passed": true,
+ "reward": 1.0,
+ "checks": [
+  {
+   "name": "board_integrity",
+   "passed": true,
+   "detail": "starter inventory unavailable; not graded",
+   "margin": null
+  },
+  {
+   "name": "connectivity_dqs0_DDR3_DQS0_P",
+   "passed": true,
+   "detail": "one unbranched chain",
+   "margin": null
+  },
+  {
+   "name": "length_dqs0_DDR3_DQS0_P",
+   "value": 47.9998,
+   "lo": 0,
+   "hi": 120.0,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.399998
+  },
+  {
+   "name": "connectivity_dqs0_DDR3_DQS0_N",
+   "passed": true,
+   "detail": "one unbranched chain",
+   "margin": null
+  },
+  {
+   "name": "length_dqs0_DDR3_DQS0_N",
+   "value": 47.9998,
+   "lo": 0,
+   "hi": 120.0,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.399998
+  },
+  {
+   "name": "coupled_fraction_dqs0",
+   "value": 0.9687,
+   "lo": 0.85,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.139647
+  },
+  {
+   "name": "min_edge_gap_dqs0",
+   "value": 0.19,
+   "lo": 0.1,
+   "hi": null,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.9
+  },
+  {
+   "name": "skew_dqs0",
+   "value": 3e-05,
+   "lo": 0,
+   "hi": 0.048,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.000625
+  },
+  {
+   "name": "skew_fraction_dqs0",
+   "passed": true,
+   "detail": "0.000025 mm mismatch / 47.9998 mm pair length = 0.00005% (limit 0.1%)",
+   "margin": null
+  },
+  {
+   "name": "connectivity_dqs1_DDR3_DQS1_P",
+   "passed": true,
+   "detail": "one unbranched chain",
+   "margin": null
+  },
+  {
+   "name": "length_dqs1_DDR3_DQS1_P",
+   "value": 45.5993,
+   "lo": 0,
+   "hi": 120.0,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.379994
+  },
+  {
+   "name": "connectivity_dqs1_DDR3_DQS1_N",
+   "passed": true,
+   "detail": "one unbranched chain",
+   "margin": null
+  },
+  {
+   "name": "length_dqs1_DDR3_DQS1_N",
+   "value": 45.5892,
+   "lo": 0,
+   "hi": 120.0,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.37991
+  },
+  {
+   "name": "coupled_fraction_dqs1",
+   "value": 0.9777,
+   "lo": 0.85,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.150235
+  },
+  {
+   "name": "min_edge_gap_dqs1",
+   "value": 0.1846,
+   "lo": 0.1,
+   "hi": null,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.846
+  },
+  {
+   "name": "skew_dqs1",
+   "value": 0.01005,
+   "lo": 0,
+   "hi": 0.0456,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.220395
+  },
+  {
+   "name": "skew_fraction_dqs1",
+   "passed": true,
+   "detail": "0.010045 mm mismatch / 45.5993 mm pair length = 0.02203% (limit 0.1%)",
+   "margin": null
+  },
+  {
+   "name": "connectivity_dqs7_DDR3_DQS7_P",
+   "passed": true,
+   "detail": "one unbranched chain",
+   "margin": null
+  },
+  {
+   "name": "length_dqs7_DDR3_DQS7_P",
+   "value": 58.6136,
+   "lo": 0,
+   "hi": 120.0,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.488447
+  },
+  {
+   "name": "connectivity_dqs7_DDR3_DQS7_N",
+   "passed": true,
+   "detail": "one unbranched chain",
+   "margin": null
+  },
+  {
+   "name": "length_dqs7_DDR3_DQS7_N",
+   "value": 58.6136,
+   "lo": 0,
+   "hi": 120.0,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.488447
+  },
+  {
+   "name": "coupled_fraction_dqs7",
+   "value": 0.9573,
+   "lo": 0.85,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.126235
+  },
+  {
+   "name": "min_edge_gap_dqs7",
+   "value": 0.19,
+   "lo": 0.1,
+   "hi": null,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.9
+  },
+  {
+   "name": "skew_dqs7",
+   "value": 1e-05,
+   "lo": 0,
+   "hi": 0.05861,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.000171
+  },
+  {
+   "name": "skew_fraction_dqs7",
+   "passed": true,
+   "detail": "0.000012 mm mismatch / 58.6136 mm pair length = 0.00002% (limit 0.1%)",
+   "margin": null
+  },
+  {
+   "name": "return_vias_DDR3_DQS0_P",
+   "passed": true,
+   "detail": "{\"count\": 2, \"worst_mm\": 2.645016839265859, \"vias\": [{\"p\": [212.4202, 103.3062], \"nearest_gnd_mm\": 2.645}, {\"p\": [223.77, 130.5], \"nearest_gnd_mm\": 1.4142}]}",
+   "margin": null
+  },
+  {
+   "name": "return_vias_DDR3_DQS0_N",
+   "passed": true,
+   "detail": "{\"count\": 2, \"worst_mm\": 2.23606797749979, \"vias\": [{\"p\": [223.77, 129.5], \"nearest_gnd_mm\": 2.2361}, {\"p\": [212.4202, 103.8562], \"nearest_gnd_mm\": 2.0971}]}",
+   "margin": null
+  },
+  {
+   "name": "return_vias_DDR3_DQS1_P",
+   "passed": true,
+   "detail": "{\"count\": 2, \"worst_mm\": 1.4142135623730951, \"vias\": [{\"p\": [215.993, 106.3958], \"nearest_gnd_mm\": 1.1821}, {\"p\": [223.77, 136.5], \"nearest_gnd_mm\": 1.4142}]}",
+   "margin": null
+  },
+  {
+   "name": "return_vias_DDR3_DQS1_N",
+   "passed": true,
+   "detail": "{\"count\": 2, \"worst_mm\": 1.0, \"vias\": [{\"p\": [222.77, 136.5], \"nearest_gnd_mm\": 1.0}, {\"p\": [215.443, 106.3958], \"nearest_gnd_mm\": 0.6737}]}",
+   "margin": null
+  },
+  {
+   "name": "return_vias_DDR3_DQS7_P",
+   "passed": true,
+   "detail": "{\"count\": 2, \"worst_mm\": 3.554082035174909, \"vias\": [{\"p\": [236.77, 136.5], \"nearest_gnd_mm\": 1.4142}, {\"p\": [266.4908, 102.5422], \"nearest_gnd_mm\": 3.5541}]}",
+   "margin": null
+  },
+  {
+   "name": "return_vias_DDR3_DQS7_N",
+   "passed": true,
+   "detail": "{\"count\": 2, \"worst_mm\": 3.1820132442485125, \"vias\": [{\"p\": [237.77, 136.5], \"nearest_gnd_mm\": 1.0}, {\"p\": [266.1019, 102.9311], \"nearest_gnd_mm\": 3.182}]}",
+   "margin": null
+  },
+  {
+   "name": "reference_plane_DDR3_DQS0_P",
+   "value": 0.0,
+   "lo": 0,
+   "hi": 0.335,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "broadside_signal_DDR3_DQS0_P",
+   "passed": true,
+   "detail": "[]",
+   "margin": null
+  },
+  {
+   "name": "reference_plane_DDR3_DQS0_N",
+   "value": 0.0,
+   "lo": 0,
+   "hi": 0.335,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "broadside_signal_DDR3_DQS0_N",
+   "passed": true,
+   "detail": "[]",
+   "margin": null
+  },
+  {
+   "name": "reference_plane_DDR3_DQS1_P",
+   "value": 0.2201,
+   "lo": 0,
+   "hi": 0.335,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.342985
+  },
+  {
+   "name": "reference_plane_detail_DDR3_DQS1_P",
+   "passed": true,
+   "detail": "[{\"start\": 1.8595, \"end\": 1.9596, \"layer\": \"In9.Cu\", \"references\": [\"GND8.Cu\", \"GND10.Cu\"], \"samples\": 12}, {\"start\": 2.74, \"end\": 2.9601, \"layer\": \"In9.Cu\", \"references\": [\"GND8.Cu\", \"GND10.Cu\"], \"samples\": 24}, {\"start\": 3.7405, \"end\": 3.9607, \"layer\": \"In9.Cu\", \"references\": [\"GND8.Cu\", \"GND10.Cu\"], \"samples\": 24}, {\"start\": 4.7411, \"end\": 4.9612, \"layer\": \"In9.Cu\", \"references\": [\"GND8.Cu\", \"GND10.Cu\"], \"samples\": 24}]",
+   "margin": null
+  },
+  {
+   "name": "broadside_signal_DDR3_DQS1_P",
+   "passed": true,
+   "detail": "[]",
+   "margin": null
+  },
+  {
+   "name": "reference_plane_DDR3_DQS1_N",
+   "value": 0.2201,
+   "lo": 0,
+   "hi": 0.335,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.342985
+  },
+  {
+   "name": "reference_plane_detail_DDR3_DQS1_N",
+   "passed": true,
+   "detail": "[{\"start\": 2.74, \"end\": 2.9601, \"layer\": \"In9.Cu\", \"references\": [\"GND8.Cu\", \"GND10.Cu\"], \"samples\": 24}, {\"start\": 3.7405, \"end\": 3.9606, \"layer\": \"In9.Cu\", \"references\": [\"GND8.Cu\", \"GND10.Cu\"], \"samples\": 24}, {\"start\": 4.7411, \"end\": 4.9612, \"layer\": \"In9.Cu\", \"references\": [\"GND8.Cu\", \"GND10.Cu\"], \"samples\": 24}]",
+   "margin": null
+  },
+  {
+   "name": "broadside_signal_DDR3_DQS1_N",
+   "passed": true,
+   "detail": "[]",
+   "margin": null
+  },
+  {
+   "name": "reference_plane_DDR3_DQS7_P",
+   "value": 0.3038,
+   "lo": 0,
+   "hi": 0.335,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.093134
+  },
+  {
+   "name": "reference_plane_detail_DDR3_DQS7_P",
+   "passed": true,
+   "detail": "[{\"start\": 1.8629, \"end\": 1.9634, \"layer\": \"In9.Cu\", \"references\": [\"GND8.Cu\", \"GND10.Cu\"], \"samples\": 12}, {\"start\": 3.7536, \"end\": 3.9548, \"layer\": \"In9.Cu\", \"references\": [\"GND8.Cu\", \"GND10.Cu\"], \"samples\": 25}, {\"start\": 4.7324, \"end\": 4.9933, \"layer\": \"In9.Cu\", \"references\": [\"GND8.Cu\", \"GND10.Cu\"], \"samples\": 38}, {\"start\": 5.7357, \"end\": 5.9965, \"layer\": \"In9.Cu\", \"references\": [\"GND8.Cu\", \"GND10.Cu\"], \"samples\": 38}, {\"start\": 6.7188, \"end\": 6.9797, \"layer\": \"In9.Cu\", \"references\": [\"GND",
+   "margin": null
+  },
+  {
+   "name": "broadside_signal_DDR3_DQS7_P",
+   "passed": true,
+   "detail": "[]",
+   "margin": null
+  },
+  {
+   "name": "reference_plane_DDR3_DQS7_N",
+   "value": 0.3348,
+   "lo": 0,
+   "hi": 0.335,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.000597
+  },
+  {
+   "name": "reference_plane_detail_DDR3_DQS7_N",
+   "passed": true,
+   "detail": "[{\"start\": 1.8628, \"end\": 1.9633, \"layer\": \"In9.Cu\", \"references\": [\"GND8.Cu\", \"GND10.Cu\"], \"samples\": 12}, {\"start\": 2.7476, \"end\": 2.9689, \"layer\": \"In9.Cu\", \"references\": [\"GND8.Cu\", \"GND10.Cu\"], \"samples\": 24}, {\"start\": 3.7532, \"end\": 3.9543, \"layer\": \"In9.Cu\", \"references\": [\"GND8.Cu\", \"GND10.Cu\"], \"samples\": 25}, {\"start\": 4.6783, \"end\": 5.0131, \"layer\": \"In9.Cu\", \"references\": [\"GND8.Cu\", \"GND10.Cu\"], \"samples\": 67}, {\"start\": 6.6987, \"end\": 7.0198, \"layer\": \"In9.Cu\", \"references\": [\"GND",
+   "margin": null
+  },
+  {
+   "name": "broadside_signal_DDR3_DQS7_N",
+   "passed": true,
+   "detail": "[]",
+   "margin": null
+  },
+  {
+   "name": "impedance_within_1pct_dqs0_DDR3_DQS0_P",
+   "value": 0.913932,
+   "lo": 0.896,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.020013
+  },
+  {
+   "name": "impedance_within_5pct_dqs0_DDR3_DQS0_P",
+   "value": 0.93432,
+   "lo": 0.915,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.021115
+  },
+  {
+   "name": "impedance_within_10pct_dqs0_DDR3_DQS0_P",
+   "value": 1.0,
+   "lo": 0.997,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.003009
+  },
+  {
+   "name": "impedance_tiers_dqs0_DDR3_DQS0_P",
+   "passed": true,
+   "detail": "{\"checked_samples\": 2060, \"checked_length_mm\": 41.4396, \"shares\": {\"1\": 0.913932, \"5\": 0.93432, \"10\": 1.0}, \"min_z_diff\": 100.2955, \"max_z_diff\": 107.7015, \"limits\": [[0.01, 0.896], [0.05, 0.915], [0.1, 0.997]], \"target_ohm\": 100.0}",
+   "margin": null
+  },
+  {
+   "name": "impedance_pointwise_calibration_dqs0_DDR3_DQS0_P",
+   "passed": true,
+   "detail": "{\"max_relative_error\": 0.077015, \"worst_z_diff\": 107.7015, \"layer\": \"F.Cu\", \"width\": 0.15, \"gap\": 0.20000000000000853, \"note\": \"reported only; tier limits are the rule 19 acceptance\"}",
+   "margin": null
+  },
+  {
+   "name": "impedance_within_1pct_dqs0_DDR3_DQS0_N",
+   "value": 0.896298,
+   "lo": 0.896,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.000333
+  },
+  {
+   "name": "impedance_within_5pct_dqs0_DDR3_DQS0_N",
+   "value": 0.915983,
+   "lo": 0.915,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.001074
+  },
+  {
+   "name": "impedance_within_10pct_dqs0_DDR3_DQS0_N",
+   "value": 1.0,
+   "lo": 0.997,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.003009
+  },
+  {
+   "name": "impedance_tiers_dqs0_DDR3_DQS0_N",
+   "passed": true,
+   "detail": "{\"checked_samples\": 2000, \"checked_length_mm\": 41.4512, \"shares\": {\"1\": 0.896298, \"5\": 0.915983, \"10\": 1.0}, \"min_z_diff\": 100.2955, \"max_z_diff\": 109.399, \"limits\": [[0.01, 0.896], [0.05, 0.915], [0.1, 0.997]], \"target_ohm\": 100.0}",
+   "margin": null
+  },
+  {
+   "name": "impedance_pointwise_calibration_dqs0_DDR3_DQS0_N",
+   "passed": true,
+   "detail": "{\"max_relative_error\": 0.09399, \"worst_z_diff\": 109.399, \"layer\": \"F.Cu\", \"width\": 0.15, \"gap\": 0.2250931329774716, \"note\": \"reported only; tier limits are the rule 19 acceptance\"}",
+   "margin": null
+  },
+  {
+   "name": "impedance_within_1pct_dqs1_DDR3_DQS1_P",
+   "value": 0.997315,
+   "lo": 0.896,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.113075
+  },
+  {
+   "name": "impedance_within_5pct_dqs1_DDR3_DQS1_P",
+   "value": 1.0,
+   "lo": 0.915,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.092896
+  },
+  {
+   "name": "impedance_within_10pct_dqs1_DDR3_DQS1_P",
+   "value": 1.0,
+   "lo": 0.997,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.003009
+  },
+  {
+   "name": "impedance_tiers_dqs1_DDR3_DQS1_P",
+   "passed": true,
+   "detail": "{\"checked_samples\": 1464, \"checked_length_mm\": 29.8058, \"shares\": {\"1\": 0.997315, \"5\": 1.0, \"10\": 1.0}, \"min_z_diff\": 100.2955, \"max_z_diff\": 101.4399, \"limits\": [[0.01, 0.896], [0.05, 0.915], [0.1, 0.997]], \"target_ohm\": 100.0}",
+   "margin": null
+  },
+  {
+   "name": "impedance_pointwise_calibration_dqs1_DDR3_DQS1_P",
+   "passed": true,
+   "detail": "{\"max_relative_error\": 0.014399, \"worst_z_diff\": 101.4399, \"layer\": \"In9.Cu\", \"width\": 0.1, \"gap\": 0.2102032358912391, \"note\": \"reported only; tier limits are the rule 19 acceptance\"}",
+   "margin": null
+  },
+  {
+   "name": "impedance_within_1pct_dqs1_DDR3_DQS1_N",
+   "value": 0.997457,
+   "lo": 0.896,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.113233
+  },
+  {
+   "name": "impedance_within_5pct_dqs1_DDR3_DQS1_N",
+   "value": 1.0,
+   "lo": 0.915,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.092896
+  },
+  {
+   "name": "impedance_within_10pct_dqs1_DDR3_DQS1_N",
+   "value": 1.0,
+   "lo": 0.997,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.003009
+  },
+  {
+   "name": "impedance_tiers_dqs1_DDR3_DQS1_N",
+   "passed": true,
+   "detail": "{\"checked_samples\": 1530, \"checked_length_mm\": 31.5136, \"shares\": {\"1\": 0.997457, \"5\": 1.0, \"10\": 1.0}, \"min_z_diff\": 100.2955, \"max_z_diff\": 101.4399, \"limits\": [[0.01, 0.896], [0.05, 0.915], [0.1, 0.997]], \"target_ohm\": 100.0}",
+   "margin": null
+  },
+  {
+   "name": "impedance_pointwise_calibration_dqs1_DDR3_DQS1_N",
+   "passed": true,
+   "detail": "{\"max_relative_error\": 0.014399, \"worst_z_diff\": 101.4399, \"layer\": \"In9.Cu\", \"width\": 0.1, \"gap\": 0.21020531405513795, \"note\": \"reported only; tier limits are the rule 19 acceptance\"}",
+   "margin": null
+  },
+  {
+   "name": "impedance_within_1pct_dqs7_DDR3_DQS7_P",
+   "value": 0.958982,
+   "lo": 0.896,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.070292
+  },
+  {
+   "name": "impedance_within_5pct_dqs7_DDR3_DQS7_P",
+   "value": 0.978742,
+   "lo": 0.915,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.069663
+  },
+  {
+   "name": "impedance_within_10pct_dqs7_DDR3_DQS7_P",
+   "value": 0.997491,
+   "lo": 0.997,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.000492
+  },
+  {
+   "name": "impedance_tiers_dqs7_DDR3_DQS7_P",
+   "passed": true,
+   "detail": "{\"checked_samples\": 2635, \"checked_length_mm\": 52.8444, \"shares\": {\"1\": 0.958982, \"5\": 0.978742, \"10\": 0.997491}, \"min_z_diff\": 100.2955, \"max_z_diff\": 113.7827, \"limits\": [[0.01, 0.896], [0.05, 0.915], [0.1, 0.997]], \"target_ohm\": 100.0}",
+   "margin": null
+  },
+  {
+   "name": "impedance_pointwise_calibration_dqs7_DDR3_DQS7_P",
+   "passed": true,
+   "detail": "{\"max_relative_error\": 0.137827, \"worst_z_diff\": 113.7827, \"layer\": \"F.Cu\", \"width\": 0.15, \"gap\": 0.33166072558806337, \"note\": \"reported only; tier limits are the rule 19 acceptance\"}",
+   "margin": null
+  },
+  {
+   "name": "impedance_within_1pct_dqs7_DDR3_DQS7_N",
+   "value": 0.958733,
+   "lo": 0.896,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.070015
+  },
+  {
+   "name": "impedance_within_5pct_dqs7_DDR3_DQS7_N",
+   "value": 0.972376,
+   "lo": 0.915,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.062706
+  },
+  {
+   "name": "impedance_within_10pct_dqs7_DDR3_DQS7_N",
+   "value": 0.997465,
+   "lo": 0.997,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.000466
+  },
+  {
+   "name": "impedance_tiers_dqs7_DDR3_DQS7_N",
+   "passed": true,
+   "detail": "{\"checked_samples\": 2593, \"checked_length_mm\": 52.293, \"shares\": {\"1\": 0.958733, \"5\": 0.972376, \"10\": 0.997465}, \"min_z_diff\": 100.2955, \"max_z_diff\": 113.7827, \"limits\": [[0.01, 0.896], [0.05, 0.915], [0.1, 0.997]], \"target_ohm\": 100.0}",
+   "margin": null
+  },
+  {
+   "name": "impedance_pointwise_calibration_dqs7_DDR3_DQS7_N",
+   "passed": true,
+   "detail": "{\"max_relative_error\": 0.137827, \"worst_z_diff\": 113.7827, \"layer\": \"F.Cu\", \"width\": 0.15, \"gap\": 0.33166083042951366, \"note\": \"reported only; tier limits are the rule 19 acceptance\"}",
+   "margin": null
+  },
+  {
+   "name": "spacing_gap_ratio_dqs0_DDR3_DQS0_P",
+   "value": 0.67045,
+   "lo": 0.0,
+   "hi": null,
+   "unit": "ratio",
+   "passed": true,
+   "margin": 0.67045
+  },
+  {
+   "name": "spacing_signal_dqs0_DDR3_DQS0_P",
+   "passed": true,
+   "detail": "{\"min_gap_mm\": 0.14749999999998636, \"required_mm\": {\"In7.Cu\": 0.21999999999999975, \"F.Cu\": 0.21999999999999997}, \"compliant_share\": 0.9411783715224342, \"share_limit\": 0.941, \"violations\": [{\"layer\": \"In7.Cu\", \"net\": \"/FPGA/DDR3_DQ1\", \"required_mm\": 0.22, \"gap_mm\": 0.2155, \"d\": 5.253, \"p\": [223.103, 127.383], \"other\": [[222.77, 125.24], [222.77, 129.5]]}, {\"layer\": \"In7.Cu\", \"net\": \"/FPGA/DDR3_DQ1\", \"required_mm\": 0.22, \"gap_mm\": 0.2026, \"d\": 5.274, \"p\": [223.09, 127.367], \"other\": [[222.77, 125.",
+   "margin": null
+  },
+  {
+   "name": "spacing_share_2h_dqs0_DDR3_DQS0_P",
+   "value": 0.941178,
+   "lo": 0.941,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.000189
+  },
+  {
+   "name": "spacing_closest_dqs0_DDR3_DQS0_P",
+   "value": 1.239496,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "ratio",
+   "passed": true,
+   "margin": 0.239496
+  },
+  {
+   "name": "spacing_closest_detail_dqs0_DDR3_DQS0_P",
+   "passed": true,
+   "detail": "{\"layer_min_gaps\": {\"In7.Cu\": 0.14749999999998636, \"F.Cu\": 1.0778089104183675}, \"limit_by_layer\": {\"In7.Cu\": 0.119, \"In9.Cu\": 0.102}, \"violations\": []}",
+   "margin": null
+  },
+  {
+   "name": "spacing_gap_ratio_dqs0_DDR3_DQS0_N",
+   "value": 0.54239,
+   "lo": 0.0,
+   "hi": null,
+   "unit": "ratio",
+   "passed": true,
+   "margin": 0.54239
+  },
+  {
+   "name": "spacing_signal_dqs0_DDR3_DQS0_N",
+   "passed": true,
+   "detail": "{\"min_gap_mm\": 0.11932586092459828, \"required_mm\": {\"In7.Cu\": 0.21999999999999975, \"F.Cu\": 0.21999999999999997}, \"compliant_share\": 0.9778792023587334, \"share_limit\": 0.977, \"violations\": [{\"layer\": \"In7.Cu\", \"net\": \"/FPGA/DDR3_DM0\", \"required_mm\": 0.22, \"gap_mm\": 0.2124, \"d\": 12.223, \"p\": [224.365, 123.669], \"other\": [[224.567, 123.409], [224.591, 123.424]]}, {\"layer\": \"In7.Cu\", \"net\": \"/FPGA/DDR3_DM0\", \"required_mm\": 0.22, \"gap_mm\": 0.1967, \"d\": 12.243, \"p\": [224.365, 123.649], \"other\": [[224.",
+   "margin": null
+  },
+  {
+   "name": "spacing_share_2h_dqs0_DDR3_DQS0_N",
+   "value": 0.977879,
+   "lo": 0.977,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.0009
+  },
+  {
+   "name": "spacing_closest_dqs0_DDR3_DQS0_N",
+   "value": 1.002738,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "ratio",
+   "passed": true,
+   "margin": 0.002738
+  },
+  {
+   "name": "spacing_closest_detail_dqs0_DDR3_DQS0_N",
+   "passed": true,
+   "detail": "{\"layer_min_gaps\": {\"In7.Cu\": 0.11932586092459828, \"F.Cu\": 1.083503243682183}, \"limit_by_layer\": {\"In7.Cu\": 0.119, \"In9.Cu\": 0.102}, \"violations\": []}",
+   "margin": null
+  },
+  {
+   "name": "spacing_gap_ratio_dqs1_DDR3_DQS1_P",
+   "value": 0.59113,
+   "lo": 0.0,
+   "hi": null,
+   "unit": "ratio",
+   "passed": true,
+   "margin": 0.59113
+  },
+  {
+   "name": "spacing_signal_dqs1_DDR3_DQS1_P",
+   "passed": true,
+   "detail": "{\"min_gap_mm\": 0.1300490431995508, \"required_mm\": {\"In9.Cu\": 0.21999999999999975}, \"compliant_share\": 0.9256440851276931, \"share_limit\": 0.925, \"violations\": [{\"layer\": \"In9.Cu\", \"net\": \"/FPGA/DDR3_DQ24\", \"required_mm\": 0.22, \"gap_mm\": 0.2117, \"d\": 2.6, \"p\": [223.415, 134.754], \"other\": [[223.77, 134.5], [223.77, 134.5]]}, {\"layer\": \"In9.Cu\", \"net\": \"/FPGA/DDR3_DQ24\", \"required_mm\": 0.22, \"gap_mm\": 0.2003, \"d\": 2.62, \"p\": [223.415, 134.734], \"other\": [[223.77, 134.5], [223.77, 134.5]]}, {\"layer\"",
+   "margin": null
+  },
+  {
+   "name": "spacing_share_2h_dqs1_DDR3_DQS1_P",
+   "value": 0.925644,
+   "lo": 0.925,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.000696
+  },
+  {
+   "name": "spacing_closest_dqs1_DDR3_DQS1_P",
+   "value": 1.274991,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "ratio",
+   "passed": true,
+   "margin": 0.274991
+  },
+  {
+   "name": "spacing_closest_detail_dqs1_DDR3_DQS1_P",
+   "passed": true,
+   "detail": "{\"layer_min_gaps\": {\"In9.Cu\": 0.1300490431995508}, \"limit_by_layer\": {\"In7.Cu\": 0.119, \"In9.Cu\": 0.102}, \"violations\": []}",
+   "margin": null
+  },
+  {
+   "name": "spacing_gap_ratio_dqs1_DDR3_DQS1_N",
+   "value": 0.59113,
+   "lo": 0.0,
+   "hi": null,
+   "unit": "ratio",
+   "passed": true,
+   "margin": 0.59113
+  },
+  {
+   "name": "spacing_signal_dqs1_DDR3_DQS1_N",
+   "passed": true,
+   "detail": "{\"min_gap_mm\": 0.13004889728502123, \"required_mm\": {\"In9.Cu\": 0.21999999999999975}, \"compliant_share\": 0.9225975290215298, \"share_limit\": 0.922, \"violations\": [{\"layer\": \"In9.Cu\", \"net\": \"/FPGA/DDR3_DQ20\", \"required_mm\": 0.22, \"gap_mm\": 0.2117, \"d\": 2.6, \"p\": [223.125, 134.754], \"other\": [[222.77, 134.5], [222.77, 134.5]]}, {\"layer\": \"In9.Cu\", \"net\": \"/FPGA/DDR3_DQ20\", \"required_mm\": 0.22, \"gap_mm\": 0.2003, \"d\": 2.62, \"p\": [223.125, 134.734], \"other\": [[222.77, 134.5], [222.77, 134.5]]}, {\"layer",
+   "margin": null
+  },
+  {
+   "name": "spacing_share_2h_dqs1_DDR3_DQS1_N",
+   "value": 0.922598,
+   "lo": 0.922,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.000649
+  },
+  {
+   "name": "spacing_closest_dqs1_DDR3_DQS1_N",
+   "value": 1.274989,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "ratio",
+   "passed": true,
+   "margin": 0.274989
+  },
+  {
+   "name": "spacing_closest_detail_dqs1_DDR3_DQS1_N",
+   "passed": true,
+   "detail": "{\"layer_min_gaps\": {\"In9.Cu\": 0.13004889728502123}, \"limit_by_layer\": {\"In7.Cu\": 0.119, \"In9.Cu\": 0.102}, \"violations\": []}",
+   "margin": null
+  },
+  {
+   "name": "spacing_gap_ratio_dqs7_DDR3_DQS7_P",
+   "value": 0.54682,
+   "lo": 0.0,
+   "hi": null,
+   "unit": "ratio",
+   "passed": true,
+   "margin": 0.54682
+  },
+  {
+   "name": "spacing_signal_dqs7_DDR3_DQS7_P",
+   "passed": true,
+   "detail": "{\"min_gap_mm\": 0.12029984689060147, \"required_mm\": {\"In9.Cu\": 0.21999999999999975, \"F.Cu\": 0.21999999999999997}, \"compliant_share\": 0.9528804947670073, \"share_limit\": 0.952, \"violations\": [{\"layer\": \"In9.Cu\", \"net\": \"/FPGA/DDR3_DQ34\", \"required_mm\": 0.22, \"gap_mm\": 0.1301, \"d\": 1.863, \"p\": [237.125, 135.491], \"other\": [[236.77, 135.5], [236.77, 135.5]]}, {\"layer\": \"In9.Cu\", \"net\": \"/FPGA/DDR3_DQ34\", \"required_mm\": 0.22, \"gap_mm\": 0.1312, \"d\": 1.883, \"p\": [237.125, 135.471], \"other\": [[236.77, 13",
+   "margin": null
+  },
+  {
+   "name": "spacing_share_2h_dqs7_DDR3_DQS7_P",
+   "value": 0.95288,
+   "lo": 0.952,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.000924
+  },
+  {
+   "name": "spacing_closest_dqs7_DDR3_DQS7_P",
+   "value": 1.17941,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "ratio",
+   "passed": true,
+   "margin": 0.17941
+  },
+  {
+   "name": "spacing_closest_detail_dqs7_DDR3_DQS7_P",
+   "passed": true,
+   "detail": "{\"layer_min_gaps\": {\"In9.Cu\": 0.12029984689060147, \"F.Cu\": 1.005812513466081}, \"limit_by_layer\": {\"In7.Cu\": 0.119, \"In9.Cu\": 0.102}, \"violations\": []}",
+   "margin": null
+  },
+  {
+   "name": "spacing_gap_ratio_dqs7_DDR3_DQS7_N",
+   "value": 0.46365,
+   "lo": 0.0,
+   "hi": null,
+   "unit": "ratio",
+   "passed": true,
+   "margin": 0.46365
+  },
+  {
+   "name": "spacing_signal_dqs7_DDR3_DQS7_N",
+   "passed": true,
+   "detail": "{\"min_gap_mm\": 0.10200282501229602, \"required_mm\": {\"In9.Cu\": 0.21999999999999975, \"F.Cu\": 0.21999999999999997}, \"compliant_share\": 0.9520950525447412, \"share_limit\": 0.952, \"violations\": [{\"layer\": \"In9.Cu\", \"net\": \"/FPGA/DDR3_DQ39\", \"required_mm\": 0.22, \"gap_mm\": 0.1301, \"d\": 1.863, \"p\": [237.415, 135.491], \"other\": [[237.77, 135.5], [237.77, 135.5]]}, {\"layer\": \"In9.Cu\", \"net\": \"/FPGA/DDR3_DQ39\", \"required_mm\": 0.22, \"gap_mm\": 0.1312, \"d\": 1.883, \"p\": [237.415, 135.471], \"other\": [[237.77, 13",
+   "margin": null
+  },
+  {
+   "name": "spacing_share_2h_dqs7_DDR3_DQS7_N",
+   "value": 0.952095,
+   "lo": 0.952,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.0001
+  },
+  {
+   "name": "spacing_closest_dqs7_DDR3_DQS7_N",
+   "value": 1.000028,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "ratio",
+   "passed": true,
+   "margin": 2.8e-05
+  },
+  {
+   "name": "spacing_closest_detail_dqs7_DDR3_DQS7_N",
+   "passed": true,
+   "detail": "{\"layer_min_gaps\": {\"In9.Cu\": 0.10200282501229602, \"F.Cu\": 1.005812298008264}, \"limit_by_layer\": {\"In7.Cu\": 0.119, \"In9.Cu\": 0.102}, \"violations\": []}",
+   "margin": null
+  },
+  {
+   "name": "drc_unconnected",
+   "value": 0,
+   "hi": 0,
+   "kind": "count",
+   "passed": true,
+   "margin": null
+  },
+  {
+   "name": "drc_unconnected_detail",
+   "passed": true,
+   "detail": "{\"kicad_unconnected\": [], \"nets_without_complete_path\": []}",
+   "margin": null
+  },
+  {
+   "name": "drc_board_other_errors",
+   "passed": true,
+   "detail": "{\"count\": 28, \"note\": \"reported only; baseline is the starter DRC\", \"examples\": [{\"type\": \"copper_edge_clearance\", \"severity\": \"error\", \"description\": \"Board edge clearance violation (board setup constraints edge clearance 0.0999 mm; actual 0.0000 mm)\", \"graded_family\": true, \"key\": [\"copper_edge_clearance\", \"error\", \"Board edge clearance violation (board setup constraints edge clearance 0.0999 mm; actual 0.0000 mm)\", [[\"Pad 6 [GND] of J10 on B.Cu\", 124.828, 116.987], [\"Segment on Edge.Cuts\", 12",
+   "margin": null
+  },
+  {
+   "name": "review_note",
+   "passed": true,
+   "detail": "Review-only judgement items (reported, never graded): via-stub/back-drilling, plane-void compensation, taper/arc aesthetics and general routing elegance. See REVIEW_RULES.md.",
+   "margin": null
+  }
+ ],
+ "margins": {
+  "length_dqs0_DDR3_DQS0_P": 0.399998,
+  "length_dqs0_DDR3_DQS0_N": 0.399998,
+  "coupled_fraction_dqs0": 0.139647,
+  "min_edge_gap_dqs0": 0.9,
+  "skew_dqs0": 0.000625,
+  "length_dqs1_DDR3_DQS1_P": 0.379994,
+  "length_dqs1_DDR3_DQS1_N": 0.37991,
+  "coupled_fraction_dqs1": 0.150235,
+  "min_edge_gap_dqs1": 0.846,
+  "skew_dqs1": 0.220395,
+  "length_dqs7_DDR3_DQS7_P": 0.488447,
+  "length_dqs7_DDR3_DQS7_N": 0.488447,
+  "coupled_fraction_dqs7": 0.126235,
+  "min_edge_gap_dqs7": 0.9,
+  "skew_dqs7": 0.000171,
+  "reference_plane_DDR3_DQS0_P": 0.0,
+  "reference_plane_DDR3_DQS0_N": 0.0,
+  "reference_plane_DDR3_DQS1_P": 0.342985,
+  "reference_plane_DDR3_DQS1_N": 0.342985,
+  "reference_plane_DDR3_DQS7_P": 0.093134,
+  "reference_plane_DDR3_DQS7_N": 0.000597,
+  "impedance_within_1pct_dqs0_DDR3_DQS0_P": 0.020013,
+  "impedance_within_5pct_dqs0_DDR3_DQS0_P": 0.021115,
+  "impedance_within_10pct_dqs0_DDR3_DQS0_P": 0.003009,
+  "impedance_within_1pct_dqs0_DDR3_DQS0_N": 0.000333,
+  "impedance_within_5pct_dqs0_DDR3_DQS0_N": 0.001074,
+  "impedance_within_10pct_dqs0_DDR3_DQS0_N": 0.003009,
+  "impedance_within_1pct_dqs1_DDR3_DQS1_P": 0.113075,
+  "impedance_within_5pct_dqs1_DDR3_DQS1_P": 0.092896,
+  "impedance_within_10pct_dqs1_DDR3_DQS1_P": 0.003009,
+  "impedance_within_1pct_dqs1_DDR3_DQS1_N": 0.113233,
+  "impedance_within_5pct_dqs1_DDR3_DQS1_N": 0.092896,
+  "impedance_within_10pct_dqs1_DDR3_DQS1_N": 0.003009,
+  "impedance_within_1pct_dqs7_DDR3_DQS7_P": 0.070292,
+  "impedance_within_5pct_dqs7_DDR3_DQS7_P": 0.069663,
+  "impedance_within_10pct_dqs7_DDR3_DQS7_P": 0.000492,
+  "impedance_within_1pct_dqs7_DDR3_DQS7_N": 0.070015,
+  "impedance_within_5pct_dqs7_DDR3_DQS7_N": 0.062706,
+  "impedance_within_10pct_dqs7_DDR3_DQS7_N": 0.000466,
+  "spacing_gap_ratio_dqs0_DDR3_DQS0_P": 0.67045,
+  "spacing_share_2h_dqs0_DDR3_DQS0_P": 0.000189,
+  "spacing_closest_dqs0_DDR3_DQS0_P": 0.239496,
+  "spacing_gap_ratio_dqs0_DDR3_DQS0_N": 0.54239,
+  "spacing_share_2h_dqs0_DDR3_DQS0_N": 0.0009,
+  "spacing_closest_dqs0_DDR3_DQS0_N": 0.002738,
+  "spacing_gap_ratio_dqs1_DDR3_DQS1_P": 0.59113,
+  "spacing_share_2h_dqs1_DDR3_DQS1_P": 0.000696,
+  "spacing_closest_dqs1_DDR3_DQS1_P": 0.274991,
+  "spacing_gap_ratio_dqs1_DDR3_DQS1_N": 0.59113,
+  "spacing_share_2h_dqs1_DDR3_DQS1_N": 0.000649,
+  "spacing_closest_dqs1_DDR3_DQS1_N": 0.274989,
+  "spacing_gap_ratio_dqs7_DDR3_DQS7_P": 0.54682,
+  "spacing_share_2h_dqs7_DDR3_DQS7_P": 0.000924,
+  "spacing_closest_dqs7_DDR3_DQS7_P": 0.17941,
+  "spacing_gap_ratio_dqs7_DDR3_DQS7_N": 0.46365,
+  "spacing_share_2h_dqs7_DDR3_DQS7_N": 0.0001,
+  "spacing_closest_dqs7_DDR3_DQS7_N": 2.8e-05
+ },
+ "errors": [],
+ "wall_s": 181
+}

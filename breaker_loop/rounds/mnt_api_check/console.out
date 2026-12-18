@@ -1,0 +1,4 @@
+turn limit for the other models: 188
+START mistral_high turn limit 188 (start 1)
+VOID {"solver": "mistral_high", "run_id": "20261217-020417-train", "passed": false, "turns": 191, "cost_usd": 3.72738, "stop_reason": "turn_limit", "is_void": true, "failure": "rollout_error: SandboxError: POST /exec -> HTTP 503: {\"kind\":\"Status\",\"apiVersion\":\"v1\",\"metadata\":{},\"status\":\"Failure\",\"message\":\"error trying to reach service: EOF\",\"reason\":\"ServiceUnavailable\",\"c", "has_checkpoint": true, "rollouts_dir": "runs/20261217-020417-train/tasks/20261217-020417-train-t000/rollouts"}; continuing it
+START mistral_high turn limit 188 (start 2)

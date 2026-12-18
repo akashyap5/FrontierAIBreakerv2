@@ -1,0 +1,73 @@
+12-14 17:11 loop thor_pcie: 1 round(s), author prompt /Users/user/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
+12-14 17:54 round 1: author 20261214-171200-train, 86 turns, $1.24
+12-14 17:56 round 1: package ok: starter fails; original routing fails ['board_file'] (calibration)
+12-14 17:56 round 1: recorded; frontier not broken
+12-14 17:56 loop thor_pcie: done; Ergo spent $1.24 in all
+12-14 17:57 loop thor_pcie: 1 round(s), author prompt /Users/user/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
+12-14 17:57 round 1: author 20261214-171200-train, 86 turns, $1.24
+12-14 18:03 round 1: package ok: starter fails; original routing fails [] (calibration)
+12-14 18:03 round 1: recorded; frontier not broken
+12-14 18:03 loop thor_pcie: done; Ergo spent $1.24 in all
+12-14 22:58 loop thor_pcie: 3 round(s), author prompt /Users/user/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
+12-14 22:58 round 1: author 20261214-171200-train, 86 turns, $1.24
+12-14 23:01 round 2: author attempt 20261214-225828-train is void; resuming it
+12-14 23:06 loop thor_pcie: 3 round(s), author prompt /Users/user/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
+12-14 23:06 round 1: author 20261214-171200-train, 86 turns, $1.24
+12-15 00:00 loop thor_pcie: 2 round(s), author prompt /Users/user/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
+12-15 00:00 round 1: author 20261214-171200-train, 86 turns, $1.24
+12-15 00:08 loop thor_pcie: 2 round(s), author prompt /Users/user/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
+12-15 00:08 round 1: author 20261214-171200-train, 86 turns, $1.24
+12-15 01:09 round 2: author 20261215-000833-train, 119 turns, $1.61
+12-15 01:15 round 2: package ok: starter fails; original routing fails [] (calibration)
+12-15 03:27 round 2: NEON FAIL lane score 0.0 stop None ['coupled_fraction_tx2', 'skew_tx2', 'skew_fraction_tx2', 'coupled_fraction_clk', 'reference_plane_PCIe_{C5x4}.TX0+', 'reference_plane_PCIe_{C5x4}.TX0-']
+12-15 03:27 round 2: recorded; frontier BROKEN
+12-15 03:27 loop thor_pcie: done; Ergo spent $2.85 in all
+12-15 03:27 loop thor_pcie: 3 round(s), author prompt /Users/user/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
+12-15 03:27 round 1: author 20261214-171200-train, 86 turns, $1.24
+12-15 03:27 round 2: author 20261215-000833-train, 119 turns, $1.61
+12-15 04:53 round 3: author 20261215-032704-train, 130 turns, $2.52
+12-15 04:58 round 3: package ok: starter fails; original routing fails [] (calibration)
+12-15 05:27 round 3: ASTRA PASS lane score 0.0 stop None []
+12-15 05:27 round 3: recorded; frontier not broken
+12-15 05:27 loop thor_pcie: done; Ergo spent $5.37 in all
+12-15 06:08 loop thor_pcie: 3 round(s), author prompt /Users/user/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
+12-15 06:08 round 1: author 20261214-171200-train, 86 turns, $1.24
+12-15 06:08 round 2: author 20261215-000833-train, 119 turns, $1.61
+12-15 06:12 loop thor_pcie: 3 round(s), author prompt /Users/user/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
+12-15 06:12 round 1: author 20261214-171200-train, 86 turns, $1.24
+12-15 06:12 round 2: author 20261215-000833-train, 119 turns, $1.61
+12-15 06:12 round 3: author attempt 20261215-060840-train is void; resuming it
+12-15 07:39 loop thor_pcie: 3 round(s), author prompt /Users/user/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
+12-15 07:39 round 1: author 20261214-171200-train, 86 turns, $1.24
+12-15 07:39 round 2: author 20261215-000833-train, 119 turns, $1.61
+12-15 07:55 round 3: author 20261215-073949-train, 42 turns, $0.54
+12-15 07:55 round 3: package FAILED; original routing fails (no grade) (calibration)
+12-15 07:55 loop thor_pcie: 3 round(s), author prompt /Users/user/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
+12-15 07:55 round 1: author 20261214-171200-train, 86 turns, $1.24
+12-15 07:55 round 2: author 20261215-000833-train, 119 turns, $1.61
+12-15 07:55 round 3: author attempt 20261215-073949-train is void; resuming it
+12-15 08:22 loop thor_pcie: 3 round(s), author prompt /Users/user/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
+12-15 08:22 round 1: author 20261214-171200-train, 86 turns, $1.24
+12-15 08:22 round 2: author 20261215-000833-train, 119 turns, $1.61
+12-15 08:22 round 3: author attempt 20261215-075541-train is void; resuming it
+12-15 10:51 round 3: author 20261215-082251-train, 207 turns, $3.68
+12-15 11:00 round 3: package ok: starter fails; original routing fails [] (calibration)
+12-15 11:00 round 3: recorded; frontier not broken
+12-15 11:00 loop thor_pcie: done; Ergo spent $10.70 in all
+12-15 11:04 loop thor_pcie: 3 round(s), author prompt /Users/user/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
+12-15 11:04 round 1: author 20261214-171200-train, 86 turns, $1.24
+12-15 11:04 round 2: author 20261215-000833-train, 119 turns, $1.61
+12-15 11:04 round 3: author 20261215-082251-train, 207 turns, $3.68
+12-15 11:05 loop thor_pcie: 3 round(s), author prompt /Users/user/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
+12-15 11:05 round 1: author 20261214-171200-train, 86 turns, $1.24
+12-15 11:05 round 2: author 20261215-000833-train, 119 turns, $1.61
+12-15 11:05 round 3: author 20261215-082251-train, 207 turns, $3.68
+12-15 11:05 loop thor_pcie: 3 round(s), author prompt /Users/user/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
+12-15 11:05 round 1: author 20261214-171200-train, 86 turns, $1.24
+12-15 11:05 round 2: author 20261215-000833-train, 119 turns, $1.61
+12-15 11:05 round 3: author 20261215-082251-train, 207 turns, $3.68
+12-15 12:41 round 3: repair_1 attempt 20261215-110558-train is void; resuming it
+12-15 13:55 round 3: repair_1 20261215-124139-train, 107 turns, $2.11
+12-15 14:02 round 3: package ok: starter fails; original routing fails ['spacing_share_tx0_DP1.TX0_C+', 'spacing_signal_tx0_DP1.TX0_C+', 'spacing_share_tx1_DP1.TX1_C+', 'spacing_signal_tx1_DP1.TX1_C+', 'spacing_share_tx1_DP1.TX1_C-', 'spacing_signal_tx1_DP1.TX1_C-', 'spacing_share_tx2_DP1.TX2_C+', 'spacing_signal_tx2_DP1.TX2_C+', 'spacing_share_tx2_DP1.TX2_C-', 'spacing_signal_tx2_DP1.TX2_C-', 'spacing_share_tx3_DP1.TX3_C+', 'spacing_signal_tx3_DP1.TX3_C+'] (calibration)
+12-15 14:02 round 3: recorded; frontier not broken
+12-15 14:02 loop thor_pcie: done; Ergo spent $12.80 in all

@@ -4,9 +4,9 @@ General rules for any model that authors a task from a real design (blackout + g
 the run that taught it is in brackets. Put this page, not long guides, into an author's workspace.
 
 ## Scope
-1. The job is: black out a part of a real design, write the solver's prompt, write a grader. No gold has to pass. The
-   blacked-out starter must fail, and the grader is run once on the original routing as a calibration report: each
-   check's value, no pass required; a failure on anything other than the [EE added] limits means a grader bug.
+1. The job is: black out a part of a real design, write the solver's prompt, write a grader. The original routing is
+   the answer key: it must pass every check of the final grader (rules 37-38), and the blacked-out starter must fail.
+   A failure of the original means a grader bug or a stack-up mismatch: fix that, never the limit.
    Nothing else: no broken variants, mutations, alternate routes or new checks. [Ergo JETSON-PCIE-1 spent its last
    turns on variants]
 2. The grader must accept any valid solution: check the engineering criteria.
@@ -34,7 +34,7 @@ the run that taught it is in brackets. Put this page, not long guides, into an a
 9. Report margin as the distance to the limit (1 = far, 0 = at the limit), never value/limit, which reads a perfect
    value as 0. [NANO-HDMI-1]
 10. Never borrow a threshold from another net class. [our 0.2 mm spacing came from USB/HDMI rules]
-11. You must never relax an EE limit (the 0.1% skew limit or the 1% nominal impedance error limit). If a limit looks
+11. You must never relax an EE limit (the 0.1% skew limit or the impedance tiers of rule 38). If a limit looks
     impossible, say so in the report and keep it.
 
 ## Grader robustness
@@ -51,21 +51,56 @@ the run that taught it is in brackets. Put this page, not long guides, into an a
     layers the plane check uses. [X4]
 17. For differential pairs, check P to N spacing against the calculated geometry for meeting target impedance. [EE added]
 18. Check signal-to-signal spacing for crosstalk: the edge-to-edge gap to any other signal is at least 2x the dielectric height to the reference plane. Signals closer than that are ok only if ground via stitching and ground plane lie between them. [EE added]
-19. Impedance calculated at each point checked along the route (outside the breakout zones of rule 8) is within 1% of target, using nominal geometry (ignore manufacturing effects such as etch and dielectric tolerance). Impedance is computed by 2-D field solve of the board's stack-up, nominal values, no solder mask. [EE added]
+19. Impedance is calculated at each point checked along the route (outside the breakout zones of rule 8 and the fan-out zones of rule 28), using nominal geometry (ignore manufacturing effects such as etch and dielectric tolerance), by 2-D field solve of the board's stack-up, nominal values, no solder mask. It is graded with tiered limits per net: the share of checked length within 1 %, 5 % and 10 % of target, each at least the original's worst net (rule 38). [EE added; tiered by the user 12-13]
 20. For references above and below signal routing, there should be no split planes or voids. There should be no other signal routing right above or below without shielding in between. [EE added]
 21. For high speed signals, every via transition has a ground via beside it, ideally from the reference layer above to the reference layer below, placed as close to the signal via as the DRC rules allow. Check that it is there; set no distance limit for now (it can later be tuned to match impedance at the transition). [EE added]
 22. For differential signals, keep intra-pair skew as low as possible: P and N lengths match to within 0.1% of the pair's length, where each side's length is its total routed length from pad to pad (track plus via barrel through the stack-up), compared over the whole pair, not per segment. For bus-like interfaces, match all the signals the same way. [EE added]
 23. DO NOT include any explicit routing rules. Don't give routing hints and don't guide the agent in the prompt on how to keep the design SI/PI clean (see rule 7); the board's DRC limits may be given. State the facts of the job (interface, data rate, stack-up, what stays routed); don't say how to route it. [EE added]
+24. Heights for the impedance field solve and for the 2h spacing rule are dielectric only: from the
+    strip's face to the reference plane, the sum of the dielectric layers between the two copper layers. Never use
+    top-of-copper to top-of-copper distances, which include the copper thickness. Check: the textbook geometry for
+    the target impedance solves to the target.
+25. A dielectric can be several sheets: KiCad lists each sheet's thickness, so add them all up. Check: the modelled
+    stack-up adds up to the board's total thickness. [bug 2: two 0.12 mm prepreg sheets were read as one, the stack-up
+    came to 1.36 mm instead of about 1.6 mm, and an 85 ohm In3 pair read 75 ohm]
+26. Board integrity allows what the prompt and the rules allow: GND vias added beside signal vias (rule 21) must not
+    fail it; removed or moved non-target copper still does. Check: the starter plus one added GND via passes
+    integrity. [bug 3: one added GND via zeroed every lane]
+27. Measure arcs along the arc (chords of at most 3 degrees), never as the straight line from start to end, in length, skew, spacing and coupling.
+28. Exempt fan out impedance requirements to within 0.5 mm.
+29. The blackout leaves no trace of the removed copper: after deleting the target nets' tracks and vias, refill every
+    zone and save the starter, so no fill void, pour island or thermal marks where the removed copper was. Check by
+    probing the original via sites: each must be inside the GND fill on every plane layer. [JETSON-ERG four-lane
+    starter kept the gold's via holes in all GND fills; Fable read the old via sites from them]
 
 ## Sandbox
-24. Write files by a path relative to the workspace; an absolute `/sandbox/workspace/...` path in a write tool lands
+30. Write files by a path relative to the workspace; an absolute `/sandbox/workspace/...` path in a write tool lands
    in the wrong folder. [Ergo X4 reports]
-25. Keep one scratch copy of a large design at a time, delete it after use, and check `du -sh /sandbox /tmp` before
+31. Keep one scratch copy of a large design at a time, delete it after use, and check `du -sh /sandbox /tmp` before
    each grade. Exceeding the disk limit wipes the container. [Ergo X4 lost its pod]
-26. Run grades one at a time, in the background (`nohup ... > log &`), and read the log.
-27. Capture a grader's result before `eelib.Grader.finish()`, which exits the process.
+32. Run grades one at a time, in the background (`nohup ... > log &`), and read the log.
+33. Capture a grader's result before `eelib.Grader.finish()`, which exits the process.
 
 ## Solver prompt
-28. Name each input file in one place only. [Ergo X4 named them twice]
-29. Generate tables of nets, pads and parts from the design by code, not by hand.
-30. No grading numbers in the prompt unless the task version states its criteria on purpose.
+34. Name each input file in one place only. [Ergo X4 named them twice]
+35. Generate tables of nets, pads and parts from the design by code, not by hand.
+36. No grading numbers in the prompt unless the task version states its criteria on purpose. The impedance tiers
+    (rule 38) and the stack-up are always stated.
+
+## Stack-up and impedance limits (the original is the answer key)
+37. Recover the stack-up the original was built on. When the original measures off target, the board file's stack-up
+    is usually not the fab's. (a) Read the designer's intent: the net class and design rules name the target and the
+    width and gap per layer (e.g. `85Ohm-diff_PCIE`, inner 0.16/0.138 mm, outer 0.155/0.144 mm), and measure the
+    original's actual widths and gaps. (b) Measure the original on the file's stack-up with the grader's field solver:
+    per layer, the median and the share within 1/5/10 %; an offset shared by every pair of a layer is a stack-up
+    mismatch, not a routing error. (c) For each routed layer, solve the dielectric thickness (and Er) that puts the
+    original's nominal geometry on target (median within about 0.5 %); a stripline sees both sides, so one change
+    moves its neighbour. (d) Snap to materials a fab stocks (name each prepreg or core, e.g. 1080, 2116, 3313, 7628 or
+    a named low-Dk laminate, with its real pressed thickness and Er), re-centre, and keep the board thickness near the
+    file's. Change only the stack-up, never the routing; write it into every board file and the prompt's stack-up
+    table. [JETSON-ERG four lanes: the file's stack-up put the original at 97.5 ohm outer, 78.5 ohm on In3 against 85;
+    the net class showed it was routed for 85]
+38. Set the impedance tiers from the original on that stack-up: per net, the share of checked length within 1 %, 5 %
+    and 10 % of target; each tier's minimum is the original's worst net, floored to 0.1 %. State the three tiers in
+    the prompt. Report both measurements (before and after the stack-up) with numbers. [JETSON-ERG four lanes:
+    93.8 / 98.2 / 98.7 %; pointwise 1 % was impossible for the original, whose own gap varies by 2.1 ohm]

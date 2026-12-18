@@ -1,0 +1,2 @@
+12-14 11:29 ASTRA_XHIGH_NETS1: FAIL lane score None stop None
+ASTRA_XHIGH_NETS1 FAIL lane score None {} stop None ['spacing_gap_ratio_rx0_PCIE0_RX0_P', 'spacing_signal_rx0_PCIE0_RX0_P', 'spacing_gap_ratio_rx0_PCIE0_RX0_N', 'spacing_signal_rx0_PCIE0_RX0_N', 'spacing_gap_ratio_rx1_PCIE0_RX1_P', 'spacing_signal_rx1_PCIE0_RX1_P', 'spacing_gap_ratio_rx1_PCIE0_RX1_N', 'spacing_signal_rx1_PCIE0_RX1_N', 'spacing_gap_ratio_rx2_PCIE0_RX2_P', 'spacing_signal_rx2_PCIE0_RX2_P']

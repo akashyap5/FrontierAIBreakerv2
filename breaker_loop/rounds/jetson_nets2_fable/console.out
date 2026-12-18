@@ -1,0 +1,2 @@
+12-14 12:58 FABLE_XHIGH_NETS2: FAIL lane score 0.0 stop completed
+FABLE_XHIGH_NETS2 FAIL lane score 0.0 {'0': False, '1': False} stop completed ['connectivity_module_tx0_PCIE2_TX0_P', 'connectivity_module_tx0_PCIE2_TX0_N', 'pair_geometry_module_tx0', 'connectivity_module_tx1_PCIE2_TX1_P', 'connectivity_module_tx1_PCIE2_TX1_N', 'pair_geometry_module_tx1', 'connectivity_module_rx0_PCIE2_RX0_P', 'connectivity_module_rx0_PCIE2_RX0_N', 'pair_geometry_module_rx0', 'connectivity_module_rx1_PCIE2_RX1_P']

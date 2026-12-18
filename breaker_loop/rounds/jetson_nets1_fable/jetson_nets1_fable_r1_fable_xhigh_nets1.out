@@ -1,0 +1,14 @@
+resuming session 561d7cf3-109a-442b-bb73-6543039e11cc as part 2
+RUN jetson_nets1_fable_r1_fable_xhigh_nets1 | status=invalid_leak | main_turns=96 handin_turns=0 stop_main=completed stop_handin=none wall_s=7720 flags=0 leak=local command path outside work dir: /usr/bin/time
+TOKENS in=220 out=710988 max_reply=53108 cache_w5m=0 cache_w1h=903307 cache_read=18380024
+COST api_equivalent_usd=$46.5702 reported_total_cost_usd=$49.2668
+GRADE passed=False reward=0.0
+FINAL: Your usage limit was reached, so I'm stopping here. All 10 nets are routed and saved in the deliverable board, and it passes KiCad DRC with no new violations, but the hidden signal-integrity review is not yet covered: impedance shares are unchecked and two lanes have about 0.25 mm of P/N mismatch.
+
+## What is done
+- **Deliverable:** `/sandbox/workspace/jetson-orin-baseboard.kicad_pcb` holds the full routing (1,895 track segments, 22 through vias). The `.kicad_pro` and `.kicad_dru` next to it are untouched.
+- **Connectivity:** after zone refill, DRC reports 0 unconnected items (the starting board had 10, all on the target nets).
+- **DRC:** 276 violations, identical to the starting board's 276, so 0 new ones.
+- **Routing:**
+  - RX0–RX3 run on In3 at 0.16 mm width / 0.142 mm gap, with short B.Cu and F.Cu ends at 0.155 / 0.148.
+  - The clock pair runs on In3, changes to In5 (0.16 / 0.127) ne

@@ -1,0 +1,12 @@
+{
+ "label": "NEON_XHIGH",
+ "tag": "mnt_next1_econ_neon_r1_neon_xhigh",
+ "out_dir": "/Users/user/ee-rlvr-project/breaker_loop/rounds/mnt_next1_econ_neon/runs/mnt_next1_econ_neon_r1_neon_xhigh/out",
+ "run_id": "20261218-075137-outside-mnt_next1_econ_neon_r1_neon_xhigh",
+ "rollout": "neon_0",
+ "verdict": "PASS",
+ "failing_checks": [],
+ "lane_score": null,
+ "lanes_passed": {},
+ "stop_reason": null
+}

@@ -1,0 +1,61 @@
+{
+ "_about": "Solver rungs for KRIA-NETS tasks (12-18 user: 'the new kiro tasks run it on astra and neon'; Ergo authored via pi on Bedrock): Astra xhigh and Neon xhigh, via helpers/run_single_rung.py after the fairness check.",
+ "code_prefix": "KRIA-NETS",
+ "board_label": "Antmicro Kria K26 development board (8 copper layers)",
+ "history_name": "none",
+ "board_stem": "kria-k26-devboard",
+ "author_prompt": "masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md",
+ "summary_prompt": "masterPrompt/SUMMARIZATION_PROMPT.md",
+ "workspace_root_files": [
+  "masterPrompt/JETSON_STARTER_PROMPT.md",
+  "masterPrompt/MASTER_AUTHORING_RULES.md",
+  "masterPrompt/SYSTEM_PROMPT.md"
+ ],
+ "documented_breaks": "masterPrompt/DOCUMENTED_FRONTIER_BREAKS.md",
+ "source_board_dir": "tasks/_ergo_night/kria_nets_source/board",
+ "source_task_code": "tasks/_ergo_night/jetson_ergo_lean_r1/handin/pcb_task",
+ "source_grader": "tasks/_ergo_night/jetson_erg_ergo_stackup/task_bundle/oracle/pcb_task/oracle_src",
+ "pod_notes": "tasks/_ergo_night/brk_butterstick_v3/bundle/workspace/POD_NOTES.md",
+ "history_prompt": "tasks/_ergo_night/jetson_erg_ergo_stackup/task_bundle/task_prompt.md",
+ "history_attempts": [],
+ "extra_workspace_files": {
+  "notes/LEARNED_LEVERS.md": "breaker_loop/LEARNED_LEVERS.md"
+ },
+ "summary_budget_usd": 1.0,
+ "author_budget_usd": 5.0,
+ "ladder": [
+  {
+   "label": "NEON_XHIGH",
+   "runner": "agy",
+   "model": "gemini-4-neon-xhigh",
+   "effort": "xhigh",
+   "port": 8921,
+   "cost_cap_usd": 60.0,
+   "max_replies": 320,
+   "max_output_tokens": 1500000,
+   "timeout_s": 21600
+  },
+  {
+   "label": "ASTRA_XHIGH",
+   "runner": "codex",
+   "model": "gpt-6.3-astra",
+   "effort": "xhigh",
+   "port": 8922,
+   "cost_cap_usd": 60.0,
+   "max_replies": 300,
+   "max_output_tokens": 1500000,
+   "timeout_s": 21600
+  },
+  {
+   "label": "OPUS_XHIGH",
+   "runner": "claude",
+   "model": "claude-opus-5-5",
+   "effort": "xhigh",
+   "port": 8909,
+   "cost_cap_usd": 60.0,
+   "max_replies": 300,
+   "max_output_tokens": 1500000,
+   "timeout_s": 21600
+  }
+ ]
+}

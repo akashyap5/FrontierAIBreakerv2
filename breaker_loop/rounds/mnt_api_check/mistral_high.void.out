@@ -1,0 +1,10 @@
+[01:37:32] resume data dropped from 1 attempt files of runs older than the last 20
+[01:37:32] run 20261217-013728-train: mode=training generator=z-ai/glm-5.3 judge=google/gemini-3.8-flash solvers=[('mistral_high', 'mistralai/mistral-large-4-0', 1)] prompt=v0 artifacts=file://./runs/20261217-013728-train
+[01:37:32] task 20261217-013728-train-t000: recheck of existing bundle 9b1ccd9e08db3ba1 levers=[]
+[01:38:32]     stage1: PASS
+[01:39:12]     stage2: UNFAIR (2 issues) ["Violation of criterion 1c (Standard & Wide margin): The hidden review rules for intra-pair skew (rule 22: skew <= 0.1% of routed length, or ~0.08 mm / ~0.4 ps), signal-to-signal spacing (rule 18: gap >= 2x dielectric height), and return vias (rule 21) are explicitly house rules ('[EE added] rules') rather than standard industry or manufacturer guidelines. In particular, for 125 MBd Gigabit Ethernet (1000BASE-T), standard practice allows intra-pair skews of 10–25 ps (0.5–1.2 mm), whereas the 0.1% (~0.08 mm / 0.4 ps) threshold lacks wide margin and will fail competent, fully functional designs.", 'Violation of criterion 1b (Announced): While task_prompt.md notes that passing DRC alone is not sufficient and that routing is reviewed for signal integrity, it does not plainly state that an unlisted engineering review decides acceptance and that no checker is provided for it.']
+[02:03:51]     probe: too many rollout errors (1/1): rollout_error: SandboxError: POST /exec -> HTTP 503: {"kind":"Status","apiVersion":"v1","metadata":{},"status":"Failure","message":"error trying to reach service: dial tcp 10.244.0.77:8080: connect: connection refused","reason":"ServiceUnavailable","code":503}
+
+[02:03:51]     => error (repairs=0, cost=$0.490)
+[02:03:51] done: {'error': 1}; LLM spend $0.490 over 56 calls {'judge': 0.079, 'solver': 0.411}
+[02:03:51] lever weights: {'esr_esl_antiresonance': 0.5, 'coupled_parasitic_injection': 0.5, 'tolerance_corner_tightening': 0.45, 'multi_constraint_packing': 0.5, 'eseries_value_restriction': 0.45, 'loop_stability_compensation': 0.365, 'damping_network_design': 0.5}

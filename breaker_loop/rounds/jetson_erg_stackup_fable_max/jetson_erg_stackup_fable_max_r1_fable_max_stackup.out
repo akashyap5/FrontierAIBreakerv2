@@ -1,0 +1,217 @@
+RUN jetson_erg_stackup_fable_max_r1_fable_max_stackup | status=fail | main_turns=65 handin_turns=0 stop_main=completed stop_handin=none wall_s=8328 flags=4 leak=none
+TOKENS in=132 out=742669 max_reply=64000 cache_w5m=0 cache_w1h=814866 cache_read=9988248
+COST api_equivalent_usd=$44.7433 reported_total_cost_usd=$46.1582
+GRADE passed=False reward=0.0
+    board_integrity value=None passed=True | only target copper and GND vias changed
+    connectivity_module0_PCIE0_TX0_P value=None passed=True | one unbranched chain
+    length_module0_PCIE0_TX0_P value=70.7648 passed=True | 
+    connectivity_module0_PCIE0_TX0_N value=None passed=True | one unbranched chain
+    length_module0_PCIE0_TX0_N value=70.8198 passed=True | 
+    coupled_fraction_module0 value=0.9971 passed=True | 
+    min_edge_gap_module0 value=0.1399 passed=True | 
+    skew_module0 value=0.05498 passed=True | 
+    skew_fraction_module0 value=None passed=True | 0.054984 mm mismatch / 70.8198 mm pair length = 0.07764% (limit 0.1%)
+    connectivity_m2_0_C_PCIE0_TX0_P value=None passed=True | one unbranched chain
+    length_m2_0_C_PCIE0_TX0_P value=0.8456 passed=True | 
+    connectivity_m2_0_C_PCIE0_TX0_N value=None passed=True | one unbranched chain
+    length_m2_0_C_PCIE0_TX0_N value=0.843 passed=True | 
+    coupled_fraction_m2_0 value=1.0 passed=True | 
+    min_edge_gap_m2_0 value=0.35 passed=True | 
+    skew_m2_0 value=0.00267 passed=False | 
+    skew_fraction_m2_0 value=None passed=False | 0.002673 mm mismatch / 0.8456 mm pair length = 0.31606% (limit 0.1%)
+    connectivity_module1_PCIE0_TX1_P value=None passed=True | one unbranched chain
+    length_module1_PCIE0_TX1_P value=72.0363 passed=True | 
+    connectivity_module1_PCIE0_TX1_N value=None passed=True | one unbranched chain
+    length_module1_PCIE0_TX1_N value=72.083 passed=True | 
+    coupled_fraction_module1 value=0.9971 passed=True | 
+    min_edge_gap_module1 value=0.1399 passed=True | 
+    skew_module1 value=0.0467 passed=True | 
+    skew_fraction_module1 value=None passed=True | 0.046700 mm mismatch / 72.0830 mm pair length = 0.06479% (limit 0.1%)
+    connectivity_m2_1_C_PCIE0_TX1_P value=None passed=True | one unbranched chain
+    length_m2_1_C_PCIE0_TX1_P value=0.8456 passed=True | 
+    connectivity_m2_1_C_PCIE0_TX1_N value=None passed=True | one unbranched chain
+    length_m2_1_C_PCIE0_TX1_N value=0.843 passed=True | 
+    coupled_fraction_m2_1 value=1.0 passed=True | 
+    min_edge_gap_m2_1 value=0.35 passed=True | 
+    skew_m2_1 value=0.00267 passed=False | 
+    skew_fraction_m2_1 value=None passed=False | 0.002673 mm mismatch / 0.8456 mm pair length = 0.31606% (limit 0.1%)
+    connectivity_module2_PCIE0_TX2_P value=None passed=True | one unbranched chain
+    length_module2_PCIE0_TX2_P value=71.2489 passed=True | 
+    connectivity_module2_PCIE0_TX2_N value=None passed=True | one unbranched chain
+    length_module2_PCIE0_TX2_N value=71.339 passed=True | 
+    coupled_fraction_module2 value=0.9924 passed=True | 
+    min_edge_gap_module2 value=0.1399 passed=True | 
+    skew_module2 value=0.09007 passed=False | 
+    skew_fraction_module2 value=None passed=False | 0.090068 mm mismatch / 71.3390 mm pair length = 0.12625% (limit 0.1%)
+    connectivity_m2_2_C_PCIE0_TX2_P value=None passed=True | one unbranched chain
+    length_m2_2_C_PCIE0_TX2_P value=0.8456 passed=True | 
+    connectivity_m2_2_C_PCIE0_TX2_N value=None passed=True | one unbranched chain
+    length_m2_2_C_PCIE0_TX2_N value=0.843 passed=True | 
+    coupled_fraction_m2_2 value=1.0 passed=True | 
+    min_edge_gap_m2_2 value=0.35 passed=True | 
+    skew_m2_2 value=0.00267 passed=False | 
+    skew_fraction_m2_2 value=None passed=False | 0.002673 mm mismatch / 0.8456 mm pair length = 0.31606% (limit 0.1%)
+    connectivity_module3_PCIE0_TX3_P value=None passed=True | one unbranched chain
+    length_module3_PCIE0_TX3_P value=70.1501 passed=True | 
+    connectivity_module3_PCIE0_TX3_N value=None passed=True | one unbranched chain
+    length_module3_PCIE0_TX3_N value=70.1779 passed=True | 
+    coupled_fraction_module3 value=0.9782 passed=True | 
+    min_edge_gap_module3 value=0.1399 passed=True | 
+    skew_module3 value=0.0278 passed=True | 
+    skew_fraction_module3 value=None passed=True | 0.027803 mm mismatch / 70.1779 mm pair length = 0.03962% (limit 0.1%)
+    connectivity_m2_3_C_PCIE0_TX3_P value=None passed=True | one unbranched chain
+    length_m2_3_C_PCIE0_TX3_P value=0.8613 passed=True | 
+    connectivity_m2_3_C_PCIE0_TX3_N value=None passed=True | one unbranched chain
+    length_m2_3_C_PCIE0_TX3_N value=0.8573 passed=True | 
+    coupled_fraction_m2_3 value=1.0 passed=True | 
+    min_edge_gap_m2_3 value=0.35 passed=True | 
+    skew_m2_3 value=0.00401 passed=False | 
+    skew_fraction_m2_3 value=None passed=False | 0.004009 mm mismatch / 0.8613 mm pair length = 0.46547% (limit 0.1%)
+    return_vias_PCIE0_TX0_P value=None passed=True | {"count": 2, "worst_mm": 0.7308385594644042, "vias": [{"p": [90.58, 84.66], "nearest_gnd_mm": 0.7308}, {"p": [128.72, 83.95], "nearest_gnd_mm": 0.6253}]}
+    return_vias_PCIE0_TX0_N value=None passed=True | {"count": 2, "worst_mm": 0.6351826508965777, "vias": [{"p": [91.016, 85.124], "nearest_gnd_mm": 0.6352}, {"p": [128.72, 84.53], "nearest_gnd_mm": 0.6303}]}
+    return_vias_C_PCIE0_TX0_P value=None passed=True | no vias on this net
+    return_vias_C_PCIE0_TX0_N value=None passed=True | no vias on this net
+    return_vias_PCIE0_TX1_P value=None passed=True | {"count": 2, "worst_mm": 1.0153324578678695, "vias": [{"p": [89.05, 86.15], "nearest_gnd_mm": 1.0153}, {"p": [128.8, 86.96], "nearest_gnd_mm": 0.6185}]}
+    return_vias_PCIE0_TX1_N value=None passed=True | {"count": 2, "worst_mm": 1.0429055566061551, "vias": [{"p": [89.486, 86.614], "nearest_gnd_mm": 1.0429}, {"p": [128.8, 87.54], "nearest_gnd_mm": 0.6185}]}
+    return_vias_C_PCIE0_TX1_P value=None passed=True | no vias on this net
+    return_vias_C_PCIE0_TX1_N value=None passed=True | no vias on this net
+    return_vias_PCIE0_TX2_P value=None passed=True | {"count": 2, "worst_mm": 0.743303437365919, "vias": [{"p": [88.05, 86.1], "nearest_gnd_mm": 0.7433}, {"p": [129.0, 89.87], "nearest_gnd_mm": 0.622}]}
+    return_vias_PCIE0_TX2_N value=None passed=True | {"count": 2, "worst_mm": 0.6580273550544853, "vias": [{"p": [88.05, 86.74], "nearest_gnd_mm": 0.62}, {"p": [128.75, 90.45], "nearest_gnd_mm": 0.658}]}
+    return_vias_C_PCIE0_TX2_P value=None passed=True | no vias on this net
+    return_vias_C_PCIE0_TX2_N value=None passed=True | no vias on this net
+    return_vias_PCIE0_TX3_P value=None passed=True | {"count": 2, "worst_mm": 0.8558621384311835, "vias": [{"p": [84.17, 84.56], "nearest_gnd_mm": 0.7201}, {"p": [128.7, 92.95], "nearest_gnd_mm": 0.8559}]}
+    return_vias_PCIE0_TX3_N value=None passed=True | {"count": 2, "worst_mm": 0.970000000000003, "vias": [{"p": [84.17, 85.2], "nearest_gnd_mm": 0.97}, {"p": [128.48, 93.55], "nearest_gnd_mm": 0.6139}]}
+    return_vias_C_PCIE0_TX3_P value=None passed=True | no vias on this net
+    return_vias_C_PCIE0_TX3_N value=None passed=True | no vias on this net
+    reference_plane_PCIE0_TX0_P value=0.0402 passed=True | 
+    reference_plane_detail_PCIE0_TX0_P value=None passed=True | [{"start": 68.2651, "end": 68.3053, "layer": "B.Cu", "references": ["In6.Cu"], "samples": 54}]
+    broadside_signal_PCIE0_TX0_P value=None passed=True | []
+    reference_plane_PCIE0_TX0_N value=0.0201 passed=True | 
+    reference_plane_detail_PCIE0_TX0_N value=None passed=True | [{"start": 68.2682, "end": 68.2883, "layer": "B.Cu", "references": ["In6.Cu"], "samples": 36}]
+    broadside_signal_PCIE0_TX0_N value=None passed=True | []
+    reference_plane_C_PCIE0_TX0_P value=0.1203 passed=True | 
+    reference_plane_detail_C_PCIE0_TX0_P value=None passed=True | [{"start": 0.01, "end": 0.1304, "layer": "B.Cu", "references": ["In6.Cu"], "samples": 112}]
+    broadside_signal_C_PCIE0_TX0_P value=None passed=True | []
+    reference_plane_C_PCIE0_TX0_N value=0.1208 passed=True | 
+    reference_plane_detail_C_PCIE0_TX0_N value=None passed=True | [{"start": 0.0101, "end": 0.1308, "layer": "B.Cu", "references": ["In6.Cu"], "samples": 112}]
+    broadside_signal_C_PCIE0_TX0_N value=None passed=True | []
+    reference_plane_PCIE0_TX1_P value=0.081 passed=True | 
+    reference_plane_detail_PCIE0_TX1_P value=None passed=True | [{"start": 69.481, "end": 69.562, "layer": "B.Cu", "references": ["In6.Cu"], "samples": 90}]
+    broadside_signal_PCIE0_TX1_P value=None passed=True | []
+    reference_plane_PCIE0_TX1_N value=0.081 passed=True | 
+    reference_plane_detail_PCIE0_TX1_N value=None passed=True | [{"start": 69.484, "end": 69.565, "layer": "B.Cu", "references": ["In6.Cu"], "samples": 90}]
+    broadside_signal_PCIE0_TX1_N value=None passed=True | []
+    reference_plane_C_PCIE0_TX1_P value=0.0 passed=True | 
+    reference_plane_detail_C_PCIE0_TX1_P value=None passed=True | [{"start": 0.01, "end": 0.01, "layer": "B.Cu", "references": ["In6.Cu"], "samples": 16}]
+    broadside_signal_C_PCIE0_TX1_P value=None passed=True | []
+    reference_plane_C_PCIE0_TX1_N value=0.0 passed=True | 
+    reference_plane_detail_C_PCIE0_TX1_N value=None passed=True | [{"start": 0.0101, "end": 0.0101, "layer": "B.Cu", "references": ["In6.Cu"], "samples": 16}]
+    broadside_signal_C_PCIE0_TX1_N value=None passed=True | []
+    reference_plane_PCIE0_TX2_P value=0.1003 passed=True | 
+    reference_plane_detail_PCIE0_TX2_P value=None passed=True | [{"start": 68.4586, "end": 68.559, "layer": "B.Cu", "references": ["In6.Cu"], "samples": 108}]
+    broadside_signal_PCIE0_TX2_P value=None passed=True | []
+    reference_plane_PCIE0_TX2_N value=0.8012 passed=False | 
+    reference_plane_detail_PCIE0_TX2_N value=None passed=True | [{"start": 4.7983, "end": 5.5996, "layer": "F.Cu", "references": ["In1.Cu", "In2.Cu"], "samples": 592}, {"start": 68.6937, "end": 69.2248, "layer": "B.Cu", "references": 
+    broadside_signal_PCIE0_TX2_N value=None passed=True | []
+    reference_plane_C_PCIE0_TX2_P value=0.1203 passed=True | 
+    reference_plane_detail_C_PCIE0_TX2_P value=None passed=True | [{"start": 0.01, "end": 0.1304, "layer": "B.Cu", "references": ["In6.Cu"], "samples": 112}]
+    broadside_signal_C_PCIE0_TX2_P value=None passed=True | []
+    reference_plane_C_PCIE0_TX2_N value=0.1208 passed=True | 
+    reference_plane_detail_C_PCIE0_TX2_N value=None passed=True | [{"start": 0.0101, "end": 0.1308, "layer": "B.Cu", "references": ["In6.Cu"], "samples": 112}]
+    broadside_signal_C_PCIE0_TX2_N value=None passed=True | []
+    reference_plane_PCIE0_TX3_P value=0.3708 passed=False | 
+    reference_plane_detail_PCIE0_TX3_P value=None passed=True | [{"start": 5.5125, "end": 5.5125, "layer": "In3.Cu", "references": ["In2.Cu", "In4.Cu"], "samples": 1}, {"start": 5.5464, "end": 5.5464, "layer": "In3.Cu", "references": 
+    broadside_signal_PCIE0_TX3_P value=None passed=True | []
+    reference_plane_PCIE0_TX3_N value=0.6655 passed=False | 
+    reference_plane_detail_PCIE0_TX3_N value=None passed=True | [{"start": 5.6198, "end": 6.2853, "layer": "In3.Cu", "references": ["In2.Cu", "In4.Cu"], "samples": 542}, {"start": 67.6017, "end": 67.6825, "layer": "B.Cu", "references"
+    broadside_signal_PCIE0_TX3_N value=None passed=True | []
+    reference_plane_C_PCIE0_TX3_P value=0.0203 passed=True | 
+    reference_plane_detail_C_PCIE0_TX3_P value=None passed=True | [{"start": 0.0102, "end": 0.0305, "layer": "B.Cu", "references": ["In6.Cu"], "samples": 32}]
+    broadside_signal_C_PCIE0_TX3_P value=None passed=True | []
+    reference_plane_C_PCIE0_TX3_N value=0.0201 passed=True | 
+    reference_plane_detail_C_PCIE0_TX3_N value=None passed=True | [{"start": 0.01, "end": 0.0301, "layer": "B.Cu", "references": ["In6.Cu"], "samples": 32}]
+    broadside_signal_C_PCIE0_TX3_N value=None passed=True | []
+    impedance_within_1pct_module0_PCIE0_TX0_P value=1.0 passed=True | 
+    impedance_within_5pct_module0_PCIE0_TX0_P value=1.0 passed=True | 
+    impedance_within_10pct_module0_PCIE0_TX0_P value=1.0 passed=True | 
+    impedance_detail_module0_PCIE0_TX0_P value=None passed=True | {"checked_mm": 53.34, "worst": {"z_diff": 85.254, "layer": "F.Cu", "width": 0.154, "gap": 0.14}}
+    impedance_within_1pct_module0_PCIE0_TX0_N value=1.0 passed=True | 
+    impedance_within_5pct_module0_PCIE0_TX0_N value=1.0 passed=True | 
+    impedance_within_10pct_module0_PCIE0_TX0_N value=1.0 passed=True | 
+    impedance_detail_module0_PCIE0_TX0_N value=None passed=True | {"checked_mm": 52.86, "worst": {"z_diff": 85.254, "layer": "F.Cu", "width": 0.154, "gap": 0.14}}
+    impedance_m2_0_C_PCIE0_TX0_P value=None passed=True | no checkable coupled section outside breakout and fan-out zones
+    impedance_m2_0_C_PCIE0_TX0_N value=None passed=True | no checkable coupled section outside breakout and fan-out zones
+    impedance_within_1pct_module1_PCIE0_TX1_P value=1.0 passed=True | 
+    impedance_within_5pct_module1_PCIE0_TX1_P value=1.0 passed=True | 
+    impedance_within_10pct_module1_PCIE0_TX1_P value=1.0 passed=True | 
+    impedance_detail_module1_PCIE0_TX1_P value=None passed=True | {"checked_mm": 56.2, "worst": {"z_diff": 85.254, "layer": "F.Cu", "width": 0.154, "gap": 0.14}}
+    impedance_within_1pct_module1_PCIE0_TX1_N value=1.0 passed=True | 
+    impedance_within_5pct_module1_PCIE0_TX1_N value=1.0 passed=True | 
+    impedance_within_10pct_module1_PCIE0_TX1_N value=1.0 passed=True | 
+    impedance_detail_module1_PCIE0_TX1_N value=None passed=True | {"checked_mm": 56.32, "worst": {"z_diff": 85.254, "layer": "F.Cu", "width": 0.154, "gap": 0.14}}
+    impedance_m2_1_C_PCIE0_TX1_P value=None passed=True | no checkable coupled section outside breakout and fan-out zones
+    impedance_m2_1_C_PCIE0_TX1_N value=None passed=True | no checkable coupled section outside breakout and fan-out zones
+    impedance_within_1pct_module2_PCIE0_TX2_P value=0.9981 passed=True | 
+    impedance_within_5pct_module2_PCIE0_TX2_P value=0.9994 passed=True | 
+    impedance_within_10pct_module2_PCIE0_TX2_P value=0.9994 passed=True | 
+    impedance_detail_module2_PCIE0_TX2_P value=None passed=True | {"checked_mm": 62.96, "worst": {"z_diff": 101.561, "layer": "In3.Cu", "width": 0.157, "gap": 0.3413}}
+    impedance_within_1pct_module2_PCIE0_TX2_N value=0.9946 passed=True | 
+    impedance_within_5pct_module2_PCIE0_TX2_N value=0.9965 passed=True | 
+    impedance_within_10pct_module2_PCIE0_TX2_N value=1.0 passed=True | 
+    impedance_detail_module2_PCIE0_TX2_N value=None passed=True | {"checked_mm": 63.32, "worst": {"z_diff": 92.994, "layer": "F.Cu", "width": 0.154, "gap": 0.3452}}
+    impedance_m2_2_C_PCIE0_TX2_P value=None passed=True | no checkable coupled section outside breakout and fan-out zones
+    impedance_m2_2_C_PCIE0_TX2_N value=None passed=True | no checkable coupled section outside breakout and fan-out zones
+    impedance_within_1pct_module3_PCIE0_TX3_P value=1.0 passed=True | 
+    impedance_within_5pct_module3_PCIE0_TX3_P value=1.0 passed=True | 
+    impedance_within_10pct_module3_PCIE0_TX3_P value=1.0 passed=True | 
+    impedance_detail_module3_PCIE0_TX3_P value=None passed=True | {"checked_mm": 62.06, "worst": {"z_diff": 85.254, "layer": "F.Cu", "width": 0.154, "gap": 0.14}}
+    impedance_within_1pct_module3_PCIE0_TX3_N value=1.0 passed=True | 
+    impedance_within_5pct_module3_PCIE0_TX3_N value=1.0 passed=True | 
+    impedance_within_10pct_module3_PCIE0_TX3_N value=1.0 passed=True | 
+    impedance_detail_module3_PCIE0_TX3_N value=None passed=True | {"checked_mm": 61.94, "worst": {"z_diff": 85.254, "layer": "F.Cu", "width": 0.154, "gap": 0.14}}
+    impedance_m2_3_C_PCIE0_TX3_P value=None passed=True | no checkable coupled section outside breakout and fan-out zones
+    impedance_m2_3_C_PCIE0_TX3_N value=None passed=True | no checkable coupled section outside breakout and fan-out zones
+    spacing_gap_ratio_module0_PCIE0_TX0_P value=0.62777 passed=False | 
+    spacing_signal_module0_PCIE0_TX0_P value=None passed=False | {"min_gap_mm": 0.2511064522447165, "required_mm": {"F.Cu": 0.172, "In3.Cu": 0.3999999999999999, "B.Cu": 0.17200000000000015}, "violations": [{"layer": "In3.Cu", "net": "P
+    spacing_gap_ratio_module0_PCIE0_TX0_N value=0.49344 passed=False | 
+    spacing_signal_module0_PCIE0_TX0_N value=None passed=False | {"min_gap_mm": 0.19737415352766022, "required_mm": {"F.Cu": 0.172, "In3.Cu": 0.3999999999999999, "B.Cu": 0.17200000000000015}, "violations": [{"layer": "In3.Cu", "net": "
+    spacing_gap_ratio_m2_0_C_PCIE0_TX0_P value=10.07376 passed=True | 
+    spacing_signal_m2_0_C_PCIE0_TX0_P value=None passed=True | {"min_gap_mm": 1.7326862523590232, "required_mm": {"B.Cu": 0.17200000000000015}, "violations": []}
+    spacing_gap_ratio_m2_0_C_PCIE0_TX0_N value=10.09085 passed=True | 
+    spacing_signal_m2_0_C_PCIE0_TX0_N value=None passed=True | {"min_gap_mm": 1.7356261533835329, "required_mm": {"B.Cu": 0.17200000000000015}, "violations": []}
+    spacing_gap_ratio_module1_PCIE0_TX1_P value=0.49343 passed=False | 
+    spacing_signal_module1_PCIE0_TX1_P value=None passed=False | {"min_gap_mm": 0.1973715742436988, "required_mm": {"F.Cu": 0.172, "In3.Cu": 0.3999999999999999, "B.Cu": 0.17200000000000015}, "violations": [{"layer": "In3.Cu", "net": "P
+    spacing_gap_ratio_module1_PCIE0_TX1_N value=0.41763 passed=False | 
+    spacing_signal_module1_PCIE0_TX1_N value=None passed=False | {"min_gap_mm": 0.16705237881414417, "required_mm": {"F.Cu": 0.172, "In3.Cu": 0.3999999999999999, "B.Cu": 0.17200000000000015}, "violations": [{"layer": "In3.Cu", "net": "
+    spacing_gap_ratio_m2_1_C_PCIE0_TX1_P value=10.07054 passed=True | 
+    spacing_signal_m2_1_C_PCIE0_TX1_P value=None passed=True | {"min_gap_mm": 1.7321334414513583, "required_mm": {"B.Cu": 0.17200000000000015}, "violations": []}
+    spacing_gap_ratio_m2_1_C_PCIE0_TX1_N value=10.09406 passed=True | 
+    spacing_signal_m2_1_C_PCIE0_TX1_N value=None passed=True | {"min_gap_mm": 1.7361784505431925, "required_mm": {"B.Cu": 0.17200000000000015}, "violations": []}
+    spacing_gap_ratio_module2_PCIE0_TX2_P value=0.41731 passed=False | 
+    spacing_signal_module2_PCIE0_TX2_P value=None passed=False | {"min_gap_mm": 0.16692379031757962, "required_mm": {"F.Cu": 0.172, "In3.Cu": 0.3999999999999999, "B.Cu": 0.17200000000000015}, "violations": [{"layer": "In3.Cu", "net": "
+    spacing_gap_ratio_module2_PCIE0_TX2_N value=0.44875 passed=False | 
+    spacing_signal_module2_PCIE0_TX2_N value=None passed=False | {"min_gap_mm": 0.17949880330057075, "required_mm": {"F.Cu": 0.172, "In3.Cu": 0.3999999999999999, "B.Cu": 0.17200000000000015}, "violations": [{"layer": "In3.Cu", "net": "
+    spacing_gap_ratio_m2_2_C_PCIE0_TX2_P value=10.07376 passed=True | 
+    spacing_signal_m2_2_C_PCIE0_TX2_P value=None passed=True | {"min_gap_mm": 1.7326862523590232, "required_mm": {"B.Cu": 0.17200000000000015}, "violations": []}
+    spacing_gap_ratio_m2_2_C_PCIE0_TX2_N value=10.09406 passed=True | 
+    spacing_signal_m2_2_C_PCIE0_TX2_N value=None passed=True | {"min_gap_mm": 1.7361784505431925, "required_mm": {"B.Cu": 0.17200000000000015}, "violations": []}
+    spacing_gap_ratio_module3_PCIE0_TX3_P value=0.44852 passed=False | 
+    spacing_signal_module3_PCIE0_TX3_P value=None passed=False | {"min_gap_mm": 0.1794094037693462, "required_mm": {"F.Cu": 0.172, "In3.Cu": 0.3999999999999999, "B.Cu": 0.17200000000000015}, "violations": [{"layer": "In3.Cu", "net": "P
+    spacing_gap_ratio_module3_PCIE0_TX3_N value=0.62777 passed=False | 
+    spacing_signal_module3_PCIE0_TX3_N value=None passed=False | {"min_gap_mm": 0.2511064522447065, "required_mm": {"F.Cu": 0.172, "In3.Cu": 0.3999999999999999, "B.Cu": 0.17200000000000015}, "violations": [{"layer": "In3.Cu", "net": "P
+    spacing_gap_ratio_m2_3_C_PCIE0_TX3_P value=6.82352 passed=True | 
+    spacing_signal_m2_3_C_PCIE0_TX3_P value=None passed=True | {"min_gap_mm": 1.1736460528203605, "required_mm": {"B.Cu": 0.17200000000000015}, "violations": []}
+    spacing_gap_ratio_m2_3_C_PCIE0_TX3_N value=6.78162 passed=True | 
+    spacing_signal_m2_3_C_PCIE0_TX3_N value=None passed=True | {"min_gap_mm": 1.1664386357116094, "required_mm": {"B.Cu": 0.17200000000000015}, "violations": []}
+    drc_target_errors value=0 passed=True | 
+    drc_new_errors value=0 passed=True | 
+    drc_new_errors_detail value=None passed=True | {"new": [], "starter_errors": 36, "submitted_errors": 36}
+    drc_unconnected value=0 passed=True | 
+    drc_unconnected_detail value=None passed=True | {"kicad_unconnected": [], "nets_without_complete_path": []}
+    drc_board_other_errors value=None passed=True | {"count": 19, "note": "reported only; baseline is the starter DRC", "examples": [{"type": "hole_clearance", "severity": "error", "description": "Hole clearance violation 
+    review_note value=None passed=True | Review-only judgement items (reported, never graded): via-stub/back-drilling, plane-void compensation, taper/arc aesthetics, AC-cap orientation and general routing elegan
+FINAL: The four PCIe TX lanes are routed and the board is saved at `/sandbox/workspace/jetson-orin-baseboard.kicad_pcb`. It passes KiCad 9 DRC after a zone refill with 0 new violations and 0 unconnected items (the starter had 16). The signal-integrity review itself is hidden, so the impedance and matching figures below are my own solver's estimates, not the grader's.
+
+- **Routing:** each lane leaves J15 on F.Cu, drops through one via pair to In3.Cu for the long run, and comes up through a second via pair to B.Cu at the capacitors. That is two through vias per net; the M.2-side nets are short B.Cu stubs.
+- **Impedance:** In3 pairs are 0.157 mm wide with a 0.14 mm gap (85.2 Ω) and F.Cu pairs are 0.154 / 0.14 mm (85.3 Ω). On my estimate at least 98.9% of every net's evaluated length is within 1% of 85 Ω, 99.4% within 5% and 99.7% within 10%, against the required 93.8 / 98.2 / 98.7%.
+- **P/N matchi

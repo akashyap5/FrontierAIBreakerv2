@@ -1,0 +1,183 @@
+{
+ "passed": false,
+ "reward": 0.0,
+ "checks": [
+  {
+   "name": "board_integrity",
+   "passed": true,
+   "detail": "only target copper and GND vias changed",
+   "margin": null
+  },
+  {
+   "name": "connectivity_hdmi0_HDMI_TX0P",
+   "passed": false,
+   "detail": "pad U1.171 unconnected; pad J18.7 unconnected",
+   "margin": null
+  },
+  {
+   "name": "connectivity_hdmi0_HDMI_TX0N",
+   "passed": false,
+   "detail": "pad U1.169 unconnected; pad J18.8 unconnected",
+   "margin": null
+  },
+  {
+   "name": "pair_geometry_hdmi0",
+   "passed": false,
+   "detail": "both legs must be complete before pair geometry can be measured",
+   "margin": null
+  },
+  {
+   "name": "connectivity_hdmi1_HDMI_TX1P",
+   "passed": false,
+   "detail": "pad U1.177 unconnected; pad J18.4 unconnected",
+   "margin": null
+  },
+  {
+   "name": "connectivity_hdmi1_HDMI_TX1N",
+   "passed": false,
+   "detail": "pad U1.175 unconnected; pad J18.5 unconnected",
+   "margin": null
+  },
+  {
+   "name": "pair_geometry_hdmi1",
+   "passed": false,
+   "detail": "both legs must be complete before pair geometry can be measured",
+   "margin": null
+  },
+  {
+   "name": "connectivity_hdmi2_HDMI_TX2P",
+   "passed": false,
+   "detail": "pad U1.183 unconnected; pad J18.1 unconnected",
+   "margin": null
+  },
+  {
+   "name": "connectivity_hdmi2_HDMI_TX2N",
+   "passed": false,
+   "detail": "pad U1.181 unconnected; pad J18.2 unconnected",
+   "margin": null
+  },
+  {
+   "name": "pair_geometry_hdmi2",
+   "passed": false,
+   "detail": "both legs must be complete before pair geometry can be measured",
+   "margin": null
+  },
+  {
+   "name": "connectivity_hdmi3_HDMI_CLKP",
+   "passed": false,
+   "detail": "pad U1.165 unconnected; pad J18.10 unconnected",
+   "margin": null
+  },
+  {
+   "name": "connectivity_hdmi3_HDMI_CLKN",
+   "passed": false,
+   "detail": "pad U1.163 unconnected; pad J18.11 unconnected",
+   "margin": null
+  },
+  {
+   "name": "pair_geometry_hdmi3",
+   "passed": false,
+   "detail": "both legs must be complete before pair geometry can be measured",
+   "margin": null
+  },
+  {
+   "name": "return_vias_HDMI_TX0P",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_HDMI_TX0N",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_HDMI_TX1P",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_HDMI_TX1N",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_HDMI_TX2P",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_HDMI_TX2N",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_HDMI_CLKP",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_HDMI_CLKN",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "drc_target_errors",
+   "value": 0,
+   "hi": 0,
+   "kind": "count",
+   "passed": true,
+   "margin": null
+  },
+  {
+   "name": "drc_new_errors",
+   "value": 0,
+   "hi": 0,
+   "kind": "count",
+   "passed": true,
+   "margin": null
+  },
+  {
+   "name": "drc_new_errors_detail",
+   "passed": true,
+   "detail": "{\"new\": [], \"starter_errors\": 21, \"submitted_errors\": 21}",
+   "margin": null
+  },
+  {
+   "name": "drc_unconnected",
+   "value": 8,
+   "hi": 0,
+   "kind": "count",
+   "passed": false,
+   "margin": null
+  },
+  {
+   "name": "drc_unconnected_detail",
+   "passed": false,
+   "detail": "{\"kicad_unconnected\": [{\"description\": \"Missing connection between items\", \"items\": [{\"description\": \"Pad 1 [HDMI_TX2P] of J18 on B.Cu\", \"pos\": {\"x\": 69.45, \"y\": 111.25}, \"uuid\": \"8f75ef13-759a-4459-8e5d-71309e394a19\"}, {\"description\": \"Pad 183 [HDMI_TX2P] of U1 on F.Cu\", \"pos\": {\"x\": 130.55, \"y\": 178.5}, \"uuid\": \"1c7ec62e-d96c-4a0d-ac32-e919b90a3c5b\"}], \"severity\": \"error\", \"type\": \"unconnected_items\"}, {\"description\": \"Missing connection between items\", \"items\": [{\"description\": \"Pad 2 [HDMI_T",
+   "margin": null
+  },
+  {
+   "name": "drc_board_other_errors",
+   "passed": true,
+   "detail": "{\"count\": 16, \"note\": \"reported only; baseline is the starter DRC\", \"examples\": [{\"type\": \"clearance\", \"severity\": \"error\", \"description\": \"Clearance violation (netclass 'Power' clearance 0.2000 mm; actual 0.1500 mm)\", \"graded_family\": true, \"key\": [\"clearance\", \"error\", \"Clearance violation (netclass 'Power' clearance 0.2000 mm; actual 0.1500 mm)\", [[\"Track [Net-(U15-SW2)] on F.Cu, length 1.0000 mm\", 45.6, 120.57], [\"Track [VCC] on F.Cu, length 0.9200 mm\", 46.6, 121.02]]], \"items\": [{\"descripti",
+   "margin": null
+  },
+  {
+   "name": "review_note",
+   "passed": true,
+   "detail": "Review-only judgement items (reported, never graded): via-stub/back-drilling, plane-void compensation, taper/arc aesthetics and general routing elegance. See REVIEW_RULES.md.",
+   "margin": null
+  }
+ ],
+ "margins": {},
+ "errors": [],
+ "wall_s": 30
+}

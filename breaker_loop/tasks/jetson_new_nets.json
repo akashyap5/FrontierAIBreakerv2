@@ -1,0 +1,31 @@
+{
+ "_about": "JETSON-NETS (12-14, user): Ergo authors 2 more Jetson Orin tasks on different nets that Fable xhigh should fail clearly. Context: the uncontested JETSON-ERG PCIe task (prompt, grader, grader verdicts only; no Fable board or transcript). No solver ladder; $10 Ergo cap for the loop; Ergo fixes its own grader, the operator only monitors.",
+ "code_prefix": "JETSON-NETS",
+ "board_label": "Antmicro Jetson Orin baseboard (8 copper layers)",
+ "history_name": "none",
+ "board_stem": "jetson-orin-baseboard",
+ "author_prompt": "masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md",
+ "summary_prompt": "masterPrompt/SUMMARIZATION_PROMPT.md",
+ "workspace_root_files": [
+  "masterPrompt/JETSON_STARTER_PROMPT.md",
+  "masterPrompt/MASTER_AUTHORING_RULES.md",
+  "masterPrompt/SYSTEM_PROMPT.md"
+ ],
+ "documented_breaks": "masterPrompt/DOCUMENTED_FRONTIER_BREAKS.md",
+ "source_board_dir": "tasks/_ergo_night/jetson_nets_source/board",
+ "source_task_code": "tasks/_ergo_night/jetson_ergo_lean_r1/handin/pcb_task",
+ "source_grader": "tasks/_ergo_night/jetson_erg_ergo_stackup/task_bundle/oracle/pcb_task/oracle_src",
+ "pod_notes": "tasks/_ergo_night/brk_butterstick_v3/bundle/workspace/POD_NOTES.md",
+ "history_prompt": "tasks/_ergo_night/jetson_erg_ergo_stackup/task_bundle/task_prompt.md",
+ "history_attempts": [],
+ "extra_workspace_files": {
+  "context/jetson_erg/SOLVER_PROMPT.md": "tasks/_ergo_night/jetson_nets_source/context/jetson_erg/SOLVER_PROMPT.md",
+  "context/jetson_erg/STACKUP_REPORT.md": "tasks/_ergo_night/jetson_nets_source/context/jetson_erg/STACKUP_REPORT.md",
+  "context/jetson_erg/fable_xhigh_grade.json": "tasks/_ergo_night/jetson_nets_source/context/jetson_erg/fable_xhigh_grade.json",
+  "context/jetson_erg/original_and_starter_grades.json": "tasks/_ergo_night/jetson_nets_source/context/jetson_erg/original_and_starter_grades.json",
+  "notes/LEARNED_LEVERS.md": "breaker_loop/LEARNED_LEVERS.md"
+ },
+ "summary_budget_usd": 1.0,
+ "author_budget_usd": 5.0,
+ "ladder": []
+}

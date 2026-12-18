@@ -1,0 +1,13 @@
+{
+ "task_id": "20261215-052735-outside-thor_pcie_r3_astra-t000",
+ "run_id": "20261215-052735-outside-thor_pcie_r3_astra",
+ "mode": "outside",
+ "title": "[BREAKER LOOP thor_pcie] THOR-PCIE-3 (authored by Ergo, round 3) - Astra xhigh",
+ "stage": "done",
+ "state": "valid",
+ "started": 1797339534.0,
+ "lever_ids": [],
+ "tools": [],
+ "repairs": 0,
+ "events": []
+}

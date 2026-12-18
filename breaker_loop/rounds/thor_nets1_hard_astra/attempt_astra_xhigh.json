@@ -1,0 +1,17 @@
+{
+ "label": "ASTRA_XHIGH",
+ "tag": "thor_nets1_hard_astra_r1_astra_xhigh",
+ "out_dir": "/Users/user/ee-rlvr-project/breaker_loop/rounds/thor_nets1_hard_astra/runs/thor_nets1_hard_astra_r1_astra_xhigh/out",
+ "run_id": "20261217-075336-outside-thor_nets1_hard_astra_r1_astra_xhigh",
+ "rollout": "astra_0",
+ "verdict": "FAIL",
+ "failing_checks": [
+  "spacing_gap_share_cam1_csi1_d0_CAM1.CSI1_D0-",
+  "spacing_signal_cam1_csi1_d0_CAM1.CSI1_D0-",
+  "spacing_gap_share_cam1_csi1_d1_CAM1.CSI1_D1+",
+  "spacing_signal_cam1_csi1_d1_CAM1.CSI1_D1+"
+ ],
+ "lane_score": null,
+ "lanes_passed": {},
+ "stop_reason": null
+}

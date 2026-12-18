@@ -1,0 +1,213 @@
+{
+ "passed": false,
+ "reward": 0.0,
+ "checks": [
+  {
+   "name": "board_integrity",
+   "passed": true,
+   "detail": "only target copper and GND vias changed",
+   "margin": null
+  },
+  {
+   "name": "connectivity_module_tx0_PCIE2_TX0_P",
+   "passed": false,
+   "detail": "pad J15.48 unconnected; pad C109.2 unconnected",
+   "margin": null
+  },
+  {
+   "name": "connectivity_module_tx0_PCIE2_TX0_N",
+   "passed": false,
+   "detail": "pad J15.46 unconnected; pad C108.2 unconnected",
+   "margin": null
+  },
+  {
+   "name": "pair_geometry_module_tx0",
+   "passed": false,
+   "detail": "both legs must be complete before pair geometry can be measured",
+   "margin": null
+  },
+  {
+   "name": "connectivity_module_tx1_PCIE2_TX1_P",
+   "passed": false,
+   "detail": "pad J15.66 unconnected; pad C110.2 unconnected",
+   "margin": null
+  },
+  {
+   "name": "connectivity_module_tx1_PCIE2_TX1_N",
+   "passed": false,
+   "detail": "pad J15.64 unconnected; pad C112.2 unconnected",
+   "margin": null
+  },
+  {
+   "name": "pair_geometry_module_tx1",
+   "passed": false,
+   "detail": "both legs must be complete before pair geometry can be measured",
+   "margin": null
+  },
+  {
+   "name": "connectivity_module_rx0_PCIE2_RX0_P",
+   "passed": false,
+   "detail": "pad J15.42 unconnected; pad J11.14 unconnected",
+   "margin": null
+  },
+  {
+   "name": "connectivity_module_rx0_PCIE2_RX0_N",
+   "passed": false,
+   "detail": "pad J15.40 unconnected; pad J11.12 unconnected",
+   "margin": null
+  },
+  {
+   "name": "pair_geometry_module_rx0",
+   "passed": false,
+   "detail": "both legs must be complete before pair geometry can be measured",
+   "margin": null
+  },
+  {
+   "name": "connectivity_module_rx1_PCIE2_RX1_P",
+   "passed": false,
+   "detail": "pad J15.60 unconnected; pad J11.8 unconnected; shunt D46.1 unconnected",
+   "margin": null
+  },
+  {
+   "name": "connectivity_module_rx1_PCIE2_RX1_N",
+   "passed": false,
+   "detail": "pad J15.58 unconnected; pad J11.6 unconnected; shunt D45.1 unconnected",
+   "margin": null
+  },
+  {
+   "name": "pair_geometry_module_rx1",
+   "passed": false,
+   "detail": "both legs must be complete before pair geometry can be measured",
+   "margin": null
+  },
+  {
+   "name": "connectivity_clk_PCIE2_CLK_P",
+   "passed": false,
+   "detail": "pad J15.54 unconnected; pad J11.17 unconnected; shunt D44.1 unconnected",
+   "margin": null
+  },
+  {
+   "name": "connectivity_clk_PCIE2_CLK_N",
+   "passed": false,
+   "detail": "pad J15.52 unconnected; pad J11.15 unconnected; shunt D43.1 unconnected",
+   "margin": null
+  },
+  {
+   "name": "pair_geometry_clk",
+   "passed": false,
+   "detail": "both legs must be complete before pair geometry can be measured",
+   "margin": null
+  },
+  {
+   "name": "return_vias_PCIE2_TX0_P",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_PCIE2_TX0_N",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_PCIE2_TX1_P",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_PCIE2_TX1_N",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_PCIE2_RX0_P",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_PCIE2_RX0_N",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_PCIE2_RX1_P",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_PCIE2_RX1_N",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_PCIE2_CLK_P",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_PCIE2_CLK_N",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "drc_target_errors",
+   "value": 0,
+   "hi": 0,
+   "kind": "count",
+   "passed": true,
+   "margin": null
+  },
+  {
+   "name": "drc_new_errors",
+   "value": 0,
+   "hi": 0,
+   "kind": "count",
+   "passed": true,
+   "margin": null
+  },
+  {
+   "name": "drc_new_errors_detail",
+   "passed": true,
+   "detail": "{\"new\": [], \"starter_errors\": 36, \"submitted_errors\": 36}",
+   "margin": null
+  },
+  {
+   "name": "drc_unconnected",
+   "value": 16,
+   "hi": 0,
+   "kind": "count",
+   "passed": false,
+   "margin": null
+  },
+  {
+   "name": "drc_unconnected_detail",
+   "passed": false,
+   "detail": "{\"kicad_unconnected\": [{\"description\": \"Missing connection between items\", \"items\": [{\"description\": \"Pad 12 [PCIE2_RX0_N] of J11 on F.Cu\", \"pos\": {\"x\": 145.999, \"y\": 87.151}, \"uuid\": \"18bec1b6-b7b5-42d4-b32a-e50a0ae4029f\"}, {\"description\": \"Pad 1 [PCIE2_RX0_N] of D39 on F.Cu\", \"pos\": {\"x\": 147.45, \"y\": 87.251}, \"uuid\": \"151dc50a-6b8d-456c-8362-fb20999bbe5f\"}], \"severity\": \"error\", \"type\": \"unconnected_items\"}, {\"description\": \"Missing connection between items\", \"items\": [{\"description\": \"Pad 40",
+   "margin": null
+  },
+  {
+   "name": "drc_board_other_errors",
+   "passed": true,
+   "detail": "{\"count\": 19, \"note\": \"reported only; baseline is the starter DRC\", \"examples\": [{\"type\": \"hole_clearance\", \"severity\": \"error\", \"description\": \"Hole clearance violation (rule 'clearance3' clearance 0.2500 mm; actual 0.0000 mm)\", \"graded_family\": true, \"key\": [\"hole_clearance\", \"error\", \"Hole clearance violation (rule 'clearance3' clearance 0.2500 mm; actual 0.0000 mm)\", [[\"NPTH pad of J3\", 50.7, 122.314], [\"Pad MP [GND] of J12 on F.Cu\", 50.075, 124.24]]], \"items\": [{\"description\": \"Pad MP [GND]",
+   "margin": null
+  },
+  {
+   "name": "review_note",
+   "passed": true,
+   "detail": "Review-only judgement items (reported, never graded): via-stub/back-drilling, plane-void compensation, taper/arc aesthetics, AC-cap orientation and general routing elegance. See REVIEW_RULES.md.",
+   "margin": null
+  }
+ ],
+ "margins": {},
+ "errors": [],
+ "wall_s": 60
+}

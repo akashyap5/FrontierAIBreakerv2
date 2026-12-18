@@ -1,0 +1,27 @@
+{
+ "label": "NEON_XHIGH",
+ "tag": "kria_nets1_neon_r1_neon_xhigh",
+ "out_dir": "/Users/user/ee-rlvr-project/breaker_loop/rounds/kria_nets1_neon/runs/kria_nets1_neon_r1_neon_xhigh/out",
+ "run_id": "20261218-024907-outside-kria_nets1_neon_r1_neon_xhigh",
+ "rollout": "neon_0",
+ "verdict": "FAIL",
+ "failing_checks": [
+  "coupled_fraction_pcie_m2c_c",
+  "min_edge_gap_pcie_m2c_c",
+  "impedance_within_1pct_pcie_c2m_GTR_DP3_C2M_P",
+  "impedance_tiers_pcie_c2m_GTR_DP3_C2M_P",
+  "impedance_within_1pct_pcie_c2m_GTR_DP3_C2M_N",
+  "impedance_tiers_pcie_c2m_GTR_DP3_C2M_N",
+  "impedance_within_1pct_pcie_clk_GTR_REFCLK3_C2M_P",
+  "impedance_tiers_pcie_clk_GTR_REFCLK3_C2M_P",
+  "impedance_within_1pct_pcie_clk_GTR_REFCLK3_C2M_N",
+  "impedance_tiers_pcie_clk_GTR_REFCLK3_C2M_N",
+  "spacing_gap_ratio_pcie_c2m_GTR_DP3_C2M_N",
+  "spacing_signal_pcie_c2m_GTR_DP3_C2M_N",
+  "spacing_gap_ratio_pcie_clk_GTR_REFCLK3_C2M_N",
+  "spacing_signal_pcie_clk_GTR_REFCLK3_C2M_N"
+ ],
+ "lane_score": null,
+ "lanes_passed": {},
+ "stop_reason": null
+}

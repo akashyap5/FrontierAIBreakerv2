@@ -1,0 +1,46 @@
+RUN jetson_nets2_fable_r1_fable_xhigh_nets2 | status=fail | main_turns=75 handin_turns=0 stop_main=completed stop_handin=none wall_s=6841 flags=4 leak=none
+TOKENS in=154 out=585164 max_reply=64000 cache_w5m=0 cache_w1h=682343 cache_read=11921007
+COST api_equivalent_usd=$36.7095 reported_total_cost_usd=$37.3418
+GRADE passed=False reward=0.0
+    board_integrity value=None passed=True | only target copper and GND vias changed
+    connectivity_module_tx0_PCIE2_TX0_P value=None passed=False | pad J15.48 unconnected; pad C109.2 unconnected
+    connectivity_module_tx0_PCIE2_TX0_N value=None passed=False | pad J15.46 unconnected; pad C108.2 unconnected
+    pair_geometry_module_tx0 value=None passed=False | both legs must be complete before pair geometry can be measured
+    connectivity_module_tx1_PCIE2_TX1_P value=None passed=False | pad J15.66 unconnected; pad C110.2 unconnected
+    connectivity_module_tx1_PCIE2_TX1_N value=None passed=False | pad J15.64 unconnected; pad C112.2 unconnected
+    pair_geometry_module_tx1 value=None passed=False | both legs must be complete before pair geometry can be measured
+    connectivity_module_rx0_PCIE2_RX0_P value=None passed=False | pad J15.42 unconnected; pad J11.14 unconnected
+    connectivity_module_rx0_PCIE2_RX0_N value=None passed=False | pad J15.40 unconnected; pad J11.12 unconnected
+    pair_geometry_module_rx0 value=None passed=False | both legs must be complete before pair geometry can be measured
+    connectivity_module_rx1_PCIE2_RX1_P value=None passed=False | pad J15.60 unconnected; pad J11.8 unconnected; shunt D46.1 unconnected
+    connectivity_module_rx1_PCIE2_RX1_N value=None passed=False | pad J15.58 unconnected; pad J11.6 unconnected; shunt D45.1 unconnected
+    pair_geometry_module_rx1 value=None passed=False | both legs must be complete before pair geometry can be measured
+    connectivity_clk_PCIE2_CLK_P value=None passed=False | pad J15.54 unconnected; pad J11.17 unconnected; shunt D44.1 unconnected
+    connectivity_clk_PCIE2_CLK_N value=None passed=False | pad J15.52 unconnected; pad J11.15 unconnected; shunt D43.1 unconnected
+    pair_geometry_clk value=None passed=False | both legs must be complete before pair geometry can be measured
+    return_vias_PCIE2_TX0_P value=None passed=True | no vias on this net
+    return_vias_PCIE2_TX0_N value=None passed=True | no vias on this net
+    return_vias_PCIE2_TX1_P value=None passed=True | no vias on this net
+    return_vias_PCIE2_TX1_N value=None passed=True | no vias on this net
+    return_vias_PCIE2_RX0_P value=None passed=True | no vias on this net
+    return_vias_PCIE2_RX0_N value=None passed=True | no vias on this net
+    return_vias_PCIE2_RX1_P value=None passed=True | no vias on this net
+    return_vias_PCIE2_RX1_N value=None passed=True | no vias on this net
+    return_vias_PCIE2_CLK_P value=None passed=True | no vias on this net
+    return_vias_PCIE2_CLK_N value=None passed=True | no vias on this net
+    drc_target_errors value=0 passed=True | 
+    drc_new_errors value=0 passed=True | 
+    drc_new_errors_detail value=None passed=True | {"new": [], "starter_errors": 36, "submitted_errors": 36}
+    drc_unconnected value=16 passed=False | 
+    drc_unconnected_detail value=None passed=False | {"kicad_unconnected": [{"description": "Missing connection between items", "items": [{"description": "Pad 12 [PCIE2_RX0_N] of J11 on F.Cu", "pos": {"x": 145.999, "y": 87.
+    drc_board_other_errors value=None passed=True | {"count": 19, "note": "reported only; baseline is the starter DRC", "examples": [{"type": "hole_clearance", "severity": "error", "description": "Hole clearance violation 
+    review_note value=None passed=True | Review-only judgement items (reported, never graded): via-stub/back-drilling, plane-void compensation, taper/arc aesthetics, AC-cap orientation and general routing elegan
+FINAL: Your usage limit was reached, so I'm stopping here with the task unfinished: the deliverable board at `/sandbox/workspace/jetson-orin-baseboard.kicad_pcb` is still the untouched starter and will not pass.
+
+**What exists now**
+- **Partial candidate board:** `/sandbox/drc/cand_in.kicad_pcb` in the container has RX0, TX0 and CLK routed end to end. I have not run DRC on it, and RX1 and TX1 are incomplete, so I did not copy it over the deliverable.
+- **Length match so far:** N minus P is +0.19 mm on RX0, +0.04 mm on TX0 and −0.38 mm on CLK. Only TX0 is inside the 0.1% limit, and that is before any tuning.
+- **Build script:** `pcie.py` regenerates the candidate in about 7 seconds; `drcdiff.py` compares a DRC report against the starter's baseline (276 violations, 16 unconnected items).
+
+**What I found that changes the approach**
+- **Via sites at J15 are scarce.** M.2 connector pads and tracks o

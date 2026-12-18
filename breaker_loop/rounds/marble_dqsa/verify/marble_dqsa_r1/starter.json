@@ -1,0 +1,153 @@
+{
+ "passed": false,
+ "reward": 0.0,
+ "checks": [
+  {
+   "name": "board_integrity",
+   "passed": true,
+   "detail": "only target copper and GND vias changed",
+   "margin": null
+  },
+  {
+   "name": "connectivity_dqs0_DDR3_DQS0_P",
+   "passed": false,
+   "detail": "pad U1.AE18 unconnected; pad SK1.12 unconnected",
+   "margin": null
+  },
+  {
+   "name": "connectivity_dqs0_DDR3_DQS0_N",
+   "passed": false,
+   "detail": "pad U1.AF18 unconnected; pad SK1.10 unconnected",
+   "margin": null
+  },
+  {
+   "name": "pair_geometry_dqs0",
+   "passed": false,
+   "detail": "both legs must be complete before pair geometry can be measured",
+   "margin": null
+  },
+  {
+   "name": "connectivity_dqs1_DDR3_DQS1_P",
+   "passed": false,
+   "detail": "pad U1.W18 unconnected; pad SK1.29 unconnected",
+   "margin": null
+  },
+  {
+   "name": "connectivity_dqs1_DDR3_DQS1_N",
+   "passed": false,
+   "detail": "pad U1.W19 unconnected; pad SK1.27 unconnected",
+   "margin": null
+  },
+  {
+   "name": "pair_geometry_dqs1",
+   "passed": false,
+   "detail": "both legs must be complete before pair geometry can be measured",
+   "margin": null
+  },
+  {
+   "name": "connectivity_dqs7_DDR3_DQS7_P",
+   "passed": false,
+   "detail": "pad U1.W6 unconnected; pad SK1.188 unconnected",
+   "margin": null
+  },
+  {
+   "name": "connectivity_dqs7_DDR3_DQS7_N",
+   "passed": false,
+   "detail": "pad U1.W5 unconnected; pad SK1.186 unconnected",
+   "margin": null
+  },
+  {
+   "name": "pair_geometry_dqs7",
+   "passed": false,
+   "detail": "both legs must be complete before pair geometry can be measured",
+   "margin": null
+  },
+  {
+   "name": "return_vias_DDR3_DQS0_P",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_DDR3_DQS0_N",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_DDR3_DQS1_P",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_DDR3_DQS1_N",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_DDR3_DQS7_P",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_DDR3_DQS7_N",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "drc_target_errors",
+   "value": 0,
+   "hi": 0,
+   "kind": "count",
+   "passed": true,
+   "margin": null
+  },
+  {
+   "name": "drc_new_errors",
+   "value": 0,
+   "hi": 0,
+   "kind": "count",
+   "passed": true,
+   "margin": null
+  },
+  {
+   "name": "drc_new_errors_detail",
+   "passed": true,
+   "detail": "{\"new\": [], \"starter_errors\": 51, \"submitted_errors\": 51}",
+   "margin": null
+  },
+  {
+   "name": "drc_unconnected",
+   "value": 6,
+   "hi": 0,
+   "kind": "count",
+   "passed": false,
+   "margin": null
+  },
+  {
+   "name": "drc_unconnected_detail",
+   "passed": false,
+   "detail": "{\"kicad_unconnected\": [{\"description\": \"Missing connection between items\", \"items\": [{\"description\": \"Pad 10 [/SDRAM/DDR3_DQS0_N] of SK1 on F.Cu\", \"pos\": {\"x\": 210.318, \"y\": 99.7352}, \"uuid\": \"f56ced82-3bb0-4df3-944c-f88aa7a05a49\"}, {\"description\": \"Pad AF18 [/SDRAM/DDR3_DQS0_N] of U1 on F.Cu\", \"pos\": {\"x\": 224.27, \"y\": 130.0}, \"uuid\": \"dd11550a-8fba-4c1d-9630-1aa351990e1c\"}], \"severity\": \"error\", \"type\": \"unconnected_items\"}, {\"description\": \"Missing connection between items\", \"items\": [{\"descr",
+   "margin": null
+  },
+  {
+   "name": "drc_board_other_errors",
+   "passed": true,
+   "detail": "{\"count\": 28, \"note\": \"reported only; baseline is the starter DRC\", \"examples\": [{\"type\": \"copper_edge_clearance\", \"severity\": \"error\", \"description\": \"Board edge clearance violation (board setup constraints edge clearance 0.0999 mm; actual 0.0000 mm)\", \"graded_family\": true, \"key\": [\"copper_edge_clearance\", \"error\", \"Board edge clearance violation (board setup constraints edge clearance 0.0999 mm; actual 0.0000 mm)\", [[\"Pad 6 [GND] of J10 on B.Cu\", 124.828, 116.987], [\"Segment on Edge.Cuts\", 12",
+   "margin": null
+  },
+  {
+   "name": "review_note",
+   "passed": true,
+   "detail": "Review-only judgement items (reported, never graded): via-stub/back-drilling, plane-void compensation, taper/arc aesthetics and general routing elegance. See REVIEW_RULES.md.",
+   "margin": null
+  }
+ ],
+ "margins": {},
+ "errors": [],
+ "wall_s": 166
+}

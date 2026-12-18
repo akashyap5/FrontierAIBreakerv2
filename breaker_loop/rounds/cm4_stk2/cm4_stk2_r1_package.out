@@ -1,0 +1,8 @@
+build: target nets (10): /Compute module/DSI.D0_P, /Compute module/DSI.D0_N, /Compute module/DSI.D1_P, /Compute module/DSI.D1_N, /Compute module/DSI.D2_P, /Compute module/DSI.D2_N, /Compute module/DSI.D3_P, /Compute module/DSI.D3_N, /Compute module/DSI.CLK_P, /Compute module/DSI.CLK_N
+removed 2904 lines (355 copper objects) from starter
+authored stack-up: outer prepregs 0.11 mm PR2116 Er 4.2; board 1.59 mm
+wrote /sandbox/workspace/pcb_task/out/starter
+wrote /sandbox/workspace/pcb_task/out/original
+wrote /sandbox/workspace/pcb_task/task_prompt.md
+gold: passed=True checks=138 failed=[] wall_s=165
+starter: passed=False checks=33 failed=['connectivity_DSI.D0_DSI.D0_P', 'connectivity_DSI.D0_DSI.D0_N', 'pair_geometry_DSI.D0', 'connectivity_DSI.D1_DSI.D1_P', 'connectivity_DSI.D1_DSI.D1_N', 'pair_geometry_DSI.D1', 'connectivity_DSI.D2_DSI.D2_P', 'connectivity_DSI.D2_DSI.D2_N', 'pair_geometry_DSI.D2', 'connectivity_DSI.D3_DSI.D3_P', 'connectivity_DSI.D3_DSI.D3_N', 'pair_geometry_DSI.D3'] wall_s=46

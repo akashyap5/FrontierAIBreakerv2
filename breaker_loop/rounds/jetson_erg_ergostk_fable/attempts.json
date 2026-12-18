@@ -1,0 +1,56 @@
+{
+ "ladder": [
+  {
+   "label": "FABLE_XHIGH_ERGOSTK",
+   "tag": "jetson_erg_ergostk_fable_r1_fable_xhigh_ergostk",
+   "out_dir": "/Users/user/ee-rlvr-project/breaker_loop/rounds/jetson_erg_ergostk_fable/runs/jetson_erg_ergostk_fable_r1_fable_xhigh_ergostk/out",
+   "run_id": "20261214-002513-outside-jetson_erg_ergostk_fable_r1_fable_xhigh_ergostk",
+   "rollout": "fable_0",
+   "verdict": "FAIL",
+   "failing_checks": [
+    "skew_m2_0",
+    "skew_fraction_m2_0",
+    "skew_m2_1",
+    "skew_fraction_m2_1",
+    "skew_m2_2",
+    "skew_fraction_m2_2",
+    "skew_module3",
+    "skew_fraction_module3",
+    "skew_m2_3",
+    "skew_fraction_m2_3",
+    "reference_plane_PCIE0_TX0_P",
+    "reference_plane_PCIE0_TX0_N",
+    "reference_plane_PCIE0_TX1_P",
+    "reference_plane_PCIE0_TX1_N",
+    "reference_plane_PCIE0_TX2_P",
+    "reference_plane_PCIE0_TX2_N",
+    "reference_plane_PCIE0_TX3_P",
+    "reference_plane_PCIE0_TX3_N",
+    "spacing_gap_ratio_module0_PCIE0_TX0_P",
+    "spacing_signal_module0_PCIE0_TX0_P",
+    "spacing_gap_ratio_module0_PCIE0_TX0_N",
+    "spacing_signal_module0_PCIE0_TX0_N",
+    "spacing_gap_ratio_module1_PCIE0_TX1_P",
+    "spacing_signal_module1_PCIE0_TX1_P",
+    "spacing_gap_ratio_module1_PCIE0_TX1_N",
+    "spacing_signal_module1_PCIE0_TX1_N",
+    "spacing_gap_ratio_module2_PCIE0_TX2_P",
+    "spacing_signal_module2_PCIE0_TX2_P",
+    "spacing_gap_ratio_module2_PCIE0_TX2_N",
+    "spacing_signal_module2_PCIE0_TX2_N",
+    "spacing_gap_ratio_module3_PCIE0_TX3_P",
+    "spacing_signal_module3_PCIE0_TX3_P",
+    "spacing_gap_ratio_module3_PCIE0_TX3_N",
+    "spacing_signal_module3_PCIE0_TX3_N"
+   ],
+   "lane_score": 0.0,
+   "lanes_passed": {
+    "0": false,
+    "1": false,
+    "2": false,
+    "3": false
+   },
+   "stop_reason": "completed"
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+build: target nets (8): /PCIE M2 key E /GTR_DP3_M2C_P, /PCIE M2 key E /GTR_DP3_M2C_N, /PCIE M2 key E /GTR_DP3_M2C_C_P, /PCIE M2 key E /GTR_DP3_M2C_C_N, /PCIE M2 key E /GTR_DP3_C2M_P, /PCIE M2 key E /GTR_DP3_C2M_N, /Clock distribution/GTR_REFCLK3_C2M_P, /Clock distribution/GTR_REFCLK3_C2M_N
+removed 3132 lines (390 copper objects) from starter
+wrote /sandbox/workspace/pcb_task/out/starter
+wrote /sandbox/workspace/pcb_task/out/original
+wrote /sandbox/workspace/pcb_task/task_prompt.md
+gold: passed=True checks=117 failed=[] wall_s=150
+starter: passed=False checks=32 failed=['connectivity_pcie_m2c_GTR_DP3_M2C_P', 'connectivity_pcie_m2c_GTR_DP3_M2C_N', 'pair_geometry_pcie_m2c', 'connectivity_pcie_m2c_c_GTR_DP3_M2C_C_P', 'connectivity_pcie_m2c_c_GTR_DP3_M2C_C_N', 'pair_geometry_pcie_m2c_c', 'connectivity_pcie_c2m_GTR_DP3_C2M_P', 'connectivity_pcie_c2m_GTR_DP3_C2M_N', 'pair_geometry_pcie_c2m', 'connectivity_pcie_clk_GTR_REFCLK3_C2M_P', 'connectivity_pcie_clk_GTR_REFCLK3_C2M_N', 'pair_geometry_pcie_clk'] wall_s=45

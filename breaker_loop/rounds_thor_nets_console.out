@@ -1,0 +1,19 @@
+12-17 00:26 loop thor_nets: 3 round(s), author prompt /Users/user/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
+12-17 00:26 round 1: author attempt 20261216-223107-train is void; resuming it
+12-17 01:51 round 1: author attempt 20261217-002658-train is void; resuming it
+12-17 01:52 loop thor_nets: 3 round(s), author prompt /Users/user/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
+12-17 01:52 round 1: author attempt 20261217-002658-train is void; resuming it
+12-17 03:48 round 1: author 20261217-015220-train, 186 turns, $2.98
+12-17 03:54 round 1: package ok: starter fails; original routing fails [] (calibration)
+12-17 03:54 round 1: recorded; frontier not broken
+12-17 07:00 round 2: author 20261217-035427-train, 142 turns, $1.86
+12-17 07:07 round 2: package ok: starter fails; original routing fails [] (calibration)
+12-17 07:07 round 2: recorded; frontier not broken
+12-17 08:56 loop thor_nets: 3 round(s), author prompt /Users/user/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
+12-17 08:56 round 1: author 20261217-015220-train, 186 turns, $2.98
+12-17 08:56 round 2: author 20261217-035427-train, 142 turns, $1.86
+12-17 08:56 round 3: author attempt 20261217-070711-train is void; resuming it
+12-17 09:35 round 3: author 20261217-085614-train, 114 turns, $1.72
+12-17 09:40 round 3: package ok: starter fails; original routing fails [] (calibration)
+12-17 09:40 round 3: recorded; frontier not broken
+12-17 09:40 loop thor_nets: done; Ergo spent $6.56 in all

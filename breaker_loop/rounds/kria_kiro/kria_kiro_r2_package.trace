@@ -1,0 +1,8 @@
+build: target nets (4): /USB/GTR_DP2_C2M_P, /USB/GTR_DP2_C2M_N, /USB/GTR_DP2_M2C_P, /USB/GTR_DP2_M2C_N
+removed 3152 lines (394 copper objects) from starter
+stack-up thickness: 1.420 mm
+wrote /sandbox/workspace/pcb_task/out/starter
+wrote /sandbox/workspace/pcb_task/out/original
+wrote /sandbox/workspace/pcb_task/task_prompt.md
+gold: passed=True checks=66 failed=[] wall_s=75
+starter: passed=False checks=20 failed=['connectivity_c2m_GTR_DP2_C2M_P', 'connectivity_c2m_GTR_DP2_C2M_N', 'pair_geometry_c2m', 'connectivity_m2c_GTR_DP2_M2C_P', 'connectivity_m2c_GTR_DP2_M2C_N', 'pair_geometry_m2c', 'drc_unconnected', 'drc_unconnected_detail'] wall_s=45

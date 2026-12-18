@@ -1,0 +1,9 @@
+[00:15:11] run 20261217-001507-train: mode=training generator=z-ai/glm-5.3 judge=google/gemini-3.8-flash solvers=[('kimi_high', 'moonshotai/kimi-k3.1-pro', 1)] prompt=v0 artifacts=file://./runs/20261217-001507-train
+[00:15:11] task 20261217-001507-train-t000: recheck of existing bundle 9b1ccd9e08db3ba1 levers=[]
+[00:16:13]     stage1: PASS
+[00:16:44]     stage2: UNFAIR (3 issues) ["1b (Announcement): The prompt states 'The routing is then reviewed for signal integrity using the actual stack-up and routed geometry, not by comparison with any reference layout. Passing DRC alone is not sufficient', but does not plainly announce that an unlisted engineering review decides acceptance and that no checker for it is provided.", "1c (Standard vs House Rule): The review criteria in REVIEW_RULES.md are explicitly taken from proprietary house rules ('[EE added]' rules 18, 20, 21, and 22) rather than a named, widely used standard (such as IEEE 802.3) or PHY vendor application guidance."]
+[00:41:06]     probe: too many rollout errors (1/1): rollout_error: SandboxError: POST /exec -> HTTP 503: {"kind":"Status","apiVersion":"v1","metadata":{},"status":"Failure","message":"error trying to reach service: dial tcp 10.244.0.48:8080: connect: connection refused","reason":"ServiceUnavailable","code":503}
+
+[00:41:06]     => error (repairs=0, cost=$1.207)
+[00:41:06] done: {'error': 1}; LLM spend $1.207 over 32 calls {'judge': 0.074, 'solver': 1.133}
+[00:41:06] lever weights: {'esr_esl_antiresonance': 0.5, 'coupled_parasitic_injection': 0.5, 'tolerance_corner_tightening': 0.45, 'multi_constraint_packing': 0.5, 'eseries_value_restriction': 0.45, 'loop_stability_compensation': 0.365, 'damping_network_design': 0.5}

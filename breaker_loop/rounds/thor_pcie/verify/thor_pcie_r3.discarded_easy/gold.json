@@ -1,0 +1,1204 @@
+{
+ "passed": true,
+ "reward": 1.0,
+ "checks": [
+  {
+   "name": "board_integrity",
+   "passed": true,
+   "detail": "only target copper and GND vias changed",
+   "margin": null
+  },
+  {
+   "name": "connectivity_c2rx_PCIe_{C2x1}.RX0+",
+   "passed": true,
+   "detail": "one unbranched chain",
+   "margin": null
+  },
+  {
+   "name": "length_c2rx_PCIe_{C2x1}.RX0+",
+   "value": 49.7335,
+   "lo": 0,
+   "hi": 120.0,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.414446
+  },
+  {
+   "name": "connectivity_c2rx_PCIe_{C2x1}.RX0-",
+   "passed": true,
+   "detail": "one unbranched chain",
+   "margin": null
+  },
+  {
+   "name": "length_c2rx_PCIe_{C2x1}.RX0-",
+   "value": 49.7334,
+   "lo": 0,
+   "hi": 120.0,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.414445
+  },
+  {
+   "name": "coupled_fraction_c2rx",
+   "value": 0.9955,
+   "lo": 0.85,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.171176
+  },
+  {
+   "name": "min_edge_gap_c2rx",
+   "value": 0.18,
+   "lo": 0.1,
+   "hi": null,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.8
+  },
+  {
+   "name": "skew_c2rx",
+   "value": 0.00012,
+   "lo": 0,
+   "hi": 0.04973,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.002413
+  },
+  {
+   "name": "skew_fraction_c2rx",
+   "passed": true,
+   "detail": "0.000119 mm mismatch / 49.7335 mm pair length = 0.00024% (limit 0.1%)",
+   "margin": null
+  },
+  {
+   "name": "connectivity_c2tx_PCIe_{C2x1}.TX0+",
+   "passed": true,
+   "detail": "one unbranched chain",
+   "margin": null
+  },
+  {
+   "name": "length_c2tx_PCIe_{C2x1}.TX0+",
+   "value": 61.2103,
+   "lo": 0,
+   "hi": 120.0,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.489914
+  },
+  {
+   "name": "connectivity_c2tx_PCIe_{C2x1}.TX0-",
+   "passed": true,
+   "detail": "one unbranched chain",
+   "margin": null
+  },
+  {
+   "name": "length_c2tx_PCIe_{C2x1}.TX0-",
+   "value": 61.2101,
+   "lo": 0,
+   "hi": 120.0,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.489916
+  },
+  {
+   "name": "coupled_fraction_c2tx",
+   "value": 0.9946,
+   "lo": 0.85,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.170118
+  },
+  {
+   "name": "min_edge_gap_c2tx",
+   "value": 0.125,
+   "lo": 0.1,
+   "hi": null,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.25
+  },
+  {
+   "name": "skew_c2tx",
+   "value": 0.00017,
+   "lo": 0,
+   "hi": 0.06121,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.002777
+  },
+  {
+   "name": "skew_fraction_c2tx",
+   "passed": true,
+   "detail": "0.000166 mm mismatch / 61.2103 mm pair length = 0.00027% (limit 0.1%)",
+   "margin": null
+  },
+  {
+   "name": "connectivity_c3rx0_PCIe_{C3x2}.RX0+",
+   "passed": true,
+   "detail": "one unbranched chain",
+   "margin": null
+  },
+  {
+   "name": "length_c3rx0_PCIe_{C3x2}.RX0+",
+   "value": 45.7723,
+   "lo": 0,
+   "hi": 120.0,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.381436
+  },
+  {
+   "name": "connectivity_c3rx0_PCIe_{C3x2}.RX0-",
+   "passed": true,
+   "detail": "one unbranched chain",
+   "margin": null
+  },
+  {
+   "name": "length_c3rx0_PCIe_{C3x2}.RX0-",
+   "value": 45.7723,
+   "lo": 0,
+   "hi": 120.0,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.381436
+  },
+  {
+   "name": "coupled_fraction_c3rx0",
+   "value": 0.9602,
+   "lo": 0.85,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.129647
+  },
+  {
+   "name": "min_edge_gap_c3rx0",
+   "value": 0.18,
+   "lo": 0.1,
+   "hi": null,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.8
+  },
+  {
+   "name": "skew_c3rx0",
+   "value": 1e-05,
+   "lo": 0,
+   "hi": 0.04577,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.000218
+  },
+  {
+   "name": "skew_fraction_c3rx0",
+   "passed": true,
+   "detail": "0.000007 mm mismatch / 45.7723 mm pair length = 0.00001% (limit 0.1%)",
+   "margin": null
+  },
+  {
+   "name": "connectivity_c3rx1_PCIe_{C3x2}.RX1+",
+   "passed": true,
+   "detail": "one unbranched chain",
+   "margin": null
+  },
+  {
+   "name": "length_c3rx1_PCIe_{C3x2}.RX1+",
+   "value": 53.0341,
+   "lo": 0,
+   "hi": 120.0,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.441951
+  },
+  {
+   "name": "connectivity_c3rx1_PCIe_{C3x2}.RX1-",
+   "passed": true,
+   "detail": "one unbranched chain",
+   "margin": null
+  },
+  {
+   "name": "length_c3rx1_PCIe_{C3x2}.RX1-",
+   "value": 53.0343,
+   "lo": 0,
+   "hi": 120.0,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.441953
+  },
+  {
+   "name": "coupled_fraction_c3rx1",
+   "value": 0.9657,
+   "lo": 0.85,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.136118
+  },
+  {
+   "name": "min_edge_gap_c3rx1",
+   "value": 0.18,
+   "lo": 0.1,
+   "hi": null,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.8
+  },
+  {
+   "name": "skew_c3rx1",
+   "value": 0.00022,
+   "lo": 0,
+   "hi": 0.05303,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.004149
+  },
+  {
+   "name": "skew_fraction_c3rx1",
+   "passed": true,
+   "detail": "0.000225 mm mismatch / 53.0343 mm pair length = 0.00042% (limit 0.1%)",
+   "margin": null
+  },
+  {
+   "name": "connectivity_c2clk_PCIe_{C2x1}.CLK+",
+   "passed": true,
+   "detail": "one unbranched chain",
+   "margin": null
+  },
+  {
+   "name": "length_c2clk_PCIe_{C2x1}.CLK+",
+   "value": 38.5942,
+   "lo": 0,
+   "hi": 120.0,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.321618
+  },
+  {
+   "name": "connectivity_c2clk_PCIe_{C2x1}.CLK-",
+   "passed": true,
+   "detail": "one unbranched chain",
+   "margin": null
+  },
+  {
+   "name": "length_c2clk_PCIe_{C2x1}.CLK-",
+   "value": 38.5942,
+   "lo": 0,
+   "hi": 120.0,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.321618
+  },
+  {
+   "name": "coupled_fraction_c2clk",
+   "value": 0.9646,
+   "lo": 0.85,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.134824
+  },
+  {
+   "name": "min_edge_gap_c2clk",
+   "value": 0.18,
+   "lo": 0.1,
+   "hi": null,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.8
+  },
+  {
+   "name": "skew_c2clk",
+   "value": 0.0,
+   "lo": 0,
+   "hi": 0.03859,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "skew_fraction_c2clk",
+   "passed": true,
+   "detail": "0.000000 mm mismatch / 38.5942 mm pair length = 0.00000% (limit 0.1%)",
+   "margin": null
+  },
+  {
+   "name": "return_vias_PCIe_{C2x1}.RX0+",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_PCIe_{C2x1}.RX0-",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_PCIe_{C2x1}.TX0+",
+   "passed": true,
+   "detail": "{\"count\": 3, \"worst_mm\": 0.9192388155425175, \"vias\": [{\"p\": [99.7121, 115.9121], \"nearest_gnd_mm\": 0.5823}, {\"p\": [102.5121, 87.7879], \"nearest_gnd_mm\": 0.5553}, {\"p\": [105.1805, 72.8], \"nearest_gnd_mm\": 0.9192}]}",
+   "margin": null
+  },
+  {
+   "name": "return_vias_PCIe_{C2x1}.TX0-",
+   "passed": true,
+   "detail": "{\"count\": 3, \"worst_mm\": 0.919238815542523, \"vias\": [{\"p\": [104.5805, 72.8], \"nearest_gnd_mm\": 0.9192}, {\"p\": [99.2879, 115.4879], \"nearest_gnd_mm\": 0.638}, {\"p\": [102.0879, 88.2121], \"nearest_gnd_mm\": 0.6038}]}",
+   "margin": null
+  },
+  {
+   "name": "return_vias_PCIe_{C3x2}.RX0+",
+   "passed": true,
+   "detail": "{\"count\": 1, \"worst_mm\": 0.6519202405202791, \"vias\": [{\"p\": [96.5805, 85.1], \"nearest_gnd_mm\": 0.6519}]}",
+   "margin": null
+  },
+  {
+   "name": "return_vias_PCIe_{C3x2}.RX0-",
+   "passed": true,
+   "detail": "{\"count\": 1, \"worst_mm\": 0.6519202405202714, \"vias\": [{\"p\": [97.1805, 85.1], \"nearest_gnd_mm\": 0.6519}]}",
+   "margin": null
+  },
+  {
+   "name": "return_vias_PCIe_{C3x2}.RX1+",
+   "passed": true,
+   "detail": "{\"count\": 1, \"worst_mm\": 0.919238815542523, \"vias\": [{\"p\": [96.5805, 81.8], \"nearest_gnd_mm\": 0.9192}]}",
+   "margin": null
+  },
+  {
+   "name": "return_vias_PCIe_{C3x2}.RX1-",
+   "passed": true,
+   "detail": "{\"count\": 1, \"worst_mm\": 0.9192388155425175, \"vias\": [{\"p\": [97.1805, 81.8], \"nearest_gnd_mm\": 0.9192}]}",
+   "margin": null
+  },
+  {
+   "name": "return_vias_PCIe_{C2x1}.CLK+",
+   "passed": true,
+   "detail": "{\"count\": 2, \"worst_mm\": 1.269999999999996, \"vias\": [{\"p\": [84.6655, 119.585], \"nearest_gnd_mm\": 1.27}, {\"p\": [85.885, 131.2], \"nearest_gnd_mm\": 0.6574}]}",
+   "margin": null
+  },
+  {
+   "name": "return_vias_PCIe_{C2x1}.CLK-",
+   "passed": true,
+   "detail": "{\"count\": 2, \"worst_mm\": 1.269999999999996, \"vias\": [{\"p\": [86.515, 131.2], \"nearest_gnd_mm\": 0.7087}, {\"p\": [84.6655, 118.315], \"nearest_gnd_mm\": 1.27}]}",
+   "margin": null
+  },
+  {
+   "name": "reference_plane_PCIe_{C2x1}.RX0+",
+   "value": 0.0,
+   "lo": 0,
+   "hi": 0.3,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "broadside_signal_PCIe_{C2x1}.RX0+",
+   "passed": true,
+   "detail": "[]",
+   "margin": null
+  },
+  {
+   "name": "reference_plane_PCIe_{C2x1}.RX0-",
+   "value": 0.0,
+   "lo": 0,
+   "hi": 0.3,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "broadside_signal_PCIe_{C2x1}.RX0-",
+   "passed": true,
+   "detail": "[]",
+   "margin": null
+  },
+  {
+   "name": "reference_plane_PCIe_{C2x1}.TX0+",
+   "value": 0.0,
+   "lo": 0,
+   "hi": 0.3,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "broadside_signal_PCIe_{C2x1}.TX0+",
+   "passed": true,
+   "detail": "[]",
+   "margin": null
+  },
+  {
+   "name": "reference_plane_PCIe_{C2x1}.TX0-",
+   "value": 0.0,
+   "lo": 0,
+   "hi": 0.3,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "broadside_signal_PCIe_{C2x1}.TX0-",
+   "passed": true,
+   "detail": "[]",
+   "margin": null
+  },
+  {
+   "name": "reference_plane_PCIe_{C3x2}.RX0+",
+   "value": 0.0,
+   "lo": 0,
+   "hi": 0.3,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "broadside_signal_PCIe_{C3x2}.RX0+",
+   "passed": true,
+   "detail": "[]",
+   "margin": null
+  },
+  {
+   "name": "reference_plane_PCIe_{C3x2}.RX0-",
+   "value": 0.0,
+   "lo": 0,
+   "hi": 0.3,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "broadside_signal_PCIe_{C3x2}.RX0-",
+   "passed": true,
+   "detail": "[]",
+   "margin": null
+  },
+  {
+   "name": "reference_plane_PCIe_{C3x2}.RX1+",
+   "value": 0.0,
+   "lo": 0,
+   "hi": 0.3,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "broadside_signal_PCIe_{C3x2}.RX1+",
+   "passed": true,
+   "detail": "[]",
+   "margin": null
+  },
+  {
+   "name": "reference_plane_PCIe_{C3x2}.RX1-",
+   "value": 0.0,
+   "lo": 0,
+   "hi": 0.3,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "broadside_signal_PCIe_{C3x2}.RX1-",
+   "passed": true,
+   "detail": "[]",
+   "margin": null
+  },
+  {
+   "name": "reference_plane_PCIe_{C2x1}.CLK+",
+   "value": 0.0,
+   "lo": 0,
+   "hi": 0.3,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "broadside_signal_PCIe_{C2x1}.CLK+",
+   "passed": true,
+   "detail": "[]",
+   "margin": null
+  },
+  {
+   "name": "reference_plane_PCIe_{C2x1}.CLK-",
+   "value": 0.0,
+   "lo": 0,
+   "hi": 0.3,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "broadside_signal_PCIe_{C2x1}.CLK-",
+   "passed": true,
+   "detail": "[]",
+   "margin": null
+  },
+  {
+   "name": "impedance_within_1pct_c2rx_PCIe_{C2x1}.RX0+",
+   "value": 0.984216,
+   "lo": 0.971,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.013611
+  },
+  {
+   "name": "impedance_within_5pct_c2rx_PCIe_{C2x1}.RX0+",
+   "value": 1.0,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "impedance_within_10pct_c2rx_PCIe_{C2x1}.RX0+",
+   "value": 1.0,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "impedance_tiers_c2rx_PCIe_{C2x1}.RX0+",
+   "passed": true,
+   "detail": "{\"checked_samples\": 2407, \"checked_length_mm\": 48.247, \"shares\": {\"1\": 0.984216, \"5\": 1.0, \"10\": 1.0}, \"min_z_diff\": 84.836, \"max_z_diff\": 88.8568, \"limits\": [[0.01, 0.971], [0.05, 1.0], [0.1, 1.0]], \"target_ohm\": 85.0}",
+   "margin": null
+  },
+  {
+   "name": "impedance_pointwise_calibration_c2rx_PCIe_{C2x1}.RX0+",
+   "passed": true,
+   "detail": "{\"max_relative_error\": 0.045375, \"worst_z_diff\": 88.8568, \"layer\": \"F.Cu\", \"width\": 0.19, \"gap\": 0.30759853809240184, \"note\": \"reported only; tier limits are the rule 19 acceptance\"}",
+   "margin": null
+  },
+  {
+   "name": "impedance_within_1pct_c2rx_PCIe_{C2x1}.RX0-",
+   "value": 0.990426,
+   "lo": 0.971,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.020006
+  },
+  {
+   "name": "impedance_within_5pct_c2rx_PCIe_{C2x1}.RX0-",
+   "value": 1.0,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "impedance_within_10pct_c2rx_PCIe_{C2x1}.RX0-",
+   "value": 1.0,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "impedance_tiers_c2rx_PCIe_{C2x1}.RX0-",
+   "passed": true,
+   "detail": "{\"checked_samples\": 2384, \"checked_length_mm\": 47.2792, \"shares\": {\"1\": 0.990426, \"5\": 1.0, \"10\": 1.0}, \"min_z_diff\": 84.836, \"max_z_diff\": 88.75, \"limits\": [[0.01, 0.971], [0.05, 1.0], [0.1, 1.0]], \"target_ohm\": 85.0}",
+   "margin": null
+  },
+  {
+   "name": "impedance_pointwise_calibration_c2rx_PCIe_{C2x1}.RX0-",
+   "passed": true,
+   "detail": "{\"max_relative_error\": 0.044118, \"worst_z_diff\": 88.75, \"layer\": \"F.Cu\", \"width\": 0.19, \"gap\": 0.30179830130181334, \"note\": \"reported only; tier limits are the rule 19 acceptance\"}",
+   "margin": null
+  },
+  {
+   "name": "impedance_within_1pct_c2tx_PCIe_{C2x1}.TX0+",
+   "value": 0.97149,
+   "lo": 0.971,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.000505
+  },
+  {
+   "name": "impedance_within_5pct_c2tx_PCIe_{C2x1}.TX0+",
+   "value": 1.0,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "impedance_within_10pct_c2tx_PCIe_{C2x1}.TX0+",
+   "value": 1.0,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "impedance_tiers_c2tx_PCIe_{C2x1}.TX0+",
+   "passed": true,
+   "detail": "{\"checked_samples\": 2674, \"checked_length_mm\": 53.6931, \"shares\": {\"1\": 0.97149, \"5\": 1.0, \"10\": 1.0}, \"min_z_diff\": 84.836, \"max_z_diff\": 88.7661, \"limits\": [[0.01, 0.971], [0.05, 1.0], [0.1, 1.0]], \"target_ohm\": 85.0}",
+   "margin": null
+  },
+  {
+   "name": "impedance_pointwise_calibration_c2tx_PCIe_{C2x1}.TX0+",
+   "passed": true,
+   "detail": "{\"max_relative_error\": 0.044307, \"worst_z_diff\": 88.7661, \"layer\": \"F.Cu\", \"width\": 0.19, \"gap\": 0.30265386728421295, \"note\": \"reported only; tier limits are the rule 19 acceptance\"}",
+   "margin": null
+  },
+  {
+   "name": "impedance_within_1pct_c2tx_PCIe_{C2x1}.TX0-",
+   "value": 0.974339,
+   "lo": 0.971,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.003439
+  },
+  {
+   "name": "impedance_within_5pct_c2tx_PCIe_{C2x1}.TX0-",
+   "value": 1.0,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "impedance_within_10pct_c2tx_PCIe_{C2x1}.TX0-",
+   "value": 1.0,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "impedance_tiers_c2tx_PCIe_{C2x1}.TX0-",
+   "passed": true,
+   "detail": "{\"checked_samples\": 2637, \"checked_length_mm\": 52.5808, \"shares\": {\"1\": 0.974339, \"5\": 1.0, \"10\": 1.0}, \"min_z_diff\": 84.836, \"max_z_diff\": 88.7661, \"limits\": [[0.01, 0.971], [0.05, 1.0], [0.1, 1.0]], \"target_ohm\": 85.0}",
+   "margin": null
+  },
+  {
+   "name": "impedance_pointwise_calibration_c2tx_PCIe_{C2x1}.TX0-",
+   "passed": true,
+   "detail": "{\"max_relative_error\": 0.044307, \"worst_z_diff\": 88.7661, \"layer\": \"F.Cu\", \"width\": 0.19, \"gap\": 0.30348983962973136, \"note\": \"reported only; tier limits are the rule 19 acceptance\"}",
+   "margin": null
+  },
+  {
+   "name": "impedance_within_1pct_c3rx0_PCIe_{C3x2}.RX0+",
+   "value": 0.989117,
+   "lo": 0.971,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.018658
+  },
+  {
+   "name": "impedance_within_5pct_c3rx0_PCIe_{C3x2}.RX0+",
+   "value": 1.0,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "impedance_within_10pct_c3rx0_PCIe_{C3x2}.RX0+",
+   "value": 1.0,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "impedance_tiers_c3rx0_PCIe_{C3x2}.RX0+",
+   "passed": true,
+   "detail": "{\"checked_samples\": 2048, \"checked_length_mm\": 40.7023, \"shares\": {\"1\": 0.989117, \"5\": 1.0, \"10\": 1.0}, \"min_z_diff\": 84.8361, \"max_z_diff\": 88.8154, \"limits\": [[0.01, 0.971], [0.05, 1.0], [0.1, 1.0]], \"target_ohm\": 85.0}",
+   "margin": null
+  },
+  {
+   "name": "impedance_pointwise_calibration_c3rx0_PCIe_{C3x2}.RX0+",
+   "passed": true,
+   "detail": "{\"max_relative_error\": 0.044887, \"worst_z_diff\": 88.8154, \"layer\": \"B.Cu\", \"width\": 0.19, \"gap\": 0.30532023841351247, \"note\": \"reported only; tier limits are the rule 19 acceptance\"}",
+   "margin": null
+  },
+  {
+   "name": "impedance_within_1pct_c3rx0_PCIe_{C3x2}.RX0-",
+   "value": 0.982565,
+   "lo": 0.971,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.01191
+  },
+  {
+   "name": "impedance_within_5pct_c3rx0_PCIe_{C3x2}.RX0-",
+   "value": 1.0,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "impedance_within_10pct_c3rx0_PCIe_{C3x2}.RX0-",
+   "value": 1.0,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "impedance_tiers_c3rx0_PCIe_{C3x2}.RX0-",
+   "passed": true,
+   "detail": "{\"checked_samples\": 2065, \"checked_length_mm\": 41.391, \"shares\": {\"1\": 0.982565, \"5\": 1.0, \"10\": 1.0}, \"min_z_diff\": 84.8361, \"max_z_diff\": 88.7156, \"limits\": [[0.01, 0.971], [0.05, 1.0], [0.1, 1.0]], \"target_ohm\": 85.0}",
+   "margin": null
+  },
+  {
+   "name": "impedance_pointwise_calibration_c3rx0_PCIe_{C3x2}.RX0-",
+   "passed": true,
+   "detail": "{\"max_relative_error\": 0.043713, \"worst_z_diff\": 88.7156, \"layer\": \"B.Cu\", \"width\": 0.19, \"gap\": 0.2999767607314691, \"note\": \"reported only; tier limits are the rule 19 acceptance\"}",
+   "margin": null
+  },
+  {
+   "name": "impedance_within_1pct_c3rx1_PCIe_{C3x2}.RX1+",
+   "value": 0.991153,
+   "lo": 0.971,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.020755
+  },
+  {
+   "name": "impedance_within_5pct_c3rx1_PCIe_{C3x2}.RX1+",
+   "value": 1.0,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "impedance_within_10pct_c3rx1_PCIe_{C3x2}.RX1+",
+   "value": 1.0,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "impedance_tiers_c3rx1_PCIe_{C3x2}.RX1+",
+   "passed": true,
+   "detail": "{\"checked_samples\": 2288, \"checked_length_mm\": 45.5073, \"shares\": {\"1\": 0.991153, \"5\": 1.0, \"10\": 1.0}, \"min_z_diff\": 84.8361, \"max_z_diff\": 88.8154, \"limits\": [[0.01, 0.971], [0.05, 1.0], [0.1, 1.0]], \"target_ohm\": 85.0}",
+   "margin": null
+  },
+  {
+   "name": "impedance_pointwise_calibration_c3rx1_PCIe_{C3x2}.RX1+",
+   "passed": true,
+   "detail": "{\"max_relative_error\": 0.044887, \"worst_z_diff\": 88.8154, \"layer\": \"B.Cu\", \"width\": 0.19, \"gap\": 0.30532023841976524, \"note\": \"reported only; tier limits are the rule 19 acceptance\"}",
+   "margin": null
+  },
+  {
+   "name": "impedance_within_1pct_c3rx1_PCIe_{C3x2}.RX1-",
+   "value": 0.9839,
+   "lo": 0.971,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.013285
+  },
+  {
+   "name": "impedance_within_5pct_c3rx1_PCIe_{C3x2}.RX1-",
+   "value": 1.0,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "impedance_within_10pct_c3rx1_PCIe_{C3x2}.RX1-",
+   "value": 1.0,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "impedance_tiers_c3rx1_PCIe_{C3x2}.RX1-",
+   "passed": true,
+   "detail": "{\"checked_samples\": 2362, \"checked_length_mm\": 47.3056, \"shares\": {\"1\": 0.9839, \"5\": 1.0, \"10\": 1.0}, \"min_z_diff\": 84.8361, \"max_z_diff\": 88.8882, \"limits\": [[0.01, 0.971], [0.05, 1.0], [0.1, 1.0]], \"target_ohm\": 85.0}",
+   "margin": null
+  },
+  {
+   "name": "impedance_pointwise_calibration_c3rx1_PCIe_{C3x2}.RX1-",
+   "passed": true,
+   "detail": "{\"max_relative_error\": 0.045744, \"worst_z_diff\": 88.8882, \"layer\": \"B.Cu\", \"width\": 0.19, \"gap\": 0.30933215778136003, \"note\": \"reported only; tier limits are the rule 19 acceptance\"}",
+   "margin": null
+  },
+  {
+   "name": "impedance_within_1pct_c2clk_PCIe_{C2x1}.CLK+",
+   "value": 0.991901,
+   "lo": 0.971,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.021525
+  },
+  {
+   "name": "impedance_within_5pct_c2clk_PCIe_{C2x1}.CLK+",
+   "value": 1.0,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "impedance_within_10pct_c2clk_PCIe_{C2x1}.CLK+",
+   "value": 1.0,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "impedance_tiers_c2clk_PCIe_{C2x1}.CLK+",
+   "passed": true,
+   "detail": "{\"checked_samples\": 1631, \"checked_length_mm\": 32.6774, \"shares\": {\"1\": 0.991901, \"5\": 1.0, \"10\": 1.0}, \"min_z_diff\": 84.836, \"max_z_diff\": 88.7516, \"limits\": [[0.01, 0.971], [0.05, 1.0], [0.1, 1.0]], \"target_ohm\": 85.0}",
+   "margin": null
+  },
+  {
+   "name": "impedance_pointwise_calibration_c2clk_PCIe_{C2x1}.CLK+",
+   "passed": true,
+   "detail": "{\"max_relative_error\": 0.044137, \"worst_z_diff\": 88.7516, \"layer\": \"B.Cu\", \"width\": 0.19, \"gap\": 0.30153013973820464, \"note\": \"reported only; tier limits are the rule 19 acceptance\"}",
+   "margin": null
+  },
+  {
+   "name": "impedance_within_1pct_c2clk_PCIe_{C2x1}.CLK-",
+   "value": 0.991888,
+   "lo": 0.971,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.021512
+  },
+  {
+   "name": "impedance_within_5pct_c2clk_PCIe_{C2x1}.CLK-",
+   "value": 1.0,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "impedance_within_10pct_c2clk_PCIe_{C2x1}.CLK-",
+   "value": 1.0,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "impedance_tiers_c2clk_PCIe_{C2x1}.CLK-",
+   "passed": true,
+   "detail": "{\"checked_samples\": 1630, \"checked_length_mm\": 32.6821, \"shares\": {\"1\": 0.991888, \"5\": 1.0, \"10\": 1.0}, \"min_z_diff\": 84.836, \"max_z_diff\": 88.7516, \"limits\": [[0.01, 0.971], [0.05, 1.0], [0.1, 1.0]], \"target_ohm\": 85.0}",
+   "margin": null
+  },
+  {
+   "name": "impedance_pointwise_calibration_c2clk_PCIe_{C2x1}.CLK-",
+   "passed": true,
+   "detail": "{\"max_relative_error\": 0.044137, \"worst_z_diff\": 88.7516, \"layer\": \"B.Cu\", \"width\": 0.19, \"gap\": 0.30153013973820464, \"note\": \"reported only; tier limits are the rule 19 acceptance\"}",
+   "margin": null
+  },
+  {
+   "name": "spacing_gap_ratio_c2rx_PCIe_{C2x1}.RX0+",
+   "value": 4.0625,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "ratio",
+   "passed": true,
+   "margin": 3.0625
+  },
+  {
+   "name": "spacing_signal_c2rx_PCIe_{C2x1}.RX0+",
+   "passed": true,
+   "detail": "{\"min_gap_mm\": 0.7150000000000012, \"required_mm\": {\"F.Cu\": 0.176}, \"violations\": []}",
+   "margin": null
+  },
+  {
+   "name": "spacing_gap_ratio_c2rx_PCIe_{C2x1}.RX0-",
+   "value": 1.83221,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "ratio",
+   "passed": true,
+   "margin": 0.83221
+  },
+  {
+   "name": "spacing_signal_c2rx_PCIe_{C2x1}.RX0-",
+   "passed": true,
+   "detail": "{\"min_gap_mm\": 0.3224693640924215, \"required_mm\": {\"F.Cu\": 0.176}, \"violations\": []}",
+   "margin": null
+  },
+  {
+   "name": "spacing_gap_ratio_c2tx_PCIe_{C2x1}.TX0+",
+   "value": 2.00613,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "ratio",
+   "passed": true,
+   "margin": 1.00613
+  },
+  {
+   "name": "spacing_signal_c2tx_PCIe_{C2x1}.TX0+",
+   "passed": true,
+   "detail": "{\"min_gap_mm\": 0.40925028588479917, \"required_mm\": {\"In7.Cu\": 0.20400000000000018, \"F.Cu\": 0.176, \"B.Cu\": 0.17600000000000016}, \"violations\": []}",
+   "margin": null
+  },
+  {
+   "name": "spacing_gap_ratio_c2tx_PCIe_{C2x1}.TX0-",
+   "value": 1.14809,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "ratio",
+   "passed": true,
+   "margin": 0.14809
+  },
+  {
+   "name": "spacing_signal_c2tx_PCIe_{C2x1}.TX0-",
+   "passed": true,
+   "detail": "{\"min_gap_mm\": 0.20206392825933606, \"required_mm\": {\"In7.Cu\": 0.20400000000000018, \"F.Cu\": 0.176, \"B.Cu\": 0.17600000000000016}, \"violations\": []}",
+   "margin": null
+  },
+  {
+   "name": "spacing_gap_ratio_c3rx0_PCIe_{C3x2}.RX0+",
+   "value": 3.24642,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "ratio",
+   "passed": true,
+   "margin": 2.24642
+  },
+  {
+   "name": "spacing_signal_c3rx0_PCIe_{C3x2}.RX0+",
+   "passed": true,
+   "detail": "{\"min_gap_mm\": 0.5713701555748059, \"required_mm\": {\"B.Cu\": 0.17600000000000016}, \"violations\": []}",
+   "margin": null
+  },
+  {
+   "name": "spacing_gap_ratio_c3rx0_PCIe_{C3x2}.RX0-",
+   "value": 2.44289,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "ratio",
+   "passed": true,
+   "margin": 1.44289
+  },
+  {
+   "name": "spacing_signal_c3rx0_PCIe_{C3x2}.RX0-",
+   "passed": true,
+   "detail": "{\"min_gap_mm\": 0.42994879933749236, \"required_mm\": {\"B.Cu\": 0.17600000000000016}, \"violations\": []}",
+   "margin": null
+  },
+  {
+   "name": "spacing_gap_ratio_c3rx1_PCIe_{C3x2}.RX1+",
+   "value": 2.44289,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "ratio",
+   "passed": true,
+   "margin": 1.44289
+  },
+  {
+   "name": "spacing_signal_c3rx1_PCIe_{C3x2}.RX1+",
+   "passed": true,
+   "detail": "{\"min_gap_mm\": 0.42994879933749236, \"required_mm\": {\"B.Cu\": 0.17600000000000016}, \"violations\": []}",
+   "margin": null
+  },
+  {
+   "name": "spacing_gap_ratio_c3rx1_PCIe_{C3x2}.RX1-",
+   "value": 1.07955,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "ratio",
+   "passed": true,
+   "margin": 0.07955
+  },
+  {
+   "name": "spacing_signal_c3rx1_PCIe_{C3x2}.RX1-",
+   "passed": true,
+   "detail": "{\"min_gap_mm\": 0.19000000000000966, \"required_mm\": {\"B.Cu\": 0.17600000000000016}, \"violations\": []}",
+   "margin": null
+  },
+  {
+   "name": "spacing_gap_ratio_c2clk_PCIe_{C2x1}.CLK+",
+   "value": 4.51707,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "ratio",
+   "passed": true,
+   "margin": 3.51707
+  },
+  {
+   "name": "spacing_signal_c2clk_PCIe_{C2x1}.CLK+",
+   "passed": true,
+   "detail": "{\"min_gap_mm\": 0.7950049330357092, \"required_mm\": {\"B.Cu\": 0.17600000000000016, \"F.Cu\": 0.176}, \"violations\": []}",
+   "margin": null
+  },
+  {
+   "name": "spacing_gap_ratio_c2clk_PCIe_{C2x1}.CLK-",
+   "value": 2.6709,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "ratio",
+   "passed": true,
+   "margin": 1.6709
+  },
+  {
+   "name": "spacing_signal_c2clk_PCIe_{C2x1}.CLK-",
+   "passed": true,
+   "detail": "{\"min_gap_mm\": 0.47007865437956486, \"required_mm\": {\"B.Cu\": 0.17600000000000016, \"F.Cu\": 0.176}, \"violations\": []}",
+   "margin": null
+  },
+  {
+   "name": "drc_target_errors",
+   "value": 0,
+   "hi": 0,
+   "kind": "count",
+   "passed": true,
+   "margin": null
+  },
+  {
+   "name": "drc_new_errors",
+   "value": 0,
+   "hi": 0,
+   "kind": "count",
+   "passed": true,
+   "margin": null
+  },
+  {
+   "name": "drc_new_errors_detail",
+   "passed": true,
+   "detail": "{\"new\": [], \"starter_errors\": 127, \"submitted_errors\": 127}",
+   "margin": null
+  },
+  {
+   "name": "drc_unconnected",
+   "value": 0,
+   "hi": 0,
+   "kind": "count",
+   "passed": true,
+   "margin": null
+  },
+  {
+   "name": "drc_unconnected_detail",
+   "passed": true,
+   "detail": "{\"kicad_unconnected\": [], \"nets_without_complete_path\": []}",
+   "margin": null
+  },
+  {
+   "name": "drc_board_other_errors",
+   "passed": true,
+   "detail": "{\"count\": 108, \"note\": \"reported only; baseline is the starter DRC\", \"examples\": [{\"type\": \"copper_edge_clearance\", \"severity\": \"error\", \"description\": \"Board edge clearance violation (board setup constraints edge clearance 0.4000 mm; actual 0.3000 mm)\", \"graded_family\": true, \"key\": [\"copper_edge_clearance\", \"error\", \"Board edge clearance violation (board setup constraints edge clearance 0.4000 mm; actual 0.3000 mm)\", [[\"PTH pad 1 [GND] of H5\", 76.931, 149.71], [\"Segment on Edge.Cuts\", 59.931, ",
+   "margin": null
+  },
+  {
+   "name": "review_note",
+   "passed": true,
+   "detail": "Review-only judgement items (reported, never graded): via-stub/back-drilling, plane-void compensation, taper/arc aesthetics and general routing elegance. See REVIEW_RULES.md.",
+   "margin": null
+  }
+ ],
+ "margins": {
+  "length_c2rx_PCIe_{C2x1}.RX0+": 0.414446,
+  "length_c2rx_PCIe_{C2x1}.RX0-": 0.414445,
+  "coupled_fraction_c2rx": 0.171176,
+  "min_edge_gap_c2rx": 0.8,
+  "skew_c2rx": 0.002413,
+  "length_c2tx_PCIe_{C2x1}.TX0+": 0.489914,
+  "length_c2tx_PCIe_{C2x1}.TX0-": 0.489916,
+  "coupled_fraction_c2tx": 0.170118,
+  "min_edge_gap_c2tx": 0.25,
+  "skew_c2tx": 0.002777,
+  "length_c3rx0_PCIe_{C3x2}.RX0+": 0.381436,
+  "length_c3rx0_PCIe_{C3x2}.RX0-": 0.381436,
+  "coupled_fraction_c3rx0": 0.129647,
+  "min_edge_gap_c3rx0": 0.8,
+  "skew_c3rx0": 0.000218,
+  "length_c3rx1_PCIe_{C3x2}.RX1+": 0.441951,
+  "length_c3rx1_PCIe_{C3x2}.RX1-": 0.441953,
+  "coupled_fraction_c3rx1": 0.136118,
+  "min_edge_gap_c3rx1": 0.8,
+  "skew_c3rx1": 0.004149,
+  "length_c2clk_PCIe_{C2x1}.CLK+": 0.321618,
+  "length_c2clk_PCIe_{C2x1}.CLK-": 0.321618,
+  "coupled_fraction_c2clk": 0.134824,
+  "min_edge_gap_c2clk": 0.8,
+  "skew_c2clk": 0.0,
+  "reference_plane_PCIe_{C2x1}.RX0+": 0.0,
+  "reference_plane_PCIe_{C2x1}.RX0-": 0.0,
+  "reference_plane_PCIe_{C2x1}.TX0+": 0.0,
+  "reference_plane_PCIe_{C2x1}.TX0-": 0.0,
+  "reference_plane_PCIe_{C3x2}.RX0+": 0.0,
+  "reference_plane_PCIe_{C3x2}.RX0-": 0.0,
+  "reference_plane_PCIe_{C3x2}.RX1+": 0.0,
+  "reference_plane_PCIe_{C3x2}.RX1-": 0.0,
+  "reference_plane_PCIe_{C2x1}.CLK+": 0.0,
+  "reference_plane_PCIe_{C2x1}.CLK-": 0.0,
+  "impedance_within_1pct_c2rx_PCIe_{C2x1}.RX0+": 0.013611,
+  "impedance_within_5pct_c2rx_PCIe_{C2x1}.RX0+": 0.0,
+  "impedance_within_10pct_c2rx_PCIe_{C2x1}.RX0+": 0.0,
+  "impedance_within_1pct_c2rx_PCIe_{C2x1}.RX0-": 0.020006,
+  "impedance_within_5pct_c2rx_PCIe_{C2x1}.RX0-": 0.0,
+  "impedance_within_10pct_c2rx_PCIe_{C2x1}.RX0-": 0.0,
+  "impedance_within_1pct_c2tx_PCIe_{C2x1}.TX0+": 0.000505,
+  "impedance_within_5pct_c2tx_PCIe_{C2x1}.TX0+": 0.0,
+  "impedance_within_10pct_c2tx_PCIe_{C2x1}.TX0+": 0.0,
+  "impedance_within_1pct_c2tx_PCIe_{C2x1}.TX0-": 0.003439,
+  "impedance_within_5pct_c2tx_PCIe_{C2x1}.TX0-": 0.0,
+  "impedance_within_10pct_c2tx_PCIe_{C2x1}.TX0-": 0.0,
+  "impedance_within_1pct_c3rx0_PCIe_{C3x2}.RX0+": 0.018658,
+  "impedance_within_5pct_c3rx0_PCIe_{C3x2}.RX0+": 0.0,
+  "impedance_within_10pct_c3rx0_PCIe_{C3x2}.RX0+": 0.0,
+  "impedance_within_1pct_c3rx0_PCIe_{C3x2}.RX0-": 0.01191,
+  "impedance_within_5pct_c3rx0_PCIe_{C3x2}.RX0-": 0.0,
+  "impedance_within_10pct_c3rx0_PCIe_{C3x2}.RX0-": 0.0,
+  "impedance_within_1pct_c3rx1_PCIe_{C3x2}.RX1+": 0.020755,
+  "impedance_within_5pct_c3rx1_PCIe_{C3x2}.RX1+": 0.0,
+  "impedance_within_10pct_c3rx1_PCIe_{C3x2}.RX1+": 0.0,
+  "impedance_within_1pct_c3rx1_PCIe_{C3x2}.RX1-": 0.013285,
+  "impedance_within_5pct_c3rx1_PCIe_{C3x2}.RX1-": 0.0,
+  "impedance_within_10pct_c3rx1_PCIe_{C3x2}.RX1-": 0.0,
+  "impedance_within_1pct_c2clk_PCIe_{C2x1}.CLK+": 0.021525,
+  "impedance_within_5pct_c2clk_PCIe_{C2x1}.CLK+": 0.0,
+  "impedance_within_10pct_c2clk_PCIe_{C2x1}.CLK+": 0.0,
+  "impedance_within_1pct_c2clk_PCIe_{C2x1}.CLK-": 0.021512,
+  "impedance_within_5pct_c2clk_PCIe_{C2x1}.CLK-": 0.0,
+  "impedance_within_10pct_c2clk_PCIe_{C2x1}.CLK-": 0.0,
+  "spacing_gap_ratio_c2rx_PCIe_{C2x1}.RX0+": 3.0625,
+  "spacing_gap_ratio_c2rx_PCIe_{C2x1}.RX0-": 0.83221,
+  "spacing_gap_ratio_c2tx_PCIe_{C2x1}.TX0+": 1.00613,
+  "spacing_gap_ratio_c2tx_PCIe_{C2x1}.TX0-": 0.14809,
+  "spacing_gap_ratio_c3rx0_PCIe_{C3x2}.RX0+": 2.24642,
+  "spacing_gap_ratio_c3rx0_PCIe_{C3x2}.RX0-": 1.44289,
+  "spacing_gap_ratio_c3rx1_PCIe_{C3x2}.RX1+": 1.44289,
+  "spacing_gap_ratio_c3rx1_PCIe_{C3x2}.RX1-": 0.07955,
+  "spacing_gap_ratio_c2clk_PCIe_{C2x1}.CLK+": 3.51707,
+  "spacing_gap_ratio_c2clk_PCIe_{C2x1}.CLK-": 1.6709
+ },
+ "errors": [],
+ "wall_s": 180
+}

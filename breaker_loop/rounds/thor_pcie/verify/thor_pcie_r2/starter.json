@@ -1,0 +1,213 @@
+{
+ "passed": false,
+ "reward": 0.0,
+ "checks": [
+  {
+   "name": "board_integrity",
+   "passed": true,
+   "detail": "only target copper and GND vias changed",
+   "margin": null
+  },
+  {
+   "name": "connectivity_tx0_PCIe_{C5x4}.TX0+",
+   "passed": false,
+   "detail": "pad J1.H24 unconnected; pad C181.1 unconnected",
+   "margin": null
+  },
+  {
+   "name": "connectivity_tx0_PCIe_{C5x4}.TX0-",
+   "passed": false,
+   "detail": "pad J1.H25 unconnected; pad C185.1 unconnected",
+   "margin": null
+  },
+  {
+   "name": "pair_geometry_tx0",
+   "passed": false,
+   "detail": "both legs must be complete before pair geometry can be measured",
+   "margin": null
+  },
+  {
+   "name": "connectivity_tx1_PCIe_{C5x4}.TX1+",
+   "passed": false,
+   "detail": "pad J1.K25 unconnected; pad C182.1 unconnected",
+   "margin": null
+  },
+  {
+   "name": "connectivity_tx1_PCIe_{C5x4}.TX1-",
+   "passed": false,
+   "detail": "pad J1.K24 unconnected; pad C186.1 unconnected",
+   "margin": null
+  },
+  {
+   "name": "pair_geometry_tx1",
+   "passed": false,
+   "detail": "both legs must be complete before pair geometry can be measured",
+   "margin": null
+  },
+  {
+   "name": "connectivity_tx2_PCIe_{C5x4}.TX2+",
+   "passed": false,
+   "detail": "pad J1.G27 unconnected; pad C183.1 unconnected",
+   "margin": null
+  },
+  {
+   "name": "connectivity_tx2_PCIe_{C5x4}.TX2-",
+   "passed": false,
+   "detail": "pad J1.G26 unconnected; pad C187.1 unconnected",
+   "margin": null
+  },
+  {
+   "name": "pair_geometry_tx2",
+   "passed": false,
+   "detail": "both legs must be complete before pair geometry can be measured",
+   "margin": null
+  },
+  {
+   "name": "connectivity_tx3_PCIe_{C5x4}.TX3+",
+   "passed": false,
+   "detail": "pad J1.J26 unconnected; pad C184.1 unconnected",
+   "margin": null
+  },
+  {
+   "name": "connectivity_tx3_PCIe_{C5x4}.TX3-",
+   "passed": false,
+   "detail": "pad J1.J27 unconnected; pad C188.1 unconnected",
+   "margin": null
+  },
+  {
+   "name": "pair_geometry_tx3",
+   "passed": false,
+   "detail": "both legs must be complete before pair geometry can be measured",
+   "margin": null
+  },
+  {
+   "name": "connectivity_clk_PCIe_{C5x4}.CLK+",
+   "passed": false,
+   "detail": "pad J1.F32 unconnected; pad J13.53 unconnected",
+   "margin": null
+  },
+  {
+   "name": "connectivity_clk_PCIe_{C5x4}.CLK-",
+   "passed": false,
+   "detail": "pad J1.F33 unconnected; pad J13.55 unconnected",
+   "margin": null
+  },
+  {
+   "name": "pair_geometry_clk",
+   "passed": false,
+   "detail": "both legs must be complete before pair geometry can be measured",
+   "margin": null
+  },
+  {
+   "name": "return_vias_PCIe_{C5x4}.TX0+",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_PCIe_{C5x4}.TX0-",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_PCIe_{C5x4}.TX1+",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_PCIe_{C5x4}.TX1-",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_PCIe_{C5x4}.TX2+",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_PCIe_{C5x4}.TX2-",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_PCIe_{C5x4}.TX3+",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_PCIe_{C5x4}.TX3-",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_PCIe_{C5x4}.CLK+",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_PCIe_{C5x4}.CLK-",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "drc_target_errors",
+   "value": 0,
+   "hi": 0,
+   "kind": "count",
+   "passed": true,
+   "margin": null
+  },
+  {
+   "name": "drc_new_errors",
+   "value": 0,
+   "hi": 0,
+   "kind": "count",
+   "passed": true,
+   "margin": null
+  },
+  {
+   "name": "drc_new_errors_detail",
+   "passed": true,
+   "detail": "{\"new\": [], \"starter_errors\": 127, \"submitted_errors\": 127}",
+   "margin": null
+  },
+  {
+   "name": "drc_unconnected",
+   "value": 10,
+   "hi": 0,
+   "kind": "count",
+   "passed": false,
+   "margin": null
+  },
+  {
+   "name": "drc_unconnected_detail",
+   "passed": false,
+   "detail": "{\"kicad_unconnected\": [{\"description\": \"Missing connection between items\", \"items\": [{\"description\": \"Pad H24 [/M.2/PCIe_{C5x4}.TX0+] of J1 on F.Cu\", \"pos\": {\"x\": 108.430532, \"y\": 75.15}, \"uuid\": \"2a87ec72-0906-4051-a103-d477294ae128\"}, {\"description\": \"Pad 1 [/M.2/PCIe_{C5x4}.TX0+] of C181 on B.Cu\", \"pos\": {\"x\": 109.77, \"y\": 107.5}, \"uuid\": \"38181898-5a13-4ff4-95fa-91d29570cfa6\"}], \"severity\": \"error\", \"type\": \"unconnected_items\"}, {\"description\": \"Missing connection between items\", \"items\": [{",
+   "margin": null
+  },
+  {
+   "name": "drc_board_other_errors",
+   "passed": true,
+   "detail": "{\"count\": 126, \"note\": \"reported only; baseline is the starter DRC\", \"examples\": [{\"type\": \"copper_edge_clearance\", \"severity\": \"error\", \"description\": \"Board edge clearance violation (board setup constraints edge clearance 0.4000 mm; actual 0.3000 mm)\", \"graded_family\": true, \"key\": [\"copper_edge_clearance\", \"error\", \"Board edge clearance violation (board setup constraints edge clearance 0.4000 mm; actual 0.3000 mm)\", [[\"PTH pad 1 [GND] of H5\", 76.931, 149.71], [\"Segment on Edge.Cuts\", 59.931, ",
+   "margin": null
+  },
+  {
+   "name": "review_note",
+   "passed": true,
+   "detail": "Review-only judgement items (reported, never graded): via-stub/back-drilling, plane-void compensation, taper/arc aesthetics and general routing elegance. See REVIEW_RULES.md.",
+   "margin": null
+  }
+ ],
+ "margins": {},
+ "errors": [],
+ "wall_s": 105
+}

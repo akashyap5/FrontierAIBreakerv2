@@ -25,6 +25,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 from .errors import ReplyTimeout
 from .gates import grade
+from .sandbox_client import SandboxError
 
 # Version of the solver instructions (prompts/solver_system.md + budget_text and the harness messages below). Stored
 # with every attempt; pass rates from different versions must not be pooled. v1: original. v2 (2026-11-21): adds the
@@ -672,13 +673,22 @@ class SolverAttempt:
                 if has_usable_grade(final["grade"]) or grade_attempt == FINAL_GRADE_ATTEMPTS:
                     break
             record.setdefault("final_grade_retries", []).append(grader_output_tail(final["raw"]))
-        with self.pool.claim() as grading_sandbox:
-            final_seconds = (final.get("raw") or {}).get("seconds")
-            record["progress"], record["progress_label"] = grade_progress(grading_sandbox, self.bundle, cfg,
-                                                                          self.snapshots, final["grade"], final_seconds)
         record["grade"] = final["grade"]
+        self._record_progress(final)
         self._record_solved_within(final["grade"])
         self._record_outcome(final)
+
+    def _record_progress(self, final):
+        """Grade the in-between snapshots for the progress curve. It is never part of pass/fail, so a sandbox lost
+        here (a half-routed board can need far more memory than the final one) leaves the curve empty, not the run void."""
+        record = self.record
+        final_seconds = (final.get("raw") or {}).get("seconds")
+        try:
+            with self.pool.claim() as grading_sandbox:
+                record["progress"], record["progress_label"] = grade_progress(
+                    grading_sandbox, self.bundle, self.cfg, self.snapshots, final["grade"], final_seconds)
+        except SandboxError as e:
+            record["progress_failure"] = f"{type(e).__name__}: {e}"
 
     def _record_solved_within(self, final_grade):
         record = self.record

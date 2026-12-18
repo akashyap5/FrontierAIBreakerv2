@@ -1,0 +1,171 @@
+{
+ "passed": false,
+ "reward": 0.0,
+ "checks": [
+  {
+   "name": "board_integrity",
+   "passed": true,
+   "detail": "only target copper and GND vias changed",
+   "margin": null
+  },
+  {
+   "name": "connectivity_dp0_GTR_DP0_M2C_P",
+   "passed": false,
+   "detail": "pad C8.1 unconnected; pad J_SOM240_1.B57 unconnected",
+   "margin": null
+  },
+  {
+   "name": "connectivity_dp0_GTR_DP0_M2C_N",
+   "passed": false,
+   "detail": "pad C9.1 unconnected; pad J_SOM240_1.B58 unconnected",
+   "margin": null
+  },
+  {
+   "name": "pair_geometry_dp0",
+   "passed": false,
+   "detail": "both legs must be complete before pair geometry can be measured",
+   "margin": null
+  },
+  {
+   "name": "connectivity_dp1_GTR_DP1_M2C_P",
+   "passed": false,
+   "detail": "pad C6.1 unconnected; pad J_SOM240_1.A47 unconnected",
+   "margin": null
+  },
+  {
+   "name": "connectivity_dp1_GTR_DP1_M2C_N",
+   "passed": false,
+   "detail": "pad C7.1 unconnected; pad J_SOM240_1.A48 unconnected",
+   "margin": null
+  },
+  {
+   "name": "pair_geometry_dp1",
+   "passed": false,
+   "detail": "both legs must be complete before pair geometry can be measured",
+   "margin": null
+  },
+  {
+   "name": "connectivity_hpa06_HPA06_P",
+   "passed": false,
+   "detail": "pad J3.26 unconnected; pad J_SOM240_1.A03 unconnected",
+   "margin": null
+  },
+  {
+   "name": "connectivity_hpa06_HPA06_N",
+   "passed": false,
+   "detail": "pad J3.25 unconnected; pad J_SOM240_1.A04 unconnected",
+   "margin": null
+  },
+  {
+   "name": "pair_geometry_hpa06",
+   "passed": false,
+   "detail": "both legs must be complete before pair geometry can be measured",
+   "margin": null
+  },
+  {
+   "name": "length_review_dp0",
+   "passed": false,
+   "detail": "every net of the bus must be complete for the length review",
+   "margin": null
+  },
+  {
+   "name": "length_review_dp1",
+   "passed": false,
+   "detail": "every net of the bus must be complete for the length review",
+   "margin": null
+  },
+  {
+   "name": "length_review_hpa06",
+   "passed": false,
+   "detail": "every net of the bus must be complete for the length review",
+   "margin": null
+  },
+  {
+   "name": "return_vias_GTR_DP0_M2C_P",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_GTR_DP0_M2C_N",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_GTR_DP1_M2C_P",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_GTR_DP1_M2C_N",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_HPA06_P",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_HPA06_N",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "drc_target_errors",
+   "value": 0,
+   "hi": 0,
+   "kind": "count",
+   "passed": true,
+   "margin": null
+  },
+  {
+   "name": "drc_new_errors",
+   "value": 0,
+   "hi": 0,
+   "kind": "count",
+   "passed": true,
+   "margin": null
+  },
+  {
+   "name": "drc_new_errors_detail",
+   "passed": true,
+   "detail": "{\"new\": [], \"starter_errors\": 0, \"submitted_errors\": 0}",
+   "margin": null
+  },
+  {
+   "name": "drc_unconnected",
+   "value": 6,
+   "hi": 0,
+   "kind": "count",
+   "passed": false,
+   "margin": null
+  },
+  {
+   "name": "drc_unconnected_detail",
+   "passed": false,
+   "detail": "{\"kicad_unconnected\": [{\"description\": \"Missing connection between items\", \"items\": [{\"description\": \"Pad 1 [/Display Port/GTR_DP1_M2C_P] of C6 on F.Cu\", \"pos\": {\"x\": 84.38, \"y\": 71.801}, \"uuid\": \"e2c0436d-85cb-4876-908d-2a5122e8ec46\"}, {\"description\": \"Pad A47 [/Display Port/GTR_DP1_M2C_P] of J_SOM240_1 on F.Cu\", \"pos\": {\"x\": 93.3265, \"y\": 107.1435}, \"uuid\": \"15334dd0-d7e5-4be0-aa2d-a46b660d9d2b\"}], \"severity\": \"error\", \"type\": \"unconnected_items\"}, {\"description\": \"Missing connection between i",
+   "margin": null
+  },
+  {
+   "name": "drc_board_other_errors",
+   "passed": true,
+   "detail": "{\"count\": 0, \"note\": \"reported only; baseline is the starter DRC\", \"examples\": []}",
+   "margin": null
+  },
+  {
+   "name": "review_note",
+   "passed": true,
+   "detail": "Review-only judgement items (reported, never graded): via-stub/back-drilling, plane-void compensation, taper/arc aesthetics and general routing elegance. Economical-length flags are in length_review_* with review=true. See REVIEW_RULES.md.",
+   "margin": null
+  }
+ ],
+ "margins": {},
+ "errors": [],
+ "wall_s": 45
+}

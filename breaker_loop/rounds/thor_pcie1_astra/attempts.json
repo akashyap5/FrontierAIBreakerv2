@@ -1,0 +1,29 @@
+{
+ "ladder": [
+  {
+   "label": "ASTRA_XHIGH_THOR1",
+   "tag": "thor_pcie1_astra_r1_astra_xhigh_thor1",
+   "out_dir": "/Users/user/ee-rlvr-project/breaker_loop/rounds/thor_pcie1_astra/runs/thor_pcie1_astra_r1_astra_xhigh_thor1/out",
+   "run_id": "20261214-203159-outside-thor_pcie1_astra_r1_astra_xhigh_thor1",
+   "rollout": "astra_0",
+   "verdict": "FAIL",
+   "failing_checks": [
+    "broadside_signal_PCIe_{C5x4}.RX0+",
+    "broadside_signal_PCIe_{C5x4}.RX0-",
+    "broadside_signal_PCIe_{C5x4}.RX2+",
+    "broadside_signal_PCIe_{C5x4}.RX2-",
+    "impedance_within_1pct_rx0_PCIe_{C5x4}.RX0+",
+    "impedance_tiers_rx0_PCIe_{C5x4}.RX0+",
+    "impedance_within_1pct_rx0_PCIe_{C5x4}.RX0-",
+    "impedance_tiers_rx0_PCIe_{C5x4}.RX0-",
+    "impedance_within_1pct_rx2_PCIe_{C5x4}.RX2+",
+    "impedance_tiers_rx2_PCIe_{C5x4}.RX2+",
+    "impedance_within_1pct_rx2_PCIe_{C5x4}.RX2-",
+    "impedance_tiers_rx2_PCIe_{C5x4}.RX2-"
+   ],
+   "lane_score": null,
+   "lanes_passed": {},
+   "stop_reason": null
+  }
+ ]
+}

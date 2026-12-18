@@ -1,0 +1,6 @@
+12-15 10:10 loop marble_dqs: 1 round(s), author prompt /Users/user/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
+12-15 10:10 round 1: author local, 0 turns, $0.00
+12-15 10:17 round 1: package ok: starter fails; original routing fails [] (calibration)
+12-15 10:46 round 1: ASTRA FAIL lane score None stop None ['spacing_signal_dqs7_DDR3_DQS7_P', 'spacing_share_2h_dqs7_DDR3_DQS7_P', 'spacing_signal_dqs7_DDR3_DQS7_N', 'spacing_share_2h_dqs7_DDR3_DQS7_N']
+12-15 10:46 round 1: recorded; frontier not broken
+12-15 10:46 loop marble_dqs: done; Ergo spent $0.00 in all

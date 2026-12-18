@@ -1,0 +1,8 @@
+12-14 09:25 loop jetson_nets: 2 round(s), author prompt /Users/user/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
+12-14 10:06 round 1: author 20261214-092511-train, 91 turns, $1.20
+12-14 10:10 round 1: package ok: starter fails; original routing fails [] (calibration)
+12-14 10:10 round 1: recorded; frontier not broken
+12-14 10:55 round 2: author 20261214-101034-train, 97 turns, $1.73
+12-14 10:59 round 2: package ok: starter fails; original routing fails [] (calibration)
+12-14 10:59 round 2: recorded; frontier not broken
+12-14 10:59 loop jetson_nets: done; Ergo spent $2.94 in all

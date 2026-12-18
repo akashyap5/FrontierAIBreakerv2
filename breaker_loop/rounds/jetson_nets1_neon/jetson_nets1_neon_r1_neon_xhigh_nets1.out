@@ -1,0 +1,151 @@
+RUN jetson_nets1_neon_r1_neon_xhigh_nets1 | limits: {'replies': 126, 'tool_calls': 127, 'output_tokens': 400857, 'list_usd': 11.8, 'elapsed_s': 3787, 'stopped_by': None} | leak: none
+GRADE passed = False reward = 0.0
+    board_integrity None True | only target copper and GND vias changed
+    connectivity_rx0_PCIE0_RX0_P None True | one unbranched chain
+    length_rx0_PCIE0_RX0_P 55.0153 True | None
+    connectivity_rx0_PCIE0_RX0_N None True | one unbranched chain
+    length_rx0_PCIE0_RX0_N 54.9822 True | None
+    coupled_fraction_rx0 0.991 True | None
+    min_edge_gap_rx0 0.1399 True | None
+    skew_rx0 0.0331 True | None
+    skew_fraction_rx0 None True | 0.033102 mm mismatch / 55.0153 mm pair length = 0.06017% (limit 0.1%)
+    connectivity_rx1_PCIE0_RX1_P None True | one unbranched chain
+    length_rx1_PCIE0_RX1_P 51.5249 True | None
+    connectivity_rx1_PCIE0_RX1_N None True | one unbranched chain
+    length_rx1_PCIE0_RX1_N 51.5706 True | None
+    coupled_fraction_rx1 0.9895 True | None
+    min_edge_gap_rx1 0.1399 True | None
+    skew_rx1 0.04568 True | None
+    skew_fraction_rx1 None True | 0.045682 mm mismatch / 51.5706 mm pair length = 0.08858% (limit 0.1%)
+    connectivity_rx2_PCIE0_RX2_P None True | one unbranched chain
+    length_rx2_PCIE0_RX2_P 56.2689 True | None
+    connectivity_rx2_PCIE0_RX2_N None True | one unbranched chain
+    length_rx2_PCIE0_RX2_N 56.3386 True | None
+    coupled_fraction_rx2 0.9924 True | None
+    min_edge_gap_rx2 0.1399 True | None
+    skew_rx2 0.06972 False | None
+    skew_fraction_rx2 None False | 0.069717 mm mismatch / 56.3386 mm pair length = 0.12375% (limit 0.1%)
+    connectivity_rx3_PCIE0_RX3_P None True | one unbranched chain
+    length_rx3_PCIE0_RX3_P 60.0108 True | None
+    connectivity_rx3_PCIE0_RX3_N None True | one unbranched chain
+    length_rx3_PCIE0_RX3_N 60.0022 True | None
+    coupled_fraction_rx3 0.991 True | None
+    min_edge_gap_rx3 0.1399 True | None
+    skew_rx3 0.00861 True | None
+    skew_fraction_rx3 None True | 0.008609 mm mismatch / 60.0108 mm pair length = 0.01435% (limit 0.1%)
+    connectivity_clk_PCIE0_CLK_P None True | one unbranched chain
+    length_clk_PCIE0_CLK_P 67.2336 True | None
+    connectivity_clk_PCIE0_CLK_N None True | one unbranched chain
+    length_clk_PCIE0_CLK_N 67.2072 True | None
+    coupled_fraction_clk 0.9403 True | None
+    min_edge_gap_clk 0.1365 True | None
+    skew_clk 0.0264 True | None
+    skew_fraction_clk None True | 0.026395 mm mismatch / 67.2336 mm pair length = 0.03926% (limit 0.1%)
+    return_vias_PCIE0_RX0_P None True | {"count": 2, "worst_mm": 0.6324555320336713, "vias": [{"p": [121.93, 85.457], "nearest_gnd_mm": 0.6171}, {"p": [93.02, 69.92], "nearest_gnd_mm": 0.6325}]}
+    return_vias_PCIE0_RX0_N None True | {"count": 2, "worst_mm": 0.6751481318940282, "vias": [{"p": [93.56, 70.18], "nearest_gnd_mm": 0.6751}, {"p": [121.93, 86.043], "nearest_gnd_mm": 0.6163}]}
+    return_vias_PCIE0_RX1_P None True | {"count": 2, "worst_mm": 0.6977105417004972, "vias": [{"p": [92.5, 76.91], "nearest_gnd_mm": 0.6977}, {"p": [122.55, 88.3], "nearest_gnd_mm": 0.6403}]}
+    return_vias_PCIE0_RX1_N None True | {"count": 2, "worst_mm": 0.6464478913091248, "vias": [{"p": [122.55, 88.9], "nearest_gnd_mm": 0.6325}, {"p": [92.705, 77.475], "nearest_gnd_mm": 0.6464}]}
+    return_vias_PCIE0_RX2_P None True | {"count": 2, "worst_mm": 1.2042943992230453, "vias": [{"p": [121.0, 91.7], "nearest_gnd_mm": 0.6708}, {"p": [86.155, 77.75], "nearest_gnd_mm": 1.2043}]}
+    return_vias_PCIE0_RX2_N None True | {"count": 2, "worst_mm": 0.684470598345906, "vias": [{"p": [121.0, 92.3], "nearest_gnd_mm": 0.6845}, {"p": [86.43, 78.3], "nearest_gnd_mm": 0.6463}]}
+    return_vias_PCIE0_RX3_P None True | {"count": 2, "worst_mm": 0.6172722251972723, "vias": [{"p": [84.045, 75.6], "nearest_gnd_mm": 0.6173}, {"p": [120.95, 94.45], "nearest_gnd_mm": 0.6042}]}
+    return_vias_PCIE0_RX3_N None True | {"count": 2, "worst_mm": 0.6403124237432796, "vias": [{"p": [120.95, 95.05], "nearest_gnd_mm": 0.6403}, {"p": [84.295, 76.15], "nearest_gnd_mm": 0.6255}]}
+    return_vias_PCIE0_CLK_P None True | {"count": 2, "worst_mm": 0.7071067811865476, "vias": [{"p": [83.52, 77.52], "nearest_gnd_mm": 0.595}, {"p": [121.9, 82.4], "nearest_gnd_mm": 0.7071}]}
+    return_vias_PCIE0_CLK_N None True | {"count": 2, "worst_mm": 0.8321658488546604, "vias": [{"p": [121.9, 83.0], "nearest_gnd_mm": 0.6964}, {"p": [84.08, 77.67], "nearest_gnd_mm": 0.8322}]}
+    reference_plane_PCIE0_RX0_P 0.0 True | None
+    broadside_signal_PCIE0_RX0_P None True | []
+    reference_plane_PCIE0_RX0_N 0.0 True | None
+    broadside_signal_PCIE0_RX0_N None True | []
+    reference_plane_PCIE0_RX1_P 0.0 True | None
+    broadside_signal_PCIE0_RX1_P None True | []
+    reference_plane_PCIE0_RX1_N 0.0 True | None
+    broadside_signal_PCIE0_RX1_N None True | []
+    reference_plane_PCIE0_RX2_P 0.0 True | None
+    broadside_signal_PCIE0_RX2_P None True | []
+    reference_plane_PCIE0_RX2_N 0.0 True | None
+    broadside_signal_PCIE0_RX2_N None True | []
+    reference_plane_PCIE0_RX3_P 0.0 True | None
+    broadside_signal_PCIE0_RX3_P None True | []
+    reference_plane_PCIE0_RX3_N 0.0 True | None
+    broadside_signal_PCIE0_RX3_N None True | []
+    reference_plane_PCIE0_CLK_P 0.0 True | None
+    broadside_signal_PCIE0_CLK_P None True | []
+    reference_plane_PCIE0_CLK_N 0.0 True | None
+    broadside_signal_PCIE0_CLK_N None True | []
+    impedance_within_1pct_rx0_PCIE0_RX0_P 1.0 True | None
+    impedance_within_5pct_rx0_PCIE0_RX0_P 1.0 True | None
+    impedance_within_10pct_rx0_PCIE0_RX0_P 1.0 True | None
+    impedance_tiers_rx0_PCIE0_RX0_P None True | {"checked_samples": 2021, "checked_length_mm": 40.5333, "shares": {"1": 1.0, "5": 1.0, "10": 1.0}, "min_z_diff": 85.0019, "max_z_diff": 85.0078, "limits": [[0.01, 0.89], 
+    impedance_pointwise_calibration_rx0_PCIE0_RX0_P None True | {"max_relative_error": 9.2e-05, "worst_z_diff": 85.0078, "layer": "In3.Cu", "width": 0.16, "gap": 0.14000000000001137, "note": "reported only; tier limits are the rule 19
+    impedance_within_1pct_rx0_PCIE0_RX0_N 1.0 True | None
+    impedance_within_5pct_rx0_PCIE0_RX0_N 1.0 True | None
+    impedance_within_10pct_rx0_PCIE0_RX0_N 1.0 True | None
+    impedance_tiers_rx0_PCIE0_RX0_N None True | {"checked_samples": 2031, "checked_length_mm": 41.2034, "shares": {"1": 1.0, "5": 1.0, "10": 1.0}, "min_z_diff": 85.0019, "max_z_diff": 85.0078, "limits": [[0.01, 0.89], 
+    impedance_pointwise_calibration_rx0_PCIE0_RX0_N None True | {"max_relative_error": 9.2e-05, "worst_z_diff": 85.0078, "layer": "In3.Cu", "width": 0.16, "gap": 0.14000000000001137, "note": "reported only; tier limits are the rule 19
+    impedance_within_1pct_rx1_PCIE0_RX1_P 1.0 True | None
+    impedance_within_5pct_rx1_PCIE0_RX1_P 1.0 True | None
+    impedance_within_10pct_rx1_PCIE0_RX1_P 1.0 True | None
+    impedance_tiers_rx1_PCIE0_RX1_P None True | {"checked_samples": 2269, "checked_length_mm": 45.9032, "shares": {"1": 1.0, "5": 1.0, "10": 1.0}, "min_z_diff": 85.0019, "max_z_diff": 85.0078, "limits": [[0.01, 0.89], 
+    impedance_pointwise_calibration_rx1_PCIE0_RX1_P None True | {"max_relative_error": 9.2e-05, "worst_z_diff": 85.0078, "layer": "In3.Cu", "width": 0.16, "gap": 0.1399030534587243, "note": "reported only; tier limits are the rule 19 
+    impedance_within_1pct_rx1_PCIE0_RX1_N 1.0 True | None
+    impedance_within_5pct_rx1_PCIE0_RX1_N 1.0 True | None
+    impedance_within_10pct_rx1_PCIE0_RX1_N 1.0 True | None
+    impedance_tiers_rx1_PCIE0_RX1_N None True | {"checked_samples": 2256, "checked_length_mm": 45.9879, "shares": {"1": 1.0, "5": 1.0, "10": 1.0}, "min_z_diff": 85.0019, "max_z_diff": 85.0078, "limits": [[0.01, 0.89], 
+    impedance_pointwise_calibration_rx1_PCIE0_RX1_N None True | {"max_relative_error": 9.2e-05, "worst_z_diff": 85.0078, "layer": "In3.Cu", "width": 0.16, "gap": 0.1399029524101796, "note": "reported only; tier limits are the rule 19 
+    impedance_within_1pct_rx2_PCIE0_RX2_P 1.0 True | None
+    impedance_within_5pct_rx2_PCIE0_RX2_P 1.0 True | None
+    impedance_within_10pct_rx2_PCIE0_RX2_P 1.0 True | None
+    impedance_tiers_rx2_PCIE0_RX2_P None True | {"checked_samples": 2463, "checked_length_mm": 50.1093, "shares": {"1": 1.0, "5": 1.0, "10": 1.0}, "min_z_diff": 85.0019, "max_z_diff": 85.0078, "limits": [[0.01, 0.89], 
+    impedance_pointwise_calibration_rx2_PCIE0_RX2_P None True | {"max_relative_error": 9.2e-05, "worst_z_diff": 85.0078, "layer": "In3.Cu", "width": 0.16, "gap": 0.14000000000001137, "note": "reported only; tier limits are the rule 19
+    impedance_within_1pct_rx2_PCIE0_RX2_N 1.0 True | None
+    impedance_within_5pct_rx2_PCIE0_RX2_N 1.0 True | None
+    impedance_within_10pct_rx2_PCIE0_RX2_N 1.0 True | None
+    impedance_tiers_rx2_PCIE0_RX2_N None True | {"checked_samples": 2469, "checked_length_mm": 50.6221, "shares": {"1": 1.0, "5": 1.0, "10": 1.0}, "min_z_diff": 85.0019, "max_z_diff": 85.0078, "limits": [[0.01, 0.89], 
+    impedance_pointwise_calibration_rx2_PCIE0_RX2_N None True | {"max_relative_error": 9.2e-05, "worst_z_diff": 85.0078, "layer": "In3.Cu", "width": 0.16, "gap": 0.14000000000001137, "note": "reported only; tier limits are the rule 19
+    impedance_within_1pct_rx3_PCIE0_RX3_P 1.0 True | None
+    impedance_within_5pct_rx3_PCIE0_RX3_P 1.0 True | None
+    impedance_within_10pct_rx3_PCIE0_RX3_P 1.0 True | None
+    impedance_tiers_rx3_PCIE0_RX3_P None True | {"checked_samples": 2624, "checked_length_mm": 53.3228, "shares": {"1": 1.0, "5": 1.0, "10": 1.0}, "min_z_diff": 85.0019, "max_z_diff": 85.0078, "limits": [[0.01, 0.89], 
+    impedance_pointwise_calibration_rx3_PCIE0_RX3_P None True | {"max_relative_error": 9.2e-05, "worst_z_diff": 85.0078, "layer": "In3.Cu", "width": 0.16, "gap": 0.14000000000001137, "note": "reported only; tier limits are the rule 19
+    impedance_within_1pct_rx3_PCIE0_RX3_N 1.0 True | None
+    impedance_within_5pct_rx3_PCIE0_RX3_N 1.0 True | None
+    impedance_within_10pct_rx3_PCIE0_RX3_N 1.0 True | None
+    impedance_tiers_rx3_PCIE0_RX3_N None True | {"checked_samples": 2564, "checked_length_mm": 52.5063, "shares": {"1": 1.0, "5": 1.0, "10": 1.0}, "min_z_diff": 85.0019, "max_z_diff": 85.0078, "limits": [[0.01, 0.89], 
+    impedance_pointwise_calibration_rx3_PCIE0_RX3_N None True | {"max_relative_error": 9.2e-05, "worst_z_diff": 85.0078, "layer": "In3.Cu", "width": 0.16, "gap": 0.14000000000001137, "note": "reported only; tier limits are the rule 19
+    impedance_within_1pct_clk_PCIE0_CLK_P 0.993831 True | None
+    impedance_within_5pct_clk_PCIE0_CLK_P 1.0 True | None
+    impedance_within_10pct_clk_PCIE0_CLK_P 1.0 True | None
+    impedance_tiers_clk_PCIE0_CLK_P None True | {"checked_samples": 2377, "checked_length_mm": 47.3791, "shares": {"1": 0.993831, "5": 1.0, "10": 1.0}, "min_z_diff": 83.5483, "max_z_diff": 87.1016, "limits": [[0.01, 0.
+    impedance_pointwise_calibration_clk_PCIE0_CLK_P None True | {"max_relative_error": 0.024724, "worst_z_diff": 87.1016, "layer": "In3.Cu", "width": 0.188, "gap": 0.20516662873258873, "note": "reported only; tier limits are the rule 
+    impedance_within_1pct_clk_PCIE0_CLK_N 0.989469 True | None
+    impedance_within_5pct_clk_PCIE0_CLK_N 1.0 True | None
+    impedance_within_10pct_clk_PCIE0_CLK_N 1.0 True | None
+    impedance_tiers_clk_PCIE0_CLK_N None True | {"checked_samples": 2345, "checked_length_mm": 48.4291, "shares": {"1": 0.989469, "5": 1.0, "10": 1.0}, "min_z_diff": 82.0254, "max_z_diff": 87.8839, "limits": [[0.01, 0.
+    impedance_pointwise_calibration_clk_PCIE0_CLK_N None True | {"max_relative_error": 0.034995, "worst_z_diff": 82.0254, "layer": "In3.Cu", "width": 0.17, "gap": 0.1326663078483947, "note": "reported only; tier limits are the rule 19
+    spacing_gap_ratio_rx0_PCIE0_RX0_P 1.275 True | None
+    spacing_signal_rx0_PCIE0_RX0_P None True | {"min_gap_mm": 0.5100000000000017, "required_mm": {"B.Cu": 0.1499999999999999, "In3.Cu": 0.40000000000000013, "F.Cu": 0.15}, "violations": []}
+    spacing_gap_ratio_rx0_PCIE0_RX0_N 2.00005 True | None
+    spacing_signal_rx0_PCIE0_RX0_N None True | {"min_gap_mm": 0.8000204182164928, "required_mm": {"B.Cu": 0.1499999999999999, "In3.Cu": 0.40000000000000013, "F.Cu": 0.15}, "violations": []}
+    spacing_gap_ratio_rx1_PCIE0_RX1_P 1.16165 True | None
+    spacing_signal_rx1_PCIE0_RX1_P None True | {"min_gap_mm": 0.46466108189862265, "required_mm": {"B.Cu": 0.1499999999999999, "In3.Cu": 0.40000000000000013, "F.Cu": 0.15}, "violations": []}
+    spacing_gap_ratio_rx1_PCIE0_RX1_N 0.4119 False | None
+    spacing_signal_rx1_PCIE0_RX1_N None False | {"min_gap_mm": 0.16476013284565397, "required_mm": {"B.Cu": 0.1499999999999999, "In3.Cu": 0.40000000000000013, "F.Cu": 0.15}, "violations": [{"layer": "In3.Cu", "net": "P
+    spacing_gap_ratio_rx2_PCIE0_RX2_P 0.41167 False | None
+    spacing_signal_rx2_PCIE0_RX2_P None False | {"min_gap_mm": 0.16466631769436976, "required_mm": {"B.Cu": 0.1499999999999999, "In3.Cu": 0.40000000000000013, "F.Cu": 0.15}, "violations": [{"layer": "In3.Cu", "net": "P
+    spacing_gap_ratio_rx2_PCIE0_RX2_N 0.42647 False | None
+    spacing_signal_rx2_PCIE0_RX2_N None False | {"min_gap_mm": 0.17058995521802336, "required_mm": {"B.Cu": 0.1499999999999999, "In3.Cu": 0.40000000000000013, "F.Cu": 0.15}, "violations": [{"layer": "In3.Cu", "net": "P
+    spacing_gap_ratio_rx3_PCIE0_RX3_P 0.42691 False | None
+    spacing_signal_rx3_PCIE0_RX3_P None False | {"min_gap_mm": 0.17076433314565556, "required_mm": {"B.Cu": 0.1499999999999999, "In3.Cu": 0.40000000000000013, "F.Cu": 0.15}, "violations": [{"layer": "In3.Cu", "net": "P
+    spacing_gap_ratio_rx3_PCIE0_RX3_N 0.97382 False | None
+    spacing_signal_rx3_PCIE0_RX3_N None False | {"min_gap_mm": 0.1860000000000082, "required_mm": {"B.Cu": 0.1499999999999999, "In3.Cu": 0.40000000000000013, "F.Cu": 0.15}, "violations": [{"layer": "In3.Cu", "net": "PC
+    spacing_gap_ratio_clk_PCIE0_CLK_P 1.68878 True | None
+    spacing_signal_clk_PCIE0_CLK_P None True | {"min_gap_mm": 0.6755120000000125, "required_mm": {"B.Cu": 0.1499999999999999, "In3.Cu": 0.40000000000000013, "F.Cu": 0.15}, "violations": []}
+    spacing_gap_ratio_clk_PCIE0_CLK_N 1.275 True | None
+    spacing_signal_clk_PCIE0_CLK_N None True | {"min_gap_mm": 0.391981358997486, "required_mm": {"B.Cu": 0.1499999999999999, "In3.Cu": 0.40000000000000013, "F.Cu": 0.15}, "violations": []}
+    drc_target_errors 0 True | None
+    drc_new_errors 0 True | None
+    drc_new_errors_detail None True | {"new": [], "starter_errors": 36, "submitted_errors": 36}
+    drc_unconnected 0 True | None
+    drc_unconnected_detail None True | {"kicad_unconnected": [], "nets_without_complete_path": []}
+    drc_board_other_errors None True | {"count": 14, "note": "reported only; baseline is the starter DRC", "examples": [{"type": "hole_clearance", "severity": "error", "description": "Hole clearance violation 
+    review_note None True | Review-only judgement items (reported, never graded): via-stub/back-drilling, plane-void compensation, taper/arc aesthetics and general routing elegance. See REVIEW_RULES
+FINAL: {"conversation_id": "a1673009-892f-4907-be10-5b368ad4552c", "status": "SUCCESS", "response": "I am running the 2-D electrostatic field solver for the 8-layer stack-up and mapping the connector pinouts, reference planes, and signal-layer corridors across the J2\u2013J15 region. I'll review the results as soon as those tasks complete.\nI have built the concentric-arc differential-pair router (`diffpair_geom.py`, `route_pcie.py`) and the full verification suite (`verify_board.py`), and I am now running the first full routing pass along with KiCad 9 zone refill, DRC, 2-D field-solve impedance evaluation, skew check, reference-plane continuity, and crosstalk audit. I'll review the results and refine any violations or signal-integrity margins once it completes.\nRe-running the verification report to capture the full list of DRC errors and SI details for all five pairs without truncation. I wil

@@ -1,0 +1,16 @@
+{
+ "author": {
+  "bundle": "/Users/user/ee-rlvr-project/tasks/_ergo_night/thor_close_r1/bundle",
+  "folder": "thor_close_r1",
+  "run_id": "local",
+  "turns": 0,
+  "cost_usd": 0
+ },
+ "package": {
+  "is_ok": true,
+  "bundle": "/Users/user/ee-rlvr-project/tasks/_ergo_night/thor_close_r1/task_bundle",
+  "title": "[BREAKER LOOP thor_close] THOR-NETS-1 (authored by Ergo via pi on Bedrock, round 1)",
+  "original_failing": "[]"
+ },
+ "recorded": true
+}

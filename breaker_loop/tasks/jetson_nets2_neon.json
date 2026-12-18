@@ -1,0 +1,20 @@
+{
+ "_about": "12-15 user: 'Jetson nets 2 on neon if there's budget'. One attempt on JETSON-NETS-2 (rounds/jetson_nets round 2); run with helpers/run_single_rung.py, no authoring.",
+ "code_prefix": "JETSON-NETS",
+ "history_name": "none",
+ "author_prompt": "masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md",
+ "author_budget_usd": 0.01,
+ "ladder": [
+  {
+   "label": "NEON_XHIGH",
+   "runner": "agy",
+   "model": "gemini-4-neon-xhigh",
+   "effort": "xhigh",
+   "port": 8909,
+   "cost_cap_usd": 60.0,
+   "max_replies": 320,
+   "max_output_tokens": 1500000,
+   "timeout_s": 21600
+  }
+ ]
+}

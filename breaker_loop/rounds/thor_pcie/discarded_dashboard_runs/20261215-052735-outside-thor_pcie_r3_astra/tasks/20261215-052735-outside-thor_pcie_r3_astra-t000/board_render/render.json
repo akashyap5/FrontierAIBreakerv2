@@ -1,0 +1,87 @@
+{
+ "added_tracks": 807,
+ "added_vias": 11,
+ "board_sha256": "7019108eb043a4b15aba52949e5a38d1fafca471471e7dc47f4bae5a5c022f41",
+ "failures": [],
+ "grade_sha256": "7c905f1052b3aae0dc122dcdb1e37387ee2d5695b78e75cb60376a7399d458c9",
+ "images": [
+  {
+   "box_mm": [
+    82.399,
+    70.65,
+    106.831,
+    150.71
+   ],
+   "file": "F_Cu.svg",
+   "layer": "F.Cu",
+   "nets": [
+    "/Expansion connector/PCIe_{C2x1}.RX0+",
+    "/Expansion connector/PCIe_{C2x1}.RX0-",
+    "/Expansion connector/PCIe_{C2x1}.TX0+",
+    "/Expansion connector/PCIe_{C2x1}.TX0-",
+    "/Expansion connector/PCIe_{C3x2}.RX0+",
+    "/Expansion connector/PCIe_{C3x2}.RX0-",
+    "/Expansion connector/PCIe_{C3x2}.RX1+",
+    "/Expansion connector/PCIe_{C3x2}.RX1-"
+   ]
+  },
+  {
+   "box_mm": [
+    82.399,
+    70.65,
+    106.831,
+    150.71
+   ],
+   "file": "In2_Cu.svg",
+   "layer": "In2.Cu",
+   "nets": [
+    "/Expansion connector/PCIe_{C2x1}.TX0+",
+    "/Expansion connector/PCIe_{C2x1}.TX0-"
+   ]
+  },
+  {
+   "box_mm": [
+    82.399,
+    70.65,
+    106.831,
+    150.71
+   ],
+   "file": "B_Cu.svg",
+   "layer": "B.Cu",
+   "nets": [
+    "/Expansion connector/PCIe_{C2x1}.CLK+",
+    "/Expansion connector/PCIe_{C2x1}.CLK-",
+    "/Expansion connector/PCIe_{C2x1}.TX0+",
+    "/Expansion connector/PCIe_{C2x1}.TX0-",
+    "/Expansion connector/PCIe_{C3x2}.RX0+",
+    "/Expansion connector/PCIe_{C3x2}.RX0-",
+    "/Expansion connector/PCIe_{C3x2}.RX1+",
+    "/Expansion connector/PCIe_{C3x2}.RX1-"
+   ]
+  }
+ ],
+ "natural_box_mm": [
+  82.399,
+  70.65,
+  106.831,
+  150.71
+ ],
+ "natural_layers": [
+  "F.Cu",
+  "In2.Cu",
+  "B.Cu"
+ ],
+ "nets": [
+  "/Expansion connector/PCIe_{C2x1}.CLK+",
+  "/Expansion connector/PCIe_{C2x1}.CLK-",
+  "/Expansion connector/PCIe_{C2x1}.RX0+",
+  "/Expansion connector/PCIe_{C2x1}.RX0-",
+  "/Expansion connector/PCIe_{C2x1}.TX0+",
+  "/Expansion connector/PCIe_{C2x1}.TX0-",
+  "/Expansion connector/PCIe_{C3x2}.RX0+",
+  "/Expansion connector/PCIe_{C3x2}.RX0-",
+  "/Expansion connector/PCIe_{C3x2}.RX1+",
+  "/Expansion connector/PCIe_{C3x2}.RX1-",
+  "GND"
+ ]
+}

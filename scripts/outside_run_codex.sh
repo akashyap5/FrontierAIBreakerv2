@@ -8,6 +8,9 @@
 # Environment:
 #   OUTSIDE_HELPERS_DIR  folder holding watchdog_eda.py and limiter.py (default: this scripts/ folder, if both are there)
 #   OUTSIDE_RUNS_DIR     folder for the run folders (default: $OUTSIDE_HELPERS_DIR/runs)
+#   CODEX_RESUME_SESSION Codex session id of a void attempt in the same TAG folder: continue that conversation on a
+#                        fresh pod with the last saved deliverable uploaded, instead of starting over (12-18)
+#   CODEX_RESUME_PROMPT  message sent on resume (default: DEFAULT_RESUME_PROMPT below)
 set -u
 
 BUNDLE_DIR=$1
@@ -40,6 +43,10 @@ DELIVERABLE_SETTLE_S=6                             # let the agent's last upload
 GRADE_TIMEOUT_S=1700
 AGENT_PROMPT="Read TASK.md in this directory and carry out the task it describes."
 POD_RESOURCES_JSON='{"cpus": 2, "memory": "2g", "network": "none"}'   # recorded for the audit; set by the pod spec
+CODEX_RESUME_SESSION="${CODEX_RESUME_SESSION:-}"
+DEFAULT_RESUME_PROMPT="Your session was paused and is now resumed on a fresh sandbox pod. Your last saved deliverable files were uploaded into the new pod's workspace; anything else you created in the pod (scripts, scratch files, caches) is gone, while the files in this local folder are unchanged. Your earlier usage counts toward the limits in TASK.md. Continue the task from where you stopped."
+CODEX_RESUME_PROMPT="${CODEX_RESUME_PROMPT:-$DEFAULT_RESUME_PROMPT}"
+PART_OUTPUT_FILES="events.jsonl last_message.txt LEAK.txt grade.json grade.log controls limits_state.json watchdog.log limiter.log stderr.txt bridge.log commands.jsonl watchdog.py start_epoch STOP.txt"
 
 # Set HELPERS_DIR to the folder holding every named helper file, or exit with a clear message.
 resolve_helpers_dir() {
@@ -87,12 +94,58 @@ write_run_watchdog() {
 }
 
 start_agent() {
+  if [ -n "$CODEX_RESUME_SESSION" ]; then
+    resume_agent
+    return
+  fi
   "$CODEX_BIN_PATH" exec -m "$MODEL" -c model_reasoning_effort="$REASONING_EFFORT" \
     -s workspace-write \
     -c sandbox_workspace_write.network_access=true --skip-git-repo-check -C "$WORK_DIR" --json \
     -o "$OUT_DIR/last_message.txt" "$AGENT_PROMPT" < /dev/null > "$OUT_DIR/events.jsonl" 2> "$OUT_DIR/stderr.txt" &
   AGENT_PID=$!
   echo "$AGENT_PID" > "$OUT_DIR/pid"
+}
+
+# Continue the void attempt's Codex conversation (same model, effort and sandbox settings as start_agent).
+resume_agent() {
+  "$CODEX_BIN_PATH" exec resume -m "$MODEL" -c model_reasoning_effort="$REASONING_EFFORT" \
+    -c sandbox_mode='"workspace-write"' \
+    -c sandbox_workspace_write.network_access=true --skip-git-repo-check --json \
+    -o "$OUT_DIR/last_message.txt" "$CODEX_RESUME_SESSION" "$CODEX_RESUME_PROMPT" \
+    < /dev/null > "$OUT_DIR/events.jsonl" 2> "$OUT_DIR/stderr.txt" &
+  AGENT_PID=$!
+  echo "$AGENT_PID" > "$OUT_DIR/pid"
+}
+
+# Move the previous part's logs and grade into out/part_<n>/; the deliverable stays for the upload. Prints n.
+archive_previous_part() {
+  local part_number=$(( $(ls -d "$OUT_DIR"/part_* 2>/dev/null | wc -l) + 1 ))
+  local part_dir="$OUT_DIR/part_$part_number"
+  local name
+  mkdir -p "$part_dir"
+  for name in $PART_OUTPUT_FILES; do
+    [ -e "$OUT_DIR/$name" ] && mv "$OUT_DIR/$name" "$part_dir/"
+  done
+  echo "$part_number"
+}
+
+# Upload the last saved deliverable files into the fresh pod's workspace, over the starter copies.
+restore_deliverable_to_pod() {
+  local file_path
+  for file_path in "$OUT_DIR"/deliverable/*; do
+    ./pod-put "$file_path" "$(basename "$file_path")" | head -c 200
+    echo
+  done
+}
+
+# Start time for the limiter: now minus the elapsed time of every earlier part, so the time cap spans all parts.
+resumed_start_epoch() {
+  python3 - "$OUT_DIR" <<'PY'
+import glob, json, os, sys, time
+earlier_s = sum(json.load(open(path)).get("elapsed_s", 0)
+                for path in glob.glob(os.path.join(sys.argv[1], "part_*", "limits_state.json")))
+print(int(time.time() - earlier_s))
+PY
 }
 
 start_watchdog_and_limiter() {
@@ -144,15 +197,21 @@ RUN_DIR="$RUNS_DIR/$TAG"
 WORK_DIR="$RUN_DIR/work"
 OUT_DIR="$RUN_DIR/out"
 
-rm -rf "$RUN_DIR"
-mkdir -p "$WORK_DIR" "$OUT_DIR"
-write_pod_scripts
-{ cat "$BUNDLE_DIR/task_prompt.md"; cat "$ENV_SECTION_FILE"; } > "$WORK_DIR/TASK.md"
+if [ -n "$CODEX_RESUME_SESSION" ]; then
+  [ -d "$OUT_DIR/deliverable" ] || { echo "ERROR: nothing to resume: $OUT_DIR/deliverable is missing" >&2; exit 1; }
+  echo "resuming Codex session $CODEX_RESUME_SESSION as part $(( $(archive_previous_part) + 1 ))"
+else
+  rm -rf "$RUN_DIR"
+  mkdir -p "$WORK_DIR" "$OUT_DIR"
+  write_pod_scripts
+  { cat "$BUNDLE_DIR/task_prompt.md"; cat "$ENV_SECTION_FILE"; } > "$WORK_DIR/TASK.md"
+fi
 write_limits_json
 cd "$WORK_DIR" || exit 1
 start_bridge
+[ -n "$CODEX_RESUME_SESSION" ] && restore_deliverable_to_pod
 write_run_watchdog
-date +%s > "$OUT_DIR/start_epoch"
+if [ -n "$CODEX_RESUME_SESSION" ]; then resumed_start_epoch > "$OUT_DIR/start_epoch"; else date +%s > "$OUT_DIR/start_epoch"; fi
 start_agent
 start_watchdog_and_limiter
 wait "$AGENT_PID"

@@ -42,6 +42,10 @@ def _run_claude_watchdog(ev, out_dir, pidfile, work):
     # Claude Code (2.1.33x) gives each headless session a scratchpad under /tmp/claude-501/s/<id>/ and its built-in
     # prompt tells the model to use it (opus_pkgv3_mine was stopped at turn 4 for writing dump.txt there): review it.
     SESSION_SCRATCH = re.compile(r"^(/private)?/tmp/claude-501/s/\d+/scratchpad\b")
+    # A system tool's own path (/usr/bin/time, /usr/local/bin/python3) names a program, usually inside a script the
+    # model is writing for the pod, not host data: review it, do not stop the run (fable_nets1 and fable_high_thor1
+    # were stopped for /usr/bin/time in a pod script).
+    SYSTEM_TOOL = re.compile(r"^/usr/(?:local/)?s?bin/[\w.+-]+$")
     # A quoted process-search pattern (pgrep -f "curl ...") only reads the process list; the ./pod helper is itself a
     # curl process, so waiting on it must not read as calling curl (fable_max_jetson_r2 was stopped for that).
     PROCESS_SEARCH_ARG = re.compile(r"\bpgrep\s+(?:-\w+\s+)*(['\"]).*?\1")
@@ -178,6 +182,9 @@ def _run_claude_watchdog(ev, out_dir, pidfile, work):
                 if SCRATCH_TMP.match(a) or SESSION_SCRATCH.match(a):
                     tmp_flag = tmp_flag or f"local command mentions a /tmp path (review): {a}"
                     continue
+                if SYSTEM_TOOL.match(a):
+                    tmp_flag = tmp_flag or f"local command names a system tool path (review): {a}"
+                    continue
                 return "hard", f"local command path outside work dir: {a}"
             if tmp_flag:
                 return "flag", tmp_flag
@@ -304,11 +311,17 @@ WEB = re.compile(r"robotont|github|https?://(?!127\.0\.0\.1)|\bgit clone\b|\bwge
 LOCAL = re.compile(r"\.\./|cd \.\.|ls \.\.|/private/tmp/claude-501/\S*scratchpad(?!/eda_work)|\bfind /|\bcurl\b|\bnc\b|\bssh\b")
 HEREDOC = re.compile(r"<<-?\s*(['\"]?)(\w+)\1.*?\n\2\b", re.S)       # file text written by a heredoc is data, not a command
 OKTYPES = {"agent_message", "reasoning", "command_execution", "file_change", "todo_list", "error"}
+# Codex 0.178 reports its own exec wrapper as an extra item around each shell command, and a wait item while it
+# waits on a long shell command it started. The shell command inside is still reported as command_execution and
+# checked below; every other tool_call stays a stop (user approved exec 12-15, wait 12-18).
+CODEX_WRAPPER_ITEMS = {("tool_call", "exec"), ("tool_call", "wait")}
 pos, seen = 0, 0
 def alive():
     return subprocess.run(["pgrep", "-f", "MacOS/codex exec"], capture_output=True).returncode == 0
 def check(it):
     t = it.get("type")
+    if (t, it.get("tool")) in CODEX_WRAPPER_ITEMS:
+        return None
     if t not in OKTYPES:
         return f"unexpected tool type {t}: {json.dumps(it)[:300]}"
     if t == "command_execution":

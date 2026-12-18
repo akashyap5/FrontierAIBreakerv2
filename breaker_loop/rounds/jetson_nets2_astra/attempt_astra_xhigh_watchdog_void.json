@@ -1,0 +1,35 @@
+{
+ "label": "ASTRA_XHIGH",
+ "tag": "jetson_nets2_astra_r2_astra_xhigh",
+ "out_dir": "/Users/user/ee-rlvr-project/breaker_loop/rounds/jetson_nets2_astra/runs/jetson_nets2_astra_r2_astra_xhigh/out",
+ "run_id": "20261215-195706-outside-jetson_nets2_astra_r2_astra_xhigh",
+ "rollout": "astra_0",
+ "verdict": "VOID",
+ "failing_checks": [
+  "connectivity_module_tx0_PCIE2_TX0_P",
+  "connectivity_module_tx0_PCIE2_TX0_N",
+  "pair_geometry_module_tx0",
+  "connectivity_module_tx1_PCIE2_TX1_P",
+  "connectivity_module_tx1_PCIE2_TX1_N",
+  "pair_geometry_module_tx1",
+  "connectivity_module_rx0_PCIE2_RX0_P",
+  "connectivity_module_rx0_PCIE2_RX0_N",
+  "pair_geometry_module_rx0",
+  "connectivity_module_rx1_PCIE2_RX1_P",
+  "connectivity_module_rx1_PCIE2_RX1_N",
+  "pair_geometry_module_rx1",
+  "connectivity_clk_PCIE2_CLK_P",
+  "connectivity_clk_PCIE2_CLK_N",
+  "pair_geometry_clk",
+  "drc_unconnected",
+  "drc_unconnected_detail"
+ ],
+ "lane_score": 0.0,
+ "lanes_passed": {
+  "0": false,
+  "1": false
+ },
+ "stop_reason": null,
+ "loop_verdict": "FAIL",
+ "operator_note": "Stopped 12 s in by a watchdog false alarm (new Codex exec event); the loop graded the untouched starter. Not a verdict."
+}

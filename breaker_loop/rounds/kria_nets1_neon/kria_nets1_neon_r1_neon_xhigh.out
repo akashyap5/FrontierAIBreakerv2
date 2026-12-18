@@ -1,0 +1,121 @@
+RUN kria_nets1_neon_r1_neon_xhigh | limits: {'replies': 112, 'tool_calls': 100, 'output_tokens': 288397, 'list_usd': 9.945, 'elapsed_s': 3246, 'stopped_by': None} | leak: none
+GRADE passed = False reward = 0.0
+    board_integrity None True | only target copper and GND vias changed
+    connectivity_pcie_m2c_GTR_DP3_M2C_P None True | one unbranched chain
+    length_pcie_m2c_GTR_DP3_M2C_P 75.9293 True | None
+    connectivity_pcie_m2c_GTR_DP3_M2C_N None True | one unbranched chain
+    length_pcie_m2c_GTR_DP3_M2C_N 75.9289 True | None
+    length_review_pcie_m2c 75.9293 True | longest target-net length vs original; >105% is a review flag, not a hard fail
+    coupled_fraction_pcie_m2c 0.9352 True | None
+    min_edge_gap_pcie_m2c 0.1399 True | None
+    skew_pcie_m2c 0.00042 True | None
+    skew_fraction_pcie_m2c None True | 0.000423 mm mismatch / 75.9293 mm pair length = 0.00056% (limit 0.1%)
+    connectivity_pcie_m2c_c_GTR_DP3_M2C_C_P None True | one unbranched chain
+    length_pcie_m2c_c_GTR_DP3_M2C_C_P 0.4598 True | None
+    connectivity_pcie_m2c_c_GTR_DP3_M2C_C_N None True | one unbranched chain
+    length_pcie_m2c_c_GTR_DP3_M2C_C_N 0.4598 True | None
+    length_review_pcie_m2c_c 0.4598 True | longest target-net length vs original; >105% is a review flag, not a hard fail
+    coupled_fraction_pcie_m2c_c 0.0 False | None
+    min_edge_gap_pcie_m2c_c None False | no coupled section on which to measure edge gap
+    skew_pcie_m2c_c 0.0 True | None
+    skew_fraction_pcie_m2c_c None True | 0.000000 mm mismatch / 0.4598 mm pair length = 0.00000% (limit 0.1%)
+    connectivity_pcie_c2m_GTR_DP3_C2M_P None True | one unbranched chain
+    length_pcie_c2m_GTR_DP3_C2M_P 60.5021 True | None
+    connectivity_pcie_c2m_GTR_DP3_C2M_N None True | one unbranched chain
+    length_pcie_c2m_GTR_DP3_C2M_N 60.5006 True | None
+    length_review_pcie_c2m 60.5021 True | longest target-net length vs original; >105% is a review flag, not a hard fail
+    coupled_fraction_pcie_c2m 0.9638 True | None
+    min_edge_gap_pcie_c2m 0.1987 True | None
+    skew_pcie_c2m 0.00146 True | None
+    skew_fraction_pcie_c2m None True | 0.001460 mm mismatch / 60.5021 mm pair length = 0.00241% (limit 0.1%)
+    connectivity_pcie_clk_GTR_REFCLK3_C2M_P None True | one unbranched chain
+    length_pcie_clk_GTR_REFCLK3_C2M_P 49.0714 True | None
+    connectivity_pcie_clk_GTR_REFCLK3_C2M_N None True | one unbranched chain
+    length_pcie_clk_GTR_REFCLK3_C2M_N 49.0711 True | None
+    length_review_pcie_clk 49.0714 True | longest target-net length vs original; >105% is a review flag, not a hard fail
+    coupled_fraction_pcie_clk 0.9489 True | None
+    min_edge_gap_pcie_clk 0.1988 True | None
+    skew_pcie_clk 0.00036 True | None
+    skew_fraction_pcie_clk None True | 0.000359 mm mismatch / 49.0714 mm pair length = 0.00073% (limit 0.1%)
+    return_vias_GTR_DP3_M2C_P None True | {"count": 2, "worst_mm": 0.6292296877929333, "vias": [{"p": [132.777, 124.451], "nearest_gnd_mm": 0.6292}, {"p": [91.266, 104.293], "nearest_gnd_mm": 0.594}]}
+    return_vias_GTR_DP3_M2C_N None True | {"count": 2, "worst_mm": 0.6120130717558335, "vias": [{"p": [90.31, 104.283], "nearest_gnd_mm": 0.612}, {"p": [132.777, 125.037], "nearest_gnd_mm": 0.5936}]}
+    return_vias_GTR_DP3_M2C_C_P None True | no vias on this net
+    return_vias_GTR_DP3_M2C_C_N None True | no vias on this net
+    return_vias_GTR_DP3_C2M_P None True | {"count": 2, "worst_mm": 0.6125981554004012, "vias": [{"p": [89.35, 105.553], "nearest_gnd_mm": 0.612}, {"p": [134.4293, 120.8249], "nearest_gnd_mm": 0.6126}]}
+    return_vias_GTR_DP3_C2M_N None True | {"count": 2, "worst_mm": 0.5940355629084928, "vias": [{"p": [90.306, 105.563], "nearest_gnd_mm": 0.594}, {"p": [134.4293, 120.2389], "nearest_gnd_mm": 0.5828}]}
+    return_vias_GTR_REFCLK3_C2M_P None True | {"count": 2, "worst_mm": 0.6982288736510356, "vias": [{"p": [115.288, 118.3516], "nearest_gnd_mm": 0.6982}, {"p": [93.806, 104.293], "nearest_gnd_mm": 0.594}]}
+    return_vias_GTR_REFCLK3_C2M_N None True | {"count": 2, "worst_mm": 0.7199704738397213, "vias": [{"p": [92.85, 104.283], "nearest_gnd_mm": 0.612}, {"p": [114.505, 118.3516], "nearest_gnd_mm": 0.72}]}
+    reference_plane_GTR_DP3_M2C_P 0.1038 True | None
+    reference_plane_detail_GTR_DP3_M2C_P None True | [{"start": 73.8256, "end": 73.9294, "layer": "B.Cu", "references": ["In6.Cu"], "samples": 30}]
+    broadside_signal_GTR_DP3_M2C_P None True | []
+    reference_plane_GTR_DP3_M2C_N 0.1038 True | None
+    reference_plane_detail_GTR_DP3_M2C_N None True | [{"start": 73.8255, "end": 73.9293, "layer": "B.Cu", "references": ["In6.Cu"], "samples": 30}]
+    broadside_signal_GTR_DP3_M2C_N None True | []
+    reference_plane_GTR_DP3_M2C_C_P 0.0 True | None
+    broadside_signal_GTR_DP3_M2C_C_P None True | []
+    reference_plane_GTR_DP3_M2C_C_N 0.0 True | None
+    broadside_signal_GTR_DP3_M2C_C_N None True | []
+    reference_plane_GTR_DP3_C2M_P 0.0 True | None
+    broadside_signal_GTR_DP3_C2M_P None True | []
+    reference_plane_GTR_DP3_C2M_N 0.1201 True | None
+    reference_plane_detail_GTR_DP3_C2M_N None True | [{"start": 12.0161, "end": 12.1362, "layer": "In2.Cu", "references": ["In3.Cu", "In4.Cu"], "samples": 7}]
+    broadside_signal_GTR_DP3_C2M_N None True | []
+    reference_plane_GTR_REFCLK3_C2M_P 0.0 True | None
+    broadside_signal_GTR_REFCLK3_C2M_P None True | []
+    reference_plane_GTR_REFCLK3_C2M_N 0.18 True | None
+    reference_plane_detail_GTR_REFCLK3_C2M_N None True | [{"start": 29.4019, "end": 29.582, "layer": "In2.Cu", "references": ["In3.Cu", "In4.Cu"], "samples": 16}]
+    broadside_signal_GTR_REFCLK3_C2M_N None True | []
+    impedance_within_1pct_pcie_m2c_GTR_DP3_M2C_P 0.994156 True | None
+    impedance_within_5pct_pcie_m2c_GTR_DP3_M2C_P 0.99906 True | None
+    impedance_within_10pct_pcie_m2c_GTR_DP3_M2C_P 1.0 True | None
+    impedance_tiers_pcie_m2c_GTR_DP3_M2C_P None True | {"checked_samples": 3246, "checked_length_mm": 66.2464, "shares": {"1": 0.994156, "5": 0.99906, "10": 1.0}, "min_z_diff": 100.1575, "max_z_diff": 108.878, "limits": [[0.0
+    impedance_pointwise_calibration_pcie_m2c_GTR_DP3_M2C_P None True | {"max_relative_error": 0.08878, "worst_z_diff": 108.878, "layer": "B.Cu", "width": 0.185, "gap": 0.22136904611418617, "note": "reported only; tier limits are the rule 19 
+    impedance_within_1pct_pcie_m2c_GTR_DP3_M2C_N 0.99674 True | None
+    impedance_within_5pct_pcie_m2c_GTR_DP3_M2C_N 0.999094 True | None
+    impedance_within_10pct_pcie_m2c_GTR_DP3_M2C_N 1.0 True | None
+    impedance_tiers_pcie_m2c_GTR_DP3_M2C_N None True | {"checked_samples": 3325, "checked_length_mm": 68.7834, "shares": {"1": 0.99674, "5": 0.999094, "10": 1.0}, "min_z_diff": 99.0703, "max_z_diff": 108.878, "limits": [[0.01
+    impedance_pointwise_calibration_pcie_m2c_GTR_DP3_M2C_N None True | {"max_relative_error": 0.08878, "worst_z_diff": 108.878, "layer": "B.Cu", "width": 0.185, "gap": 0.22136904611418617, "note": "reported only; tier limits are the rule 19 
+    impedance_pcie_m2c_c_GTR_DP3_M2C_C_P None True | no checkable coupled length outside breakout/fan-out zones
+    impedance_pcie_m2c_c_GTR_DP3_M2C_C_N None True | no checkable coupled length outside breakout/fan-out zones
+    impedance_within_1pct_pcie_c2m_GTR_DP3_C2M_P 0.003082 False | None
+    impedance_within_5pct_pcie_c2m_GTR_DP3_C2M_P 0.998782 True | None
+    impedance_within_10pct_pcie_c2m_GTR_DP3_C2M_P 1.0 True | None
+    impedance_tiers_pcie_c2m_GTR_DP3_C2M_P None False | {"checked_samples": 2541, "checked_length_mm": 51.6032, "shares": {"1": 0.003082, "5": 0.998782, "10": 1.0}, "min_z_diff": 97.761, "max_z_diff": 106.4491, "limits": [[0.0
+    impedance_pointwise_calibration_pcie_c2m_GTR_DP3_C2M_P None True | {"max_relative_error": 0.064491, "worst_z_diff": 106.4491, "layer": "In2.Cu", "width": 0.14, "gap": 0.3502707414609343, "note": "reported only; tier limits are the rule 1
+    impedance_within_1pct_pcie_c2m_GTR_DP3_C2M_N 0.005034 False | None
+    impedance_within_5pct_pcie_c2m_GTR_DP3_C2M_N 0.9988 True | None
+    impedance_within_10pct_pcie_c2m_GTR_DP3_C2M_N 1.0 True | None
+    impedance_tiers_pcie_c2m_GTR_DP3_C2M_N None False | {"checked_samples": 2505, "checked_length_mm": 50.7027, "shares": {"1": 0.005034, "5": 0.9988, "10": 1.0}, "min_z_diff": 97.761, "max_z_diff": 106.5839, "limits": [[0.01,
+    impedance_pointwise_calibration_pcie_c2m_GTR_DP3_C2M_N None True | {"max_relative_error": 0.065839, "worst_z_diff": 106.5839, "layer": "In2.Cu", "width": 0.14, "gap": 0.35461302618654733, "note": "reported only; tier limits are the rule 
+    impedance_within_1pct_pcie_clk_GTR_REFCLK3_C2M_P 0.001055 False | None
+    impedance_within_5pct_pcie_clk_GTR_REFCLK3_C2M_P 0.998418 True | None
+    impedance_within_10pct_pcie_clk_GTR_REFCLK3_C2M_P 1.0 True | None
+    impedance_tiers_pcie_clk_GTR_REFCLK3_C2M_P None False | {"checked_samples": 1905, "checked_length_mm": 38.8315, "shares": {"1": 0.001055, "5": 0.998418, "10": 1.0}, "min_z_diff": 97.761, "max_z_diff": 106.6837, "limits": [[0.0
+    impedance_pointwise_calibration_pcie_clk_GTR_REFCLK3_C2M_P None True | {"max_relative_error": 0.066837, "worst_z_diff": 106.6837, "layer": "In2.Cu", "width": 0.14, "gap": 0.35791671281590637, "note": "reported only; tier limits are the rule 
+    impedance_within_1pct_pcie_clk_GTR_REFCLK3_C2M_N 0.000524 False | None
+    impedance_within_5pct_pcie_clk_GTR_REFCLK3_C2M_N 0.998952 True | None
+    impedance_within_10pct_pcie_clk_GTR_REFCLK3_C2M_N 1.0 True | None
+    impedance_tiers_pcie_clk_GTR_REFCLK3_C2M_N None False | {"checked_samples": 1938, "checked_length_mm": 39.3637, "shares": {"1": 0.000524, "5": 0.998952, "10": 1.0}, "min_z_diff": 97.761, "max_z_diff": 106.4491, "limits": [[0.0
+    impedance_pointwise_calibration_pcie_clk_GTR_REFCLK3_C2M_N None True | {"max_relative_error": 0.064491, "worst_z_diff": 106.4491, "layer": "In2.Cu", "width": 0.14, "gap": 0.3502917939887378, "note": "reported only; tier limits are the rule 1
+    spacing_gap_ratio_pcie_m2c_GTR_DP3_M2C_P 1.47931 True | None
+    spacing_signal_pcie_m2c_GTR_DP3_M2C_P None True | {"min_gap_mm": 0.42899858128164486, "required_mm": {"In4.Cu": 0.29000000000000004, "B.Cu": 0.28000000000000025}, "violations": []}
+    spacing_gap_ratio_pcie_m2c_GTR_DP3_M2C_N 1.27758 True | None
+    spacing_signal_pcie_m2c_GTR_DP3_M2C_N None True | {"min_gap_mm": 0.37049900000000163, "required_mm": {"In4.Cu": 0.29000000000000004, "B.Cu": 0.28000000000000025}, "violations": []}
+    spacing_pcie_m2c_c_GTR_DP3_M2C_C_P None True | no other signal near the route outside breakout zones
+    spacing_pcie_m2c_c_GTR_DP3_M2C_C_N None True | no other signal near the route outside breakout zones
+    spacing_gap_ratio_pcie_c2m_GTR_DP3_C2M_P 1.4375 True | None
+    spacing_signal_pcie_c2m_GTR_DP3_C2M_P None True | {"min_gap_mm": 0.5750000000000004, "required_mm": {"In2.Cu": 0.40000000000000013, "B.Cu": 0.28000000000000025}, "violations": []}
+    spacing_gap_ratio_pcie_c2m_GTR_DP3_C2M_N 0.59 False | None
+    spacing_signal_pcie_c2m_GTR_DP3_C2M_N None False | {"min_gap_mm": 0.23600000000000182, "required_mm": {"In2.Cu": 0.40000000000000013, "B.Cu": 0.28000000000000025}, "violations": [{"layer": "In2.Cu", "net": "/Ethernet/MIO6
+    spacing_gap_ratio_pcie_clk_GTR_REFCLK3_C2M_P 1.76 True | None
+    spacing_signal_pcie_clk_GTR_REFCLK3_C2M_P None True | {"min_gap_mm": 0.7039990000000078, "required_mm": {"In2.Cu": 0.40000000000000013}, "violations": []}
+    spacing_gap_ratio_pcie_clk_GTR_REFCLK3_C2M_N 0.9125 False | None
+    spacing_signal_pcie_clk_GTR_REFCLK3_C2M_N None False | {"min_gap_mm": 0.364998999999995, "required_mm": {"In2.Cu": 0.40000000000000013}, "violations": [{"layer": "In2.Cu", "net": "/Reset logic/MIO41", "required_mm": 0.4, "gap
+    drc_target_errors 0 True | None
+    drc_new_errors 0 True | None
+    drc_new_errors_detail None True | {"new": [], "starter_errors": 0, "submitted_errors": 0}
+    drc_unconnected 0 True | None
+    drc_unconnected_detail None True | {"kicad_unconnected": [], "nets_without_complete_path": []}
+    drc_board_other_errors None True | {"count": 0, "note": "reported only; baseline is the starter DRC", "examples": []}
+    review_note None True | Review-only judgement items (reported, never graded): via-stub/back-drilling, plane-void compensation, taper/arc aesthetics, AC-cap orientation and general routing elegan
+FINAL: {"conversation_id": "aeeea646-2f9d-4018-afd5-70de3fa04d82", "status": "SUCCESS", "response": "I'm running a 2-D electrostatic field solve across the Kria K26 stack-up to determine exact 100 \u03a9 differential trace widths and gaps for each candidate layer (`In4.Cu`, `In2.Cu`, `In6.Cu`, `F.Cu`, `B.Cu`). Once that finishes, I'll map the exact routing corridors and reference-plane clearances between `J_SOM240_1`, `U7`, `J12`, and `C233`/`C234`.\nThe 2-D field solve converged cleanly (for example, on `In4.Cu` `w=0.107 mm / gap=0.335 mm` and `w=0.102 mm / gap=0.254 mm` both hit 100.0 \u03a9; on `In2.Cu` `w=0.140 mm / gap=0.198 mm` hits 100.0 \u03a9; on `F.Cu` `w=0.182 mm / gap=0.1465 mm` hits 100.0 \u03a9). I am now running the high-resolution corridor feasibility analysis across `In4.Cu`, `In2.Cu`, and `In6.Cu`.\nThe first corridor pass showed that `In6.Cu` is blocked while both `In2.Cu` an

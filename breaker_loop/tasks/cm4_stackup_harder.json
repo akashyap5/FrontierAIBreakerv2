@@ -1,0 +1,62 @@
+{
+ "_about": "CM4-STK-H (12-14, user: 'tell it the skew is contested, a pass not a true fail; give the boards and prompts; say the problem is too easy; no hints'): Ergo reworks CM4-STK-1 after Fable passed it. Ladder empty: gold and starter are hand-graded before Fable runs.",
+ "code_prefix": "CM4-STK-H",
+ "board_label": "Antmicro CM4 baseboard (6 copper layers)",
+ "history_name": "none",
+ "board_stem": "cm4-baseboard",
+ "author_prompt": "tasks/_ergo_night/cm4_harder_source/AUTHOR_PROMPT.md",
+ "summary_prompt": "masterPrompt/SUMMARIZATION_PROMPT.md",
+ "workspace_root_files": [
+  "masterPrompt/MASTER_AUTHORING_RULES.md",
+  "masterPrompt/SYSTEM_PROMPT.md"
+ ],
+ "documented_breaks": "masterPrompt/DOCUMENTED_FRONTIER_BREAKS.md",
+ "source_board_dir": "tasks/_ergo_night/cm4_stackup_source/board",
+ "source_task_code": "tasks/_ergo_night/cm4_stk2_r1/handin/pcb_task",
+ "source_grader": "tasks/_ergo_night/cm4_stk2_r1/handin/pcb_task/oracle_src",
+ "pod_notes": "tasks/_ergo_night/brk_butterstick_v3/bundle/workspace/POD_NOTES.md",
+ "history_prompt": "tasks/jetson_pcie_route/bundle/task_prompt.md",
+ "history_attempts": [
+  {
+   "label": "OPUS",
+   "run_id": "20261202-123455-outside-opus_jetson1_r3",
+   "rollout": "opus_0"
+  },
+  {
+   "label": "FABLE",
+   "run_id": "20261202-131600-outside-fable_jetson1",
+   "rollout": "fable_0"
+  },
+  {
+   "label": "FABLE",
+   "run_id": "20261202-221854-outside-fable_jetson_r2",
+   "rollout": "fable_0"
+  },
+  {
+   "label": "FABLE",
+   "run_id": "20261202-232901-outside-fable_jetson_r3",
+   "rollout": "fable_0"
+  },
+  {
+   "label": "NEON",
+   "run_id": "20261202-131545-outside-neon_agy_jetson1",
+   "rollout": "neon_0"
+  },
+  {
+   "label": "NEON",
+   "run_id": "20261203-104414-outside-neon_xhigh_jetson",
+   "rollout": "neon_0"
+  }
+ ],
+ "summary_budget_usd": 1.5,
+ "author_budget_usd": 6.0,
+ "ladder": [],
+ "extra_workspace_files": {
+  "previous/AUTHOR_PROMPT_CM4_STK_1.md": "tasks/_ergo_night/cm4_harder_source/previous/AUTHOR_PROMPT_CM4_STK_1.md",
+  "previous/SOLVER_PROMPT_CM4_STK_1.md": "tasks/_ergo_night/cm4_harder_source/previous/SOLVER_PROMPT_CM4_STK_1.md",
+  "previous/fable_grade.json": "tasks/_ergo_night/cm4_harder_source/previous/fable_grade.json",
+  "previous/fable_board/cm4-baseboard.kicad_pcb": "tasks/_ergo_night/cm4_harder_source/previous/fable_board/cm4-baseboard.kicad_pcb",
+  "previous/fable_board/cm4-baseboard.kicad_pro": "tasks/_ergo_night/cm4_harder_source/previous/fable_board/cm4-baseboard.kicad_pro",
+  "previous/fable_board/cm4-baseboard.kicad_dru": "tasks/_ergo_night/cm4_harder_source/previous/fable_board/cm4-baseboard.kicad_dru"
+ }
+}

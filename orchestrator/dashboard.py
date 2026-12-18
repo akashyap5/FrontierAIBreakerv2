@@ -2,7 +2,8 @@
 
   python -m orchestrator.dashboard [--port 8787] [--env configs/local.env]
 
-Shows every run under ./runs, each task's live pipeline stage (from status.json written by main.py),
+Shows every run under ./runs (and, for runs whose folder is gone, the SQLite run store filled by
+scripts/index_runs.py), each task's live pipeline stage (from status.json written by main.py),
 gate results, the task bundle and solver rollouts — and can launch a new run for a chosen tool,
 difficulty and mode. Binds to 127.0.0.1 only; it starts local processes, so do not expose it.
 """
@@ -13,6 +14,7 @@ from urllib.parse import parse_qs, urlparse
 
 from orchestrator import diagnose
 from orchestrator.errors import DiagnoseError
+from orchestrator.run_store import RunStore
 
 # ---- paths -------------------------------------------------------------------------------------------------
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -119,8 +121,32 @@ def strip_json_suffix(file_name):
 
 
 def list_run_names():
-    """Run folder names under runs/, newest first."""
-    return sorted(os.listdir(RUNS_DIR), reverse=True) if os.path.isdir(RUNS_DIR) else []
+    """Run folder names under runs/ plus runs kept only in the run store, newest first."""
+    folder_names = os.listdir(RUNS_DIR) if os.path.isdir(RUNS_DIR) else []
+    return sorted(set(folder_names) | set(open_run_store().run_ids()), reverse=True)
+
+
+_open_store = {"store": None}
+
+
+def open_run_store():
+    """The SQLite run store (an empty stand-in until scripts/index_runs.py has created it)."""
+    store = _open_store["store"]
+    if store is None or not store.exists:
+        store = _open_store["store"] = RunStore()
+    return store
+
+
+def has_run_folder(run_name):
+    """Whether the run still has its folder under runs/ (folders win over the store)."""
+    return os.path.isdir(os.path.join(RUNS_DIR, run_name))
+
+
+def read_run_info(run_name):
+    """The run's run.json, from its folder or else from the run store (None if neither has it)."""
+    if has_run_folder(run_name):
+        return read_json(os.path.join(RUNS_DIR, run_name, RUN_INFO_FILE))
+    return open_run_store().run_info(run_name)
 
 
 def load_curation():
@@ -157,7 +183,7 @@ def tool_options():
 def newest_worker_tools():
     """{tool: installed?} from the newest run that recorded its worker image's tools, else {}."""
     for run_name in list_run_names():
-        worker_tools = (read_json(os.path.join(RUNS_DIR, run_name, RUN_INFO_FILE)) or {}).get("worker_tools") or {}
+        worker_tools = (read_run_info(run_name) or {}).get("worker_tools") or {}
         if worker_tools:
             return worker_tools
     return {}
@@ -180,6 +206,22 @@ def task_status(run_dir, task_id, is_run_live, is_run_closed=False, void_notes=N
     status = read_json(os.path.join(task_dir, TASK_STATUS_FILE))
     if status is None:                      # runs made before status tracking existed
         status = legacy_task_status(task_dir, task_id)
+    return finish_task_status(status, os.path.basename(run_dir), list_attempts(task_dir),
+                              is_run_live, is_run_closed, void_notes)
+
+
+def stored_task_status(store, run_id, task_id, is_run_live, is_run_closed, void_notes):
+    """task_status for a run kept only in the run store."""
+    record = store.task_record(run_id, task_id)
+    status = record["status"]
+    if status is None:
+        status = status_from_summary(task_id, record["summary"] or {}, record["meta"] or {})
+    return finish_task_status(status, run_id, store.attempt_summaries(run_id, task_id),
+                              is_run_live, is_run_closed, void_notes)
+
+
+def finish_task_status(status, run_id, attempts, is_run_live, is_run_closed, void_notes):
+    """A task's raw status with its tools filled in, its state settled and its attempts marked."""
     if not status.get("tools"):             # older runs: derive the tool from the lever catalog
         status["tools"] = tools_for_levers(status.get("lever_ids"))
     if status.get("state") == "running" and not is_run_live:
@@ -187,7 +229,7 @@ def task_status(run_dir, task_id, is_run_live, is_run_closed=False, void_notes=N
     status.pop("events", None)
     if void_notes is None:
         void_notes = load_curation().get("notes", {})
-    status["attempts"] = apply_attempt_notes(list_attempts(task_dir), os.path.basename(run_dir), void_notes, is_run_live)
+    status["attempts"] = apply_attempt_notes(attempts, run_id, void_notes, is_run_live)
     return status
 
 
@@ -195,6 +237,11 @@ def legacy_task_status(task_dir, task_id):
     """A status.json equivalent rebuilt from summary.json and the bundle's meta.json."""
     summary = read_json(os.path.join(task_dir, TASK_SUMMARY_FILE), {})
     meta = read_json(os.path.join(task_dir, BUNDLE_META_FILE), {})
+    return status_from_summary(task_id, summary, meta)
+
+
+def status_from_summary(task_id, summary, meta):
+    """A status.json equivalent built from a task's summary.json and bundle meta.json contents."""
     return {"task_id": task_id, "stage": "done" if summary else "generate",
             "state": summary.get("status", "interrupted"), "lever_ids": summary.get("lever_ids", []),
             "title": meta.get("title"), "domain": meta.get("domain"), "repairs": summary.get("repairs", 0),
@@ -262,11 +309,27 @@ def interrupted(info, tasks):
 
 
 def load_run(run_name, curation):
-    """A run's run.json plus live/legit/closed flags and its tasks' status, or None if it should be hidden."""
+    """A run's run.json plus live/legit/closed flags and its tasks' status, or None if it should be hidden.
+    Read from the run's folder when it has one, else from the run store."""
     run_dir = os.path.join(RUNS_DIR, run_name)
-    if not os.path.isdir(os.path.join(run_dir, "tasks")):
-        return None
-    info = read_json(os.path.join(run_dir, RUN_INFO_FILE)) or default_run_info(run_name)
+    if has_run_folder(run_name):
+        if not os.path.isdir(os.path.join(run_dir, "tasks")):
+            return None
+        info = read_json(os.path.join(run_dir, RUN_INFO_FILE)) or default_run_info(run_name)
+        task_ids = sorted(os.listdir(os.path.join(run_dir, "tasks")))
+        def read_task(task_id, is_live, is_closed, void_notes):
+            return task_status(run_dir, task_id, is_live, is_closed, void_notes)
+    else:
+        store = open_run_store()
+        info = store.run_info(run_name) or default_run_info(run_name)
+        task_ids = store.task_ids(run_name)
+        def read_task(task_id, is_live, is_closed, void_notes):
+            return stored_task_status(store, run_name, task_id, is_live, is_closed, void_notes)
+    return assemble_run(run_name, info, task_ids, read_task, curation)
+
+
+def assemble_run(run_name, info, task_ids, read_task, curation):
+    """run.json plus live/legit/closed flags and each task's status (read_task), or None if it should be hidden."""
     is_live = info.get("finished") is None and is_process_alive(info.get("pid"))
     if run_name in curation.get("hidden", {}) and not is_live:
         return None
@@ -274,8 +337,7 @@ def load_run(run_name, curation):
     void_notes = curation.get("notes", {})
     info["live"] = is_live
     info["legit"] = curation.get("legit", {}).get(run_name)
-    info["tasks"] = [task_status(run_dir, task_id, is_live, is_closed, void_notes)
-                     for task_id in sorted(os.listdir(os.path.join(run_dir, "tasks")))]
+    info["tasks"] = [read_task(task_id, is_live, is_closed, void_notes) for task_id in task_ids]
     info["closed"] = curation.get("closed", {}).get(run_name)
     is_legit = run_name in curation.get("legit", {})
     if not is_live and not is_legit and interrupted(info, info["tasks"]):
@@ -327,6 +389,8 @@ def launcher_status():
 # ---- task detail -------------------------------------------------------------------------------------------
 def task_detail(run, task):
     """One task's status, summary, bundle files, gate reports and solver rollouts, for the detail panel."""
+    if not has_run_folder(run):
+        return stored_task_detail(run, task)
     task_dir = os.path.join(RUNS_DIR, run, "tasks", task)
     return {"status": read_json(os.path.join(task_dir, TASK_STATUS_FILE)),
             "summary": read_json(os.path.join(task_dir, TASK_SUMMARY_FILE)),
@@ -334,6 +398,17 @@ def task_detail(run, task):
             "gates": read_gate_reports(os.path.join(task_dir, "gates")),
             "board_render": read_json(os.path.join(task_dir, BOARD_RENDER_DIR, BOARD_RENDER_INFO_FILE)),
             "rollouts": attach_attempt_notes(read_rollouts(os.path.join(task_dir, "rollouts")), run)}
+
+
+def stored_task_detail(run, task):
+    """task_detail for a run kept only in the run store."""
+    store = open_run_store()
+    record = store.task_record(run, task)
+    rollouts = [summarize_rollout(strip_json_suffix(file_name), rollout) for file_name, rollout in store.rollouts(run, task)]
+    return {"status": record["status"], "summary": record["summary"], "files": store.bundle_files(run, task),
+            "gates": [gate_report_entry(strip_json_suffix(file_name), report)
+                      for file_name, report in store.gate_reports(run, task)],
+            "board_render": record["board_render"], "rollouts": attach_attempt_notes(rollouts, run)}
 
 
 def attach_attempt_notes(rollouts, run_id):
@@ -361,15 +436,15 @@ def read_bundle_files(bundle_dir):
 
 def read_gate_reports(gates_dir):
     """Every gate report: stage 1 checks with the optional stage 2 verdict, or a stage-2-only report."""
-    reports = []
-    for file_name in sorted(os.listdir(gates_dir)) if os.path.isdir(gates_dir) else []:
-        report = read_json(os.path.join(gates_dir, file_name), {})
-        name = strip_json_suffix(file_name)
-        if "stage1" in report:
-            reports.append(dict(name=name, **summarize_stage1_report(report)))
-        else:
-            reports.append({"name": name, "stage2": summarize_judge_verdict(report)})
-    return reports
+    return [gate_report_entry(strip_json_suffix(file_name), read_json(os.path.join(gates_dir, file_name), {}))
+            for file_name in (sorted(os.listdir(gates_dir)) if os.path.isdir(gates_dir) else [])]
+
+
+def gate_report_entry(name, report):
+    """One gate report for the detail panel: stage 1 checks with the stage 2 verdict, or stage 2 only."""
+    if "stage1" in report:
+        return dict(name=name, **summarize_stage1_report(report))
+    return {"name": name, "stage2": summarize_judge_verdict(report)}
 
 
 def summarize_stage1_report(report):
@@ -453,6 +528,17 @@ def pretty_args(tool, raw):
     if tool == "write_file":
         return f"# {arguments.get('path', '')}\n{arguments.get('content', '')}"[:TURN_TEXT_MAX_CHARS]
     return (arguments.get("summary") or json.dumps(arguments))[:TURN_TEXT_MAX_CHARS]
+
+
+def read_board_render(run_id, task_id, file_name):
+    """The bytes of one board render from the run's folder, or else the run store; None if neither has it."""
+    if not has_run_folder(run_id):
+        return open_run_store().render_file(run_id, task_id, file_name)
+    path = os.path.join(RUNS_DIR, run_id, "tasks", task_id, BOARD_RENDER_DIR, file_name)
+    if not os.path.isfile(path):
+        return None
+    with open(path, "rb") as handle:
+        return handle.read()
 
 
 # ---- launching and stopping runs ---------------------------------------------------------------------------
@@ -603,11 +689,10 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
         if not (SAFE_ID_PATTERN.match(run_id) and SAFE_ID_PATTERN.match(task_id)
                 and BOARD_RENDER_FILE_PATTERN.match(file_name)):
             return self.send_body(HTTPStatus.BAD_REQUEST, {"error": "bad name"})
-        path = os.path.join(RUNS_DIR, run_id, "tasks", task_id, BOARD_RENDER_DIR, file_name)
-        if not os.path.isfile(path):
+        content = read_board_render(run_id, task_id, file_name)
+        if content is None:
             return self.send_body(HTTPStatus.NOT_FOUND, {"error": "not found"})
-        with open(path, "rb") as handle:
-            self.send_body(HTTPStatus.OK, handle.read(), SVG_CONTENT_TYPE)
+        self.send_body(HTTPStatus.OK, content, SVG_CONTENT_TYPE)
 
     def do_POST(self):
         """/api/launch, /api/stop and /api/diagnose, from this page only."""

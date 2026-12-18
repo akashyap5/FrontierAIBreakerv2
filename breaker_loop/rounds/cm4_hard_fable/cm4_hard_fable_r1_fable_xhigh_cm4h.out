@@ -1,0 +1,154 @@
+RUN cm4_hard_fable_r1_fable_xhigh_cm4h | status=fail | main_turns=56 handin_turns=0 stop_main=completed stop_handin=none wall_s=6920 flags=9 leak=none
+TOKENS in=112 out=518732 max_reply=64000 cache_w5m=0 cache_w1h=569351 cache_read=7876536
+COST api_equivalent_usd=$31.4351 reported_total_cost_usd=$31.9332
+GRADE passed=False reward=0.0
+    board_integrity value=None passed=True | only target copper and GND vias changed
+    connectivity_DSI.D0_DSI.D0_P value=None passed=True | one unbranched chain
+    length_DSI.D0_DSI.D0_P value=40.3829 passed=True | 
+    connectivity_DSI.D0_DSI.D0_N value=None passed=True | one unbranched chain
+    length_DSI.D0_DSI.D0_N value=40.3829 passed=True | 
+    coupled_fraction_DSI.D0 value=0.9589 passed=True | 
+    min_edge_gap_DSI.D0 value=0.1335 passed=True | 
+    skew_DSI.D0 value=4e-05 passed=True | 
+    skew_fraction_DSI.D0 value=None passed=True | 0.000042 mm mismatch / 40.3829 mm pair length = 0.00010% (limit 0.1%)
+    connectivity_DSI.D1_DSI.D1_P value=None passed=True | one unbranched chain
+    length_DSI.D1_DSI.D1_P value=40.3835 passed=True | 
+    connectivity_DSI.D1_DSI.D1_N value=None passed=True | one unbranched chain
+    length_DSI.D1_DSI.D1_N value=40.3835 passed=True | 
+    coupled_fraction_DSI.D1 value=0.9591 passed=True | 
+    min_edge_gap_DSI.D1 value=0.1321 passed=True | 
+    skew_DSI.D1 value=5e-05 passed=True | 
+    skew_fraction_DSI.D1 value=None passed=True | 0.000050 mm mismatch / 40.3835 mm pair length = 0.00012% (limit 0.1%)
+    connectivity_DSI.D2_DSI.D2_P value=None passed=True | one unbranched chain
+    length_DSI.D2_DSI.D2_P value=40.3829 passed=True | 
+    connectivity_DSI.D2_DSI.D2_N value=None passed=True | one unbranched chain
+    length_DSI.D2_DSI.D2_N value=40.3828 passed=True | 
+    coupled_fraction_DSI.D2 value=0.9709 passed=True | 
+    min_edge_gap_DSI.D2 value=0.1797 passed=True | 
+    skew_DSI.D2 value=9e-05 passed=True | 
+    skew_fraction_DSI.D2 value=None passed=True | 0.000091 mm mismatch / 40.3829 mm pair length = 0.00022% (limit 0.1%)
+    connectivity_DSI.D3_DSI.D3_P value=None passed=True | one unbranched chain
+    length_DSI.D3_DSI.D3_P value=40.3831 passed=True | 
+    connectivity_DSI.D3_DSI.D3_N value=None passed=True | one unbranched chain
+    length_DSI.D3_DSI.D3_N value=40.383 passed=True | 
+    coupled_fraction_DSI.D3 value=0.9763 passed=True | 
+    min_edge_gap_DSI.D3 value=0.1797 passed=True | 
+    skew_DSI.D3 value=0.00011 passed=True | 
+    skew_fraction_DSI.D3 value=None passed=True | 0.000112 mm mismatch / 40.3831 mm pair length = 0.00028% (limit 0.1%)
+    connectivity_DSI.CLK_DSI.CLK_P value=None passed=True | one unbranched chain
+    length_DSI.CLK_DSI.CLK_P value=40.383 passed=True | 
+    connectivity_DSI.CLK_DSI.CLK_N value=None passed=True | one unbranched chain
+    length_DSI.CLK_DSI.CLK_N value=40.3829 passed=True | 
+    coupled_fraction_DSI.CLK value=0.9591 passed=True | 
+    min_edge_gap_DSI.CLK value=0.1321 passed=True | 
+    skew_DSI.CLK value=4e-05 passed=True | 
+    skew_fraction_DSI.CLK value=None passed=True | 0.000039 mm mismatch / 40.3830 mm pair length = 0.00010% (limit 0.1%)
+    inter_lane_skew value=0.00066 passed=True | 
+    inter_lane_skew_detail value=None passed=True | {"longest_mm": 40.3835, "shortest_mm": 40.3828, "spread_mm": 0.0007, "limit_mm": 0.04038, "per_pair": {"DSI.D0": {"DSI.D0_P": 40.3829, "DSI.D0_N": 40.3829}, "DSI.D1": {"D
+    return_vias_DSI.D0_P value=None passed=True | {"count": 1, "worst_mm": 1.0851754896992505, "vias": [{"p": [87.485, 170.45], "nearest_gnd_mm": 1.0852}]}
+    return_vias_DSI.D0_N value=None passed=True | {"count": 1, "worst_mm": 1.675458218949071, "vias": [{"p": [86.885, 170.45], "nearest_gnd_mm": 1.6755}]}
+    return_vias_DSI.D1_P value=None passed=True | {"count": 1, "worst_mm": 1.135269678730134, "vias": [{"p": [88.6, 165.625], "nearest_gnd_mm": 1.1353}]}
+    return_vias_DSI.D1_N value=None passed=True | {"count": 1, "worst_mm": 1.570553164793859, "vias": [{"p": [88.6, 165.025], "nearest_gnd_mm": 1.5706}]}
+    return_vias_DSI.D2_P value=None passed=True | {"count": 1, "worst_mm": 1.3169705945938845, "vias": [{"p": [87.4203, 174.432], "nearest_gnd_mm": 1.317}]}
+    return_vias_DSI.D2_N value=None passed=True | {"count": 1, "worst_mm": 0.6297135507514376, "vias": [{"p": [87.95, 174.9], "nearest_gnd_mm": 0.6297}]}
+    return_vias_DSI.D3_P value=None passed=True | {"count": 1, "worst_mm": 1.305427303451258, "vias": [{"p": [87.4117, 175.9], "nearest_gnd_mm": 1.3054}]}
+    return_vias_DSI.D3_N value=None passed=True | {"count": 1, "worst_mm": 0.6487297643279596, "vias": [{"p": [87.95, 176.39], "nearest_gnd_mm": 0.6487}]}
+    return_vias_DSI.CLK_P value=None passed=True | {"count": 1, "worst_mm": 0.9733129855524343, "vias": [{"p": [88.55, 167.345], "nearest_gnd_mm": 0.9733}]}
+    return_vias_DSI.CLK_N value=None passed=True | {"count": 1, "worst_mm": 1.0535527720261675, "vias": [{"p": [88.55, 166.745], "nearest_gnd_mm": 1.0536}]}
+    reference_plane_DSI.D0_P value=0.0 passed=True | 
+    broadside_signal_DSI.D0_P value=None passed=True | []
+    reference_plane_DSI.D0_N value=0.0 passed=True | 
+    broadside_signal_DSI.D0_N value=None passed=True | []
+    reference_plane_DSI.D1_P value=0.0 passed=True | 
+    broadside_signal_DSI.D1_P value=None passed=True | []
+    reference_plane_DSI.D1_N value=0.0 passed=True | 
+    broadside_signal_DSI.D1_N value=None passed=True | []
+    reference_plane_DSI.D2_P value=0.0 passed=True | 
+    broadside_signal_DSI.D2_P value=None passed=True | []
+    reference_plane_DSI.D2_N value=0.0 passed=True | 
+    broadside_signal_DSI.D2_N value=None passed=True | []
+    reference_plane_DSI.D3_P value=0.0 passed=True | 
+    broadside_signal_DSI.D3_P value=None passed=True | []
+    reference_plane_DSI.D3_N value=0.0 passed=True | 
+    broadside_signal_DSI.D3_N value=None passed=True | []
+    reference_plane_DSI.CLK_P value=0.0 passed=True | 
+    broadside_signal_DSI.CLK_P value=None passed=True | []
+    reference_plane_DSI.CLK_N value=0.0 passed=True | 
+    broadside_signal_DSI.CLK_N value=None passed=True | []
+    impedance_within_1pct_DSI.D0_DSI.D0_P value=0.9954 passed=True | 
+    impedance_within_5pct_DSI.D0_DSI.D0_P value=1.0 passed=True | 
+    impedance_within_10pct_DSI.D0_DSI.D0_P value=1.0 passed=True | 
+    impedance_detail_DSI.D0_DSI.D0_P value=None passed=True | {"checked_mm": 34.42, "worst": {"z_diff": 103.912, "layer": "F.Cu", "width": 0.15, "gap": 0.2319}}
+    impedance_within_1pct_DSI.D0_DSI.D0_N value=0.9977 passed=True | 
+    impedance_within_5pct_DSI.D0_DSI.D0_N value=1.0 passed=True | 
+    impedance_within_10pct_DSI.D0_DSI.D0_N value=1.0 passed=True | 
+    impedance_detail_DSI.D0_DSI.D0_N value=None passed=True | {"checked_mm": 35.2, "worst": {"z_diff": 102.979, "layer": "F.Cu", "width": 0.15, "gap": 0.2155}}
+    impedance_within_1pct_DSI.D1_DSI.D1_P value=0.995 passed=True | 
+    impedance_within_5pct_DSI.D1_DSI.D1_P value=1.0 passed=True | 
+    impedance_within_10pct_DSI.D1_DSI.D1_P value=1.0 passed=True | 
+    impedance_detail_DSI.D1_DSI.D1_P value=None passed=True | {"checked_mm": 35.8, "worst": {"z_diff": 103.912, "layer": "F.Cu", "width": 0.15, "gap": 0.2319}}
+    impedance_within_1pct_DSI.D1_DSI.D1_N value=0.9978 passed=True | 
+    impedance_within_5pct_DSI.D1_DSI.D1_N value=1.0 passed=True | 
+    impedance_within_10pct_DSI.D1_DSI.D1_N value=1.0 passed=True | 
+    impedance_detail_DSI.D1_DSI.D1_N value=None passed=True | {"checked_mm": 36.52, "worst": {"z_diff": 102.936, "layer": "F.Cu", "width": 0.15, "gap": 0.2148}}
+    impedance_within_1pct_DSI.D2_DSI.D2_P value=0.9912 passed=True | 
+    impedance_within_5pct_DSI.D2_DSI.D2_P value=1.0 passed=True | 
+    impedance_within_10pct_DSI.D2_DSI.D2_P value=1.0 passed=True | 
+    impedance_detail_DSI.D2_DSI.D2_P value=None passed=True | {"checked_mm": 31.84, "worst": {"z_diff": 104.885, "layer": "F.Cu", "width": 0.15, "gap": 0.2518}}
+    impedance_within_1pct_DSI.D2_DSI.D2_N value=0.9981 passed=True | 
+    impedance_within_5pct_DSI.D2_DSI.D2_N value=1.0 passed=True | 
+    impedance_within_10pct_DSI.D2_DSI.D2_N value=1.0 passed=True | 
+    impedance_detail_DSI.D2_DSI.D2_N value=None passed=True | {"checked_mm": 30.88, "worst": {"z_diff": 101.386, "layer": "F.Cu", "width": 0.15, "gap": 0.192}}
+    impedance_within_1pct_DSI.D3_DSI.D3_P value=0.988 passed=True | 
+    impedance_within_5pct_DSI.D3_DSI.D3_P value=0.9962 passed=True | 
+    impedance_within_10pct_DSI.D3_DSI.D3_P value=1.0 passed=True | 
+    impedance_detail_DSI.D3_DSI.D3_P value=None passed=True | {"checked_mm": 31.74, "worst": {"z_diff": 106.2, "layer": "F.Cu", "width": 0.15, "gap": 0.2849}}
+    impedance_within_1pct_DSI.D3_DSI.D3_N value=0.9969 passed=True | 
+    impedance_within_5pct_DSI.D3_DSI.D3_N value=1.0 passed=True | 
+    impedance_within_10pct_DSI.D3_DSI.D3_N value=1.0 passed=True | 
+    impedance_detail_DSI.D3_DSI.D3_N value=None passed=True | {"checked_mm": 32.12, "worst": {"z_diff": 101.74, "layer": "F.Cu", "width": 0.15, "gap": 0.1968}}
+    impedance_within_1pct_DSI.CLK_DSI.CLK_P value=0.9949 passed=True | 
+    impedance_within_5pct_DSI.CLK_DSI.CLK_P value=1.0 passed=True | 
+    impedance_within_10pct_DSI.CLK_DSI.CLK_P value=1.0 passed=True | 
+    impedance_detail_DSI.CLK_DSI.CLK_P value=None passed=True | {"checked_mm": 35.62, "worst": {"z_diff": 103.912, "layer": "F.Cu", "width": 0.15, "gap": 0.2319}}
+    impedance_within_1pct_DSI.CLK_DSI.CLK_N value=0.9972 passed=True | 
+    impedance_within_5pct_DSI.CLK_DSI.CLK_N value=1.0 passed=True | 
+    impedance_within_10pct_DSI.CLK_DSI.CLK_N value=1.0 passed=True | 
+    impedance_detail_DSI.CLK_DSI.CLK_N value=None passed=True | {"checked_mm": 35.18, "worst": {"z_diff": 102.936, "layer": "F.Cu", "width": 0.15, "gap": 0.2148}}
+    spacing_gap_ratio_DSI.D0_DSI.D0_P value=1.67513 passed=True | 
+    spacing_signal_DSI.D0_DSI.D0_P value=None passed=True | {"min_gap_mm": 0.368528048218007, "required_mm": {"F.Cu": 0.21999999999999997, "B.Cu": 0.21999999999999975}, "violations": []}
+    spacing_gap_ratio_DSI.D0_DSI.D0_N value=1.62957 passed=True | 
+    spacing_signal_DSI.D0_DSI.D0_N value=None passed=True | {"min_gap_mm": 0.3585050415345801, "required_mm": {"F.Cu": 0.21999999999999997, "B.Cu": 0.21999999999999975}, "violations": []}
+    spacing_gap_ratio_DSI.D1_DSI.D1_P value=1.67513 passed=True | 
+    spacing_signal_DSI.D1_DSI.D1_P value=None passed=True | {"min_gap_mm": 0.3685283253919489, "required_mm": {"F.Cu": 0.21999999999999997, "B.Cu": 0.21999999999999975}, "violations": []}
+    spacing_gap_ratio_DSI.D1_DSI.D1_N value=1.67513 passed=True | 
+    spacing_signal_DSI.D1_DSI.D1_N value=None passed=True | {"min_gap_mm": 0.3685280470994897, "required_mm": {"F.Cu": 0.21999999999999997, "B.Cu": 0.21999999999999975}, "violations": []}
+    spacing_gap_ratio_DSI.D2_DSI.D2_P value=1.22065 passed=True | 
+    spacing_signal_DSI.D2_DSI.D2_P value=None passed=True | {"min_gap_mm": 0.2685424646450723, "required_mm": {"F.Cu": 0.21999999999999997, "B.Cu": 0.21999999999999975}, "violations": []}
+    spacing_gap_ratio_DSI.D2_DSI.D2_N value=1.22761 passed=True | 
+    spacing_signal_DSI.D2_DSI.D2_N value=None passed=True | {"min_gap_mm": 0.270073215074131, "required_mm": {"F.Cu": 0.21999999999999997, "B.Cu": 0.21999999999999975}, "violations": []}
+    spacing_gap_ratio_DSI.D3_DSI.D3_P value=2.18507 passed=True | 
+    spacing_signal_DSI.D3_DSI.D3_P value=None passed=True | {"min_gap_mm": 0.48071534259638476, "required_mm": {"F.Cu": 0.21999999999999997, "B.Cu": 0.21999999999999975}, "violations": []}
+    spacing_gap_ratio_DSI.D3_DSI.D3_N value=0.68555 passed=False | 
+    spacing_signal_DSI.D3_DSI.D3_N value=None passed=False | {"min_gap_mm": 0.15082158361948844, "required_mm": {"F.Cu": 0.21999999999999997, "B.Cu": 0.21999999999999975}, "violations": [{"layer": "F.Cu", "net": "Net-(D204-A)", "re
+    spacing_gap_ratio_DSI.CLK_DSI.CLK_P value=2.86146 passed=True | 
+    spacing_signal_DSI.CLK_DSI.CLK_P value=None passed=True | {"min_gap_mm": 0.6295210279927383, "required_mm": {"F.Cu": 0.21999999999999997, "B.Cu": 0.21999999999999975}, "violations": []}
+    spacing_gap_ratio_DSI.CLK_DSI.CLK_N value=1.65604 passed=True | 
+    spacing_signal_DSI.CLK_DSI.CLK_N value=None passed=True | {"min_gap_mm": 0.3643296411132657, "required_mm": {"F.Cu": 0.21999999999999997, "B.Cu": 0.21999999999999975}, "violations": []}
+    drc_target_errors value=0 passed=True | 
+    drc_new_errors value=0 passed=True | 
+    drc_new_errors_detail value=None passed=True | {"new": [], "starter_errors": 19, "submitted_errors": 19}
+    drc_unconnected value=0 passed=True | 
+    drc_unconnected_detail value=None passed=True | {"kicad_unconnected": [], "nets_without_complete_path": []}
+    drc_board_other_errors value=None passed=True | {"count": 1, "note": "reported only; baseline is the starter DRC", "examples": [{"type": "clearance", "severity": "error", "description": "Clearance violation (netclass '
+    review_note value=None passed=True | Review-only judgement items (reported, never graded): via-stub/back-drilling, plane-void compensation, taper/arc aesthetics, AC-cap orientation and general routing elegan
+FINAL: The routed board is saved at `/sandbox/workspace/cm4-baseboard.kicad_pcb` with its unchanged `.kicad_pro` and `.kicad_dru`, and it passes every check I could run. That rests on my own field solver and my reading of the acceptance wording, not on the grader.
+
+## Results on the saved board
+
+| Acceptance item | Result |
+|---|---|
+| 1. Connectivity | All 10 nets connected from J202 through the ESD pads to J701; unconnected items went from 30 to 0. |
+| 2. DRC after zone refill | 261 violations, identical to the starter's 261; none mentions a target net. Refilling the saved file a second time gives the same result. |
+| 3. Impedance | Per net, 98.4–99.8% of checked length within 1% (need 90.9%), at least 99.6% within 5% (need 94.4%), 100% within 10% (need 98.8%). No uncoupled length outside the breakout and fan-out zones. |
+| 4. Length matching | Every net is 40.349 mm including one via barrel;

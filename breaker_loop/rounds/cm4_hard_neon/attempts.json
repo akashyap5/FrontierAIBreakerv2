@@ -1,0 +1,24 @@
+{
+ "ladder": [
+  {
+   "label": "NEON_XHIGH_CM4H",
+   "tag": "cm4_hard_neon_r1_neon_xhigh_cm4h",
+   "out_dir": "/Users/user/ee-rlvr-project/breaker_loop/rounds/cm4_hard_neon/runs/cm4_hard_neon_r1_neon_xhigh_cm4h/out",
+   "run_id": "20261214-074009-outside-cm4_hard_neon_r1_neon_xhigh_cm4h",
+   "rollout": "neon_0",
+   "verdict": "FAIL",
+   "failing_checks": [
+    "connectivity_DSI.D1_DSI.D1_P",
+    "connectivity_DSI.D1_DSI.D1_N",
+    "pair_geometry_DSI.D1",
+    "inter_lane_skew",
+    "inter_lane_skew_detail",
+    "drc_unconnected",
+    "drc_unconnected_detail"
+   ],
+   "lane_score": null,
+   "lanes_passed": {},
+   "stop_reason": null
+  }
+ ]
+}

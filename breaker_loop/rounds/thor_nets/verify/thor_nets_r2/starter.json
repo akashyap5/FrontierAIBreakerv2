@@ -1,0 +1,165 @@
+{
+ "passed": false,
+ "reward": 0.0,
+ "checks": [
+  {
+   "name": "board_integrity",
+   "passed": true,
+   "detail": "only target copper and GND vias changed",
+   "margin": null
+  },
+  {
+   "name": "connectivity_CSI2_CLK_CAM0.CSI2_CLK+",
+   "passed": false,
+   "detail": "pad J1.B43 unconnected; pad J11.11 unconnected",
+   "margin": null
+  },
+  {
+   "name": "connectivity_CSI2_CLK_CAM0.CSI2_CLK-",
+   "passed": false,
+   "detail": "pad J1.B42 unconnected; pad J11.10 unconnected",
+   "margin": null
+  },
+  {
+   "name": "pair_geometry_CSI2_CLK",
+   "passed": false,
+   "detail": "both legs must be complete before pair geometry can be measured",
+   "margin": null
+  },
+  {
+   "name": "connectivity_CSI2_D1_CAM0.CSI2_D1+",
+   "passed": false,
+   "detail": "pad J1.C42 unconnected; pad J11.6 unconnected",
+   "margin": null
+  },
+  {
+   "name": "connectivity_CSI2_D1_CAM0.CSI2_D1-",
+   "passed": false,
+   "detail": "pad J1.C41 unconnected; pad J11.5 unconnected",
+   "margin": null
+  },
+  {
+   "name": "pair_geometry_CSI2_D1",
+   "passed": false,
+   "detail": "both legs must be complete before pair geometry can be measured",
+   "margin": null
+  },
+  {
+   "name": "connectivity_CSI3_D0_CAM0.CSI3_D0+",
+   "passed": false,
+   "detail": "pad J1.E45 unconnected; pad J11.4 unconnected",
+   "margin": null
+  },
+  {
+   "name": "connectivity_CSI3_D0_CAM0.CSI3_D0-",
+   "passed": false,
+   "detail": "pad J1.E44 unconnected; pad J11.3 unconnected",
+   "margin": null
+  },
+  {
+   "name": "pair_geometry_CSI3_D0",
+   "passed": false,
+   "detail": "both legs must be complete before pair geometry can be measured",
+   "margin": null
+  },
+  {
+   "name": "pair_to_pair_spread",
+   "passed": false,
+   "detail": "all three pairs must be complete before pair-to-pair matching can be measured",
+   "margin": null
+  },
+  {
+   "name": "pair_to_pair_spread_detail",
+   "passed": false,
+   "detail": "{\"complete_pair_means_mm\": {}}",
+   "margin": null
+  },
+  {
+   "name": "return_vias_CAM0.CSI2_CLK+",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_CAM0.CSI2_CLK-",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_CAM0.CSI2_D1+",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_CAM0.CSI2_D1-",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_CAM0.CSI3_D0+",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_CAM0.CSI3_D0-",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "drc_target_errors",
+   "value": 0,
+   "hi": 0,
+   "kind": "count",
+   "passed": true,
+   "margin": null
+  },
+  {
+   "name": "drc_new_errors",
+   "value": 0,
+   "hi": 0,
+   "kind": "count",
+   "passed": true,
+   "margin": null
+  },
+  {
+   "name": "drc_new_errors_detail",
+   "passed": true,
+   "detail": "{\"new\": [], \"starter_errors\": 118, \"submitted_errors\": 118, \"fallback_diff_pair_errors_excluded_on_target\": 0}",
+   "margin": null
+  },
+  {
+   "name": "drc_unconnected",
+   "value": 6,
+   "hi": 0,
+   "kind": "count",
+   "passed": false,
+   "margin": null
+  },
+  {
+   "name": "drc_unconnected_detail",
+   "passed": false,
+   "detail": "{\"kicad_unconnected\": [{\"description\": \"Missing connection between items\", \"items\": [{\"description\": \"Pad 4 [/CSI/CAM0.CSI3_D0+] of J11 on B.Cu\", \"pos\": {\"x\": 64.59, \"y\": 114.46}, \"uuid\": \"0ebf99c6-9c9c-4dbb-937e-5c6aa546ad66\"}, {\"description\": \"Pad E45 [/CSI/CAM0.CSI3_D0+] of J1 on F.Cu\", \"pos\": {\"x\": 128.730532, \"y\": 79.65}, \"uuid\": \"09b31855-1758-4db9-96d9-32b5e33285c9\"}], \"severity\": \"error\", \"type\": \"unconnected_items\"}, {\"description\": \"Missing connection between items\", \"items\": [{\"descri",
+   "margin": null
+  },
+  {
+   "name": "drc_board_other_errors",
+   "passed": true,
+   "detail": "{\"count\": 4, \"note\": \"reported only; baseline is the starter DRC\", \"examples\": [{\"type\": \"copper_edge_clearance\", \"severity\": \"error\", \"description\": \"Board edge clearance violation (board setup constraints edge clearance 0.4000 mm; actual 0.3000 mm)\", \"graded_family\": true, \"key\": [\"copper_edge_clearance\", \"error\", \"Board edge clearance violation (board setup constraints edge clearance 0.4000 mm; actual 0.3000 mm)\", [[\"PTH pad 1 [GND] of H5\", 76.931, 149.71], [\"Segment on Edge.Cuts\", 59.931, 15",
+   "margin": null
+  },
+  {
+   "name": "review_note",
+   "passed": true,
+   "detail": "Review-only judgement items (reported, never graded): via-stub/back-drilling, plane-void compensation, taper/arc aesthetics and general routing elegance. See REVIEW_RULES.md.",
+   "margin": null
+  }
+ ],
+ "margins": {},
+ "errors": [],
+ "wall_s": 105
+}

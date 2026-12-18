@@ -1,0 +1,21 @@
+{
+ "label": "NEON_XHIGH",
+ "tag": "kria_nets2_neon_r2_neon_xhigh",
+ "out_dir": "/Users/user/ee-rlvr-project/breaker_loop/rounds/kria_nets2_neon/runs/kria_nets2_neon_r2_neon_xhigh/out",
+ "run_id": "20261218-040613-outside-kria_nets2_neon_r2_neon_xhigh",
+ "rollout": "neon_0",
+ "verdict": "FAIL",
+ "failing_checks": [
+  "impedance_within_1pct_c2m_GTR_DP2_C2M_P",
+  "impedance_tiers_c2m_GTR_DP2_C2M_P",
+  "impedance_within_1pct_c2m_GTR_DP2_C2M_N",
+  "impedance_tiers_c2m_GTR_DP2_C2M_N",
+  "impedance_within_1pct_m2c_GTR_DP2_M2C_P",
+  "impedance_tiers_m2c_GTR_DP2_M2C_P",
+  "impedance_within_1pct_m2c_GTR_DP2_M2C_N",
+  "impedance_tiers_m2c_GTR_DP2_M2C_N"
+ ],
+ "lane_score": null,
+ "lanes_passed": {},
+ "stop_reason": null
+}

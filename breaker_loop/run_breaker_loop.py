@@ -61,7 +61,8 @@ ERGO_MODEL = "amazon/ergo-1.0"
 ERGO_PROVIDER = "amazon-bedrock"
 ERGO_MAX_TURNS = 400
 ERGO_TOKEN_BUDGET = 4000000
-ERGO_ATTEMPT_TIMEOUT_S = 5400
+ERGO_ATTEMPT_TIMEOUT_S = 14400         # 4 h: large boards (Marble, 44 MB) made 90 min end authoring at $1.95 of $7
+ERGO_CMD_TIMEOUT_S = 900              # per tool call; the pod's sandboxd caps any command at 900 s
 ERGO_GRADE_TIMEOUT_S = 300
 AUTHORING_STDOUT_CHARS = 60000          # authoring runs see full output and keep their whole history
 AUTHORING_STDERR_CHARS = 10000
@@ -119,6 +120,25 @@ INFRASTRUCTURE_MARK = "INFRASTRUCTURE:"
 VERDICT_PASS, VERDICT_FAIL, VERDICT_VOID = "PASS", "FAIL", "VOID"
 FRONTIER_LABELS = ("FABLE", "NEON")     # a round "broke" the frontier when both of these fail
 FAILING_CHECKS_SHOWN = 6
+NOT_RUN = "not run"
+MAX_PACKAGE_REPAIRS = 2                 # Ergo's tries at fixing a hand-in that failed packaging
+DEFAULT_REPAIR_BUDGET_USD = 2.0         # per try, unless the task setting names repair_budget_usd
+# Steps that open a round; with --finish-last-round only these are held to the Ergo cap.
+ROUND_START_STEPS = ("summary", "author")
+PACKAGE_OUTPUT_FILE = "packaging/PACKAGE_OUTPUT.txt"
+REPAIR_PROMPT = """# Fix {code}: your hand-in failed the packaging check (try {attempt} of {tries}, budget ${budget})
+
+After your authoring run ended, the loop rebuilt your hand-in on a fresh pod and graded the original routing and the
+starter. That check failed: the starter must fail, and both grades must give a verdict. `{output}` is the loop's
+full output for that check.
+
+`pcb_task/` is your hand-in as you left it. Find the cause, fix it in `pcb_task/`, then rebuild and grade the original
+and the starter on the pod with your final code before you hand in. Keep the task itself (nets, levers, limits)
+unless the fault is in it. `control_grades.json` starts empty: write the new grades of the original and the starter
+into it, and keep `PROGRESS.md` current. Add no new files.
+`POD_NOTES.md` has the container limits.
+"""
+NO_LADDER_COLUMN = "solvers"            # ledger column when a loop only authors (no ladder)
 ATTEMPT_SUMMARY_FILE = "attempt_summary.json"   # written by each runner; holds stop_main
 SECONDS_PER_MINUTE = 60
 
@@ -307,6 +327,7 @@ def build_author_bundle(loop, folder, round_number, summaries_dir):
     else:
         copy_ledger(loop, workspace)
     copy_starting_code(loop, workspace)
+    copy_extra_files(loop, workspace)
     write_author_reference(workspace, bundle)
     open(os.path.join(bundle, "oracle_grade.py"), "w").write(deliverable_graders.author_grader_text())
     code, budget = round_code(loop, round_number), loop.author_budget_usd
@@ -356,6 +377,14 @@ def copy_starting_code(loop, workspace):
     open(os.path.join(task_dir, "control_grades.json"), "w").write("{}\n")
 
 
+def copy_extra_files(loop, workspace):
+    """Context files the task setting names in extra_workspace_files ({workspace path: config path}), if any."""
+    for destination, source in loop.config.get("extra_workspace_files", {}).items():
+        target = os.path.join(workspace, destination)
+        os.makedirs(os.path.dirname(target), exist_ok=True)
+        shutil.copy(loop_path(source), target)
+
+
 def write_author_reference(workspace, bundle):
     """A structural reference for the harness's stage-1 gate only (placeholder report, calibration record)."""
     reference = os.path.join(bundle, "reference_solution", "pcb_task")
@@ -372,6 +401,8 @@ def workspace_listing(workspace):
         "notes/": "`notes/variants.md` is the lever ledger: each earlier round's levers and how each model did",
         "pcb_task/": "the code to start from (build.py, oracle_src/)",
         "board/": "the original design",
+        "previous/": "the earlier task's prompts and the frontier model's submitted board with its grade",
+        "packaging/": "the output of the packaging check your hand-in failed",
     }
     entries = sorted(name + ("/" if os.path.isdir(os.path.join(workspace, name)) else "")
                      for name in os.listdir(workspace))
@@ -392,16 +423,20 @@ def ergo_until_finished(loop, round_number, state, step, budget_usd):
         resume_from = rollouts_dir(record["run_id"]) if record.get("is_void") else None
         if resume_from:
             log(loop.state_dir, f"round {round_number}: {step} attempt {record['run_id']} is void; resuming it")
-        record.update(run_ergo(loop, record["folder"], budget_usd, record.get("cost_usd", 0), resume_from))
+        may_pass_cap = loop.may_finish_last_round and (step not in ROUND_START_STEPS or bool(resume_from))
+        record.update(run_ergo(loop, record["folder"], budget_usd, record.get("cost_usd", 0), resume_from,
+                               may_pass_cap))
         state.save(step, record)
         if not record["is_void"]:
             return rollout_files(record["run_id"])
     raise SystemExit(f"{step}: Ergo's attempt is still void after {MAX_ERGO_RESUMES + 1} tries; see {record['run_id']}")
 
 
-def run_ergo(loop, folder, budget_usd, cost_before_usd=0.0, resume_from=None):
-    """Ergo on tasks/_ergo_night/<folder>/bundle under the authoring settings; returns run id, turns, cost, is_void."""
-    loop.check_ergo_budget(float(budget_usd) - cost_before_usd)
+def run_ergo(loop, folder, budget_usd, cost_before_usd=0.0, resume_from=None, may_pass_cap=False):
+    """Ergo on tasks/_ergo_night/<folder>/bundle under the authoring settings; returns run id, turns, cost, is_void.
+    may_pass_cap: the step belongs to a round already under way (--finish-last-round), so the cap does not stop it."""
+    if not may_pass_cap:
+        loop.check_ergo_budget(float(budget_usd) - cost_before_usd)
     bundle = os.path.relpath(os.path.join(AUTHORING_ROOT, folder, "bundle"), REPO)
     title = json.load(open(os.path.join(REPO, bundle, "meta.json")))["title"]
     log_path = os.path.join(loop.state_dir, f"{folder}.ergo.out")
@@ -435,6 +470,7 @@ def ergo_settings(budget_usd):
     settings = {"SOLVER_LADDER": f"ergo={ERGO_MODEL}@1", "SOLVER_PROVIDER": ERGO_PROVIDER, "PASS_K": 1,
                 "MAX_CONCURRENCY": 1, "MAX_REPAIR_RETRIES": 0, "MAX_SOLVER_TURNS": ERGO_MAX_TURNS,
                 "SOLVER_TOKEN_BUDGET": ERGO_TOKEN_BUDGET, "SOLVER_ATTEMPT_MAX_USD": budget_usd,
+                "SOLVER_CMD_TIMEOUT_S": ERGO_CMD_TIMEOUT_S,
                 "SOLVER_ATTEMPT_TIMEOUT_S": ERGO_ATTEMPT_TIMEOUT_S, "GRADE_TIMEOUT_S": ERGO_GRADE_TIMEOUT_S,
                 "SOLVER_HISTORY_FULL_TURNS": 0, "SOLVER_STDOUT_MAX_CHARS": AUTHORING_STDOUT_CHARS,
                 "SOLVER_STDERR_MAX_CHARS": AUTHORING_STDERR_CHARS, "MAX_RUN_COST_USD": float(budget_usd) + 1}
@@ -449,7 +485,7 @@ def package(loop, round_number, state, authored):
     if state.get("package") is None:
         code, folder = round_code(loop, round_number), authored["folder"]
         package_handin.SCRATCHPAD = loop.state_dir               # built boards and verify grades go here
-        author_name = HAND_AUTHOR_NAME if loop.is_hand_authored else "Ergo"
+        author_name = loop.author_name or (HAND_AUTHOR_NAME if loop.is_hand_authored else "Ergo")
         os.environ["TASK_AUTHOR"] = author_name
         os.environ["TASK_TITLE"] = f"[BREAKER LOOP {loop.name}] {code} (authored by {author_name}, round {round_number})"
         output = run_package_steps(loop, folder, authored["run_id"], code)
@@ -488,6 +524,71 @@ def run_package_steps(loop, folder, run_id, code):
         finally:
             sys.stdout = original_stdout
     return read_text(log_path)
+
+
+# ---------- step 3b: repair a failed packaging ----------
+
+def repair_packaging(loop, round_number, state, packaged):
+    """When packaging failed, Ergo gets the check's output and its own hand-in to fix, then the fix is packaged;
+    up to MAX_PACKAGE_REPAIRS tries. Returns the last packaging record."""
+    for attempt in range(1, MAX_PACKAGE_REPAIRS + 1):
+        if packaged["is_ok"] or loop.is_hand_authored:
+            return packaged
+        step = f"repair_{attempt}"
+        previous_folder = state.get("handin_folder") or state.get("author")["folder"]
+        if state.get(step) is None:
+            folder = f"{loop.name}_r{round_number}_fix{attempt}"
+            bundle = build_repair_bundle(loop, folder, round_number, previous_folder, attempt)
+            state.save(step, {"bundle": bundle, "folder": folder})
+        ergo_until_finished(loop, round_number, state, step, repair_budget_usd(loop))
+        repaired = state.get(step)
+        log(loop.state_dir, f"round {round_number}: {step} {repaired['run_id']}, {repaired.get('turns')} turns, "
+                            f"${repaired.get('cost_usd', 0):.2f}")
+        state.save(f"package_failed_{attempt}", packaged)
+        state.save("package", None)
+        state.save("handin_folder", repaired["folder"])
+        packaged = package(loop, round_number, state, repaired)
+    return packaged
+
+
+def repair_budget_usd(loop):
+    return loop.config.get("repair_budget_usd", DEFAULT_REPAIR_BUDGET_USD)
+
+
+def build_repair_bundle(loop, folder, round_number, previous_folder, attempt):
+    """Bundle for a repair job: the author's workspace with pcb_task/ = the failed hand-in, plus the check's output."""
+    bundle = fresh_bundle_dir(folder)
+    workspace = os.path.join(bundle, "workspace")
+    shutil.copytree(loop_path(loop.config["source_board_dir"]), os.path.join(workspace, "board"), ignore=COPY_IGNORED)
+    shutil.copy(EELIB, workspace)
+    shutil.copy(loop_path(loop.config["pod_notes"]), workspace)
+    copy_master_files(loop, workspace)
+    copy_extra_files(loop, workspace)
+    shutil.copytree(os.path.join(AUTHORING_ROOT, previous_folder, "handin", "pcb_task"),
+                    os.path.join(workspace, "pcb_task"), ignore=COPY_IGNORED)
+    # The run gate requires the untouched files to fail the author check (nop_starter); an empty control record
+    # does, and the fix must re-grade the original and starter anyway.
+    open(os.path.join(workspace, "pcb_task", "control_grades.json"), "w").write("{}\n")
+    write_package_output(loop, workspace, previous_folder)
+    write_author_reference(workspace, bundle)
+    open(os.path.join(bundle, "oracle_grade.py"), "w").write(deliverable_graders.author_grader_text())
+    code, budget = round_code(loop, round_number), repair_budget_usd(loop)
+    prompt = REPAIR_PROMPT.format(code=code, attempt=attempt, tries=MAX_PACKAGE_REPAIRS, budget=budget,
+                                  output=PACKAGE_OUTPUT_FILE)
+    open(os.path.join(bundle, "task_prompt.md"), "w").write(prompt + workspace_listing(workspace))
+    submission = ["pcb_task/" + name for name in TASK_FILES if os.path.exists(os.path.join(workspace, "pcb_task", name))]
+    write_meta(bundle, f"[BREAKER LOOP {loop.name}] Ergo 1.0 fixes {code} packaging (try {attempt}, ${budget})",
+               submission, "pcb_task")
+    return bundle
+
+
+def write_package_output(loop, workspace, previous_folder):
+    """The failed check's output, with local home paths shortened so no user name leaves this machine."""
+    output = read_text(os.path.join(loop.state_dir, f"{previous_folder}_package.out"))
+    output = output.replace(REPO, "<repo>").replace(os.path.expanduser("~"), "~")
+    target = os.path.join(workspace, PACKAGE_OUTPUT_FILE)
+    os.makedirs(os.path.dirname(target), exist_ok=True)
+    open(target, "w").write(output)
 
 
 # ---------- step 4: ladder ----------
@@ -663,7 +764,8 @@ def record(loop, round_number, state, authored, attempts):
     if state.get("recorded"):
         return
     code = round_code(loop, round_number)
-    strategy = read_text(os.path.join(AUTHORING_ROOT, authored["folder"], "handin", "pcb_task", "LEARNABLE_STRATEGY.md"))
+    handin_folder = state.get("handin_folder") or authored["folder"]      # a repaired hand-in replaces the first
+    strategy = read_text(os.path.join(AUTHORING_ROOT, handin_folder, "handin", "pcb_task", "LEARNABLE_STRATEGY.md"))
     results = {attempt["label"]: attempt for attempt in attempts}
     is_broken = has_broken_frontier(attempts)
     append_ledger_row(loop, round_number, code, authored, levers_of(strategy), results, is_broken)
@@ -691,11 +793,12 @@ def append_ledger_row(loop, round_number, code, authored, levers, results, has_b
     cells = []
     for rung in loop.config["ladder"]:
         attempt = results.get(rung["label"])
-        cells.append("not run" if attempt is None else
+        cells.append(NOT_RUN if attempt is None else
                      attempt["verdict"] + (f": {', '.join(attempt['failing_checks'][:FAILING_CHECKS_SHOWN])}"
                                            if attempt["failing_checks"] else ""))
+    broken = NOT_RUN if not loop.config["ladder"] else ("yes" if has_broken_frontier else "no")
     row = (f"| {round_number} | {code} (Ergo ${authored.get('cost_usd', 0):.2f}, {authored.get('turns')} turns) | "
-           f"{levers} | " + " | ".join(cells) + f" | {'yes' if has_broken_frontier else 'no'} |")
+           f"{levers} | " + " | ".join(cells or [NOT_RUN]) + f" | {broken} |")
     text = open(loop.ledger_path).read()
     table_end = text.index("\n\n## Round reports")
     open(loop.ledger_path, "w").write(text[:table_end] + "\n" + row + text[table_end:])
@@ -759,10 +862,12 @@ class Loop:
         self.env_file = arguments.env
         self.has_history = arguments.with_history
         self.is_hand_authored = arguments.hand_authored
+        self.author_name = arguments.author_name
         self.port_offset = arguments.port_offset
         self.author_note = arguments.author_note and os.path.abspath(arguments.author_note)
         self.author_budget_usd = arguments.author_budget_usd or self.config["author_budget_usd"]
         self.ergo_budget_usd = arguments.ergo_budget_usd
+        self.may_finish_last_round = arguments.finish_last_round
         self.state_dir = os.path.join(LOOP_DIR, "rounds", self.name)
         self.ergo_spent_usd = self.spend_recorded_so_far()
         self.runs_dir = os.path.join(self.state_dir, "runs")
@@ -774,11 +879,11 @@ class Loop:
     def start_ledger(self):
         if os.path.exists(self.ledger_path):
             return
-        ladder = " | ".join(rung["label"].title() for rung in self.config["ladder"])
+        ladder = " | ".join(rung["label"].title() for rung in self.config["ladder"]) or NO_LADDER_COLUMN
         header = (f"# Lever ledger: {self.name}\n\nOne row per round. A round broke the frontier when Fable and Neon "
                   "both failed; Astra then says whether the task can be done.\n\n"
                   f"| round | task | levers | {ladder} | frontier broken |\n"
-                  "|---|---|---|" + "---|" * len(self.config["ladder"]) + "---|\n\n## Round reports\n")
+                  "|---|---|---|" + "---|" * max(len(self.config["ladder"]), 1) + "---|\n\n## Round reports\n")
         open(self.ledger_path, "w").write(header)
 
     def spend_recorded_so_far(self):
@@ -786,10 +891,17 @@ class Loop:
         spent = 0.0
         for path in glob.glob(os.path.join(self.state_dir, "round_*", "state.json")):
             steps = json.load(open(path))
-            spent += sum((steps.get(step) or {}).get("cost_usd", 0) for step in ("summary", "author", "review"))
+            spent += sum((record or {}).get("cost_usd", 0) for step, record in steps.items()
+                         if step in ("summary", "author", "review") or step.startswith("repair_"))
         return spent
 
     def check_ergo_budget(self, step_budget_usd):
+        """Stop the loop before a step that could pass the Ergo cap; with --finish-last-round, only once the cap
+        is already reached (a round may start with any money left and is then finished)."""
+        if self.may_finish_last_round:
+            if self.ergo_spent_usd >= self.ergo_budget_usd:
+                raise SystemExit(f"Ergo budget: ${self.ergo_spent_usd:.2f} spent, cap ${self.ergo_budget_usd} reached")
+            return
         if self.ergo_spent_usd + float(step_budget_usd) > self.ergo_budget_usd:
             raise SystemExit(f"Ergo budget: ${self.ergo_spent_usd:.2f} spent, a ${step_budget_usd} step would pass "
                              f"${self.ergo_budget_usd}")
@@ -823,6 +935,7 @@ def run_round(loop, round_number):
     if loop.is_dry_run:
         return True
     packaged = package(loop, round_number, state, authored)
+    packaged = repair_packaging(loop, round_number, state, packaged)
     if not packaged["is_ok"]:
         return False
     attempts = run_ladder(loop, round_number, state, packaged)
@@ -839,12 +952,17 @@ def parse_arguments():
     parser.add_argument("--author-prompt", help="author prompt to use instead of the task setting's author_prompt")
     parser.add_argument("--name", help="loop name: its state folder under breaker_loop/rounds/ (default <task>_brk)")
     parser.add_argument("--ergo-budget-usd", type=float, default=12.0, help="stop before Ergo spend passes this")
+    parser.add_argument("--finish-last-round", action="store_true",
+                        help="start a round while any Ergo budget is left and finish it (author, resumes, repairs) "
+                             "even past the cap")
     parser.add_argument("--dry-run", action="store_true", help="build the round-1 bundles only; no model calls")
     parser.add_argument("--env", default=DEFAULT_ENV, help="cluster and harness settings file (repository-relative)")
     parser.add_argument("--with-history", action="store_true",
                         help="give the author summaries, documented breaks and the ledger; run the review and write-ups")
     parser.add_argument("--hand-authored", action="store_true",
                         help="the hand-in is already in tasks/_ergo_night/<loop>_r<n>/handin (no Ergo author run)")
+    parser.add_argument("--author-name", help="author shown in the task title, e.g. for a hand-in Ergo wrote in "
+                                              "another harness (default: Ergo, or Claude with --hand-authored)")
     parser.add_argument("--author-budget-usd", type=float, help="Ergo authoring budget (default: the task setting)")
     parser.add_argument("--code-prefix", help="task code prefix instead of the task setting's code_prefix")
     parser.add_argument("--port-offset", type=int, default=0, help="added to every rung's bridge port (parallel loops)")

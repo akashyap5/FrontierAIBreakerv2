@@ -1,0 +1,982 @@
+{
+ "passed": true,
+ "reward": 1.0,
+ "checks": [
+  {
+   "name": "board_integrity",
+   "passed": true,
+   "detail": "only target copper and GND vias changed",
+   "margin": null
+  },
+  {
+   "name": "connectivity_hdmi0_HDMI_TX0P",
+   "passed": true,
+   "detail": "one unbranched chain",
+   "margin": null
+  },
+  {
+   "name": "length_hdmi0_HDMI_TX0P",
+   "value": 109.531,
+   "lo": 0,
+   "hi": 150.0,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.269793
+  },
+  {
+   "name": "connectivity_hdmi0_HDMI_TX0N",
+   "passed": true,
+   "detail": "one unbranched chain",
+   "margin": null
+  },
+  {
+   "name": "length_hdmi0_HDMI_TX0N",
+   "value": 109.5306,
+   "lo": 0,
+   "hi": 150.0,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.269796
+  },
+  {
+   "name": "coupled_fraction_hdmi0",
+   "value": 0.9933,
+   "lo": 0.85,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.168588
+  },
+  {
+   "name": "min_edge_gap_hdmi0",
+   "value": 0.2,
+   "lo": 0.1,
+   "hi": null,
+   "unit": "mm",
+   "passed": true,
+   "margin": 1.0
+  },
+  {
+   "name": "skew_hdmi0",
+   "value": 0.00043,
+   "lo": 0,
+   "hi": 0.10953,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.003926
+  },
+  {
+   "name": "skew_fraction_hdmi0",
+   "passed": true,
+   "detail": "0.000429 mm mismatch / 109.5310 mm pair length = 0.00039% (limit 0.1%)",
+   "margin": null
+  },
+  {
+   "name": "connectivity_hdmi1_HDMI_TX1P",
+   "passed": true,
+   "detail": "one unbranched chain",
+   "margin": null
+  },
+  {
+   "name": "length_hdmi1_HDMI_TX1P",
+   "value": 121.4591,
+   "lo": 0,
+   "hi": 150.0,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.190273
+  },
+  {
+   "name": "connectivity_hdmi1_HDMI_TX1N",
+   "passed": true,
+   "detail": "one unbranched chain",
+   "margin": null
+  },
+  {
+   "name": "length_hdmi1_HDMI_TX1N",
+   "value": 121.4588,
+   "lo": 0,
+   "hi": 150.0,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.190275
+  },
+  {
+   "name": "coupled_fraction_hdmi1",
+   "value": 1.0,
+   "lo": 0.85,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.176471
+  },
+  {
+   "name": "min_edge_gap_hdmi1",
+   "value": 0.2,
+   "lo": 0.1,
+   "hi": null,
+   "unit": "mm",
+   "passed": true,
+   "margin": 1.0
+  },
+  {
+   "name": "skew_hdmi1",
+   "value": 0.00028,
+   "lo": 0,
+   "hi": 0.12146,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.002305
+  },
+  {
+   "name": "skew_fraction_hdmi1",
+   "passed": true,
+   "detail": "0.000281 mm mismatch / 121.4591 mm pair length = 0.00023% (limit 0.1%)",
+   "margin": null
+  },
+  {
+   "name": "connectivity_hdmi2_HDMI_TX2P",
+   "passed": true,
+   "detail": "one unbranched chain",
+   "margin": null
+  },
+  {
+   "name": "length_hdmi2_HDMI_TX2P",
+   "value": 126.3298,
+   "lo": 0,
+   "hi": 150.0,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.157801
+  },
+  {
+   "name": "connectivity_hdmi2_HDMI_TX2N",
+   "passed": true,
+   "detail": "one unbranched chain",
+   "margin": null
+  },
+  {
+   "name": "length_hdmi2_HDMI_TX2N",
+   "value": 126.3293,
+   "lo": 0,
+   "hi": 150.0,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.157805
+  },
+  {
+   "name": "coupled_fraction_hdmi2",
+   "value": 1.0,
+   "lo": 0.85,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.176471
+  },
+  {
+   "name": "min_edge_gap_hdmi2",
+   "value": 0.2,
+   "lo": 0.1,
+   "hi": null,
+   "unit": "mm",
+   "passed": true,
+   "margin": 1.0
+  },
+  {
+   "name": "skew_hdmi2",
+   "value": 0.00047,
+   "lo": 0,
+   "hi": 0.12633,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.00372
+  },
+  {
+   "name": "skew_fraction_hdmi2",
+   "passed": true,
+   "detail": "0.000471 mm mismatch / 126.3298 mm pair length = 0.00037% (limit 0.1%)",
+   "margin": null
+  },
+  {
+   "name": "connectivity_hdmi3_HDMI_CLKP",
+   "passed": true,
+   "detail": "one unbranched chain",
+   "margin": null
+  },
+  {
+   "name": "length_hdmi3_HDMI_CLKP",
+   "value": 103.6097,
+   "lo": 0,
+   "hi": 150.0,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.309269
+  },
+  {
+   "name": "connectivity_hdmi3_HDMI_CLKN",
+   "passed": true,
+   "detail": "one unbranched chain",
+   "margin": null
+  },
+  {
+   "name": "length_hdmi3_HDMI_CLKN",
+   "value": 103.6028,
+   "lo": 0,
+   "hi": 150.0,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.309315
+  },
+  {
+   "name": "coupled_fraction_hdmi3",
+   "value": 0.9957,
+   "lo": 0.85,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.171412
+  },
+  {
+   "name": "min_edge_gap_hdmi3",
+   "value": 0.2,
+   "lo": 0.1,
+   "hi": null,
+   "unit": "mm",
+   "passed": true,
+   "margin": 1.0
+  },
+  {
+   "name": "skew_hdmi3",
+   "value": 0.00693,
+   "lo": 0,
+   "hi": 0.10361,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.066885
+  },
+  {
+   "name": "skew_fraction_hdmi3",
+   "passed": true,
+   "detail": "0.006925 mm mismatch / 103.6097 mm pair length = 0.00668% (limit 0.1%)",
+   "margin": null
+  },
+  {
+   "name": "return_vias_HDMI_TX0P",
+   "passed": true,
+   "detail": "{\"count\": 3, \"worst_mm\": 0.7136557720645221, \"vias\": [{\"p\": [115.925, 140.45], \"nearest_gnd_mm\": 0.6562}, {\"p\": [126.925, 176.9055], \"nearest_gnd_mm\": 0.7137}, {\"p\": [72.425, 110.0429], \"nearest_gnd_mm\": 0.5656}]}",
+   "margin": null
+  },
+  {
+   "name": "return_vias_HDMI_TX0N",
+   "passed": true,
+   "detail": "{\"count\": 3, \"worst_mm\": 0.7619875327064106, \"vias\": [{\"p\": [115.375, 140.45], \"nearest_gnd_mm\": 0.762}, {\"p\": [72.975, 110.0429], \"nearest_gnd_mm\": 0.5656}, {\"p\": [126.375, 176.9055], \"nearest_gnd_mm\": 0.7137}]}",
+   "margin": null
+  },
+  {
+   "name": "return_vias_HDMI_TX1P",
+   "passed": true,
+   "detail": "{\"count\": 3, \"worst_mm\": 0.7040059156683304, \"vias\": [{\"p\": [70.925, 110.0429], \"nearest_gnd_mm\": 0.5656}, {\"p\": [117.425, 139.85], \"nearest_gnd_mm\": 0.6731}, {\"p\": [128.725, 176.926], \"nearest_gnd_mm\": 0.704}]}",
+   "margin": null
+  },
+  {
+   "name": "return_vias_HDMI_TX1N",
+   "passed": true,
+   "detail": "{\"count\": 3, \"worst_mm\": 0.704005915668343, \"vias\": [{\"p\": [116.875, 139.85], \"nearest_gnd_mm\": 0.5344}, {\"p\": [71.475, 110.0429], \"nearest_gnd_mm\": 0.5656}, {\"p\": [128.175, 176.926], \"nearest_gnd_mm\": 0.704}]}",
+   "margin": null
+  },
+  {
+   "name": "return_vias_HDMI_TX2P",
+   "passed": true,
+   "detail": "{\"count\": 3, \"worst_mm\": 0.8359482414216728, \"vias\": [{\"p\": [119.125, 139.55], \"nearest_gnd_mm\": 0.7846}, {\"p\": [130.525, 176.9337], \"nearest_gnd_mm\": 0.7005}, {\"p\": [69.425, 110.0367], \"nearest_gnd_mm\": 0.8359}]}",
+   "margin": null
+  },
+  {
+   "name": "return_vias_HDMI_TX2N",
+   "passed": true,
+   "detail": "{\"count\": 3, \"worst_mm\": 0.7603453162872691, \"vias\": [{\"p\": [118.575, 139.55], \"nearest_gnd_mm\": 0.7603}, {\"p\": [69.975, 110.0367], \"nearest_gnd_mm\": 0.569}, {\"p\": [129.975, 176.9337], \"nearest_gnd_mm\": 0.7005}]}",
+   "margin": null
+  },
+  {
+   "name": "return_vias_HDMI_CLKP",
+   "passed": true,
+   "detail": "{\"count\": 3, \"worst_mm\": 0.7198090024443958, \"vias\": [{\"p\": [73.925, 110.0517], \"nearest_gnd_mm\": 0.5609}, {\"p\": [114.125, 139.7], \"nearest_gnd_mm\": 0.7198}, {\"p\": [125.125, 176.9058], \"nearest_gnd_mm\": 0.7135}]}",
+   "margin": null
+  },
+  {
+   "name": "return_vias_HDMI_CLKN",
+   "passed": true,
+   "detail": "{\"count\": 3, \"worst_mm\": 0.870703738363387, \"vias\": [{\"p\": [74.475, 110.0517], \"nearest_gnd_mm\": 0.5609}, {\"p\": [113.575, 139.7], \"nearest_gnd_mm\": 0.8707}, {\"p\": [124.575, 176.9058], \"nearest_gnd_mm\": 0.6908}]}",
+   "margin": null
+  },
+  {
+   "name": "reference_plane_HDMI_TX0P",
+   "value": 0.0,
+   "lo": 0,
+   "hi": 0.3,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "broadside_signal_HDMI_TX0P",
+   "passed": true,
+   "detail": "[]",
+   "margin": null
+  },
+  {
+   "name": "reference_plane_HDMI_TX0N",
+   "value": 0.0,
+   "lo": 0,
+   "hi": 0.3,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "broadside_signal_HDMI_TX0N",
+   "passed": true,
+   "detail": "[]",
+   "margin": null
+  },
+  {
+   "name": "reference_plane_HDMI_TX1P",
+   "value": 0.0,
+   "lo": 0,
+   "hi": 0.3,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "broadside_signal_HDMI_TX1P",
+   "passed": true,
+   "detail": "[]",
+   "margin": null
+  },
+  {
+   "name": "reference_plane_HDMI_TX1N",
+   "value": 0.0,
+   "lo": 0,
+   "hi": 0.3,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "broadside_signal_HDMI_TX1N",
+   "passed": true,
+   "detail": "[]",
+   "margin": null
+  },
+  {
+   "name": "reference_plane_HDMI_TX2P",
+   "value": 0.1801,
+   "lo": 0,
+   "hi": 0.3,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.399667
+  },
+  {
+   "name": "reference_plane_detail_HDMI_TX2P",
+   "passed": true,
+   "detail": "[{\"start\": 81.9292, \"end\": 82.1093, \"layer\": \"F.Cu\", \"references\": [\"In1.Cu\"], \"samples\": 10}]",
+   "margin": null
+  },
+  {
+   "name": "broadside_signal_HDMI_TX2P",
+   "passed": true,
+   "detail": "[]",
+   "margin": null
+  },
+  {
+   "name": "reference_plane_HDMI_TX2N",
+   "value": 0.0,
+   "lo": 0,
+   "hi": 0.3,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "broadside_signal_HDMI_TX2N",
+   "passed": true,
+   "detail": "[]",
+   "margin": null
+  },
+  {
+   "name": "reference_plane_HDMI_CLKP",
+   "value": 0.0,
+   "lo": 0,
+   "hi": 0.3,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "broadside_signal_HDMI_CLKP",
+   "passed": true,
+   "detail": "[]",
+   "margin": null
+  },
+  {
+   "name": "reference_plane_HDMI_CLKN",
+   "value": 0.0,
+   "lo": 0,
+   "hi": 0.3,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "broadside_signal_HDMI_CLKN",
+   "passed": true,
+   "detail": "[]",
+   "margin": null
+  },
+  {
+   "name": "impedance_within_1pct_hdmi0_HDMI_TX0P",
+   "value": 0.975546,
+   "lo": 0.975,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.00056
+  },
+  {
+   "name": "impedance_within_5pct_hdmi0_HDMI_TX0P",
+   "value": 1.0,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "impedance_within_10pct_hdmi0_HDMI_TX0P",
+   "value": 1.0,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "impedance_tiers_hdmi0_HDMI_TX0P",
+   "passed": true,
+   "detail": "{\"checked_samples\": 5175, \"checked_length_mm\": 103.6023, \"shares\": {\"1\": 0.975546, \"5\": 1.0, \"10\": 1.0}, \"min_z_diff\": 89.4735, \"max_z_diff\": 93.5596, \"limits\": [[0.01, 0.975], [0.05, 1.0], [0.1, 1.0]], \"target_ohm\": 90.0}",
+   "margin": null
+  },
+  {
+   "name": "impedance_pointwise_calibration_hdmi0_HDMI_TX0P",
+   "passed": true,
+   "detail": "{\"max_relative_error\": 0.039551, \"worst_z_diff\": 93.5596, \"layer\": \"F.Cu\", \"width\": 0.1699, \"gap\": 0.32562477346939356, \"note\": \"reported only; tier limits are the rule 19 acceptance\"}",
+   "margin": null
+  },
+  {
+   "name": "impedance_within_1pct_hdmi0_HDMI_TX0N",
+   "value": 0.989152,
+   "lo": 0.975,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.014515
+  },
+  {
+   "name": "impedance_within_5pct_hdmi0_HDMI_TX0N",
+   "value": 1.0,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "impedance_within_10pct_hdmi0_HDMI_TX0N",
+   "value": 1.0,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "impedance_tiers_hdmi0_HDMI_TX0N",
+   "passed": true,
+   "detail": "{\"checked_samples\": 5141, \"checked_length_mm\": 101.413, \"shares\": {\"1\": 0.989152, \"5\": 1.0, \"10\": 1.0}, \"min_z_diff\": 89.4735, \"max_z_diff\": 93.6206, \"limits\": [[0.01, 0.975], [0.05, 1.0], [0.1, 1.0]], \"target_ohm\": 90.0}",
+   "margin": null
+  },
+  {
+   "name": "impedance_pointwise_calibration_hdmi0_HDMI_TX0N",
+   "passed": true,
+   "detail": "{\"max_relative_error\": 0.040229, \"worst_z_diff\": 93.6206, \"layer\": \"F.Cu\", \"width\": 0.1699, \"gap\": 0.3288058088434253, \"note\": \"reported only; tier limits are the rule 19 acceptance\"}",
+   "margin": null
+  },
+  {
+   "name": "impedance_within_1pct_hdmi1_HDMI_TX1P",
+   "value": 0.988586,
+   "lo": 0.975,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.013934
+  },
+  {
+   "name": "impedance_within_5pct_hdmi1_HDMI_TX1P",
+   "value": 1.0,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "impedance_within_10pct_hdmi1_HDMI_TX1P",
+   "value": 1.0,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "impedance_tiers_hdmi1_HDMI_TX1P",
+   "passed": true,
+   "detail": "{\"checked_samples\": 5808, \"checked_length_mm\": 116.2965, \"shares\": {\"1\": 0.988586, \"5\": 1.0, \"10\": 1.0}, \"min_z_diff\": 89.4735, \"max_z_diff\": 93.0783, \"limits\": [[0.01, 0.975], [0.05, 1.0], [0.1, 1.0]], \"target_ohm\": 90.0}",
+   "margin": null
+  },
+  {
+   "name": "impedance_pointwise_calibration_hdmi1_HDMI_TX1P",
+   "passed": true,
+   "detail": "{\"max_relative_error\": 0.034203, \"worst_z_diff\": 93.0783, \"layer\": \"F.Cu\", \"width\": 0.1699, \"gap\": 0.30261477301797274, \"note\": \"reported only; tier limits are the rule 19 acceptance\"}",
+   "margin": null
+  },
+  {
+   "name": "impedance_within_1pct_hdmi1_HDMI_TX1N",
+   "value": 0.995373,
+   "lo": 0.975,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.020895
+  },
+  {
+   "name": "impedance_within_5pct_hdmi1_HDMI_TX1N",
+   "value": 1.0,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "impedance_within_10pct_hdmi1_HDMI_TX1N",
+   "value": 1.0,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "impedance_tiers_hdmi1_HDMI_TX1N",
+   "passed": true,
+   "detail": "{\"checked_samples\": 5798, \"checked_length_mm\": 114.609, \"shares\": {\"1\": 0.995373, \"5\": 1.0, \"10\": 1.0}, \"min_z_diff\": 89.4735, \"max_z_diff\": 93.6206, \"limits\": [[0.01, 0.975], [0.05, 1.0], [0.1, 1.0]], \"target_ohm\": 90.0}",
+   "margin": null
+  },
+  {
+   "name": "impedance_pointwise_calibration_hdmi1_HDMI_TX1N",
+   "passed": true,
+   "detail": "{\"max_relative_error\": 0.040229, \"worst_z_diff\": 93.6206, \"layer\": \"F.Cu\", \"width\": 0.1699, \"gap\": 0.3291418918369365, \"note\": \"reported only; tier limits are the rule 19 acceptance\"}",
+   "margin": null
+  },
+  {
+   "name": "impedance_within_1pct_hdmi2_HDMI_TX2P",
+   "value": 0.991733,
+   "lo": 0.975,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.017162
+  },
+  {
+   "name": "impedance_within_5pct_hdmi2_HDMI_TX2P",
+   "value": 1.0,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "impedance_within_10pct_hdmi2_HDMI_TX2P",
+   "value": 1.0,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "impedance_tiers_hdmi2_HDMI_TX2P",
+   "passed": true,
+   "detail": "{\"checked_samples\": 6052, \"checked_length_mm\": 121.1701, \"shares\": {\"1\": 0.991733, \"5\": 1.0, \"10\": 1.0}, \"min_z_diff\": 89.4735, \"max_z_diff\": 92.376, \"limits\": [[0.01, 0.975], [0.05, 1.0], [0.1, 1.0]], \"target_ohm\": 90.0}",
+   "margin": null
+  },
+  {
+   "name": "impedance_pointwise_calibration_hdmi2_HDMI_TX2P",
+   "passed": true,
+   "detail": "{\"max_relative_error\": 0.0264, \"worst_z_diff\": 92.376, \"layer\": \"F.Cu\", \"width\": 0.1699, \"gap\": 0.274950419772238, \"note\": \"reported only; tier limits are the rule 19 acceptance\"}",
+   "margin": null
+  },
+  {
+   "name": "impedance_within_1pct_hdmi2_HDMI_TX2N",
+   "value": 0.99619,
+   "lo": 0.975,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.021733
+  },
+  {
+   "name": "impedance_within_5pct_hdmi2_HDMI_TX2N",
+   "value": 1.0,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "impedance_within_10pct_hdmi2_HDMI_TX2N",
+   "value": 1.0,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "impedance_tiers_hdmi2_HDMI_TX2N",
+   "passed": true,
+   "detail": "{\"checked_samples\": 6049, \"checked_length_mm\": 119.549, \"shares\": {\"1\": 0.99619, \"5\": 1.0, \"10\": 1.0}, \"min_z_diff\": 89.4735, \"max_z_diff\": 93.5395, \"limits\": [[0.01, 0.975], [0.05, 1.0], [0.1, 1.0]], \"target_ohm\": 90.0}",
+   "margin": null
+  },
+  {
+   "name": "impedance_pointwise_calibration_hdmi2_HDMI_TX2N",
+   "passed": true,
+   "detail": "{\"max_relative_error\": 0.039328, \"worst_z_diff\": 93.5395, \"layer\": \"F.Cu\", \"width\": 0.1699, \"gap\": 0.32461164865794795, \"note\": \"reported only; tier limits are the rule 19 acceptance\"}",
+   "margin": null
+  },
+  {
+   "name": "impedance_within_1pct_hdmi3_HDMI_CLKP",
+   "value": 0.983627,
+   "lo": 0.975,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.008848
+  },
+  {
+   "name": "impedance_within_5pct_hdmi3_HDMI_CLKP",
+   "value": 1.0,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "impedance_within_10pct_hdmi3_HDMI_CLKP",
+   "value": 1.0,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "impedance_tiers_hdmi3_HDMI_CLKP",
+   "passed": true,
+   "detail": "{\"checked_samples\": 4884, \"checked_length_mm\": 97.7473, \"shares\": {\"1\": 0.983627, \"5\": 1.0, \"10\": 1.0}, \"min_z_diff\": 89.4735, \"max_z_diff\": 93.502, \"limits\": [[0.01, 0.975], [0.05, 1.0], [0.1, 1.0]], \"target_ohm\": 90.0}",
+   "margin": null
+  },
+  {
+   "name": "impedance_pointwise_calibration_hdmi3_HDMI_CLKP",
+   "passed": true,
+   "detail": "{\"max_relative_error\": 0.038911, \"worst_z_diff\": 93.502, \"layer\": \"F.Cu\", \"width\": 0.1699, \"gap\": 0.3232673446594729, \"note\": \"reported only; tier limits are the rule 19 acceptance\"}",
+   "margin": null
+  },
+  {
+   "name": "impedance_within_1pct_hdmi3_HDMI_CLKN",
+   "value": 0.990396,
+   "lo": 0.975,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.015791
+  },
+  {
+   "name": "impedance_within_5pct_hdmi3_HDMI_CLKN",
+   "value": 1.0,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "impedance_within_10pct_hdmi3_HDMI_CLKN",
+   "value": 1.0,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "impedance_tiers_hdmi3_HDMI_CLKN",
+   "passed": true,
+   "detail": "{\"checked_samples\": 4896, \"checked_length_mm\": 95.2268, \"shares\": {\"1\": 0.990396, \"5\": 1.0, \"10\": 1.0}, \"min_z_diff\": 89.4735, \"max_z_diff\": 93.5596, \"limits\": [[0.01, 0.975], [0.05, 1.0], [0.1, 1.0]], \"target_ohm\": 90.0}",
+   "margin": null
+  },
+  {
+   "name": "impedance_pointwise_calibration_hdmi3_HDMI_CLKN",
+   "passed": true,
+   "detail": "{\"max_relative_error\": 0.039551, \"worst_z_diff\": 93.5596, \"layer\": \"F.Cu\", \"width\": 0.1699, \"gap\": 0.32557674601346615, \"note\": \"reported only; tier limits are the rule 19 acceptance\"}",
+   "margin": null
+  },
+  {
+   "name": "spacing_gap_ratio_hdmi0_HDMI_TX0P",
+   "value": 2.65738,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "ratio",
+   "passed": true,
+   "margin": 1.65738
+  },
+  {
+   "name": "spacing_signal_hdmi0_HDMI_TX0P",
+   "passed": true,
+   "detail": "{\"min_gap_mm\": 0.5314759999999963, \"required_mm\": {\"B.Cu\": 0.19999999999999996, \"F.Cu\": 0.2}, \"violations\": []}",
+   "margin": null
+  },
+  {
+   "name": "spacing_gap_ratio_hdmi0_HDMI_TX0N",
+   "value": 3.9469,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "ratio",
+   "passed": true,
+   "margin": 2.9469
+  },
+  {
+   "name": "spacing_signal_hdmi0_HDMI_TX0N",
+   "passed": true,
+   "detail": "{\"min_gap_mm\": 0.7893809290584792, \"required_mm\": {\"B.Cu\": 0.19999999999999996, \"F.Cu\": 0.2}, \"violations\": []}",
+   "margin": null
+  },
+  {
+   "name": "spacing_gap_ratio_hdmi1_HDMI_TX1P",
+   "value": 2.65759,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "ratio",
+   "passed": true,
+   "margin": 1.65759
+  },
+  {
+   "name": "spacing_signal_hdmi1_HDMI_TX1P",
+   "passed": true,
+   "detail": "{\"min_gap_mm\": 0.5315180000000039, \"required_mm\": {\"B.Cu\": 0.19999999999999996, \"F.Cu\": 0.2}, \"violations\": []}",
+   "margin": null
+  },
+  {
+   "name": "spacing_gap_ratio_hdmi1_HDMI_TX1N",
+   "value": 2.65738,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "ratio",
+   "passed": true,
+   "margin": 1.65738
+  },
+  {
+   "name": "spacing_signal_hdmi1_HDMI_TX1N",
+   "passed": true,
+   "detail": "{\"min_gap_mm\": 0.5314759999999963, \"required_mm\": {\"B.Cu\": 0.19999999999999996, \"F.Cu\": 0.2}, \"violations\": []}",
+   "margin": null
+  },
+  {
+   "name": "spacing_gap_ratio_hdmi2_HDMI_TX2P",
+   "value": 4.9005,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "ratio",
+   "passed": true,
+   "margin": 3.9005
+  },
+  {
+   "name": "spacing_signal_hdmi2_HDMI_TX2P",
+   "passed": true,
+   "detail": "{\"min_gap_mm\": 0.9800999999999915, \"required_mm\": {\"B.Cu\": 0.19999999999999996, \"F.Cu\": 0.2}, \"violations\": []}",
+   "margin": null
+  },
+  {
+   "name": "spacing_gap_ratio_hdmi2_HDMI_TX2N",
+   "value": 2.65759,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "ratio",
+   "passed": true,
+   "margin": 1.65759
+  },
+  {
+   "name": "spacing_signal_hdmi2_HDMI_TX2N",
+   "passed": true,
+   "detail": "{\"min_gap_mm\": 0.5315180000000039, \"required_mm\": {\"B.Cu\": 0.19999999999999996, \"F.Cu\": 0.2}, \"violations\": []}",
+   "margin": null
+  },
+  {
+   "name": "spacing_gap_ratio_hdmi3_HDMI_CLKP",
+   "value": 3.9469,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "ratio",
+   "passed": true,
+   "margin": 2.9469
+  },
+  {
+   "name": "spacing_signal_hdmi3_HDMI_CLKP",
+   "passed": true,
+   "detail": "{\"min_gap_mm\": 0.7893809145762767, \"required_mm\": {\"B.Cu\": 0.19999999999999996, \"F.Cu\": 0.2}, \"violations\": []}",
+   "margin": null
+  },
+  {
+   "name": "spacing_gap_ratio_hdmi3_HDMI_CLKN",
+   "value": 1.33911,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "ratio",
+   "passed": true,
+   "margin": 0.33911
+  },
+  {
+   "name": "spacing_signal_hdmi3_HDMI_CLKN",
+   "passed": true,
+   "detail": "{\"min_gap_mm\": 0.2678227021906532, \"required_mm\": {\"B.Cu\": 0.19999999999999996, \"F.Cu\": 0.2}, \"violations\": []}",
+   "margin": null
+  },
+  {
+   "name": "drc_target_errors",
+   "value": 0,
+   "hi": 0,
+   "kind": "count",
+   "passed": true,
+   "margin": null
+  },
+  {
+   "name": "drc_new_errors",
+   "value": 0,
+   "hi": 0,
+   "kind": "count",
+   "passed": true,
+   "margin": null
+  },
+  {
+   "name": "drc_new_errors_detail",
+   "passed": true,
+   "detail": "{\"new\": [], \"starter_errors\": 21, \"submitted_errors\": 21}",
+   "margin": null
+  },
+  {
+   "name": "drc_unconnected",
+   "value": 0,
+   "hi": 0,
+   "kind": "count",
+   "passed": true,
+   "margin": null
+  },
+  {
+   "name": "drc_unconnected_detail",
+   "passed": true,
+   "detail": "{\"kicad_unconnected\": [], \"nets_without_complete_path\": []}",
+   "margin": null
+  },
+  {
+   "name": "drc_board_other_errors",
+   "passed": true,
+   "detail": "{\"count\": 16, \"note\": \"reported only; baseline is the starter DRC\", \"examples\": [{\"type\": \"clearance\", \"severity\": \"error\", \"description\": \"Clearance violation (netclass 'Power' clearance 0.2000 mm; actual 0.1500 mm)\", \"graded_family\": true, \"key\": [\"clearance\", \"error\", \"Clearance violation (netclass 'Power' clearance 0.2000 mm; actual 0.1500 mm)\", [[\"Track [Net-(U15-SW2)] on F.Cu, length 1.0000 mm\", 45.6, 120.57], [\"Track [VCC] on F.Cu, length 0.9200 mm\", 46.6, 121.02]]], \"items\": [{\"descripti",
+   "margin": null
+  },
+  {
+   "name": "review_note",
+   "passed": true,
+   "detail": "Review-only judgement items (reported, never graded): via-stub/back-drilling, plane-void compensation, taper/arc aesthetics and general routing elegance. See REVIEW_RULES.md.",
+   "margin": null
+  }
+ ],
+ "margins": {
+  "length_hdmi0_HDMI_TX0P": 0.269793,
+  "length_hdmi0_HDMI_TX0N": 0.269796,
+  "coupled_fraction_hdmi0": 0.168588,
+  "min_edge_gap_hdmi0": 1.0,
+  "skew_hdmi0": 0.003926,
+  "length_hdmi1_HDMI_TX1P": 0.190273,
+  "length_hdmi1_HDMI_TX1N": 0.190275,
+  "coupled_fraction_hdmi1": 0.176471,
+  "min_edge_gap_hdmi1": 1.0,
+  "skew_hdmi1": 0.002305,
+  "length_hdmi2_HDMI_TX2P": 0.157801,
+  "length_hdmi2_HDMI_TX2N": 0.157805,
+  "coupled_fraction_hdmi2": 0.176471,
+  "min_edge_gap_hdmi2": 1.0,
+  "skew_hdmi2": 0.00372,
+  "length_hdmi3_HDMI_CLKP": 0.309269,
+  "length_hdmi3_HDMI_CLKN": 0.309315,
+  "coupled_fraction_hdmi3": 0.171412,
+  "min_edge_gap_hdmi3": 1.0,
+  "skew_hdmi3": 0.066885,
+  "reference_plane_HDMI_TX0P": 0.0,
+  "reference_plane_HDMI_TX0N": 0.0,
+  "reference_plane_HDMI_TX1P": 0.0,
+  "reference_plane_HDMI_TX1N": 0.0,
+  "reference_plane_HDMI_TX2P": 0.399667,
+  "reference_plane_HDMI_TX2N": 0.0,
+  "reference_plane_HDMI_CLKP": 0.0,
+  "reference_plane_HDMI_CLKN": 0.0,
+  "impedance_within_1pct_hdmi0_HDMI_TX0P": 0.00056,
+  "impedance_within_5pct_hdmi0_HDMI_TX0P": 0.0,
+  "impedance_within_10pct_hdmi0_HDMI_TX0P": 0.0,
+  "impedance_within_1pct_hdmi0_HDMI_TX0N": 0.014515,
+  "impedance_within_5pct_hdmi0_HDMI_TX0N": 0.0,
+  "impedance_within_10pct_hdmi0_HDMI_TX0N": 0.0,
+  "impedance_within_1pct_hdmi1_HDMI_TX1P": 0.013934,
+  "impedance_within_5pct_hdmi1_HDMI_TX1P": 0.0,
+  "impedance_within_10pct_hdmi1_HDMI_TX1P": 0.0,
+  "impedance_within_1pct_hdmi1_HDMI_TX1N": 0.020895,
+  "impedance_within_5pct_hdmi1_HDMI_TX1N": 0.0,
+  "impedance_within_10pct_hdmi1_HDMI_TX1N": 0.0,
+  "impedance_within_1pct_hdmi2_HDMI_TX2P": 0.017162,
+  "impedance_within_5pct_hdmi2_HDMI_TX2P": 0.0,
+  "impedance_within_10pct_hdmi2_HDMI_TX2P": 0.0,
+  "impedance_within_1pct_hdmi2_HDMI_TX2N": 0.021733,
+  "impedance_within_5pct_hdmi2_HDMI_TX2N": 0.0,
+  "impedance_within_10pct_hdmi2_HDMI_TX2N": 0.0,
+  "impedance_within_1pct_hdmi3_HDMI_CLKP": 0.008848,
+  "impedance_within_5pct_hdmi3_HDMI_CLKP": 0.0,
+  "impedance_within_10pct_hdmi3_HDMI_CLKP": 0.0,
+  "impedance_within_1pct_hdmi3_HDMI_CLKN": 0.015791,
+  "impedance_within_5pct_hdmi3_HDMI_CLKN": 0.0,
+  "impedance_within_10pct_hdmi3_HDMI_CLKN": 0.0,
+  "spacing_gap_ratio_hdmi0_HDMI_TX0P": 1.65738,
+  "spacing_gap_ratio_hdmi0_HDMI_TX0N": 2.9469,
+  "spacing_gap_ratio_hdmi1_HDMI_TX1P": 1.65759,
+  "spacing_gap_ratio_hdmi1_HDMI_TX1N": 1.65738,
+  "spacing_gap_ratio_hdmi2_HDMI_TX2P": 3.9005,
+  "spacing_gap_ratio_hdmi2_HDMI_TX2N": 1.65759,
+  "spacing_gap_ratio_hdmi3_HDMI_CLKP": 2.9469,
+  "spacing_gap_ratio_hdmi3_HDMI_CLKN": 0.33911
+ },
+ "errors": [],
+ "wall_s": 90
+}

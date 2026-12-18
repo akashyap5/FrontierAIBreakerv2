@@ -1,0 +1,8 @@
+[00:08:40] run 20261215-000833-train: mode=training generator=z-ai/glm-5.3 judge=google/gemini-3.8-flash solvers=[('ergo', 'amazon/ergo-1.0', 1)] prompt=v0 artifacts=file://./runs/20261215-000833-train
+[00:08:41] task 20261215-000833-train-t000: recheck of existing bundle 4fc67ddb16b7df91 levers=[]
+[00:09:51]     stage1: PASS
+[00:10:10]     stage2: UNFAIR (3 issues) ['[static] task_prompt.md never names the file the solver must edit: pcb_task/oracle_src/oracle_grade.py', '[static] task_prompt.md never names the file the solver must edit: pcb_task/oracle_src/si_checks.py']
+[01:09:20]     probe: too many rollout errors (1/1): rollout_error: SandboxError: POST /upload failed: HTTPSConnectionPool(host='127.0.0.1', port=62161): Max retries exceeded with url: /api/v1/namespaces/ee-rlvr/pods/ee-worker-pool-6c8d55d556-g4qj6:8080/proxy/upload?dir=grade_snap116 (Caused by SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:2417)')))
+[01:09:20]     => error (repairs=0, cost=$1.787)
+[01:09:20] done: {'error': 1}; LLM spend $1.787 over 120 calls {'judge': 0.177, 'solver': 1.61}
+[01:09:20] lever weights: {'esr_esl_antiresonance': 0.5, 'coupled_parasitic_injection': 0.5, 'tolerance_corner_tightening': 0.45, 'multi_constraint_packing': 0.5, 'eseries_value_restriction': 0.45, 'loop_stability_compensation': 0.365, 'damping_network_design': 0.5}

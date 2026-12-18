@@ -269,6 +269,9 @@ start_claude_session() {
   (
     cd "$WORK_DIR"
     unset CLAUDE_CODE_EFFORT_LEVEL
+    # Blind solver: run folders inside this repository would otherwise load its saved notes and commit subjects.
+    export CLAUDE_CODE_DISABLE_AUTO_MEMORY=1
+    export CLAUDE_CODE_DISABLE_GIT_INSTRUCTIONS=1
     export CLAUDE_CODE_SUBAGENT_EFFORT="$SUBAGENT_EFFORT"
     export CLAUDE_CODE_MAX_OUTPUT_TOKENS="$MAX_OUTPUT_TOKENS_PER_TURN"
     exec python3 -c "$SETSID_EXEC_PY" \

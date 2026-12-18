@@ -1,0 +1,18 @@
+{
+ "author": {
+  "bundle": "/Users/user/ee-rlvr-project/tasks/_ergo_night/marble_next_r2/bundle",
+  "folder": "marble_next_r2",
+  "run_id": "20261216-194047-train",
+  "turns": 113,
+  "cost_usd": 1.60024,
+  "stop_reason": "submitted",
+  "is_void": false
+ },
+ "package": {
+  "is_ok": true,
+  "bundle": "/Users/user/ee-rlvr-project/tasks/_ergo_night/marble_next_r2/task_bundle",
+  "title": "[BREAKER LOOP marble_next] MARBLE-NEXT-2 (authored by Ergo, round 2)",
+  "original_failing": "[]"
+ },
+ "recorded": true
+}

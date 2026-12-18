@@ -1,0 +1,7 @@
+build: target nets (10): /M.2/PCIe_{C5x4}.RX0+, /M.2/PCIe_{C5x4}.RX0-, /M.2/PCIe_{C5x4}.RX1+, /M.2/PCIe_{C5x4}.RX1-, /M.2/PCIe_{C5x4}.RX2+, /M.2/PCIe_{C5x4}.RX2-, /M.2/PCIe_{C5x4}.RX3+, /M.2/PCIe_{C5x4}.RX3-, /M.2/PCIe_{C5x4}.CLK+, /M.2/PCIe_{C5x4}.CLK-
+removed 2044 lines (252 copper objects) from starter
+wrote /sandbox/workspace/pcb_task/out/starter
+wrote /sandbox/workspace/pcb_task/out/original
+wrote /sandbox/workspace/pcb_task/task_prompt.md
+gold: passed=True checks=148 failed=[] wall_s=181
+starter: passed=False checks=33 failed=['connectivity_rx0_PCIe_{C5x4}.RX0+', 'connectivity_rx0_PCIe_{C5x4}.RX0-', 'pair_geometry_rx0', 'connectivity_rx1_PCIe_{C5x4}.RX1+', 'connectivity_rx1_PCIe_{C5x4}.RX1-', 'pair_geometry_rx1', 'connectivity_rx2_PCIe_{C5x4}.RX2+', 'connectivity_rx2_PCIe_{C5x4}.RX2-', 'pair_geometry_rx2', 'connectivity_rx3_PCIe_{C5x4}.RX3+', 'connectivity_rx3_PCIe_{C5x4}.RX3-', 'pair_geometry_rx3'] wall_s=107

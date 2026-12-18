@@ -1,0 +1,10 @@
+[23:42:01] resume data dropped from 1 attempt files of runs older than the last 20
+[23:42:01] run 20261216-234157-train: mode=training generator=z-ai/glm-5.3 judge=google/gemini-3.8-flash solvers=[('astra_xhigh', 'openai/gpt-6.3-astra', 1)] prompt=v0 artifacts=file://./runs/20261216-234157-train
+[23:42:01] task 20261216-234157-train-t000: recheck of existing bundle 9b1ccd9e08db3ba1 levers=[]
+[23:43:07]     stage1: PASS
+[23:43:53]     stage2: UNFAIR (2 issues) ["Criterion 'skew_<pair>' is not standard, derivable, or wide-margin (Rule 1c): REVIEW_RULES.md sources the limit (<= 0.1% of routed length) from an internal house rule ('[EE added] rule 22'). In high-speed PCB design and IEEE 802.3 (1000BASE-T / 125 MBd) application notes, intra-pair skew is specified as an absolute time/length tolerance (typically 5–25 mils / 0.13–0.64 mm), not a percentage of routed length. On an 80 mm route, 0.1% is 0.08 mm (3.1 mils / ~0.5 ps), which is tighter than standard Ethernet guidelines and would reject competent layouts designed to standard absolute tolerances.", 'Missing required announcement (Rule 1b): The prompt does not state plainly that an unlisted engineering review decides acceptance and that no checker for it is provided.']
+[00:13:23]     astra_xhigh (openai/gpt-6.3-astra): pass@1 = 1.000 -> stop
+[00:13:23]     decided by astra_xhigh: pass@1 = 1.000 (too_easy); failure modes: {}
+[00:13:23]     => valid (repairs=0, cost=$6.984)
+[00:13:23] done: {'valid': 1}; LLM spend $6.984 over 41 calls {'judge': 0.077, 'solver': 6.908}
+[00:13:23] lever weights: {'esr_esl_antiresonance': 0.5, 'coupled_parasitic_injection': 0.5, 'tolerance_corner_tightening': 0.45, 'multi_constraint_packing': 0.5, 'eseries_value_restriction': 0.45, 'loop_stability_compensation': 0.365, 'damping_network_design': 0.5}

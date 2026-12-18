@@ -75,6 +75,11 @@ AGENT_TOOLS="${SOLVER_AGENT_TOOLS:-Bash,Read,Write,Edit}"
 HOST_PROCESS_KILL_RULES="Bash(kill:*),Bash(pkill:*),Bash(killall:*)"
 DISALLOWED_TOOLS="${SOLVER_DISALLOWED_TOOLS:-WebSearch,WebFetch,Agent,Task},$HOST_PROCESS_KILL_RULES"
 AGENT_PROMPT="Read TASK.md in this directory and carry out the task it describes."
+# Resume: RESUME_SESSION=<Claude session id> continues a stopped main session in the same run folder (paused for the
+# plan's usage limit, or cut off). A fresh pod gets the last saved deliverable, and the caps become what was left.
+RESUME_SESSION="${RESUME_SESSION:-}"
+DEFAULT_RESUME_PROMPT="Your session was paused and is now resumed on a fresh sandbox pod. Your last saved deliverable files were uploaded into the new pod's workspace; anything else you created in the pod (scratch files, caches) is gone, while the files in this local folder are unchanged. Your remaining budget is in RESUME.md in this folder. Continue the task from where you stopped."
+RESUME_PROMPT="${RESUME_PROMPT:-$DEFAULT_RESUME_PROMPT}"   # override when the scratch files were restored too
 HANDIN_PROMPT="Your main budget is used up. You have ${HAND_IN_TURNS} final hand-in replies for one purpose only: stop exploring and immediately write/upload your best current result into the deliverable via ./pod or ./pod-put now, even if it is incomplete or imperfect, then summarize what you delivered. Partial work is graded for progress; an untouched deliverable shows none."
 # Start the CLI in its own session (process group) so the watchdog and limiter can stop it with all its children.
 SETSID_EXEC_PY='import os, sys; os.setsid(); os.execvp(sys.argv[1], sys.argv[1:])'
@@ -273,6 +278,10 @@ start_claude_session() {
   (
     cd "$WORK_DIR"
     unset CLAUDE_CODE_EFFORT_LEVEL
+    # Blind solver: the run folder sits inside this repository, so without this the CLI loads the project's saved
+    # memory notes, which describe hidden grader limits (found 12-15 on MARBLE-DQSB-1).
+    export CLAUDE_CODE_DISABLE_AUTO_MEMORY=1
+    export CLAUDE_CODE_DISABLE_GIT_INSTRUCTIONS=1   # no git snapshot: commit subjects mention the graders
     export CLAUDE_CODE_SUBAGENT_EFFORT="$SUBAGENT_EFFORT"
     export CLAUDE_CODE_MAX_OUTPUT_TOKENS="$MAX_OUTPUT_TOKENS_PER_TURN"
     exec python3 -c "$SETSID_EXEC_PY" \
@@ -323,7 +332,11 @@ run_main_phase() {
   date +%s > "$OUT_DIR/start_epoch"
   local start_epoch
   start_epoch="$(cat "$OUT_DIR/start_epoch")"
-  start_claude_session "$AGENT_PROMPT" "$MAX_TURNS" "$OUT_DIR/events.jsonl"
+  if [ -n "$RESUME_SESSION" ]; then
+    start_claude_session "$RESUME_PROMPT" "$MAX_TURNS" "$OUT_DIR/events.jsonl" --resume "$RESUME_SESSION"
+  else
+    start_claude_session "$AGENT_PROMPT" "$MAX_TURNS" "$OUT_DIR/events.jsonl"
+  fi
   echo "$SESSION_PID" > "$OUT_DIR/pid"
   start_watchdog "$OUT_DIR/events.jsonl" "$OUT_DIR/pid" "$OUT_DIR/watchdog.log"
   start_limiter "$OUT_DIR/limiter.log" "$OUT_DIR/limits.json" "$OUT_DIR/limits_state.json" "$OUT_DIR/events.jsonl" \
@@ -545,6 +558,60 @@ print("FINAL:", final_message)
 PY
 }
 
+# Resume only: keep the earlier part's logs as <name>.partN and print the part number used.
+archive_previous_part() {
+  local part=1
+  while [ -e "$OUT_DIR/events.part$part.jsonl" ]; do part=$((part + 1)); done
+  local name
+  for name in events.jsonl limits_state.json limiter.log watchdog.log STOP.txt LEAK.txt exit_codes.json pid; do
+    [ -e "$OUT_DIR/$name" ] && mv "$OUT_DIR/$name" "$OUT_DIR/${name%.*}.part$part.${name##*.}"
+  done
+  echo "$part"
+}
+
+# Print the remaining caps as shell assignments (a function of its own: bash 3.2 misparses a heredoc inside $(...)).
+print_remaining_caps() {
+  python3 - "$OUT_DIR" "$COST_CAP_USD" "$MAX_TURNS" "$MAX_OUTPUT_TOKENS_TOTAL" "$TASK_TIMEOUT_S" <<'PY'
+import glob, json, os, sys
+out_dir, cost_cap_usd, max_turns, max_tokens, timeout_s = sys.argv[1], float(sys.argv[2]), *map(int, sys.argv[3:])
+MIN_TURNS, MIN_TIMEOUT_S = 1, 60
+used = {"turns": 0, "api_equivalent_usd": 0.0, "output_tokens": 0, "elapsed_s": 0}
+for path in glob.glob(os.path.join(out_dir, "limits_state.part*.json")):
+    state = json.load(open(path))
+    for key in used:
+        used[key] += state.get(key) or 0
+print(f"COST_CAP_USD={max(cost_cap_usd - used['api_equivalent_usd'], 0):.2f}")
+print(f"MAX_TURNS={max(max_turns - used['turns'], MIN_TURNS)}")
+print(f"MAX_OUTPUT_TOKENS_TOTAL={max(max_tokens - used['output_tokens'], 0)}")
+print(f"TASK_TIMEOUT_S={max(timeout_s - used['elapsed_s'], MIN_TIMEOUT_S)}")
+json.dump(used, open(os.path.join(out_dir, "resume_used_before.json"), "w"), indent=1)
+PY
+}
+
+# Resume only: lower each cap by what the earlier parts used (their saved limiter states) and write RESUME.md.
+reduce_caps_to_remaining() {
+  local assignments
+  assignments="$(print_remaining_caps)" || fail "could not read the earlier parts' usage"
+  eval "$assignments"
+  cat > "$WORK_DIR/RESUME.md" <<TEXT
+# Resumed session: remaining budget
+- Replies: $MAX_TURNS
+- Output tokens: $MAX_OUTPUT_TOKENS_TOTAL
+- Cost: \$$COST_CAP_USD at list prices
+- Time: $((TASK_TIMEOUT_S / 60)) minutes
+TEXT
+}
+
+# Resume only: upload every file of the last saved deliverable into the new pod's workspace.
+restore_deliverable_to_pod() {
+  local file
+  for file in "$OUT_DIR/deliverable"/*; do
+    [ -f "$file" ] || continue
+    (cd "$WORK_DIR" && ./pod-put "$file" "$(basename "$file")") | grep -q "^wrote " \
+      || fail "could not restore $(basename "$file") into the pod"
+  done
+}
+
 validate_inputs
 resolve_helpers_dir "$WATCHDOG_HELPER" "$LIMITER_HELPER"
 RUNS_DIR="${OUTSIDE_RUNS_DIR:-$HELPERS_DIR/runs}"
@@ -560,14 +627,24 @@ BRIDGE_PID=""
 IS_BRIDGE_FINISHED=0
 trap cleanup EXIT INT TERM
 
-rm -rf "$RUN_DIR"
+if [ -n "$RESUME_SESSION" ]; then
+  [ -d "$OUT_DIR/deliverable" ] || fail "nothing to resume: $OUT_DIR/deliverable is missing"
+else
+  rm -rf "$RUN_DIR"
+fi
 mkdir -p "$WORK_DIR" "$OUT_DIR"
 OUT_DIR="$(cd "$OUT_DIR" && pwd)"                  # absolute: sessions and the bridge run in other folders
 WORK_DIR="$(cd "$WORK_DIR" && pwd)"
 write_pod_scripts
-write_task_file
+if [ -n "$RESUME_SESSION" ]; then
+  echo "resuming session $RESUME_SESSION as part $(( $(archive_previous_part) + 1 ))"
+  reduce_caps_to_remaining
+else
+  write_task_file
+fi
 write_main_limits_json
 start_bridge
+[ -n "$RESUME_SESSION" ] && restore_deliverable_to_pod
 record_pod_attestation
 run_main_phase
 run_handin_phase

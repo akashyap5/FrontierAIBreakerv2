@@ -1,0 +1,31 @@
+{
+ "author": {
+  "bundle": "/Users/user/ee-rlvr-project/tasks/_ergo_night/cm4_stk2_r1/bundle",
+  "folder": "cm4_stk2_r1",
+  "run_id": "20261213-203509-train",
+  "turns": 94,
+  "cost_usd": 1.17956,
+  "stop_reason": "submitted",
+  "is_void": false
+ },
+ "package": {
+  "is_ok": true,
+  "bundle": "/Users/user/ee-rlvr-project/tasks/_ergo_night/cm4_stk2_r1/task_bundle",
+  "title": "[BREAKER LOOP cm4_stk2] CM4-STK-1 (authored by Ergo, round 1)",
+  "original_failing": "[]"
+ },
+ "ladder": [
+  {
+   "label": "FABLE",
+   "tag": "cm4_stk2_r1_fable",
+   "out_dir": "/Users/user/ee-rlvr-project/breaker_loop/rounds/cm4_stk2/runs/cm4_stk2_r1_fable/out",
+   "run_id": "20261214-002313-outside-cm4_stk2_r1_fable",
+   "rollout": "fable_0",
+   "verdict": "VOID",
+   "failing_checks": [],
+   "lane_score": null,
+   "lanes_passed": {},
+   "stop_reason": null
+  }
+ ]
+}

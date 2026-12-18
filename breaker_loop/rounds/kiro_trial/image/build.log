@@ -1,0 +1,87 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 411B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/ee-worker:local-adb46
+#2 DONE 0.2s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 2B done
+#3 DONE 0.0s
+
+#4 [1/3] FROM docker.io/library/ee-worker:local-adb46@sha256:d3c2d9fb3f53e1fa6180f2d587b53d2766717e57720c2f1083cc76f032b53e4c
+#4 resolve docker.io/library/ee-worker:local-adb46@sha256:d3c2d9fb3f53e1fa6180f2d587b53d2766717e57720c2f1083cc76f032b53e4c done
+#4 CACHED
+
+#5 [2/3] RUN apt-get update && apt-get install -y --no-install-recommends curl unzip ca-certificates && rm -rf /var/lib/apt/lists/*
+#5 0.350 Get:1 http://deb.debian.org/debian trixie InRelease [140 kB]
+#5 0.381 Get:2 http://deb.debian.org/debian trixie-updates InRelease [47.3 kB]
+#5 0.392 Get:3 http://deb.debian.org/debian-security trixie-security InRelease [43.4 kB]
+#5 0.403 Get:4 http://deb.debian.org/debian trixie/main arm64 Packages [9615 kB]
+#5 1.198 Get:5 http://deb.debian.org/debian trixie-updates/main arm64 Packages [1108 B]
+#5 1.204 Get:6 http://deb.debian.org/debian-security trixie-security/main arm64 Packages [333 kB]
+#5 1.829 Fetched 10.2 MB in 2s (6040 kB/s)
+#5 1.829 Reading package lists...
+#5 2.130 Reading package lists...
+#5 2.423 Building dependency tree...
+#5 2.499 Reading state information...
+#5 2.604 ca-certificates is already the newest version (20250419+deb13u1).
+#5 2.604 Suggested packages:
+#5 2.604   zip
+#5 2.604 Recommended packages:
+#5 2.604   bash-completion
+#5 2.626 The following NEW packages will be installed:
+#5 2.627   curl unzip
+#5 2.774 0 upgraded, 2 newly installed, 0 to remove and 56 not upgraded.
+#5 2.774 Need to get 426 kB of archives.
+#5 2.774 After this operation, 1022 kB of additional disk space will be used.
+#5 2.774 Get:1 http://deb.debian.org/debian trixie/main arm64 curl arm64 8.14.1-2+deb13u7 [263 kB]
+#5 2.826 Get:2 http://deb.debian.org/debian trixie/main arm64 unzip arm64 6.0-29+deb13u1 [164 kB]
+#5 3.235 Fetched 426 kB in 0s (2191 kB/s)
+#5 3.252 Selecting previously unselected package curl.
+#5 3.252 (Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 82089 files and directories currently installed.)
+#5 3.484 Preparing to unpack .../curl_8.14.1-2+deb13u7_arm64.deb ...
+#5 3.485 Unpacking curl (8.14.1-2+deb13u7) ...
+#5 3.512 Selecting previously unselected package unzip.
+#5 3.515 Preparing to unpack .../unzip_6.0-29+deb13u1_arm64.deb ...
+#5 3.516 Unpacking unzip (6.0-29+deb13u1) ...
+#5 3.545 Setting up unzip (6.0-29+deb13u1) ...
+#5 3.547 Setting up curl (8.14.1-2+deb13u7) ...
+#5 DONE 3.6s
+
+#6 [3/3] RUN curl -fsSL https://cli.kiro.dev/install | bash
+#6 0.484 Kiro CLI installer:
+#6 0.484 
+#6 0.787 Downloading package...
+#6 9.539 ✓ Downloaded and extracted
+#6 10.65 Installed kiro-cli to /sandbox/.local/bin
+#6 10.70 
+#6 10.70 NOTE: /sandbox/.local/bin is not on your PATH.
+#6 10.70 To use kiro-cli, add this line to your shell configuration file
+#6 10.70 (e.g. ~/.zshrc, ~/.bashrc or ~/.profile):
+#6 10.70 
+#6 10.70     export PATH="/sandbox/.local/bin:$PATH"
+#6 10.70 
+#6 10.70 Then open a new terminal, or run the line above in this one.
+#6 10.70 ✓ Package installed successfully
+#6 10.70 
+#6 10.70 🎉 Installation complete! Happy coding!
+#6 10.70 
+#6 10.70 Next steps:
+#6 10.70 Use the command "kiro-cli" to get started!
+#6 10.70 
+#6 DONE 10.9s
+
+#7 exporting to image
+#7 exporting layers
+#7 exporting layers 3.1s done
+#7 exporting manifest sha256:f497a5f81e42346cf83accad071d6c7d747bb5ac155b60b08e8605b9b3c490ae done
+#7 exporting config sha256:9cfd5a0dee1bb984f82a1a16b3a75c1438969d1d2fae65b8237aae637eba5852 done
+#7 exporting attestation manifest sha256:dc406cb03a6b6a895d99e730fc9e1015ebc37bafb21ff286cb0650b8881c9152 done
+#7 exporting manifest list sha256:f35f424c3ee32cf0daa0b6bccc815d7982b3bef99a0954f9892cc95490e3225e done
+#7 naming to docker.io/library/ee-kiro:trial done
+#7 unpacking to docker.io/library/ee-kiro:trial
+#7 unpacking to docker.io/library/ee-kiro:trial 0.5s done
+#7 DONE 3.6s

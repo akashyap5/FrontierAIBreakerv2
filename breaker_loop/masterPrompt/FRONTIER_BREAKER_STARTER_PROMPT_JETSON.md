@@ -15,8 +15,8 @@ List the levers you use in the `## Levers` section of your strategy report (not 
   should be able to finish the route in about 50 replies if it notices what an engineer would check.
 
 ## Keep it fair
-- No gold has to pass. The blacked-out starter must fail. Run the grader once on the original routing as a
-  calibration report: record each check's value, no pass required. A failure on anything other than the [EE added]
+- The blacked-out starter must fail. Run the grader once on the original routing as a
+  calibration report: record each check's value. A failure on anything other than the [EE added]
   limits (spacing, impedance, skew) means a grader bug: fix it. Never relax an EE limit to make the original pass.
 - The review stays hidden, but the prompt states the engineering job fully: the interface, its data rate, the
   stack-up and any fact an engineer needs that is not in the board. Nothing the grader checks may contradict the

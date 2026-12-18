@@ -1,0 +1,7 @@
+build: target nets (12): FMC1_LA_2_P, FMC1_LA_2_N, FMC1_LA_5_P, FMC1_LA_5_N, FMC1_LA_10_P, FMC1_LA_10_N, FMC1_LA_12_P, FMC1_LA_12_N, FMC1_LA_23_P, FMC1_LA_23_N, FMC1_LA_26_P, FMC1_LA_26_N
+removed 1488 lines (186 copper objects) from starter
+wrote /sandbox/workspace/pcb_task/out/starter
+wrote /sandbox/workspace/pcb_task/out/original
+wrote /sandbox/workspace/pcb_task/task_prompt.md
+gold: passed=True checks=210 failed=[] wall_s=150
+starter: passed=False checks=38 failed=['connectivity_la2_FMC1_LA_2_P', 'connectivity_la2_FMC1_LA_2_N', 'pair_geometry_la2', 'connectivity_la5_FMC1_LA_5_P', 'connectivity_la5_FMC1_LA_5_N', 'pair_geometry_la5', 'connectivity_la10_FMC1_LA_10_P', 'connectivity_la10_FMC1_LA_10_N', 'pair_geometry_la10', 'connectivity_la12_FMC1_LA_12_P', 'connectivity_la12_FMC1_LA_12_N', 'pair_geometry_la12'] wall_s=105

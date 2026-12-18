@@ -1,0 +1,12 @@
+{
+ "label": "NEON_XHIGH",
+ "tag": "marble_next1_neon_r1_neon_xhigh",
+ "out_dir": "/Users/user/ee-rlvr-project/breaker_loop/rounds/marble_next1_neon/runs/marble_next1_neon_r1_neon_xhigh/out",
+ "run_id": "20261216-211417-outside-marble_next1_neon_r1_neon_xhigh",
+ "rollout": "neon_0",
+ "verdict": "PASS",
+ "failing_checks": [],
+ "lane_score": null,
+ "lanes_passed": {},
+ "stop_reason": null
+}

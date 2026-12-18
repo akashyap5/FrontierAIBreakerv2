@@ -1,0 +1,45 @@
+{
+ "author": {
+  "bundle": "/Users/user/ee-rlvr-project/tasks/_ergo_night/marble_dqsa_r1/bundle",
+  "folder": "marble_dqsa_r1",
+  "run_id": "20261215-104248-train",
+  "turns": 114,
+  "cost_usd": 1.4819,
+  "stop_reason": "submitted",
+  "is_void": false
+ },
+ "package": {
+  "is_ok": true,
+  "bundle": "/Users/user/ee-rlvr-project/tasks/_ergo_night/marble_dqsa_r1/task_bundle",
+  "title": "[BREAKER LOOP marble_dqsa] MARBLE-DQSA-1 (authored by Ergo, round 1)",
+  "original_failing": "[]"
+ },
+ "recorded": true,
+ "ladder": [
+  {
+   "label": "ASTRA",
+   "tag": "marble_dqsa_r1_astra",
+   "out_dir": "/Users/user/ee-rlvr-project/breaker_loop/rounds/marble_dqsa/runs/marble_dqsa_r1_astra/out",
+   "run_id": "20261215-124008-outside-marble_dqsa_r1_astra",
+   "rollout": "astra_0",
+   "verdict": "FAIL",
+   "failing_checks": [
+    "spacing_share_dqs1_DDR3_DQS1_P",
+    "spacing_share_ok_dqs1_DDR3_DQS1_P",
+    "spacing_min_gap_dqs1_DDR3_DQS1_P_F.Cu",
+    "spacing_signal_dqs1_DDR3_DQS1_P",
+    "spacing_share_dqs1_DDR3_DQS1_N",
+    "spacing_share_ok_dqs1_DDR3_DQS1_N",
+    "spacing_min_gap_dqs1_DDR3_DQS1_N_F.Cu",
+    "spacing_signal_dqs1_DDR3_DQS1_N",
+    "spacing_min_gap_dqs7_DDR3_DQS7_P_F.Cu",
+    "spacing_signal_dqs7_DDR3_DQS7_P",
+    "spacing_min_gap_dqs7_DDR3_DQS7_N_F.Cu",
+    "spacing_signal_dqs7_DDR3_DQS7_N"
+   ],
+   "lane_score": null,
+   "lanes_passed": {},
+   "stop_reason": null
+  }
+ ]
+}

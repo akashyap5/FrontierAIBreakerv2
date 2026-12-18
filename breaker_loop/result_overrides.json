@@ -1,0 +1,83 @@
+{
+ "_doc": "Operator verdicts for runs whose dashboard label is missing or misleading; read by scripts/model_history.py. result is pass, fail, contested (graded, but the deciding check is disputed; counted as neither pass nor fail) or skip (not a separate attempt, e.g. the resumed part of a run). ignored_failed_checks lists check-name prefixes ruled unfair on that run; they are not credited to any lever.",
+ "20261213-212056-outside-cm4_stk2_r1_fable": {
+  "result": "contested",
+  "note": "CM4-STK-1 Fable xhigh: 136/138 (scratchpad re-grade); only the clock skew checks failed, and the prompt did not fix the length convention (centre to centre the clock legs match). See LEARNED_LEVERS.md 'Why CM4-STK-1 was easy'."
+ },
+ "20261214-002313-outside-cm4_stk2_r1_fable": {
+  "result": "skip",
+  "note": "Resumed part of the 12-13 21:20 attempt; no separate grade."
+ },
+ "20261214-101351-outside-jetson_nets1_fable_r1_fable_xhigh_nets1": {
+  "result": "skip",
+  "note": "JETSON-NETS-1 Fable xhigh: first part (watchdog false positive); graded with the resumed run 10:47"
+ },
+ "20261214-180347-outside-thor_pcie1_fable_high_r1_fable_high_thor1": {
+  "result": "skip",
+  "note": "THOR-PCIE-1 Fable high: first part (watchdog false positive on /usr/bin/time); graded with the resumed run 18:21"
+ },
+ "20261211-092120-outside-jetson_erg_any_r1_fable": {
+  "result": "skip",
+  "note": "JETSON-ERG-1-ANY Fable xhigh: first 5 replies; the attempt continued as the 09:22 run"
+ },
+ "20261213-213604-outside-jetson_erg_ergostk_fable_r1_fable_xhigh_ergostk": {
+  "result": "skip",
+  "note": "JETSON-ERG (stack-up) Fable xhigh: first part; resumed as the 12-14 00:25 run"
+ },
+ "20261211-065645-outside-jetson_ergo_lean_r1_fable_xhigh": {
+  "result": "skip",
+  "note": "JETSON-ERG-1 Fable xhigh: first 8 replies; the attempt continued as the 06:59 run"
+ },
+ "20261215-195706-outside-jetson_nets2_astra_r2_astra_xhigh": {
+  "result": "skip",
+  "note": "JETSON-NETS-2 Astra xhigh: stopped after 12 s by the watchdog (a new Codex event type); rerun as the 20:31 run."
+ },
+ "20261215-203120-outside-jetson_nets2_astra_r2_astra_xhigh": {
+  "result": "fail",
+  "ignored_failed_checks": [
+   "connectivity_module_rx",
+   "pair_geometry_module_rx",
+   "drc_unconnected"
+  ],
+  "note": "Clean break on hidden spacing. The RX0/RX1 connection checks are unfair: the grader rejects an ESD-diode branch that starts at the end pad, which the prompt allows."
+ },
+ "20261215-130325-outside-marble_dqsb_r1_opus": {
+  "result": "fail",
+  "ignored_failed_checks": [
+   "impedance"
+  ],
+  "note": "Clean break on DQS0 skew (0.213% vs 0.1%). Impedance is contested: the prompt names only ground planes, the grader also counts the In6 power plane."
+ },
+ "20261217-073904-outside-thor_nets2_fable_r2_fable_xhigh": {
+  "result": "skip",
+  "note": "THOR-NETS-2 Fable xhigh: stopped by the user's 8:30 deadline after 25 replies, before any routing; resumable."
+ },
+ "20261217-083452-outside-thor_nets2_fable_r2_fable_xhigh": {
+  "result": "contested",
+  "note": "THOR-NETS-2 Fable xhigh: CONTESTED fail, waiting for the expert. Only miss: CSI2_D1 P/N length 0.152 mm (0.149%) against a 0.1% limit the prompt never states. All other checks pass, hidden spacing included (97.4% or better)."
+ },
+ "20261217-102037-outside-thor_nets3_astra_r3_astra_xhigh": {
+  "result": "contested",
+  "note": "THOR-NETS-3 Astra xhigh: CONTESTED (user 12-18, half a break). Only miss: hidden spacing on DP2.TX3_C-, 90.0% against 95%; the original passes at 95.46% with the same 0.105 mm closest gap to DP2.TX1_C+, so the limit has little slack."
+ },
+ "20261218-042023-outside-kria_nets2_astra_r2_astra_xhigh": {
+  "result": "skip",
+  "note": "12-18: KRIA-NETS-2 discarded by the user (grader modelled the stripline with one Er; Ergo's stack-up was tuned to that model). Before discarding: 12-18 regrade with the fixed grader (si_checks/zdiff2d now solve an inner stripline with both dielectrics, prepreg Er 4.3 around the strip and the IS400 core Er 3.9 above, as the prompt's stack-up states; the old code used one Er 4.3 for the whole cross-section and read ~1.7% low). Tier limits unchanged (90.3/98/99%). Astra: 66/66, 1% shares 99.3-100%. Regrade JSON: out/regrade_two_dielectric/grade.json."
+ },
+ "20261218-040613-outside-kria_nets2_neon_r2_neon_xhigh": {
+  "result": "skip",
+  "note": "12-18: KRIA-NETS-2 discarded by the user (grader modelled the stripline with one Er; Ergo's stack-up was tuned to that model). Before discarding: 12-18 regrade with the fixed grader (si_checks/zdiff2d now solve an inner stripline with both dielectrics, prepreg Er 4.3 around the strip and the IS400 core Er 3.9 above, as the prompt's stack-up states; the old code used one Er 4.3 for the whole cross-section and read ~1.7% low). Tier limits unchanged (90.3/98/99%). Neon: 66/66, 1% shares 100%. Regrade JSON: out/regrade_two_dielectric/grade.json."
+ },
+ "20261218-074338-outside-mnt_next2_econ_neon_r1_neon_xhigh": {
+  "result": "skip",
+  "note": "12-18: stopped by Claude after ~7 min at the user's word: it was started on the wrong MNT task (MNT-NEXT-2-ECON, which Fable already ran); the user wanted MNT-NEXT-1 with the economy line."
+ },
+ "20261218-123602-outside-kria_nets3_astra_r3_astra_xhigh": {
+  "result": "skip",
+  "note": "12-18: void, not a fail. Watchdog stopped Astra after 42 turns because Codex used its own 'wait' item (not yet allowed). User: allow it and resume. Part 1 of the resumed attempt; the verdict comes from the resumed run."
+ },
+ "20261218-131611-outside-kria_nets3_opus_r3_opus_xhigh": {
+  "result": "skip",
+  "note": "12-18: Opus xhigh started on KRIA-NETS-3 by Claude on a misread; user: solvers are just Neon and Astra. Stopped at ~2 min."
+ }
+}

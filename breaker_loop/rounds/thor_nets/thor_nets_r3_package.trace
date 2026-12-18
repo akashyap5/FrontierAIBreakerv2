@@ -1,0 +1,7 @@
+build: target nets (6): /SoM_IO2/DP2.TX0_C+, /SoM_IO2/DP2.TX0_C-, /SoM_IO2/DP2.TX2_C+, /SoM_IO2/DP2.TX2_C-, /SoM_IO2/DP2.TX3_C+, /SoM_IO2/DP2.TX3_C-
+removed 2760 lines (336 copper objects) from starter
+wrote /sandbox/workspace/pcb_task/out/starter
+wrote /sandbox/workspace/pcb_task/out/original
+wrote /sandbox/workspace/pcb_task/task_prompt.md
+gold: passed=True checks=88 failed=[] wall_s=135
+starter: passed=False checks=24 failed=['connectivity_tx0_DP2.TX0_C+', 'connectivity_tx0_DP2.TX0_C-', 'pair_geometry_tx0', 'connectivity_tx2_DP2.TX2_C+', 'connectivity_tx2_DP2.TX2_C-', 'pair_geometry_tx2', 'connectivity_tx3_DP2.TX3_C+', 'connectivity_tx3_DP2.TX3_C-', 'pair_geometry_tx3', 'pair_mean_match', 'drc_unconnected', 'drc_unconnected_detail'] wall_s=90

@@ -1,0 +1,42 @@
+12-14 18:21 loop mnt_next: 1 round(s), author prompt /Users/user/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
+12-14 18:53 round 1: author 20261214-182111-train, 79 turns, $1.31
+12-14 18:54 round 1: package FAILED; original routing fails (no grade) (calibration)
+Traceback (most recent call last):
+  File "/Users/user/ee-rlvr-project/breaker_loop/run_breaker_loop.py", line 963, in <module>
+    main()
+  File "/Users/user/ee-rlvr-project/breaker_loop/run_breaker_loop.py", line 954, in main
+    if not run_round(loop, round_number):
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/user/ee-rlvr-project/breaker_loop/run_breaker_loop.py", line 918, in run_round
+    packaged = repair_packaging(loop, round_number, state, packaged)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/user/ee-rlvr-project/breaker_loop/run_breaker_loop.py", line 534, in repair_packaging
+    ergo_until_finished(loop, round_number, state, step, repair_budget_usd(loop))
+  File "/Users/user/ee-rlvr-project/breaker_loop/run_breaker_loop.py", line 422, in ergo_until_finished
+    record.update(run_ergo(loop, record["folder"], budget_usd, record.get("cost_usd", 0), resume_from))
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/user/ee-rlvr-project/breaker_loop/run_breaker_loop.py", line 439, in run_ergo
+    paths = glob.glob(os.path.join(rollouts_dir(match.group(1)), "ergo*.json")) if match else []
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/user/ee-rlvr-project/breaker_loop/run_breaker_loop.py", line 451, in rollouts_dir
+    return glob.glob(os.path.join(REPO, "runs", run_id, "tasks", "*", "rollouts"))[0]
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range
+12-14 18:55 loop mnt_next: 1 round(s), author prompt /Users/user/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
+12-14 18:55 round 1: author 20261214-182111-train, 79 turns, $1.31
+12-14 18:56 round 1: package ok: starter fails; original routing fails [] (calibration)
+12-14 18:56 round 1: recorded; frontier not broken
+12-14 18:56 loop mnt_next: done; Ergo spent $1.31 in all
+12-14 21:10 loop mnt_next: 2 round(s), author prompt /Users/user/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
+12-14 21:10 round 1: author 20261214-182111-train, 79 turns, $1.31
+12-14 21:43 round 2: author 20261214-211018-train, 76 turns, $1.24
+12-14 21:45 round 2: package ok: starter fails; original routing fails [] (calibration)
+12-14 21:45 round 2: recorded; frontier not broken
+12-14 21:45 loop mnt_next: done; Ergo spent $2.56 in all
+12-14 21:46 loop mnt_next: 2 round(s), author prompt /Users/user/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
+12-14 21:46 round 1: author 20261214-182111-train, 79 turns, $1.31
+12-14 21:47 loop mnt_next: 2 round(s), author prompt /Users/user/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
+12-14 21:47 round 1: author 20261214-182111-train, 79 turns, $1.31
+12-14 21:47 round 2: author 20261214-211018-train, 76 turns, $1.24
+12-14 22:42 round 2: FABLE PASS lane score 0.0 stop completed []
+12-14 22:42 loop mnt_next: done; Ergo spent $2.56 in all

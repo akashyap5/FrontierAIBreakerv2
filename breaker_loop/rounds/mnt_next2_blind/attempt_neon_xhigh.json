@@ -1,0 +1,16 @@
+{
+ "label": "NEON_XHIGH",
+ "tag": "mnt_next2_blind_r2_neon_xhigh",
+ "out_dir": "/Users/user/ee-rlvr-project/breaker_loop/rounds/mnt_next2_blind/runs/mnt_next2_blind_r2_neon_xhigh/out",
+ "run_id": "20261215-150835-outside-mnt_next2_blind_r2_neon_xhigh",
+ "rollout": "neon_0",
+ "verdict": "PASS",
+ "failing_checks": [],
+ "lane_score": 0.0,
+ "lanes_passed": {
+  "0": false,
+  "1": false,
+  "2": false
+ },
+ "stop_reason": null
+}

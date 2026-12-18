@@ -1,0 +1,6 @@
+[18:54:13] run 20261214-185408-train: mode=training generator=z-ai/glm-5.3 judge=google/gemini-3.8-flash solvers=[('ergo', 'amazon/ergo-1.0', 1)] prompt=v0 artifacts=file://./runs/20261214-185408-train
+[18:54:13] task 20261214-185408-train-t000: recheck of existing bundle 57b1fc91ef203963 levers=[]
+[18:54:38]     stage1: FAIL ['nop_starter']
+[18:54:38]     => rejected_stage1 (repairs=0, cost=$0.000)
+[18:54:38] done: {'rejected_stage1': 1}; LLM spend $0.000 over 0 calls {}
+[18:54:38] lever weights: {'esr_esl_antiresonance': 0.5, 'coupled_parasitic_injection': 0.5, 'tolerance_corner_tightening': 0.45, 'multi_constraint_packing': 0.5, 'eseries_value_restriction': 0.45, 'loop_stability_compensation': 0.365, 'damping_network_design': 0.5}

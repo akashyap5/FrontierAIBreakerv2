@@ -1,0 +1,21 @@
+{
+ "label": "ASTRA_XHIGH",
+ "tag": "kria_nets2_astra_r2_astra_xhigh",
+ "out_dir": "/Users/user/ee-rlvr-project/breaker_loop/rounds/kria_nets2_astra/runs/kria_nets2_astra_r2_astra_xhigh/out",
+ "run_id": "20261218-042023-outside-kria_nets2_astra_r2_astra_xhigh",
+ "rollout": "astra_0",
+ "verdict": "FAIL",
+ "failing_checks": [
+  "impedance_within_1pct_c2m_GTR_DP2_C2M_P",
+  "impedance_tiers_c2m_GTR_DP2_C2M_P",
+  "impedance_within_1pct_c2m_GTR_DP2_C2M_N",
+  "impedance_tiers_c2m_GTR_DP2_C2M_N",
+  "impedance_within_1pct_m2c_GTR_DP2_M2C_P",
+  "impedance_tiers_m2c_GTR_DP2_M2C_P",
+  "impedance_within_1pct_m2c_GTR_DP2_M2C_N",
+  "impedance_tiers_m2c_GTR_DP2_M2C_N"
+ ],
+ "lane_score": null,
+ "lanes_passed": {},
+ "stop_reason": null
+}

@@ -1,0 +1,7 @@
+build: target nets (8): /SoM_IO2/DP1.TX0_C+, /SoM_IO2/DP1.TX0_C-, /SoM_IO2/DP1.TX1_C+, /SoM_IO2/DP1.TX1_C-, /SoM_IO2/DP1.TX2_C+, /SoM_IO2/DP1.TX2_C-, /SoM_IO2/DP1.TX3_C+, /SoM_IO2/DP1.TX3_C-
+removed 5812 lines (714 copper objects) from starter
+wrote /sandbox/workspace/pcb_task/out/starter
+wrote /sandbox/workspace/pcb_task/out/original
+wrote /sandbox/workspace/pcb_task/task_prompt.md
+gold: passed=False checks=121 failed=['spacing_share_tx0_DP1.TX0_C+', 'spacing_signal_tx0_DP1.TX0_C+', 'spacing_share_tx1_DP1.TX1_C+', 'spacing_signal_tx1_DP1.TX1_C+', 'spacing_share_tx1_DP1.TX1_C-', 'spacing_signal_tx1_DP1.TX1_C-', 'spacing_share_tx2_DP1.TX2_C+', 'spacing_signal_tx2_DP1.TX2_C+', 'spacing_share_tx2_DP1.TX2_C-', 'spacing_signal_tx2_DP1.TX2_C-', 'spacing_share_tx3_DP1.TX3_C+', 'spacing_signal_tx3_DP1.TX3_C+'] wall_s=225
+starter: passed=False checks=28 failed=['connectivity_tx0_DP1.TX0_C+', 'connectivity_tx0_DP1.TX0_C-', 'pair_geometry_tx0', 'connectivity_tx1_DP1.TX1_C+', 'connectivity_tx1_DP1.TX1_C-', 'pair_geometry_tx1', 'connectivity_tx2_DP1.TX2_C+', 'connectivity_tx2_DP1.TX2_C-', 'pair_geometry_tx2', 'connectivity_tx3_DP1.TX3_C+', 'connectivity_tx3_DP1.TX3_C-', 'pair_geometry_tx3'] wall_s=91

@@ -1,0 +1,976 @@
+{
+ "passed": true,
+ "reward": 1.0,
+ "checks": [
+  {
+   "name": "board_integrity",
+   "passed": true,
+   "detail": "only target copper and GND vias changed",
+   "margin": null
+  },
+  {
+   "name": "connectivity_eth0_ETH0_A+",
+   "passed": true,
+   "detail": "one unbranched chain",
+   "margin": null
+  },
+  {
+   "name": "length_eth0_ETH0_A+",
+   "value": 80.7145,
+   "lo": 0,
+   "hi": 120.0,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.327379
+  },
+  {
+   "name": "connectivity_eth0_ETH0_A-",
+   "passed": true,
+   "detail": "one unbranched chain",
+   "margin": null
+  },
+  {
+   "name": "length_eth0_ETH0_A-",
+   "value": 80.7145,
+   "lo": 0,
+   "hi": 120.0,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.327379
+  },
+  {
+   "name": "coupled_fraction_eth0",
+   "value": 1.0,
+   "lo": 0.85,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.176471
+  },
+  {
+   "name": "min_edge_gap_eth0",
+   "value": 0.2,
+   "lo": 0.1,
+   "hi": null,
+   "unit": "mm",
+   "passed": true,
+   "margin": 1.0
+  },
+  {
+   "name": "skew_eth0",
+   "value": 0.0,
+   "lo": 0,
+   "hi": 0.08071,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "skew_fraction_eth0",
+   "passed": true,
+   "detail": "0.000000 mm mismatch / 80.7145 mm pair length = 0.00000% (limit 0.1%)",
+   "margin": null
+  },
+  {
+   "name": "connectivity_eth1_ETH0_B+",
+   "passed": true,
+   "detail": "one unbranched chain",
+   "margin": null
+  },
+  {
+   "name": "length_eth1_ETH0_B+",
+   "value": 80.8388,
+   "lo": 0,
+   "hi": 120.0,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.326343
+  },
+  {
+   "name": "connectivity_eth1_ETH0_B-",
+   "passed": true,
+   "detail": "one unbranched chain",
+   "margin": null
+  },
+  {
+   "name": "length_eth1_ETH0_B-",
+   "value": 80.8388,
+   "lo": 0,
+   "hi": 120.0,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.326343
+  },
+  {
+   "name": "coupled_fraction_eth1",
+   "value": 1.0,
+   "lo": 0.85,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.176471
+  },
+  {
+   "name": "min_edge_gap_eth1",
+   "value": 0.2,
+   "lo": 0.1,
+   "hi": null,
+   "unit": "mm",
+   "passed": true,
+   "margin": 1.0
+  },
+  {
+   "name": "skew_eth1",
+   "value": 0.0,
+   "lo": 0,
+   "hi": 0.08084,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "skew_fraction_eth1",
+   "passed": true,
+   "detail": "0.000000 mm mismatch / 80.8388 mm pair length = 0.00000% (limit 0.1%)",
+   "margin": null
+  },
+  {
+   "name": "connectivity_eth2_ETH0_C+",
+   "passed": true,
+   "detail": "one unbranched chain",
+   "margin": null
+  },
+  {
+   "name": "length_eth2_ETH0_C+",
+   "value": 80.9631,
+   "lo": 0,
+   "hi": 120.0,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.325308
+  },
+  {
+   "name": "connectivity_eth2_ETH0_C-",
+   "passed": true,
+   "detail": "one unbranched chain",
+   "margin": null
+  },
+  {
+   "name": "length_eth2_ETH0_C-",
+   "value": 80.9631,
+   "lo": 0,
+   "hi": 120.0,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.325308
+  },
+  {
+   "name": "coupled_fraction_eth2",
+   "value": 1.0,
+   "lo": 0.85,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.176471
+  },
+  {
+   "name": "min_edge_gap_eth2",
+   "value": 0.2,
+   "lo": 0.1,
+   "hi": null,
+   "unit": "mm",
+   "passed": true,
+   "margin": 1.0
+  },
+  {
+   "name": "skew_eth2",
+   "value": 0.0,
+   "lo": 0,
+   "hi": 0.08096,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "skew_fraction_eth2",
+   "passed": true,
+   "detail": "0.000000 mm mismatch / 80.9631 mm pair length = 0.00000% (limit 0.1%)",
+   "margin": null
+  },
+  {
+   "name": "connectivity_eth3_ETH0_D+",
+   "passed": true,
+   "detail": "one unbranched chain",
+   "margin": null
+  },
+  {
+   "name": "length_eth3_ETH0_D+",
+   "value": 81.0873,
+   "lo": 0,
+   "hi": 120.0,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.324273
+  },
+  {
+   "name": "connectivity_eth3_ETH0_D-",
+   "passed": true,
+   "detail": "one unbranched chain",
+   "margin": null
+  },
+  {
+   "name": "length_eth3_ETH0_D-",
+   "value": 81.0873,
+   "lo": 0,
+   "hi": 120.0,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.324273
+  },
+  {
+   "name": "coupled_fraction_eth3",
+   "value": 1.0,
+   "lo": 0.85,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.176471
+  },
+  {
+   "name": "min_edge_gap_eth3",
+   "value": 0.2,
+   "lo": 0.1,
+   "hi": null,
+   "unit": "mm",
+   "passed": true,
+   "margin": 1.0
+  },
+  {
+   "name": "skew_eth3",
+   "value": 0.0,
+   "lo": 0,
+   "hi": 0.08109,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "skew_fraction_eth3",
+   "passed": true,
+   "detail": "0.000000 mm mismatch / 81.0873 mm pair length = 0.00000% (limit 0.1%)",
+   "margin": null
+  },
+  {
+   "name": "return_vias_ETH0_A+",
+   "passed": true,
+   "detail": "{\"count\": 2, \"worst_mm\": 0.7230240612047397, \"vias\": [{\"p\": [113.775, 118.7], \"nearest_gnd_mm\": 0.6897}, {\"p\": [80.725, 176.8865], \"nearest_gnd_mm\": 0.723}]}",
+   "margin": null
+  },
+  {
+   "name": "return_vias_ETH0_A-",
+   "passed": true,
+   "detail": "{\"count\": 2, \"worst_mm\": 0.7230240612047397, \"vias\": [{\"p\": [80.175, 176.8865], \"nearest_gnd_mm\": 0.723}, {\"p\": [113.225, 118.7], \"nearest_gnd_mm\": 0.6562}]}",
+   "margin": null
+  },
+  {
+   "name": "return_vias_ETH0_B+",
+   "passed": true,
+   "detail": "{\"count\": 2, \"worst_mm\": 0.7230240612047397, \"vias\": [{\"p\": [78.925, 176.8865], \"nearest_gnd_mm\": 0.723}, {\"p\": [112.275, 118.4], \"nearest_gnd_mm\": 0.6047}]}",
+   "margin": null
+  },
+  {
+   "name": "return_vias_ETH0_B-",
+   "passed": true,
+   "detail": "{\"count\": 2, \"worst_mm\": 0.7267220926874258, \"vias\": [{\"p\": [111.725, 118.4], \"nearest_gnd_mm\": 0.7267}, {\"p\": [78.375, 176.8865], \"nearest_gnd_mm\": 0.723}]}",
+   "margin": null
+  },
+  {
+   "name": "return_vias_ETH0_C+",
+   "passed": true,
+   "detail": "{\"count\": 2, \"worst_mm\": 0.733455254425243, \"vias\": [{\"p\": [77.125, 176.8662], \"nearest_gnd_mm\": 0.7335}, {\"p\": [110.775, 117.9], \"nearest_gnd_mm\": 0.6915}]}",
+   "margin": null
+  },
+  {
+   "name": "return_vias_ETH0_C-",
+   "passed": true,
+   "detail": "{\"count\": 2, \"worst_mm\": 0.733455254425243, \"vias\": [{\"p\": [110.225, 117.9], \"nearest_gnd_mm\": 0.725}, {\"p\": [76.575, 176.8662], \"nearest_gnd_mm\": 0.7335}]}",
+   "margin": null
+  },
+  {
+   "name": "return_vias_ETH0_D+",
+   "passed": true,
+   "detail": "{\"count\": 2, \"worst_mm\": 0.7603453162872695, \"vias\": [{\"p\": [109.275, 117.1], \"nearest_gnd_mm\": 0.7603}, {\"p\": [75.325, 176.85], \"nearest_gnd_mm\": 0.742}]}",
+   "margin": null
+  },
+  {
+   "name": "return_vias_ETH0_D-",
+   "passed": true,
+   "detail": "{\"count\": 2, \"worst_mm\": 0.7420411039827945, \"vias\": [{\"p\": [108.725, 117.1], \"nearest_gnd_mm\": 0.6562}, {\"p\": [74.775, 176.85], \"nearest_gnd_mm\": 0.742}]}",
+   "margin": null
+  },
+  {
+   "name": "reference_plane_ETH0_A+",
+   "value": 0.0,
+   "lo": 0,
+   "hi": 0.3,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "broadside_signal_ETH0_A+",
+   "passed": true,
+   "detail": "[]",
+   "margin": null
+  },
+  {
+   "name": "reference_plane_ETH0_A-",
+   "value": 0.0,
+   "lo": 0,
+   "hi": 0.3,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "broadside_signal_ETH0_A-",
+   "passed": true,
+   "detail": "[]",
+   "margin": null
+  },
+  {
+   "name": "reference_plane_ETH0_B+",
+   "value": 0.0,
+   "lo": 0,
+   "hi": 0.3,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "broadside_signal_ETH0_B+",
+   "passed": true,
+   "detail": "[]",
+   "margin": null
+  },
+  {
+   "name": "reference_plane_ETH0_B-",
+   "value": 0.0,
+   "lo": 0,
+   "hi": 0.3,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "broadside_signal_ETH0_B-",
+   "passed": true,
+   "detail": "[]",
+   "margin": null
+  },
+  {
+   "name": "reference_plane_ETH0_C+",
+   "value": 0.0,
+   "lo": 0,
+   "hi": 0.3,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "broadside_signal_ETH0_C+",
+   "passed": true,
+   "detail": "[]",
+   "margin": null
+  },
+  {
+   "name": "reference_plane_ETH0_C-",
+   "value": 0.0,
+   "lo": 0,
+   "hi": 0.3,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "broadside_signal_ETH0_C-",
+   "passed": true,
+   "detail": "[]",
+   "margin": null
+  },
+  {
+   "name": "reference_plane_ETH0_D+",
+   "value": 0.0,
+   "lo": 0,
+   "hi": 0.3,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "broadside_signal_ETH0_D+",
+   "passed": true,
+   "detail": "[]",
+   "margin": null
+  },
+  {
+   "name": "reference_plane_ETH0_D-",
+   "value": 0.0,
+   "lo": 0,
+   "hi": 0.3,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "broadside_signal_ETH0_D-",
+   "passed": true,
+   "detail": "[]",
+   "margin": null
+  },
+  {
+   "name": "impedance_within_1pct_eth0_ETH0_A+",
+   "value": 0.997902,
+   "lo": 0.997,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.000905
+  },
+  {
+   "name": "impedance_within_5pct_eth0_ETH0_A+",
+   "value": 1.0,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "impedance_within_10pct_eth0_ETH0_A+",
+   "value": 1.0,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "impedance_tiers_eth0_ETH0_A+",
+   "passed": true,
+   "detail": "{\"checked_samples\": 3816, \"checked_length_mm\": 76.3668, \"shares\": {\"1\": 0.997902, \"5\": 1.0, \"10\": 1.0}, \"min_z_diff\": 89.9714, \"max_z_diff\": 91.5813, \"limits\": [[0.01, 0.997], [0.05, 1.0], [0.1, 1.0]], \"target_ohm\": 90.0}",
+   "margin": null
+  },
+  {
+   "name": "impedance_pointwise_calibration_eth0_ETH0_A+",
+   "passed": true,
+   "detail": "{\"max_relative_error\": 0.01757, \"worst_z_diff\": 91.5813, \"layer\": \"In3.Cu\", \"width\": 0.1311, \"gap\": 0.22356430226669205, \"note\": \"reported only; tier limits are the rule 19 acceptance\"}",
+   "margin": null
+  },
+  {
+   "name": "impedance_within_1pct_eth0_ETH0_A-",
+   "value": 0.997893,
+   "lo": 0.997,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.000896
+  },
+  {
+   "name": "impedance_within_5pct_eth0_ETH0_A-",
+   "value": 1.0,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "impedance_within_10pct_eth0_ETH0_A-",
+   "value": 1.0,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "impedance_tiers_eth0_ETH0_A-",
+   "passed": true,
+   "detail": "{\"checked_samples\": 3816, \"checked_length_mm\": 76.3506, \"shares\": {\"1\": 0.997893, \"5\": 1.0, \"10\": 1.0}, \"min_z_diff\": 89.9714, \"max_z_diff\": 91.5813, \"limits\": [[0.01, 0.997], [0.05, 1.0], [0.1, 1.0]], \"target_ohm\": 90.0}",
+   "margin": null
+  },
+  {
+   "name": "impedance_pointwise_calibration_eth0_ETH0_A-",
+   "passed": true,
+   "detail": "{\"max_relative_error\": 0.01757, \"worst_z_diff\": 91.5813, \"layer\": \"In3.Cu\", \"width\": 0.1311, \"gap\": 0.22357330630560357, \"note\": \"reported only; tier limits are the rule 19 acceptance\"}",
+   "margin": null
+  },
+  {
+   "name": "impedance_within_1pct_eth1_ETH0_B+",
+   "value": 0.997905,
+   "lo": 0.997,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.000908
+  },
+  {
+   "name": "impedance_within_5pct_eth1_ETH0_B+",
+   "value": 1.0,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "impedance_within_10pct_eth1_ETH0_B+",
+   "value": 1.0,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "impedance_tiers_eth1_ETH0_B+",
+   "passed": true,
+   "detail": "{\"checked_samples\": 3821, \"checked_length_mm\": 76.4924, \"shares\": {\"1\": 0.997905, \"5\": 1.0, \"10\": 1.0}, \"min_z_diff\": 89.9714, \"max_z_diff\": 91.5813, \"limits\": [[0.01, 0.997], [0.05, 1.0], [0.1, 1.0]], \"target_ohm\": 90.0}",
+   "margin": null
+  },
+  {
+   "name": "impedance_pointwise_calibration_eth1_ETH0_B+",
+   "passed": true,
+   "detail": "{\"max_relative_error\": 0.01757, \"worst_z_diff\": 91.5813, \"layer\": \"In3.Cu\", \"width\": 0.1311, \"gap\": 0.2235637335307264, \"note\": \"reported only; tier limits are the rule 19 acceptance\"}",
+   "margin": null
+  },
+  {
+   "name": "impedance_within_1pct_eth1_ETH0_B-",
+   "value": 0.997897,
+   "lo": 0.997,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.0009
+  },
+  {
+   "name": "impedance_within_5pct_eth1_ETH0_B-",
+   "value": 1.0,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "impedance_within_10pct_eth1_ETH0_B-",
+   "value": 1.0,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "impedance_tiers_eth1_ETH0_B-",
+   "passed": true,
+   "detail": "{\"checked_samples\": 3821, \"checked_length_mm\": 76.4757, \"shares\": {\"1\": 0.997897, \"5\": 1.0, \"10\": 1.0}, \"min_z_diff\": 89.9714, \"max_z_diff\": 91.5813, \"limits\": [[0.01, 0.997], [0.05, 1.0], [0.1, 1.0]], \"target_ohm\": 90.0}",
+   "margin": null
+  },
+  {
+   "name": "impedance_pointwise_calibration_eth1_ETH0_B-",
+   "passed": true,
+   "detail": "{\"max_relative_error\": 0.01757, \"worst_z_diff\": 91.5813, \"layer\": \"In3.Cu\", \"width\": 0.1311, \"gap\": 0.22357259048461264, \"note\": \"reported only; tier limits are the rule 19 acceptance\"}",
+   "margin": null
+  },
+  {
+   "name": "impedance_within_1pct_eth2_ETH0_C+",
+   "value": 0.997909,
+   "lo": 0.997,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.000912
+  },
+  {
+   "name": "impedance_within_5pct_eth2_ETH0_C+",
+   "value": 1.0,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "impedance_within_10pct_eth2_ETH0_C+",
+   "value": 1.0,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "impedance_tiers_eth2_ETH0_C+",
+   "passed": true,
+   "detail": "{\"checked_samples\": 3827, \"checked_length_mm\": 76.5827, \"shares\": {\"1\": 0.997909, \"5\": 1.0, \"10\": 1.0}, \"min_z_diff\": 89.9714, \"max_z_diff\": 91.5813, \"limits\": [[0.01, 0.997], [0.05, 1.0], [0.1, 1.0]], \"target_ohm\": 90.0}",
+   "margin": null
+  },
+  {
+   "name": "impedance_pointwise_calibration_eth2_ETH0_C+",
+   "passed": true,
+   "detail": "{\"max_relative_error\": 0.01757, \"worst_z_diff\": 91.5813, \"layer\": \"In3.Cu\", \"width\": 0.1311, \"gap\": 0.22356976145597174, \"note\": \"reported only; tier limits are the rule 19 acceptance\"}",
+   "margin": null
+  },
+  {
+   "name": "impedance_within_1pct_eth2_ETH0_C-",
+   "value": 0.997907,
+   "lo": 0.997,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.00091
+  },
+  {
+   "name": "impedance_within_5pct_eth2_ETH0_C-",
+   "value": 1.0,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "impedance_within_10pct_eth2_ETH0_C-",
+   "value": 1.0,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "impedance_tiers_eth2_ETH0_C-",
+   "passed": true,
+   "detail": "{\"checked_samples\": 3827, \"checked_length_mm\": 76.5839, \"shares\": {\"1\": 0.997907, \"5\": 1.0, \"10\": 1.0}, \"min_z_diff\": 89.9714, \"max_z_diff\": 91.5813, \"limits\": [[0.01, 0.997], [0.05, 1.0], [0.1, 1.0]], \"target_ohm\": 90.0}",
+   "margin": null
+  },
+  {
+   "name": "impedance_pointwise_calibration_eth2_ETH0_C-",
+   "passed": true,
+   "detail": "{\"max_relative_error\": 0.01757, \"worst_z_diff\": 91.5813, \"layer\": \"In3.Cu\", \"width\": 0.1311, \"gap\": 0.22357271308055182, \"note\": \"reported only; tier limits are the rule 19 acceptance\"}",
+   "margin": null
+  },
+  {
+   "name": "impedance_within_1pct_eth3_ETH0_D+",
+   "value": 0.99791,
+   "lo": 0.997,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.000913
+  },
+  {
+   "name": "impedance_within_5pct_eth3_ETH0_D+",
+   "value": 1.0,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "impedance_within_10pct_eth3_ETH0_D+",
+   "value": 1.0,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "impedance_tiers_eth3_ETH0_D+",
+   "passed": true,
+   "detail": "{\"checked_samples\": 3831, \"checked_length_mm\": 76.6897, \"shares\": {\"1\": 0.99791, \"5\": 1.0, \"10\": 1.0}, \"min_z_diff\": 89.9714, \"max_z_diff\": 91.5813, \"limits\": [[0.01, 0.997], [0.05, 1.0], [0.1, 1.0]], \"target_ohm\": 90.0}",
+   "margin": null
+  },
+  {
+   "name": "impedance_pointwise_calibration_eth3_ETH0_D+",
+   "passed": true,
+   "detail": "{\"max_relative_error\": 0.01757, \"worst_z_diff\": 91.5813, \"layer\": \"In3.Cu\", \"width\": 0.1311, \"gap\": 0.22356365288166774, \"note\": \"reported only; tier limits are the rule 19 acceptance\"}",
+   "margin": null
+  },
+  {
+   "name": "impedance_within_1pct_eth3_ETH0_D-",
+   "value": 0.997909,
+   "lo": 0.997,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.000912
+  },
+  {
+   "name": "impedance_within_5pct_eth3_ETH0_D-",
+   "value": 1.0,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "impedance_within_10pct_eth3_ETH0_D-",
+   "value": 1.0,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "impedance_tiers_eth3_ETH0_D-",
+   "passed": true,
+   "detail": "{\"checked_samples\": 3832, \"checked_length_mm\": 76.692, \"shares\": {\"1\": 0.997909, \"5\": 1.0, \"10\": 1.0}, \"min_z_diff\": 89.9714, \"max_z_diff\": 91.5813, \"limits\": [[0.01, 0.997], [0.05, 1.0], [0.1, 1.0]], \"target_ohm\": 90.0}",
+   "margin": null
+  },
+  {
+   "name": "impedance_pointwise_calibration_eth3_ETH0_D-",
+   "passed": true,
+   "detail": "{\"max_relative_error\": 0.01757, \"worst_z_diff\": 91.5813, \"layer\": \"In3.Cu\", \"width\": 0.1311, \"gap\": 0.2235728364562644, \"note\": \"reported only; tier limits are the rule 19 acceptance\"}",
+   "margin": null
+  },
+  {
+   "name": "spacing_gap_ratio_eth0_ETH0_A+",
+   "value": 3.89364,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "ratio",
+   "passed": true,
+   "margin": 2.89364
+  },
+  {
+   "name": "spacing_signal_eth0_ETH0_A+",
+   "passed": true,
+   "detail": "{\"min_gap_mm\": 0.9188990000000065, \"required_mm\": {\"B.Cu\": 0.13200000000000012, \"In3.Cu\": 0.2360000000000001, \"F.Cu\": 0.132}, \"violations\": []}",
+   "margin": null
+  },
+  {
+   "name": "spacing_gap_ratio_eth0_ETH0_A-",
+   "value": 3.73433,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "ratio",
+   "passed": true,
+   "margin": 2.73433
+  },
+  {
+   "name": "spacing_signal_eth0_ETH0_A-",
+   "passed": true,
+   "detail": "{\"min_gap_mm\": 0.8813015481773838, \"required_mm\": {\"B.Cu\": 0.13200000000000012, \"In3.Cu\": 0.2360000000000001, \"F.Cu\": 0.132}, \"violations\": []}",
+   "margin": null
+  },
+  {
+   "name": "spacing_gap_ratio_eth1_ETH0_B+",
+   "value": 3.73433,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "ratio",
+   "passed": true,
+   "margin": 2.73433
+  },
+  {
+   "name": "spacing_signal_eth1_ETH0_B+",
+   "passed": true,
+   "detail": "{\"min_gap_mm\": 0.8813015481773838, \"required_mm\": {\"B.Cu\": 0.13200000000000012, \"In3.Cu\": 0.2360000000000001, \"F.Cu\": 0.132}, \"violations\": []}",
+   "margin": null
+  },
+  {
+   "name": "spacing_gap_ratio_eth1_ETH0_B-",
+   "value": 3.97373,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "ratio",
+   "passed": true,
+   "margin": 2.97373
+  },
+  {
+   "name": "spacing_signal_eth1_ETH0_B-",
+   "passed": true,
+   "detail": "{\"min_gap_mm\": 0.9283491084306501, \"required_mm\": {\"B.Cu\": 0.13200000000000012, \"In3.Cu\": 0.2360000000000001, \"F.Cu\": 0.132}, \"violations\": []}",
+   "margin": null
+  },
+  {
+   "name": "spacing_gap_ratio_eth2_ETH0_C+",
+   "value": 3.93368,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "ratio",
+   "passed": true,
+   "margin": 2.93368
+  },
+  {
+   "name": "spacing_signal_eth2_ETH0_C+",
+   "passed": true,
+   "detail": "{\"min_gap_mm\": 0.92834900184414, \"required_mm\": {\"B.Cu\": 0.13200000000000012, \"In3.Cu\": 0.2360000000000001, \"F.Cu\": 0.132}, \"violations\": []}",
+   "margin": null
+  },
+  {
+   "name": "spacing_gap_ratio_eth2_ETH0_C-",
+   "value": 3.97373,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "ratio",
+   "passed": true,
+   "margin": 2.97373
+  },
+  {
+   "name": "spacing_signal_eth2_ETH0_C-",
+   "passed": true,
+   "detail": "{\"min_gap_mm\": 0.9283490803517334, \"required_mm\": {\"B.Cu\": 0.13200000000000012, \"In3.Cu\": 0.2360000000000001, \"F.Cu\": 0.132}, \"violations\": []}",
+   "margin": null
+  },
+  {
+   "name": "spacing_gap_ratio_eth3_ETH0_D+",
+   "value": 3.93369,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "ratio",
+   "passed": true,
+   "margin": 2.93369
+  },
+  {
+   "name": "spacing_signal_eth3_ETH0_D+",
+   "passed": true,
+   "detail": "{\"min_gap_mm\": 0.9283503776109856, \"required_mm\": {\"B.Cu\": 0.13200000000000012, \"In3.Cu\": 0.2360000000000001, \"F.Cu\": 0.132}, \"violations\": []}",
+   "margin": null
+  },
+  {
+   "name": "spacing_gap_ratio_eth3_ETH0_D-",
+   "value": 5.00302,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "ratio",
+   "passed": true,
+   "margin": 4.00302
+  },
+  {
+   "name": "spacing_signal_eth3_ETH0_D-",
+   "passed": true,
+   "detail": "{\"min_gap_mm\": 1.1375425857143069, \"required_mm\": {\"B.Cu\": 0.13200000000000012, \"In3.Cu\": 0.2360000000000001, \"F.Cu\": 0.132}, \"violations\": []}",
+   "margin": null
+  },
+  {
+   "name": "drc_target_errors",
+   "value": 0,
+   "hi": 0,
+   "kind": "count",
+   "passed": true,
+   "margin": null
+  },
+  {
+   "name": "drc_new_errors",
+   "value": 0,
+   "hi": 0,
+   "kind": "count",
+   "passed": true,
+   "margin": null
+  },
+  {
+   "name": "drc_new_errors_detail",
+   "passed": true,
+   "detail": "{\"new\": [], \"starter_errors\": 21, \"submitted_errors\": 21}",
+   "margin": null
+  },
+  {
+   "name": "drc_unconnected",
+   "value": 0,
+   "hi": 0,
+   "kind": "count",
+   "passed": true,
+   "margin": null
+  },
+  {
+   "name": "drc_unconnected_detail",
+   "passed": true,
+   "detail": "{\"kicad_unconnected\": [], \"nets_without_complete_path\": []}",
+   "margin": null
+  },
+  {
+   "name": "drc_board_other_errors",
+   "passed": true,
+   "detail": "{\"count\": 11, \"note\": \"reported only; baseline is the starter DRC\", \"examples\": [{\"type\": \"clearance\", \"severity\": \"error\", \"description\": \"Clearance violation (netclass 'Power' clearance 0.2000 mm; actual 0.1500 mm)\", \"graded_family\": true, \"key\": [\"clearance\", \"error\", \"Clearance violation (netclass 'Power' clearance 0.2000 mm; actual 0.1500 mm)\", [[\"Track [Net-(U15-SW2)] on F.Cu, length 1.0000 mm\", 45.6, 120.57], [\"Track [VCC] on F.Cu, length 0.9200 mm\", 46.6, 121.02]]], \"items\": [{\"descripti",
+   "margin": null
+  },
+  {
+   "name": "review_note",
+   "passed": true,
+   "detail": "Review-only judgement items (reported, never graded): via-stub/back-drilling, plane-void compensation, taper/arc aesthetics and general routing elegance. See REVIEW_RULES.md.",
+   "margin": null
+  }
+ ],
+ "margins": {
+  "length_eth0_ETH0_A+": 0.327379,
+  "length_eth0_ETH0_A-": 0.327379,
+  "coupled_fraction_eth0": 0.176471,
+  "min_edge_gap_eth0": 1.0,
+  "skew_eth0": 0.0,
+  "length_eth1_ETH0_B+": 0.326343,
+  "length_eth1_ETH0_B-": 0.326343,
+  "coupled_fraction_eth1": 0.176471,
+  "min_edge_gap_eth1": 1.0,
+  "skew_eth1": 0.0,
+  "length_eth2_ETH0_C+": 0.325308,
+  "length_eth2_ETH0_C-": 0.325308,
+  "coupled_fraction_eth2": 0.176471,
+  "min_edge_gap_eth2": 1.0,
+  "skew_eth2": 0.0,
+  "length_eth3_ETH0_D+": 0.324273,
+  "length_eth3_ETH0_D-": 0.324273,
+  "coupled_fraction_eth3": 0.176471,
+  "min_edge_gap_eth3": 1.0,
+  "skew_eth3": 0.0,
+  "reference_plane_ETH0_A+": 0.0,
+  "reference_plane_ETH0_A-": 0.0,
+  "reference_plane_ETH0_B+": 0.0,
+  "reference_plane_ETH0_B-": 0.0,
+  "reference_plane_ETH0_C+": 0.0,
+  "reference_plane_ETH0_C-": 0.0,
+  "reference_plane_ETH0_D+": 0.0,
+  "reference_plane_ETH0_D-": 0.0,
+  "impedance_within_1pct_eth0_ETH0_A+": 0.000905,
+  "impedance_within_5pct_eth0_ETH0_A+": 0.0,
+  "impedance_within_10pct_eth0_ETH0_A+": 0.0,
+  "impedance_within_1pct_eth0_ETH0_A-": 0.000896,
+  "impedance_within_5pct_eth0_ETH0_A-": 0.0,
+  "impedance_within_10pct_eth0_ETH0_A-": 0.0,
+  "impedance_within_1pct_eth1_ETH0_B+": 0.000908,
+  "impedance_within_5pct_eth1_ETH0_B+": 0.0,
+  "impedance_within_10pct_eth1_ETH0_B+": 0.0,
+  "impedance_within_1pct_eth1_ETH0_B-": 0.0009,
+  "impedance_within_5pct_eth1_ETH0_B-": 0.0,
+  "impedance_within_10pct_eth1_ETH0_B-": 0.0,
+  "impedance_within_1pct_eth2_ETH0_C+": 0.000912,
+  "impedance_within_5pct_eth2_ETH0_C+": 0.0,
+  "impedance_within_10pct_eth2_ETH0_C+": 0.0,
+  "impedance_within_1pct_eth2_ETH0_C-": 0.00091,
+  "impedance_within_5pct_eth2_ETH0_C-": 0.0,
+  "impedance_within_10pct_eth2_ETH0_C-": 0.0,
+  "impedance_within_1pct_eth3_ETH0_D+": 0.000913,
+  "impedance_within_5pct_eth3_ETH0_D+": 0.0,
+  "impedance_within_10pct_eth3_ETH0_D+": 0.0,
+  "impedance_within_1pct_eth3_ETH0_D-": 0.000912,
+  "impedance_within_5pct_eth3_ETH0_D-": 0.0,
+  "impedance_within_10pct_eth3_ETH0_D-": 0.0,
+  "spacing_gap_ratio_eth0_ETH0_A+": 2.89364,
+  "spacing_gap_ratio_eth0_ETH0_A-": 2.73433,
+  "spacing_gap_ratio_eth1_ETH0_B+": 2.73433,
+  "spacing_gap_ratio_eth1_ETH0_B-": 2.97373,
+  "spacing_gap_ratio_eth2_ETH0_C+": 2.93368,
+  "spacing_gap_ratio_eth2_ETH0_C-": 2.97373,
+  "spacing_gap_ratio_eth3_ETH0_D+": 2.93369,
+  "spacing_gap_ratio_eth3_ETH0_D-": 4.00302
+ },
+ "errors": [],
+ "wall_s": 30
+}

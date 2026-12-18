@@ -1,0 +1,32 @@
+OPERATOR REVIEW (not an automatic packaging failure): THOR-PCIE-3 is held because its stack-up is not realistic.
+
+Your build.py replaces dielectrics 7 and 8 (above and below In7) with 0.100 mm "Rogers RT/duroid 5880" cores,
+Er 2.16, inside an Isola FR408HR build, so that the original DP1 routing on In7 solves to 85 ohm. A PTFE pair of
+layers chosen to make the original pass is tuning, not recovery (master rule 37; never change a dielectric to make
+a check pass on the original).
+
+Fix only the stack-up, then recalibrate:
+1. Start from the stack-up recovered for THOR-PCIE-1 on this same board (below). Keep every material Isola FR408HR
+   (Er 3.7, loss tangent 0.02) and keep dielectrics 1-6 and 9 exactly as listed.
+2. In7's dielectrics (7 and 8) may be re-recovered the way THOR-PCIE-1 recovered In5: choose real FR408HR prepreg or
+   core builds (standard sheet thicknesses, e.g. 1080 0.076-0.100 mm, 2116 0.120 mm, cores 0.100-0.250 mm) so the
+   designer's In7 85-ohm geometry (0.15/0.125 mm) solves to 85 ohm. Report the finished board thickness.
+3. Rebuild, then recalibrate every tier from the original on the fixed stack-up: impedance (rule 38), spacing
+   (2x the new dielectric heights; the original must still meet 95% on every net, or report that DP1 is no longer
+   eligible and stop), closest approach, and the rest. The original must pass the final grader; the starter must fail.
+4. Update task_prompt.md (generated stack-up table), AUTHOR_REPORT.md and control_grades.json.
+
+THOR-PCIE-1 recovered stack-up (copper 35 um everywhere, finished thickness 1.726 mm):
+| Copper | Dielectric below it |
+|---|---|
+| F.Cu | 0.088 mm prepreg Isola FR408HR 1080, Er 3.7 |
+| In1.Cu | 0.100 mm prepreg Isola FR408HR 1080, Er 3.7 |
+| In2.Cu | 0.240 mm prepreg 2 x 0.120 mm Isola FR408HR 2116, Er 3.7 |
+| In3.Cu | 0.200 mm core Isola FR408HR core 8 mil, Er 3.7 |
+| In4.Cu | 0.240 mm prepreg 2 x 0.120 mm Isola FR408HR 2116, Er 3.7 |
+| In5.Cu | 0.200 mm core Isola FR408HR core 8 mil, Er 3.7 |
+| In6.Cu | 0.100 mm prepreg Isola FR408HR 1080, Er 3.7 |
+| In7.Cu | 0.100 mm prepreg Isola FR408HR 1080, Er 3.7 |
+| In8.Cu | 0.088 mm prepreg Isola FR408HR 1080, Er 3.7 |
+| B.Cu | - |
+On it, the design's 85-ohm geometries solve to 84.84 ohm (outer 0.19/0.18 mm) and 84.98 ohm (In5 0.15/0.125 mm).

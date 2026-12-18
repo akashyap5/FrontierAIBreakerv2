@@ -15,3 +15,7 @@ class RetryableProviderError(RuntimeError):
 
 class DiagnoseError(RuntimeError):
     """A Diagnose chat request could not be served (no such attempt, no Claude CLI, or the CLI call failed)."""
+
+
+class NoZeroDataRetentionHost(RuntimeError):
+    """OpenRouter has no zero-data-retention host for the model (HTTP 404 at its data-policy routing step)."""

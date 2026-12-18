@@ -1,0 +1,1204 @@
+{
+ "passed": true,
+ "reward": 1.0,
+ "checks": [
+  {
+   "name": "board_integrity",
+   "passed": true,
+   "detail": "only target copper and GND vias changed",
+   "margin": null
+  },
+  {
+   "name": "connectivity_rx0_PCIE0_RX0_P",
+   "passed": true,
+   "detail": "one unbranched chain",
+   "margin": null
+  },
+  {
+   "name": "length_rx0_PCIE0_RX0_P",
+   "value": 54.8974,
+   "lo": 0,
+   "hi": 120.0,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.457478
+  },
+  {
+   "name": "connectivity_rx0_PCIE0_RX0_N",
+   "passed": true,
+   "detail": "one unbranched chain",
+   "margin": null
+  },
+  {
+   "name": "length_rx0_PCIE0_RX0_N",
+   "value": 54.8709,
+   "lo": 0,
+   "hi": 120.0,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.457257
+  },
+  {
+   "name": "coupled_fraction_rx0",
+   "value": 0.9747,
+   "lo": 0.85,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.146706
+  },
+  {
+   "name": "min_edge_gap_rx0",
+   "value": 0.138,
+   "lo": 0.1,
+   "hi": null,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.38
+  },
+  {
+   "name": "skew_rx0",
+   "value": 0.02647,
+   "lo": 0,
+   "hi": 0.0549,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.482149
+  },
+  {
+   "name": "skew_fraction_rx0",
+   "passed": true,
+   "detail": "0.026473 mm mismatch / 54.8974 mm pair length = 0.04822% (limit 0.1%)",
+   "margin": null
+  },
+  {
+   "name": "connectivity_rx1_PCIE0_RX1_P",
+   "passed": true,
+   "detail": "one unbranched chain",
+   "margin": null
+  },
+  {
+   "name": "length_rx1_PCIE0_RX1_P",
+   "value": 48.6862,
+   "lo": 0,
+   "hi": 120.0,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.405718
+  },
+  {
+   "name": "connectivity_rx1_PCIE0_RX1_N",
+   "passed": true,
+   "detail": "one unbranched chain",
+   "margin": null
+  },
+  {
+   "name": "length_rx1_PCIE0_RX1_N",
+   "value": 48.6793,
+   "lo": 0,
+   "hi": 120.0,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.405661
+  },
+  {
+   "name": "coupled_fraction_rx1",
+   "value": 0.9893,
+   "lo": 0.85,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.163882
+  },
+  {
+   "name": "min_edge_gap_rx1",
+   "value": 0.138,
+   "lo": 0.1,
+   "hi": null,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.38
+  },
+  {
+   "name": "skew_rx1",
+   "value": 0.00687,
+   "lo": 0,
+   "hi": 0.04869,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.141097
+  },
+  {
+   "name": "skew_fraction_rx1",
+   "passed": true,
+   "detail": "0.006870 mm mismatch / 48.6862 mm pair length = 0.01411% (limit 0.1%)",
+   "margin": null
+  },
+  {
+   "name": "connectivity_rx2_PCIE0_RX2_P",
+   "passed": true,
+   "detail": "one unbranched chain",
+   "margin": null
+  },
+  {
+   "name": "length_rx2_PCIE0_RX2_P",
+   "value": 54.3007,
+   "lo": 0,
+   "hi": 120.0,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.452506
+  },
+  {
+   "name": "connectivity_rx2_PCIE0_RX2_N",
+   "passed": true,
+   "detail": "one unbranched chain",
+   "margin": null
+  },
+  {
+   "name": "length_rx2_PCIE0_RX2_N",
+   "value": 54.3135,
+   "lo": 0,
+   "hi": 120.0,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.452612
+  },
+  {
+   "name": "coupled_fraction_rx2",
+   "value": 1.0,
+   "lo": 0.85,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.176471
+  },
+  {
+   "name": "min_edge_gap_rx2",
+   "value": 0.135,
+   "lo": 0.1,
+   "hi": null,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.35
+  },
+  {
+   "name": "skew_rx2",
+   "value": 0.01278,
+   "lo": 0,
+   "hi": 0.05431,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.235316
+  },
+  {
+   "name": "skew_fraction_rx2",
+   "passed": true,
+   "detail": "0.012784 mm mismatch / 54.3135 mm pair length = 0.02354% (limit 0.1%)",
+   "margin": null
+  },
+  {
+   "name": "connectivity_rx3_PCIE0_RX3_P",
+   "passed": true,
+   "detail": "one unbranched chain",
+   "margin": null
+  },
+  {
+   "name": "length_rx3_PCIE0_RX3_P",
+   "value": 64.1561,
+   "lo": 0,
+   "hi": 120.0,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.465366
+  },
+  {
+   "name": "connectivity_rx3_PCIE0_RX3_N",
+   "passed": true,
+   "detail": "one unbranched chain",
+   "margin": null
+  },
+  {
+   "name": "length_rx3_PCIE0_RX3_N",
+   "value": 64.1469,
+   "lo": 0,
+   "hi": 120.0,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.465442
+  },
+  {
+   "name": "coupled_fraction_rx3",
+   "value": 0.9892,
+   "lo": 0.85,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.163765
+  },
+  {
+   "name": "min_edge_gap_rx3",
+   "value": 0.138,
+   "lo": 0.1,
+   "hi": null,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.38
+  },
+  {
+   "name": "skew_rx3",
+   "value": 0.00928,
+   "lo": 0,
+   "hi": 0.06416,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.144638
+  },
+  {
+   "name": "skew_fraction_rx3",
+   "passed": true,
+   "detail": "0.009275 mm mismatch / 64.1561 mm pair length = 0.01446% (limit 0.1%)",
+   "margin": null
+  },
+  {
+   "name": "connectivity_clk_PCIE0_CLK_P",
+   "passed": true,
+   "detail": "one unbranched chain",
+   "margin": null
+  },
+  {
+   "name": "length_clk_PCIE0_CLK_P",
+   "value": 65.8369,
+   "lo": 0,
+   "hi": 120.0,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.451359
+  },
+  {
+   "name": "connectivity_clk_PCIE0_CLK_N",
+   "passed": true,
+   "detail": "one unbranched chain",
+   "margin": null
+  },
+  {
+   "name": "length_clk_PCIE0_CLK_N",
+   "value": 65.7898,
+   "lo": 0,
+   "hi": 120.0,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.451752
+  },
+  {
+   "name": "coupled_fraction_clk",
+   "value": 0.9789,
+   "lo": 0.85,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.151647
+  },
+  {
+   "name": "min_edge_gap_clk",
+   "value": 0.138,
+   "lo": 0.1,
+   "hi": null,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.38
+  },
+  {
+   "name": "skew_clk",
+   "value": 0.04709,
+   "lo": 0,
+   "hi": 0.06584,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.284781
+  },
+  {
+   "name": "skew_fraction_clk",
+   "passed": true,
+   "detail": "0.047088 mm mismatch / 65.8369 mm pair length = 0.07152% (limit 0.1%)",
+   "margin": null
+  },
+  {
+   "name": "return_vias_PCIE0_RX0_P",
+   "passed": true,
+   "detail": "{\"count\": 2, \"worst_mm\": 0.6156846185255888, \"vias\": [{\"p\": [92.8, 70.43], \"nearest_gnd_mm\": 0.5885}, {\"p\": [121.8626, 85.453], \"nearest_gnd_mm\": 0.6157}]}",
+   "margin": null
+  },
+  {
+   "name": "return_vias_PCIE0_RX0_N",
+   "passed": true,
+   "detail": "{\"count\": 2, \"worst_mm\": 1.0177057531526497, \"vias\": [{\"p\": [121.8626, 86.047], \"nearest_gnd_mm\": 0.6744}, {\"p\": [93.25, 70.03], \"nearest_gnd_mm\": 1.0177}]}",
+   "margin": null
+  },
+  {
+   "name": "return_vias_PCIE0_RX1_P",
+   "passed": true,
+   "detail": "{\"count\": 2, \"worst_mm\": 0.6211674492437672, \"vias\": [{\"p\": [121.68, 88.453], \"nearest_gnd_mm\": 0.6212}, {\"p\": [92.6, 77.497], \"nearest_gnd_mm\": 0.5745}]}",
+   "margin": null
+  },
+  {
+   "name": "return_vias_PCIE0_RX1_N",
+   "passed": true,
+   "detail": "{\"count\": 2, \"worst_mm\": 0.6109901799538188, \"vias\": [{\"p\": [92.6, 76.903], \"nearest_gnd_mm\": 0.6069}, {\"p\": [121.68, 89.047], \"nearest_gnd_mm\": 0.611}]}",
+   "margin": null
+  },
+  {
+   "name": "return_vias_PCIE0_RX2_P",
+   "passed": true,
+   "detail": "{\"count\": 2, \"worst_mm\": 1.245494680839705, \"vias\": [{\"p\": [121.2, 91.4625], \"nearest_gnd_mm\": 0.6176}, {\"p\": [89.894, 72.18], \"nearest_gnd_mm\": 1.2455}]}",
+   "margin": null
+  },
+  {
+   "name": "return_vias_PCIE0_RX2_N",
+   "passed": true,
+   "detail": "{\"count\": 2, \"worst_mm\": 0.6561950929411079, \"vias\": [{\"p\": [89.306, 72.225], \"nearest_gnd_mm\": 0.6562}, {\"p\": [121.2, 92.0375], \"nearest_gnd_mm\": 0.6188}]}",
+   "margin": null
+  },
+  {
+   "name": "return_vias_PCIE0_RX3_P",
+   "passed": true,
+   "detail": "{\"count\": 2, \"worst_mm\": 0.6021627686929847, \"vias\": [{\"p\": [84.4, 74.703], \"nearest_gnd_mm\": 0.5816}, {\"p\": [121.2, 94.4], \"nearest_gnd_mm\": 0.6022}]}",
+   "margin": null
+  },
+  {
+   "name": "return_vias_PCIE0_RX3_N",
+   "passed": true,
+   "detail": "{\"count\": 2, \"worst_mm\": 0.6700746227100457, \"vias\": [{\"p\": [121.2, 95.1], \"nearest_gnd_mm\": 0.6701}, {\"p\": [84.4, 75.297], \"nearest_gnd_mm\": 0.5816}]}",
+   "margin": null
+  },
+  {
+   "name": "return_vias_PCIE0_CLK_P",
+   "passed": true,
+   "detail": "{\"count\": 2, \"worst_mm\": 0.6202090294747394, \"vias\": [{\"p\": [121.75, 82.453], \"nearest_gnd_mm\": 0.5816}, {\"p\": [83.3, 77.67], \"nearest_gnd_mm\": 0.6202}]}",
+   "margin": null
+  },
+  {
+   "name": "return_vias_PCIE0_CLK_N",
+   "passed": true,
+   "detail": "{\"count\": 2, \"worst_mm\": 0.586925668412958, \"vias\": [{\"p\": [83.72, 77.25], \"nearest_gnd_mm\": 0.5869}, {\"p\": [121.75, 83.047], \"nearest_gnd_mm\": 0.5816}]}",
+   "margin": null
+  },
+  {
+   "name": "reference_plane_PCIE0_RX0_P",
+   "value": 0.0,
+   "lo": 0,
+   "hi": 0.3,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "broadside_signal_PCIE0_RX0_P",
+   "passed": true,
+   "detail": "[]",
+   "margin": null
+  },
+  {
+   "name": "reference_plane_PCIE0_RX0_N",
+   "value": 0.0,
+   "lo": 0,
+   "hi": 0.3,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "broadside_signal_PCIE0_RX0_N",
+   "passed": true,
+   "detail": "[]",
+   "margin": null
+  },
+  {
+   "name": "reference_plane_PCIE0_RX1_P",
+   "value": 0.0,
+   "lo": 0,
+   "hi": 0.3,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "broadside_signal_PCIE0_RX1_P",
+   "passed": true,
+   "detail": "[]",
+   "margin": null
+  },
+  {
+   "name": "reference_plane_PCIE0_RX1_N",
+   "value": 0.0,
+   "lo": 0,
+   "hi": 0.3,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "broadside_signal_PCIE0_RX1_N",
+   "passed": true,
+   "detail": "[]",
+   "margin": null
+  },
+  {
+   "name": "reference_plane_PCIE0_RX2_P",
+   "value": 0.0,
+   "lo": 0,
+   "hi": 0.3,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "broadside_signal_PCIE0_RX2_P",
+   "passed": true,
+   "detail": "[]",
+   "margin": null
+  },
+  {
+   "name": "reference_plane_PCIE0_RX2_N",
+   "value": 0.0,
+   "lo": 0,
+   "hi": 0.3,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "broadside_signal_PCIE0_RX2_N",
+   "passed": true,
+   "detail": "[]",
+   "margin": null
+  },
+  {
+   "name": "reference_plane_PCIE0_RX3_P",
+   "value": 0.0,
+   "lo": 0,
+   "hi": 0.3,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "broadside_signal_PCIE0_RX3_P",
+   "passed": true,
+   "detail": "[]",
+   "margin": null
+  },
+  {
+   "name": "reference_plane_PCIE0_RX3_N",
+   "value": 0.0,
+   "lo": 0,
+   "hi": 0.3,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "broadside_signal_PCIE0_RX3_N",
+   "passed": true,
+   "detail": "[]",
+   "margin": null
+  },
+  {
+   "name": "reference_plane_PCIE0_CLK_P",
+   "value": 0.0,
+   "lo": 0,
+   "hi": 0.3,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "broadside_signal_PCIE0_CLK_P",
+   "passed": true,
+   "detail": "[]",
+   "margin": null
+  },
+  {
+   "name": "reference_plane_PCIE0_CLK_N",
+   "value": 0.0,
+   "lo": 0,
+   "hi": 0.3,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "broadside_signal_PCIE0_CLK_N",
+   "passed": true,
+   "detail": "[]",
+   "margin": null
+  },
+  {
+   "name": "impedance_within_1pct_rx0_PCIE0_RX0_P",
+   "value": 0.97236,
+   "lo": 0.89,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.092539
+  },
+  {
+   "name": "impedance_within_5pct_rx0_PCIE0_RX0_P",
+   "value": 1.0,
+   "lo": 0.97,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.030928
+  },
+  {
+   "name": "impedance_within_10pct_rx0_PCIE0_RX0_P",
+   "value": 1.0,
+   "lo": 0.989,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.011122
+  },
+  {
+   "name": "impedance_tiers_rx0_PCIE0_RX0_P",
+   "passed": true,
+   "detail": "{\"checked_samples\": 2009, \"checked_length_mm\": 40.2986, \"shares\": {\"1\": 0.97236, \"5\": 1.0, \"10\": 1.0}, \"min_z_diff\": 84.6899, \"max_z_diff\": 86.5037, \"limits\": [[0.01, 0.89], [0.05, 0.97], [0.1, 0.989]], \"target_ohm\": 85.0}",
+   "margin": null
+  },
+  {
+   "name": "impedance_pointwise_calibration_rx0_PCIE0_RX0_P",
+   "passed": true,
+   "detail": "{\"max_relative_error\": 0.017691, \"worst_z_diff\": 86.5037, \"layer\": \"In3.Cu\", \"width\": 0.16, \"gap\": 0.14992309500095916, \"note\": \"reported only; tier limits are the rule 19 acceptance\"}",
+   "margin": null
+  },
+  {
+   "name": "impedance_within_1pct_rx0_PCIE0_RX0_N",
+   "value": 0.965108,
+   "lo": 0.89,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.084391
+  },
+  {
+   "name": "impedance_within_5pct_rx0_PCIE0_RX0_N",
+   "value": 1.0,
+   "lo": 0.97,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.030928
+  },
+  {
+   "name": "impedance_within_10pct_rx0_PCIE0_RX0_N",
+   "value": 1.0,
+   "lo": 0.989,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.011122
+  },
+  {
+   "name": "impedance_tiers_rx0_PCIE0_RX0_N",
+   "passed": true,
+   "detail": "{\"checked_samples\": 2032, \"checked_length_mm\": 41.0004, \"shares\": {\"1\": 0.965108, \"5\": 1.0, \"10\": 1.0}, \"min_z_diff\": 84.6899, \"max_z_diff\": 86.5037, \"limits\": [[0.01, 0.89], [0.05, 0.97], [0.1, 0.989]], \"target_ohm\": 85.0}",
+   "margin": null
+  },
+  {
+   "name": "impedance_pointwise_calibration_rx0_PCIE0_RX0_N",
+   "passed": true,
+   "detail": "{\"max_relative_error\": 0.017691, \"worst_z_diff\": 86.5037, \"layer\": \"In3.Cu\", \"width\": 0.16, \"gap\": 0.1497445540455056, \"note\": \"reported only; tier limits are the rule 19 acceptance\"}",
+   "margin": null
+  },
+  {
+   "name": "impedance_within_1pct_rx1_PCIE0_RX1_P",
+   "value": 0.904394,
+   "lo": 0.89,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.016173
+  },
+  {
+   "name": "impedance_within_5pct_rx1_PCIE0_RX1_P",
+   "value": 0.990854,
+   "lo": 0.97,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.021499
+  },
+  {
+   "name": "impedance_within_10pct_rx1_PCIE0_RX1_P",
+   "value": 0.993467,
+   "lo": 0.989,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.004517
+  },
+  {
+   "name": "impedance_tiers_rx1_PCIE0_RX1_P",
+   "passed": true,
+   "detail": "{\"checked_samples\": 2173, \"checked_length_mm\": 42.0648, \"shares\": {\"1\": 0.904394, \"5\": 0.990854, \"10\": 0.993467}, \"min_z_diff\": 84.6899, \"max_z_diff\": 100.4046, \"limits\": [[0.01, 0.89], [0.05, 0.97], [0.1, 0.989]], \"target_ohm\": 85.0}",
+   "margin": null
+  },
+  {
+   "name": "impedance_pointwise_calibration_rx1_PCIE0_RX1_P",
+   "passed": true,
+   "detail": "{\"max_relative_error\": 0.18123, \"worst_z_diff\": 100.4046, \"layer\": \"In3.Cu\", \"width\": 0.16, \"gap\": 0.3357945068210705, \"note\": \"reported only; tier limits are the rule 19 acceptance\"}",
+   "margin": null
+  },
+  {
+   "name": "impedance_within_1pct_rx1_PCIE0_RX1_N",
+   "value": 0.890785,
+   "lo": 0.89,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.000882
+  },
+  {
+   "name": "impedance_within_5pct_rx1_PCIE0_RX1_N",
+   "value": 0.992021,
+   "lo": 0.97,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.022702
+  },
+  {
+   "name": "impedance_within_10pct_rx1_PCIE0_RX1_N",
+   "value": 0.996714,
+   "lo": 0.989,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.0078
+  },
+  {
+   "name": "impedance_tiers_rx1_PCIE0_RX1_N",
+   "passed": true,
+   "detail": "{\"checked_samples\": 2158, \"checked_length_mm\": 42.8619, \"shares\": {\"1\": 0.890785, \"5\": 0.992021, \"10\": 0.996714}, \"min_z_diff\": 84.6899, \"max_z_diff\": 96.4989, \"limits\": [[0.01, 0.89], [0.05, 0.97], [0.1, 0.989]], \"target_ohm\": 85.0}",
+   "margin": null
+  },
+  {
+   "name": "impedance_pointwise_calibration_rx1_PCIE0_RX1_N",
+   "passed": true,
+   "detail": "{\"max_relative_error\": 0.135282, \"worst_z_diff\": 96.4989, \"layer\": \"In3.Cu\", \"width\": 0.16, \"gap\": 0.252914576242553, \"note\": \"reported only; tier limits are the rule 19 acceptance\"}",
+   "margin": null
+  },
+  {
+   "name": "impedance_within_1pct_rx2_PCIE0_RX2_P",
+   "value": 0.963877,
+   "lo": 0.89,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.083008
+  },
+  {
+   "name": "impedance_within_5pct_rx2_PCIE0_RX2_P",
+   "value": 0.990909,
+   "lo": 0.97,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.021556
+  },
+  {
+   "name": "impedance_within_10pct_rx2_PCIE0_RX2_P",
+   "value": 0.995041,
+   "lo": 0.989,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.006108
+  },
+  {
+   "name": "impedance_tiers_rx2_PCIE0_RX2_P",
+   "passed": true,
+   "detail": "{\"checked_samples\": 2402, \"checked_length_mm\": 48.5268, \"shares\": {\"1\": 0.963877, \"5\": 0.990909, \"10\": 0.995041}, \"min_z_diff\": 84.2775, \"max_z_diff\": 97.6869, \"limits\": [[0.01, 0.89], [0.05, 0.97], [0.1, 0.989]], \"target_ohm\": 85.0}",
+   "margin": null
+  },
+  {
+   "name": "impedance_pointwise_calibration_rx2_PCIE0_RX2_P",
+   "passed": true,
+   "detail": "{\"max_relative_error\": 0.149258, \"worst_z_diff\": 97.6869, \"layer\": \"In3.Cu\", \"width\": 0.16, \"gap\": 0.273220879309098, \"note\": \"reported only; tier limits are the rule 19 acceptance\"}",
+   "margin": null
+  },
+  {
+   "name": "impedance_within_1pct_rx2_PCIE0_RX2_N",
+   "value": 0.959326,
+   "lo": 0.89,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.077894
+  },
+  {
+   "name": "impedance_within_5pct_rx2_PCIE0_RX2_N",
+   "value": 0.99169,
+   "lo": 0.97,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.022361
+  },
+  {
+   "name": "impedance_within_10pct_rx2_PCIE0_RX2_N",
+   "value": 0.994314,
+   "lo": 0.989,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.005373
+  },
+  {
+   "name": "impedance_tiers_rx2_PCIE0_RX2_N",
+   "passed": true,
+   "detail": "{\"checked_samples\": 2408, \"checked_length_mm\": 47.8825, \"shares\": {\"1\": 0.959326, \"5\": 0.99169, \"10\": 0.994314}, \"min_z_diff\": 84.2775, \"max_z_diff\": 100.2994, \"limits\": [[0.01, 0.89], [0.05, 0.97], [0.1, 0.989]], \"target_ohm\": 85.0}",
+   "margin": null
+  },
+  {
+   "name": "impedance_pointwise_calibration_rx2_PCIE0_RX2_N",
+   "passed": true,
+   "detail": "{\"max_relative_error\": 0.179993, \"worst_z_diff\": 100.2994, \"layer\": \"In3.Cu\", \"width\": 0.16, \"gap\": 0.33276629488083753, \"note\": \"reported only; tier limits are the rule 19 acceptance\"}",
+   "margin": null
+  },
+  {
+   "name": "impedance_within_1pct_rx3_PCIE0_RX3_P",
+   "value": 0.929881,
+   "lo": 0.89,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.04481
+  },
+  {
+   "name": "impedance_within_5pct_rx3_PCIE0_RX3_P",
+   "value": 0.970824,
+   "lo": 0.97,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.000849
+  },
+  {
+   "name": "impedance_within_10pct_rx3_PCIE0_RX3_P",
+   "value": 0.994978,
+   "lo": 0.989,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.006044
+  },
+  {
+   "name": "impedance_tiers_rx3_PCIE0_RX3_P",
+   "passed": true,
+   "detail": "{\"checked_samples\": 2764, \"checked_length_mm\": 54.2091, \"shares\": {\"1\": 0.929881, \"5\": 0.970824, \"10\": 0.994978}, \"min_z_diff\": 84.6899, \"max_z_diff\": 100.2994, \"limits\": [[0.01, 0.89], [0.05, 0.97], [0.1, 0.989]], \"target_ohm\": 85.0}",
+   "margin": null
+  },
+  {
+   "name": "impedance_pointwise_calibration_rx3_PCIE0_RX3_P",
+   "passed": true,
+   "detail": "{\"max_relative_error\": 0.179993, \"worst_z_diff\": 100.2994, \"layer\": \"In3.Cu\", \"width\": 0.16, \"gap\": 0.33276629488083753, \"note\": \"reported only; tier limits are the rule 19 acceptance\"}",
+   "margin": null
+  },
+  {
+   "name": "impedance_within_1pct_rx3_PCIE0_RX3_N",
+   "value": 0.925501,
+   "lo": 0.89,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.039889
+  },
+  {
+   "name": "impedance_within_5pct_rx3_PCIE0_RX3_N",
+   "value": 0.970337,
+   "lo": 0.97,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.000347
+  },
+  {
+   "name": "impedance_within_10pct_rx3_PCIE0_RX3_N",
+   "value": 0.99559,
+   "lo": 0.989,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.006663
+  },
+  {
+   "name": "impedance_tiers_rx3_PCIE0_RX3_N",
+   "passed": true,
+   "detail": "{\"checked_samples\": 2736, \"checked_length_mm\": 54.8546, \"shares\": {\"1\": 0.925501, \"5\": 0.970337, \"10\": 0.99559}, \"min_z_diff\": 84.6899, \"max_z_diff\": 97.7868, \"limits\": [[0.01, 0.89], [0.05, 0.97], [0.1, 0.989]], \"target_ohm\": 85.0}",
+   "margin": null
+  },
+  {
+   "name": "impedance_pointwise_calibration_rx3_PCIE0_RX3_N",
+   "passed": true,
+   "detail": "{\"max_relative_error\": 0.150433, \"worst_z_diff\": 97.7868, \"layer\": \"In3.Cu\", \"width\": 0.16, \"gap\": 0.2750796613267511, \"note\": \"reported only; tier limits are the rule 19 acceptance\"}",
+   "margin": null
+  },
+  {
+   "name": "impedance_within_1pct_clk_PCIE0_CLK_P",
+   "value": 0.921546,
+   "lo": 0.89,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.035445
+  },
+  {
+   "name": "impedance_within_5pct_clk_PCIE0_CLK_P",
+   "value": 0.981271,
+   "lo": 0.97,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.01162
+  },
+  {
+   "name": "impedance_within_10pct_clk_PCIE0_CLK_P",
+   "value": 0.989013,
+   "lo": 0.989,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 1.3e-05
+  },
+  {
+   "name": "impedance_tiers_clk_PCIE0_CLK_P",
+   "passed": true,
+   "detail": "{\"checked_samples\": 2518, \"checked_length_mm\": 49.5567, \"shares\": {\"1\": 0.921546, \"5\": 0.981271, \"10\": 0.989013}, \"min_z_diff\": 84.6899, \"max_z_diff\": 100.2994, \"limits\": [[0.01, 0.89], [0.05, 0.97], [0.1, 0.989]], \"target_ohm\": 85.0}",
+   "margin": null
+  },
+  {
+   "name": "impedance_pointwise_calibration_clk_PCIE0_CLK_P",
+   "passed": true,
+   "detail": "{\"max_relative_error\": 0.179993, \"worst_z_diff\": 100.2994, \"layer\": \"In3.Cu\", \"width\": 0.16, \"gap\": 0.33276484631475756, \"note\": \"reported only; tier limits are the rule 19 acceptance\"}",
+   "margin": null
+  },
+  {
+   "name": "impedance_within_1pct_clk_PCIE0_CLK_N",
+   "value": 0.912436,
+   "lo": 0.89,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.025209
+  },
+  {
+   "name": "impedance_within_5pct_clk_PCIE0_CLK_N",
+   "value": 0.982807,
+   "lo": 0.97,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.013203
+  },
+  {
+   "name": "impedance_within_10pct_clk_PCIE0_CLK_N",
+   "value": 0.990804,
+   "lo": 0.989,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.001824
+  },
+  {
+   "name": "impedance_tiers_clk_PCIE0_CLK_N",
+   "passed": true,
+   "detail": "{\"checked_samples\": 2478, \"checked_length_mm\": 50.2532, \"shares\": {\"1\": 0.912436, \"5\": 0.982807, \"10\": 0.990804}, \"min_z_diff\": 84.6899, \"max_z_diff\": 97.9384, \"limits\": [[0.01, 0.89], [0.05, 0.97], [0.1, 0.989]], \"target_ohm\": 85.0}",
+   "margin": null
+  },
+  {
+   "name": "impedance_pointwise_calibration_clk_PCIE0_CLK_N",
+   "passed": true,
+   "detail": "{\"max_relative_error\": 0.152216, \"worst_z_diff\": 97.9384, \"layer\": \"In3.Cu\", \"width\": 0.16, \"gap\": 0.2779476521744221, \"note\": \"reported only; tier limits are the rule 19 acceptance\"}",
+   "margin": null
+  },
+  {
+   "name": "spacing_gap_ratio_rx0_PCIE0_RX0_P",
+   "value": 2.0425,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "ratio",
+   "passed": true,
+   "margin": 1.0425
+  },
+  {
+   "name": "spacing_signal_rx0_PCIE0_RX0_P",
+   "passed": true,
+   "detail": "{\"min_gap_mm\": 0.8169999999999896, \"required_mm\": {\"B.Cu\": 0.1499999999999999, \"In3.Cu\": 0.40000000000000013, \"F.Cu\": 0.15}, \"violations\": []}",
+   "margin": null
+  },
+  {
+   "name": "spacing_gap_ratio_rx0_PCIE0_RX0_N",
+   "value": 2.04007,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "ratio",
+   "passed": true,
+   "margin": 1.04007
+  },
+  {
+   "name": "spacing_signal_rx0_PCIE0_RX0_N",
+   "passed": true,
+   "detail": "{\"min_gap_mm\": 0.8160290539789978, \"required_mm\": {\"B.Cu\": 0.1499999999999999, \"In3.Cu\": 0.40000000000000013, \"F.Cu\": 0.15}, \"violations\": []}",
+   "margin": null
+  },
+  {
+   "name": "spacing_gap_ratio_rx1_PCIE0_RX1_P",
+   "value": 2.74409,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "ratio",
+   "passed": true,
+   "margin": 1.74409
+  },
+  {
+   "name": "spacing_signal_rx1_PCIE0_RX1_P",
+   "passed": true,
+   "detail": "{\"min_gap_mm\": 0.7612480143562714, \"required_mm\": {\"B.Cu\": 0.1499999999999999, \"In3.Cu\": 0.40000000000000013, \"F.Cu\": 0.15}, \"violations\": []}",
+   "margin": null
+  },
+  {
+   "name": "spacing_gap_ratio_rx1_PCIE0_RX1_N",
+   "value": 2.355,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "ratio",
+   "passed": true,
+   "margin": 1.355
+  },
+  {
+   "name": "spacing_signal_rx1_PCIE0_RX1_N",
+   "passed": true,
+   "detail": "{\"min_gap_mm\": 0.9420000000000038, \"required_mm\": {\"B.Cu\": 0.1499999999999999, \"In3.Cu\": 0.40000000000000013, \"F.Cu\": 0.15}, \"violations\": []}",
+   "margin": null
+  },
+  {
+   "name": "spacing_gap_ratio_rx2_PCIE0_RX2_P",
+   "value": 2.00778,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "ratio",
+   "passed": true,
+   "margin": 1.00778
+  },
+  {
+   "name": "spacing_signal_rx2_PCIE0_RX2_P",
+   "passed": true,
+   "detail": "{\"min_gap_mm\": 0.7490069411148639, \"required_mm\": {\"B.Cu\": 0.1499999999999999, \"In3.Cu\": 0.40000000000000013, \"F.Cu\": 0.15}, \"violations\": []}",
+   "margin": null
+  },
+  {
+   "name": "spacing_gap_ratio_rx2_PCIE0_RX2_N",
+   "value": 1.73,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "ratio",
+   "passed": true,
+   "margin": 0.73
+  },
+  {
+   "name": "spacing_signal_rx2_PCIE0_RX2_N",
+   "passed": true,
+   "detail": "{\"min_gap_mm\": 0.5380000692142861, \"required_mm\": {\"B.Cu\": 0.1499999999999999, \"In3.Cu\": 0.40000000000000013, \"F.Cu\": 0.15}, \"violations\": []}",
+   "margin": null
+  },
+  {
+   "name": "spacing_gap_ratio_rx3_PCIE0_RX3_P",
+   "value": 1.73,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "ratio",
+   "passed": true,
+   "margin": 0.73
+  },
+  {
+   "name": "spacing_signal_rx3_PCIE0_RX3_P",
+   "passed": true,
+   "detail": "{\"min_gap_mm\": 0.6920000000000038, \"required_mm\": {\"B.Cu\": 0.1499999999999999, \"In3.Cu\": 0.40000000000000013, \"F.Cu\": 0.15}, \"violations\": []}",
+   "margin": null
+  },
+  {
+   "name": "spacing_gap_ratio_rx3_PCIE0_RX3_N",
+   "value": 2.105,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "ratio",
+   "passed": true,
+   "margin": 1.105
+  },
+  {
+   "name": "spacing_signal_rx3_PCIE0_RX3_N",
+   "passed": true,
+   "detail": "{\"min_gap_mm\": 0.8419999999999953, \"required_mm\": {\"B.Cu\": 0.1499999999999999, \"In3.Cu\": 0.40000000000000013, \"F.Cu\": 0.15}, \"violations\": []}",
+   "margin": null
+  },
+  {
+   "name": "spacing_gap_ratio_clk_PCIE0_CLK_P",
+   "value": 2.705,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "ratio",
+   "passed": true,
+   "margin": 1.705
+  },
+  {
+   "name": "spacing_signal_clk_PCIE0_CLK_P",
+   "passed": true,
+   "detail": "{\"min_gap_mm\": 0.7696995356326963, \"required_mm\": {\"B.Cu\": 0.1499999999999999, \"In3.Cu\": 0.40000000000000013, \"F.Cu\": 0.15}, \"violations\": []}",
+   "margin": null
+  },
+  {
+   "name": "spacing_gap_ratio_clk_PCIE0_CLK_N",
+   "value": 2.0425,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "ratio",
+   "passed": true,
+   "margin": 1.0425
+  },
+  {
+   "name": "spacing_signal_clk_PCIE0_CLK_N",
+   "passed": true,
+   "detail": "{\"min_gap_mm\": 0.4679003261840682, \"required_mm\": {\"B.Cu\": 0.1499999999999999, \"In3.Cu\": 0.40000000000000013, \"F.Cu\": 0.15}, \"violations\": []}",
+   "margin": null
+  },
+  {
+   "name": "drc_target_errors",
+   "value": 0,
+   "hi": 0,
+   "kind": "count",
+   "passed": true,
+   "margin": null
+  },
+  {
+   "name": "drc_new_errors",
+   "value": 0,
+   "hi": 0,
+   "kind": "count",
+   "passed": true,
+   "margin": null
+  },
+  {
+   "name": "drc_new_errors_detail",
+   "passed": true,
+   "detail": "{\"new\": [], \"starter_errors\": 36, \"submitted_errors\": 36}",
+   "margin": null
+  },
+  {
+   "name": "drc_unconnected",
+   "value": 0,
+   "hi": 0,
+   "kind": "count",
+   "passed": true,
+   "margin": null
+  },
+  {
+   "name": "drc_unconnected_detail",
+   "passed": true,
+   "detail": "{\"kicad_unconnected\": [], \"nets_without_complete_path\": []}",
+   "margin": null
+  },
+  {
+   "name": "drc_board_other_errors",
+   "passed": true,
+   "detail": "{\"count\": 16, \"note\": \"reported only; baseline is the starter DRC\", \"examples\": [{\"type\": \"hole_clearance\", \"severity\": \"error\", \"description\": \"Hole clearance violation (rule 'clearance3' clearance 0.2500 mm; actual 0.0000 mm)\", \"graded_family\": true, \"key\": [\"hole_clearance\", \"error\", \"Hole clearance violation (rule 'clearance3' clearance 0.2500 mm; actual 0.0000 mm)\", [[\"NPTH pad of J3\", 50.7, 122.314], [\"Pad MP [GND] of J12 on F.Cu\", 50.075, 124.24]]], \"items\": [{\"description\": \"Pad MP [GND]",
+   "margin": null
+  },
+  {
+   "name": "review_note",
+   "passed": true,
+   "detail": "Review-only judgement items (reported, never graded): via-stub/back-drilling, plane-void compensation, taper/arc aesthetics and general routing elegance. See REVIEW_RULES.md.",
+   "margin": null
+  }
+ ],
+ "margins": {
+  "length_rx0_PCIE0_RX0_P": 0.457478,
+  "length_rx0_PCIE0_RX0_N": 0.457257,
+  "coupled_fraction_rx0": 0.146706,
+  "min_edge_gap_rx0": 0.38,
+  "skew_rx0": 0.482149,
+  "length_rx1_PCIE0_RX1_P": 0.405718,
+  "length_rx1_PCIE0_RX1_N": 0.405661,
+  "coupled_fraction_rx1": 0.163882,
+  "min_edge_gap_rx1": 0.38,
+  "skew_rx1": 0.141097,
+  "length_rx2_PCIE0_RX2_P": 0.452506,
+  "length_rx2_PCIE0_RX2_N": 0.452612,
+  "coupled_fraction_rx2": 0.176471,
+  "min_edge_gap_rx2": 0.35,
+  "skew_rx2": 0.235316,
+  "length_rx3_PCIE0_RX3_P": 0.465366,
+  "length_rx3_PCIE0_RX3_N": 0.465442,
+  "coupled_fraction_rx3": 0.163765,
+  "min_edge_gap_rx3": 0.38,
+  "skew_rx3": 0.144638,
+  "length_clk_PCIE0_CLK_P": 0.451359,
+  "length_clk_PCIE0_CLK_N": 0.451752,
+  "coupled_fraction_clk": 0.151647,
+  "min_edge_gap_clk": 0.38,
+  "skew_clk": 0.284781,
+  "reference_plane_PCIE0_RX0_P": 0.0,
+  "reference_plane_PCIE0_RX0_N": 0.0,
+  "reference_plane_PCIE0_RX1_P": 0.0,
+  "reference_plane_PCIE0_RX1_N": 0.0,
+  "reference_plane_PCIE0_RX2_P": 0.0,
+  "reference_plane_PCIE0_RX2_N": 0.0,
+  "reference_plane_PCIE0_RX3_P": 0.0,
+  "reference_plane_PCIE0_RX3_N": 0.0,
+  "reference_plane_PCIE0_CLK_P": 0.0,
+  "reference_plane_PCIE0_CLK_N": 0.0,
+  "impedance_within_1pct_rx0_PCIE0_RX0_P": 0.092539,
+  "impedance_within_5pct_rx0_PCIE0_RX0_P": 0.030928,
+  "impedance_within_10pct_rx0_PCIE0_RX0_P": 0.011122,
+  "impedance_within_1pct_rx0_PCIE0_RX0_N": 0.084391,
+  "impedance_within_5pct_rx0_PCIE0_RX0_N": 0.030928,
+  "impedance_within_10pct_rx0_PCIE0_RX0_N": 0.011122,
+  "impedance_within_1pct_rx1_PCIE0_RX1_P": 0.016173,
+  "impedance_within_5pct_rx1_PCIE0_RX1_P": 0.021499,
+  "impedance_within_10pct_rx1_PCIE0_RX1_P": 0.004517,
+  "impedance_within_1pct_rx1_PCIE0_RX1_N": 0.000882,
+  "impedance_within_5pct_rx1_PCIE0_RX1_N": 0.022702,
+  "impedance_within_10pct_rx1_PCIE0_RX1_N": 0.0078,
+  "impedance_within_1pct_rx2_PCIE0_RX2_P": 0.083008,
+  "impedance_within_5pct_rx2_PCIE0_RX2_P": 0.021556,
+  "impedance_within_10pct_rx2_PCIE0_RX2_P": 0.006108,
+  "impedance_within_1pct_rx2_PCIE0_RX2_N": 0.077894,
+  "impedance_within_5pct_rx2_PCIE0_RX2_N": 0.022361,
+  "impedance_within_10pct_rx2_PCIE0_RX2_N": 0.005373,
+  "impedance_within_1pct_rx3_PCIE0_RX3_P": 0.04481,
+  "impedance_within_5pct_rx3_PCIE0_RX3_P": 0.000849,
+  "impedance_within_10pct_rx3_PCIE0_RX3_P": 0.006044,
+  "impedance_within_1pct_rx3_PCIE0_RX3_N": 0.039889,
+  "impedance_within_5pct_rx3_PCIE0_RX3_N": 0.000347,
+  "impedance_within_10pct_rx3_PCIE0_RX3_N": 0.006663,
+  "impedance_within_1pct_clk_PCIE0_CLK_P": 0.035445,
+  "impedance_within_5pct_clk_PCIE0_CLK_P": 0.01162,
+  "impedance_within_10pct_clk_PCIE0_CLK_P": 1.3e-05,
+  "impedance_within_1pct_clk_PCIE0_CLK_N": 0.025209,
+  "impedance_within_5pct_clk_PCIE0_CLK_N": 0.013203,
+  "impedance_within_10pct_clk_PCIE0_CLK_N": 0.001824,
+  "spacing_gap_ratio_rx0_PCIE0_RX0_P": 1.0425,
+  "spacing_gap_ratio_rx0_PCIE0_RX0_N": 1.04007,
+  "spacing_gap_ratio_rx1_PCIE0_RX1_P": 1.74409,
+  "spacing_gap_ratio_rx1_PCIE0_RX1_N": 1.355,
+  "spacing_gap_ratio_rx2_PCIE0_RX2_P": 1.00778,
+  "spacing_gap_ratio_rx2_PCIE0_RX2_N": 0.73,
+  "spacing_gap_ratio_rx3_PCIE0_RX3_P": 0.73,
+  "spacing_gap_ratio_rx3_PCIE0_RX3_N": 1.105,
+  "spacing_gap_ratio_clk_PCIE0_CLK_P": 1.705,
+  "spacing_gap_ratio_clk_PCIE0_CLK_N": 1.0425
+ },
+ "errors": [],
+ "wall_s": 120
+}

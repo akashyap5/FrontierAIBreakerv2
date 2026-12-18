@@ -1,0 +1,10 @@
+[03:27:09] run 20261215-032704-train: mode=training generator=z-ai/glm-5.3 judge=google/gemini-3.8-flash solvers=[('ergo', 'amazon/ergo-1.0', 1)] prompt=v0 artifacts=file://./runs/20261215-032704-train
+[03:27:10] task 20261215-032704-train-t000: recheck of existing bundle 51c0d3d709597d70 levers=[]
+[03:28:11]     stage1: PASS
+[03:28:38]     stage2: UNFAIR (3 issues) ['[static] task_prompt.md never names the file the solver must edit: pcb_task/oracle_src/oracle_grade.py', '[static] task_prompt.md never names the file the solver must edit: pcb_task/oracle_src/si_checks.py']
+[04:52:35]     ergo (amazon/ergo-1.0): pass@1 = 0.000 -> stop
+[04:52:35]     decided by ergo: pass@1 = 0.000 (zero); failure modes: {'missing_deliverables': 1, 'original_calibration_missing': 1, 'starter_missing_or_passing': 1}
+[04:53:08]     zero-pass fairness re-audit: frontier_hard ['[static] task_prompt.md never names the file the solver must edit: pcb_task/oracle_src/oracle_grade.py', '[static] task_prompt.md never names the file the solver must edit: pcb_task/oracle_src/si_checks.py']
+[04:53:08]     => valid (repairs=0, cost=$2.895)
+[04:53:08] done: {'valid': 1}; LLM spend $2.895 over 132 calls {'judge': 0.374, 'solver': 2.521}
+[04:53:08] lever weights: {'esr_esl_antiresonance': 0.5, 'coupled_parasitic_injection': 0.5, 'tolerance_corner_tightening': 0.45, 'multi_constraint_packing': 0.5, 'eseries_value_restriction': 0.45, 'loop_stability_compensation': 0.365, 'damping_network_design': 0.5}

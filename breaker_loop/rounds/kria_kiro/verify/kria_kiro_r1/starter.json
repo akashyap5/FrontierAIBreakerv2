@@ -1,0 +1,231 @@
+{
+ "passed": false,
+ "reward": 0.0,
+ "checks": [
+  {
+   "name": "board_integrity",
+   "passed": true,
+   "detail": "only target copper and GND vias changed",
+   "margin": null
+  },
+  {
+   "name": "connectivity_pcie_m2c_GTR_DP3_M2C_P",
+   "passed": false,
+   "detail": "pad J_SOM240_1.C51 unconnected; pad C233.1 unconnected",
+   "margin": null
+  },
+  {
+   "name": "connectivity_pcie_m2c_GTR_DP3_M2C_N",
+   "passed": false,
+   "detail": "pad J_SOM240_1.C52 unconnected; pad C234.1 unconnected",
+   "margin": null
+  },
+  {
+   "name": "length_review_pcie_m2c",
+   "review": true,
+   "flagged": false,
+   "passed": true,
+   "value": null,
+   "original": 78.6355,
+   "ratio": null,
+   "limit_ratio": 1.05,
+   "detail": "longest target-net length vs original; >105% is a review flag, not a hard fail",
+   "margin": null
+  },
+  {
+   "name": "pair_geometry_pcie_m2c",
+   "passed": false,
+   "detail": "both legs must be complete before pair geometry can be measured",
+   "margin": null
+  },
+  {
+   "name": "connectivity_pcie_m2c_c_GTR_DP3_M2C_C_P",
+   "passed": false,
+   "detail": "pad C233.2 unconnected; pad J12.35 unconnected",
+   "margin": null
+  },
+  {
+   "name": "connectivity_pcie_m2c_c_GTR_DP3_M2C_C_N",
+   "passed": false,
+   "detail": "pad C234.2 unconnected; pad J12.37 unconnected",
+   "margin": null
+  },
+  {
+   "name": "length_review_pcie_m2c_c",
+   "review": true,
+   "flagged": false,
+   "passed": true,
+   "value": null,
+   "original": 0.4474,
+   "ratio": null,
+   "limit_ratio": 1.05,
+   "detail": "longest target-net length vs original; >105% is a review flag, not a hard fail",
+   "margin": null
+  },
+  {
+   "name": "pair_geometry_pcie_m2c_c",
+   "passed": false,
+   "detail": "both legs must be complete before pair geometry can be measured",
+   "margin": null
+  },
+  {
+   "name": "connectivity_pcie_c2m_GTR_DP3_C2M_P",
+   "passed": false,
+   "detail": "pad J_SOM240_1.D49 unconnected; pad J12.41 unconnected",
+   "margin": null
+  },
+  {
+   "name": "connectivity_pcie_c2m_GTR_DP3_C2M_N",
+   "passed": false,
+   "detail": "pad J_SOM240_1.D50 unconnected; pad J12.43 unconnected",
+   "margin": null
+  },
+  {
+   "name": "length_review_pcie_c2m",
+   "review": true,
+   "flagged": false,
+   "passed": true,
+   "value": null,
+   "original": 64.2376,
+   "ratio": null,
+   "limit_ratio": 1.05,
+   "detail": "longest target-net length vs original; >105% is a review flag, not a hard fail",
+   "margin": null
+  },
+  {
+   "name": "pair_geometry_pcie_c2m",
+   "passed": false,
+   "detail": "both legs must be complete before pair geometry can be measured",
+   "margin": null
+  },
+  {
+   "name": "connectivity_pcie_clk_GTR_REFCLK3_C2M_P",
+   "passed": false,
+   "detail": "pad U7.14 unconnected; pad J_SOM240_1.A51 unconnected",
+   "margin": null
+  },
+  {
+   "name": "connectivity_pcie_clk_GTR_REFCLK3_C2M_N",
+   "passed": false,
+   "detail": "pad U7.15 unconnected; pad J_SOM240_1.A52 unconnected",
+   "margin": null
+  },
+  {
+   "name": "length_review_pcie_clk",
+   "review": true,
+   "flagged": false,
+   "passed": true,
+   "value": null,
+   "original": 56.7171,
+   "ratio": null,
+   "limit_ratio": 1.05,
+   "detail": "longest target-net length vs original; >105% is a review flag, not a hard fail",
+   "margin": null
+  },
+  {
+   "name": "pair_geometry_pcie_clk",
+   "passed": false,
+   "detail": "both legs must be complete before pair geometry can be measured",
+   "margin": null
+  },
+  {
+   "name": "return_vias_GTR_DP3_M2C_P",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_GTR_DP3_M2C_N",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_GTR_DP3_M2C_C_P",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_GTR_DP3_M2C_C_N",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_GTR_DP3_C2M_P",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_GTR_DP3_C2M_N",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_GTR_REFCLK3_C2M_P",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_GTR_REFCLK3_C2M_N",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "drc_target_errors",
+   "value": 0,
+   "hi": 0,
+   "kind": "count",
+   "passed": true,
+   "margin": null
+  },
+  {
+   "name": "drc_new_errors",
+   "value": 0,
+   "hi": 0,
+   "kind": "count",
+   "passed": true,
+   "margin": null
+  },
+  {
+   "name": "drc_new_errors_detail",
+   "passed": true,
+   "detail": "{\"new\": [], \"starter_errors\": 0, \"submitted_errors\": 0}",
+   "margin": null
+  },
+  {
+   "name": "drc_unconnected",
+   "value": 8,
+   "hi": 0,
+   "kind": "count",
+   "passed": false,
+   "margin": null
+  },
+  {
+   "name": "drc_unconnected_detail",
+   "passed": false,
+   "detail": "{\"kicad_unconnected\": [{\"description\": \"Missing connection between items\", \"items\": [{\"description\": \"Pad C51 [/PCIE M2 key E /GTR_DP3_M2C_P] of J_SOM240_1 on F.Cu\", \"pos\": {\"x\": 90.7865, \"y\": 104.6035}, \"uuid\": \"cbd38ae9-788f-4152-a37a-3173d77b2a7e\"}, {\"description\": \"Pad 1 [/PCIE M2 key E /GTR_DP3_M2C_P] of C233 on B.Cu\", \"pos\": {\"x\": 134.709, \"y\": 123.000276}, \"uuid\": \"048ee8d8-7f02-4dee-9778-78f16d58d2cf\"}], \"severity\": \"error\", \"type\": \"unconnected_items\"}, {\"description\": \"Missing connecti",
+   "margin": null
+  },
+  {
+   "name": "drc_board_other_errors",
+   "passed": true,
+   "detail": "{\"count\": 0, \"note\": \"reported only; baseline is the starter DRC\", \"examples\": []}",
+   "margin": null
+  },
+  {
+   "name": "review_note",
+   "passed": true,
+   "detail": "Review-only judgement items (reported, never graded): via-stub/back-drilling, plane-void compensation, taper/arc aesthetics, AC-cap orientation and general routing elegance. See REVIEW_RULES.md.",
+   "margin": null
+  }
+ ],
+ "margins": {},
+ "errors": [],
+ "wall_s": 45
+}

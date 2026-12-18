@@ -1,0 +1,31 @@
+{
+ "_about": "MARBLE-NETS (12-16, user): 'remove all of your briefs. copy what was done for jetson-2'. Same shape as tasks/jetson_new_nets.json (JETSON-NETS-1 and -2): master prompt and rules, one earlier failed task on the board as context (MARBLE-1: prompt, grades, stack-up report), LEARNED_LEVERS, a short AUTHOR_NOTE. Code and grader come from MARBLE-DQSA-1, which uses the published stack-up. Author-only, $7 (user's Marble budget).",
+ "code_prefix": "MARBLE-NETS",
+ "board_label": "Berkeley Lab Marble dual-FMC carrier (12 copper layers)",
+ "history_name": "none",
+ "board_stem": "Marble",
+ "author_prompt": "masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md",
+ "summary_prompt": "masterPrompt/SUMMARIZATION_PROMPT.md",
+ "workspace_root_files": [
+  "masterPrompt/JETSON_STARTER_PROMPT.md",
+  "masterPrompt/MASTER_AUTHORING_RULES.md",
+  "masterPrompt/SYSTEM_PROMPT.md"
+ ],
+ "documented_breaks": "masterPrompt/DOCUMENTED_FRONTIER_BREAKS.md",
+ "source_board_dir": "tasks/_ergo_night/marble_nets_source/board",
+ "source_task_code": "tasks/_ergo_night/marble_dqsa_r1/handin/pcb_task",
+ "source_grader": "tasks/_ergo_night/marble_dqsa_r1/handin/pcb_task/oracle_src",
+ "pod_notes": "tasks/_ergo_night/brk_butterstick_v3/bundle/workspace/POD_NOTES.md",
+ "history_prompt": "tasks/_ergo_night/marble_dqsa_r1/task_bundle/task_prompt.md",
+ "history_attempts": [],
+ "extra_workspace_files": {
+  "context/marble1/SOLVER_PROMPT.md": "tasks/_ergo_night/marble_nets_source/context/marble1/SOLVER_PROMPT.md",
+  "context/marble1/STACKUP_REPORT.md": "tasks/_ergo_night/marble_nets_source/context/marble1/STACKUP_REPORT.md",
+  "context/marble1/neon_xhigh_grade.json": "tasks/_ergo_night/marble_nets_source/context/marble1/neon_xhigh_grade.json",
+  "context/marble1/original_and_starter_grades.json": "tasks/_ergo_night/marble_nets_source/context/marble1/original_and_starter_grades.json",
+  "notes/LEARNED_LEVERS.md": "breaker_loop/LEARNED_LEVERS.md"
+ },
+ "summary_budget_usd": 1.0,
+ "author_budget_usd": 7.0,
+ "ladder": []
+}

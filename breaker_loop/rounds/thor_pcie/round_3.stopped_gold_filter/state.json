@@ -1,0 +1,12 @@
+{
+ "author": {
+  "bundle": "/Users/user/ee-rlvr-project/tasks/_ergo_night/thor_pcie_r3/bundle",
+  "folder": "thor_pcie_r3",
+  "run_id": "20261215-061230-train",
+  "turns": 74,
+  "cost_usd": 1.64158,
+  "stop_reason": null,
+  "is_void": true,
+  "note": "12-15 stopped by the user while choosing roomy expansion-connector PCIe nets (gold-pass filter); resumable"
+ }
+}

@@ -1,0 +1,7 @@
+build: target nets (8): ETH0_A+, ETH0_A-, ETH0_B+, ETH0_B-, ETH0_C+, ETH0_C-, ETH0_D+, ETH0_D-
+removed 1088 lines (136 copper objects) from starter
+wrote /sandbox/workspace/pcb_task/out/starter
+wrote /sandbox/workspace/pcb_task/out/original
+wrote /sandbox/workspace/pcb_task/task_prompt.md
+gold: passed=True checks=120 failed=[] wall_s=30
+starter: passed=False checks=28 failed=['connectivity_eth0_ETH0_A+', 'connectivity_eth0_ETH0_A-', 'pair_geometry_eth0', 'connectivity_eth1_ETH0_B+', 'connectivity_eth1_ETH0_B-', 'pair_geometry_eth1', 'connectivity_eth2_ETH0_C+', 'connectivity_eth2_ETH0_C-', 'pair_geometry_eth2', 'connectivity_eth3_ETH0_D+', 'connectivity_eth3_ETH0_D-', 'pair_geometry_eth3'] wall_s=15

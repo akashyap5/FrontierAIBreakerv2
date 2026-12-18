@@ -1,0 +1,206 @@
+{
+    "apiVersion": "apps/v1",
+    "kind": "Deployment",
+    "metadata": {
+        "annotations": {
+            "deployment.kubernetes.io/revision": "17",
+            "kubectl.kubernetes.io/last-applied-configuration": "{\"apiVersion\":\"apps/v1\",\"kind\":\"Deployment\",\"metadata\":{\"annotations\":{},\"name\":\"ee-worker-pool\",\"namespace\":\"ee-rlvr\"},\"spec\":{\"replicas\":2,\"selector\":{\"matchLabels\":{\"app\":\"ee-worker\",\"pool\":\"warm\"}},\"strategy\":{\"rollingUpdate\":{\"maxSurge\":\"100%\",\"maxUnavailable\":0},\"type\":\"RollingUpdate\"},\"template\":{\"metadata\":{\"labels\":{\"app\":\"ee-worker\",\"pool\":\"warm\"}},\"spec\":{\"automountServiceAccountToken\":false,\"containers\":[{\"image\":\"ee-worker:local-9ef74bb46764\",\"imagePullPolicy\":\"IfNotPresent\",\"name\":\"worker\",\"ports\":[{\"containerPort\":8080,\"name\":\"sandboxd\"}],\"readinessProbe\":{\"failureThreshold\":30,\"httpGet\":{\"path\":\"/health\",\"port\":8080},\"periodSeconds\":1},\"resources\":{\"limits\":{\"cpu\":\"2\",\"ephemeral-storage\":\"2Gi\",\"memory\":\"2Gi\"},\"requests\":{\"cpu\":\"100m\",\"memory\":\"128Mi\"}},\"securityContext\":{\"allowPrivilegeEscalation\":false,\"capabilities\":{\"drop\":[\"ALL\"]},\"readOnlyRootFilesystem\":true},\"volumeMounts\":[{\"mountPath\":\"/sandbox\",\"name\":\"sandbox\"},{\"mountPath\":\"/tmp\",\"name\":\"tmp\"}]}],\"enableServiceLinks\":false,\"initContainers\":[{\"args\":[\"set -e\\nfor t in iptables ip6tables; do\\n  $t -A OUTPUT -o lo -j ACCEPT\\n  $t -A OUTPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT\\n  $t -P OUTPUT DROP\\ndone\\n\"],\"command\":[\"sh\",\"-c\"],\"image\":\"ee-worker:local-9ef74bb46764\",\"imagePullPolicy\":\"IfNotPresent\",\"name\":\"egress-guard\",\"securityContext\":{\"allowPrivilegeEscalation\":false,\"capabilities\":{\"add\":[\"NET_ADMIN\",\"NET_RAW\"],\"drop\":[\"ALL\"]},\"readOnlyRootFilesystem\":true,\"runAsGroup\":0,\"runAsNonRoot\":false,\"runAsUser\":0},\"volumeMounts\":[{\"mountPath\":\"/run\",\"name\":\"tmp\"}]}],\"securityContext\":{\"fsGroup\":1000,\"runAsGroup\":1000,\"runAsNonRoot\":true,\"runAsUser\":1000,\"seccompProfile\":{\"type\":\"RuntimeDefault\"}},\"serviceAccountName\":\"ee-worker\",\"terminationGracePeriodSeconds\":1,\"volumes\":[{\"emptyDir\":{\"sizeLimit\":\"512Mi\"},\"name\":\"sandbox\"},{\"emptyDir\":{\"sizeLimit\":\"256Mi\"},\"name\":\"tmp\"}]}}}}\n"
+        },
+        "creationTimestamp": "2026-11-21T00:42:24Z",
+        "generation": 23,
+        "name": "ee-worker-pool",
+        "namespace": "ee-rlvr",
+        "resourceVersion": "2766532",
+        "uid": "c969baae-d125-4d41-9963-49b35c8453b6"
+    },
+    "spec": {
+        "progressDeadlineSeconds": 600,
+        "replicas": 4,
+        "revisionHistoryLimit": 10,
+        "selector": {
+            "matchLabels": {
+                "app": "ee-worker",
+                "pool": "warm"
+            }
+        },
+        "strategy": {
+            "rollingUpdate": {
+                "maxSurge": "100%",
+                "maxUnavailable": 0
+            },
+            "type": "RollingUpdate"
+        },
+        "template": {
+            "metadata": {
+                "labels": {
+                    "app": "ee-worker",
+                    "pool": "warm"
+                }
+            },
+            "spec": {
+                "automountServiceAccountToken": false,
+                "containers": [
+                    {
+                        "image": "ee-worker:local-adb46",
+                        "imagePullPolicy": "IfNotPresent",
+                        "name": "worker",
+                        "ports": [
+                            {
+                                "containerPort": 8080,
+                                "name": "sandboxd",
+                                "protocol": "TCP"
+                            }
+                        ],
+                        "readinessProbe": {
+                            "failureThreshold": 30,
+                            "httpGet": {
+                                "path": "/health",
+                                "port": 8080,
+                                "scheme": "HTTP"
+                            },
+                            "periodSeconds": 1,
+                            "successThreshold": 1,
+                            "timeoutSeconds": 1
+                        },
+                        "resources": {
+                            "limits": {
+                                "cpu": "2",
+                                "ephemeral-storage": "4Gi",
+                                "memory": "6Gi"
+                            },
+                            "requests": {
+                                "cpu": "100m",
+                                "memory": "128Mi"
+                            }
+                        },
+                        "securityContext": {
+                            "allowPrivilegeEscalation": false,
+                            "capabilities": {
+                                "drop": [
+                                    "ALL"
+                                ]
+                            },
+                            "readOnlyRootFilesystem": true
+                        },
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/sandbox",
+                                "name": "sandbox"
+                            },
+                            {
+                                "mountPath": "/tmp",
+                                "name": "tmp"
+                            }
+                        ]
+                    }
+                ],
+                "dnsPolicy": "ClusterFirst",
+                "enableServiceLinks": false,
+                "initContainers": [
+                    {
+                        "args": [
+                            "set -e\nfor t in iptables ip6tables; do\n  $t -A OUTPUT -o lo -j ACCEPT\n  $t -A OUTPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT\n  $t -P OUTPUT DROP\ndone\n"
+                        ],
+                        "command": [
+                            "sh",
+                            "-c"
+                        ],
+                        "image": "ee-worker:local-adb46",
+                        "imagePullPolicy": "IfNotPresent",
+                        "name": "egress-guard",
+                        "resources": {
+                            "limits": {
+                                "cpu": "2",
+                                "memory": "2Gi"
+                            },
+                            "requests": {
+                                "cpu": "100m",
+                                "memory": "128Mi"
+                            }
+                        },
+                        "securityContext": {
+                            "allowPrivilegeEscalation": false,
+                            "capabilities": {
+                                "add": [
+                                    "NET_ADMIN",
+                                    "NET_RAW"
+                                ],
+                                "drop": [
+                                    "ALL"
+                                ]
+                            },
+                            "readOnlyRootFilesystem": true,
+                            "runAsGroup": 0,
+                            "runAsNonRoot": false,
+                            "runAsUser": 0
+                        },
+                        "terminationMessagePath": "/dev/termination-log",
+                        "terminationMessagePolicy": "File",
+                        "volumeMounts": [
+                            {
+                                "mountPath": "/run",
+                                "name": "tmp"
+                            }
+                        ]
+                    }
+                ],
+                "restartPolicy": "Always",
+                "schedulerName": "default-scheduler",
+                "securityContext": {
+                    "fsGroup": 1000,
+                    "runAsGroup": 1000,
+                    "runAsNonRoot": true,
+                    "runAsUser": 1000,
+                    "seccompProfile": {
+                        "type": "RuntimeDefault"
+                    }
+                },
+                "serviceAccount": "ee-worker",
+                "serviceAccountName": "ee-worker",
+                "terminationGracePeriodSeconds": 1,
+                "volumes": [
+                    {
+                        "emptyDir": {
+                            "sizeLimit": "2Gi"
+                        },
+                        "name": "sandbox"
+                    },
+                    {
+                        "emptyDir": {
+                            "sizeLimit": "1Gi"
+                        },
+                        "name": "tmp"
+                    }
+                ]
+            }
+        }
+    },
+    "status": {
+        "availableReplicas": 4,
+        "conditions": [
+            {
+                "lastTransitionTime": "2026-11-21T00:42:24Z",
+                "lastUpdateTime": "2026-12-11T15:25:09Z",
+                "message": "ReplicaSet \"ee-worker-pool-6c8d55d556\" has successfully progressed.",
+                "reason": "NewReplicaSetAvailable",
+                "status": "True",
+                "type": "Progressing"
+            },
+            {
+                "lastTransitionTime": "2026-12-17T09:51:08Z",
+                "lastUpdateTime": "2026-12-17T09:51:08Z",
+                "message": "Deployment has minimum availability.",
+                "reason": "MinimumReplicasAvailable",
+                "status": "True",
+                "type": "Available"
+            }
+        ],
+        "observedGeneration": 23,
+        "readyReplicas": 4,
+        "replicas": 4,
+        "terminatingReplicas": 0,
+        "updatedReplicas": 4
+    }
+}

@@ -1,0 +1,40 @@
+# Operator notes: jetson_nets (monitor only, no interference)
+
+Relaunched 12-14 ~09:25 (user): 2 rounds, $5 Ergo author cap per round, $10 for the loop, no solver ladder.
+"No gold has to pass" removed from masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md first (user's word).
+Prompt: that master prompt + tasks/_ergo_night/jetson_nets_source/AUTHOR_NOTE.md.
+Context: the JETSON-ERG PCIe task (solver prompt, grader, grade files incl. the verdict on Fable xhigh's hand-in;
+no Fable board or transcript), notes/LEARNED_LEVERS.md, notes/variants.md (this loop's ledger).
+
+## Things to look at (not fixed)
+- Packaging failures: the loop now sends the check's output back to Ergo to fix (repair step, up to 2 tries, $2 each,
+  within the $10 cap). The running process predates it: if its packaging fails, relaunch the same command to resume.
+- User 12-14: when a task passes the operator's hand-check (original passes, starter fails), launch Fable xhigh on it.
+- 10:15 JETSON-NETS-1 hand-check: original 148/148 pass, starter FAIL 17/33, workspace = starter only. Fable xhigh launched (FABLE_XHIGH_NETS1).
+- JETSON-NETS-1 lever B2 strips the PCIe clearance rule block and the 85Ohm/100Ohm class prefixes from .kicad_dru/.kicad_pro (the prompt still states 85 ohm and the stack-up). Not changed.
+- 10:25 Fable NETS-1 stopped by the leak watchdog (false positive: /usr/bin/time inside a sed on its own pod script; 12 replies, $4.98). Resumed 10:55 with RESUME_SESSION; watchdog unchanged (change needs the user's approval).
+- 11:01 JETSON-NETS-2 (PCIe2 x2 expansion link + clock, 10 nets) hand-check: original 149/149 pass, starter FAIL
+  17/33, workspace = starter only. Fable xhigh launched (FABLE_XHIGH_NETS2). Astra xhigh on NETS-1 started after the loop.
+- JETSON-NETS-2 lever B12 changes the stack-up: In5 core 10 mil -> 8 mil FR408HR (rule 37), so this task's board no
+  longer has the same stack-up as JETSON-ERG and JETSON-NETS-1 (one real board has one stack-up). Not changed.
+- JETSON-NETS-2 original's worst spacing ratio is 1.12 (CLK_N): thin margin on the hidden spacing limit.
+- Ergo total $2.94 for both rounds; no packaging repair was needed.
+- 11:29 Astra xhigh JETSON-NETS-1: FAIL 18/148, only the hidden In3 spacing (9 nets, 0.13-0.36 mm vs 0.40 mm, mostly lane-to-lane). Skew, impedance, reference plane, return vias, DRC all pass. 134 replies, $10.63 list, 27 min.
+- 12:58 Fable xhigh JETSON-NETS-2: FAIL, ended its own session at 75 replies, $36.71 of $60, 114 min, with the board unrouted (connectivity/pair geometry on every pair). Its final message lists the remaining work (route RX1/TX1 trunks on In5, DRC, tune skew, save). Counts as a fail (pacing is a failure).
+- 13:26 Fable xhigh JETSON-NETS-1 (resumed): ended its own session (no cap) at $51.55 of $60, 108 replies. Loop said VOID only because the part-1 leak flag (the /usr/bin/time false positive) carried into the resumed part's summary; part 2 had no flags. Hand-grade: FAIL 20/148: In3 spacing 0.158-0.163 mm vs 0.40 on 6 nets (+CLK_N 0.297 on In5), skew RX2 0.42%, RX3 0.47%, CLK 0.12%. Its last message admits the lanes are 'only about 0.16 mm apart ... close for crosstalk'.
+- 12-15 16:38 user: 'Jetson nets 2 on neon if there's budget'. Neon 93% weekly / 75% 5h left; launched Neon xhigh on JETSON-NETS-2 (rounds/jetson_nets2_neon, port 8909, $60 cap). Only earlier run: Fable xhigh, unrouted at $36.71.
+- 12-15 17:59 Neon on NETS-2 still running: 123 replies, $12.92 (over the $8.25 attempt budget). Operator check of its 17:48 saved board (work in progress, copy only): all ten nets connected, but many P/N shorts and clearance errors on the target nets, so it would fail DRC. GRADER BUG: si_checks.field_solve raises ValueError (negative spacing) when P and N overlap, so oracle_grade crashes instead of scoring such a board. If the final board grades as an error/VOID, check DRC by hand: shorted P/N is a fair fail.
+- 12-15 18:48 Neon xhigh on JETSON-NETS-2: cut off at 18:43 by agy's 5-hour quota (429), not finished by the model; the loop recorded FAIL. 202 replies, $22.23, 125 min: over the $8.25 attempt budget, so a budget fail. Board as left: all 10 nets connected, 0 new DRC errors, every impedance tier met; 30 of 150 checks fail: skew on all 5 pairs (0.83-2.63% vs 0.1%, it was just starting length matching), reference plane on TX1_N and CLK_P, hidden 2 x dielectric spacing on 9 of 10 nets (ratios 0.38-0.83). Session and board saved in rounds/jetson_nets2_neon/checkpoints/neon_xhigh/quota_cut_20261215-1843; the pod is gone.
+- 12-15 19:55 user: 'Yes run on NETS-2'. Codex weekly 80% used at last reading (12:34), 5h window reset 15:17; launched Astra 6.3 xhigh on JETSON-NETS-2 (rounds/jetson_nets2_astra, port 8910, $60 cap).
+- 12-15 19:57 Astra on NETS-2 stopped 12 s in by the watchdog (VOID, not a verdict; 1 command, $0.04). Cause: ChatGPT.app updated Codex 0.177.4 -> 0.178.0-alpha.5, which now emits an item {type: tool_call, tool: exec} around each shell command. The earlier Astra runs used the same exec wrapper internally (session logs: 127 and 75 calls), only the event is new; the shell commands inside still appear as command_execution and are still checked. --disable code_mode_host removes the shell entirely, so it is no workaround. Watchdog NOT changed; asked the user.
+12-15 19:57 OPERATOR NOTE: the FAIL above is VOID: watchdog false alarm 12 s in (new Codex exec event); the loop graded the untouched starter. Waiting for the user on the watchdog exception.
+- 12-15 19:59 user: 'Sure go ahead, make the fix, and run.' Watchdog now accepts Codex's {tool_call, exec} wrapper only (tested: recorded events pass; oracle path, other tool_call and mcp_tool_call still stop). Void attempt set aside as *_watchdog_void (it had only read TASK.md, so nothing to resume); Astra xhigh relaunched.
+- 12-15 20:02 PROMPT FLAWS in NETS-2 found by Astra: the endpoint table says it lists every terminal, but RX0 also has ESD diode pads D39/D40; and the intro says C108-C111 while TX1_N ends at C112. The netlist shows both, and Neon's board had 0 unconnected, so neither decides a result so far. Fix before shipping.
+- 12-15 20:32 Astra 6.3 xhigh on JETSON-NETS-2: FAIL, finished on its own (163 turns, $13.45 API-eq, 31 min; over the $8.25 attempt budget). 21 of 103 checks. Clean part: hidden 2 x dielectric spacing on In5.Cu; an independent operator measurement finds 9 of 10 nets too close, for 1.1-7.1 mm of trunk, worst 0.126 mm vs 0.40 mm. Skew (worst 0.0011%) and impedance passed where measured. CONTESTED: RX0/RX1 'pad J11.x has 2 copper connections' (6 checks, plus drc_unconnected): KiCad shows nothing unconnected; the grader rejects a second connection at an end pad, probably the ESD-diode branch. Do not count it. Reference plane fail on CLK_P (0.48 vs 0.30).
+- 12-15 21:18 INPUT AUDIT, NETS-2 vs MNT-NEXT-2 (user asked; nothing changed yet). Images in rounds/jetson_nets/audit_images/.
+  - D39/D40 (RX0 diodes): missing from the prompt's "every terminal" table and from the grader's SHUNT_ENDPOINTS. Skipping them fails DRC unconnected; branching to them fails the chain check; only an in-line pass (original, Neon) passes.
+  - End pads: the prompt allows "a short branch on that chain", the grader rejects one that starts at the end pad. Confirmed: Astra's second track at J11.6/8/12/14 is the diode branch. Cost Astra 8 checks; spacing still fails it.
+  - Designer's PCIe spacing note removed: source .kicad_dru has a commented-out 'pcie_clearance (min 0.8mm)'; NETS-1 and NETS-2 starters drop it, while the sibling USB/CSI/HDMI/MDI 0.2 mm rules stay. The final four-lane Jetson starter keeps the note and Fable still failed spacing there.
+  - Prompt lacks MNT's table of which planes are the impedance references. All finished boards met impedance, so it decided nothing.
+  - C111 in the intro belongs to a USB net.
+  - Not a gap: hidden spacing, reference-gap and return-via rules are equally unstated in both prompts. Visible DRC vs hidden spacing: NETS-2 0.125 vs 0.40 mm (3.2x, In5), MNT 0.15 vs 0.20 mm (1.3x, outer). Room for a via centre in the task area: about 4% vs 21%.
