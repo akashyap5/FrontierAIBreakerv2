@@ -1,0 +1,12 @@
+{
+ "label": "OPUS56_XHIGH",
+ "tag": "fill_china_cynthion_usbc1_opus56_xhigh_r1_opus56_xhigh",
+ "out_dir": "~/ee-rlvr-project/breaker_loop/rounds/fill_china_cynthion_usbc1_opus56_xhigh/runs/fill_china_cynthion_usbc1_opus56_xhigh_r1_opus56_xhigh/out",
+ "run_id": "20261222-153512-outside-fill_china_cynthion_usbc1_opus56_xhigh_r1_opus56_xhigh",
+ "rollout": "opus_0",
+ "verdict": "PASS",
+ "failing_checks": [],
+ "lane_score": null,
+ "lanes_passed": {},
+ "stop_reason": "completed"
+}
