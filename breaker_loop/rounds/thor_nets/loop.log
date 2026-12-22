@@ -1,14 +1,14 @@
-12-16 22:31 loop thor_nets: 3 round(s), author prompt /Users/user/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
-12-17 00:20 loop thor_nets: 3 round(s), author prompt /Users/user/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
+12-16 22:31 loop thor_nets: 3 round(s), author prompt ~/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
+12-17 00:20 loop thor_nets: 3 round(s), author prompt ~/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
 12-17 00:20 round 1: author attempt 20261216-223107-train is void; resuming it
-12-17 00:24 loop thor_nets: 3 round(s), author prompt /Users/user/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
+12-17 00:24 loop thor_nets: 3 round(s), author prompt ~/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
 12-17 00:24 round 1: author attempt 20261216-223107-train is void; resuming it
-12-17 00:26 loop thor_nets: 3 round(s), author prompt /Users/user/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
+12-17 00:26 loop thor_nets: 3 round(s), author prompt ~/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
 12-17 00:26 round 1: author attempt 20261216-223107-train is void; resuming it
-12-17 00:26 loop thor_nets: 3 round(s), author prompt /Users/user/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
+12-17 00:26 loop thor_nets: 3 round(s), author prompt ~/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
 12-17 00:26 round 1: author attempt 20261216-223107-train is void; resuming it
 12-17 01:51 round 1: author attempt 20261217-002658-train is void; resuming it
-12-17 01:52 loop thor_nets: 3 round(s), author prompt /Users/user/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
+12-17 01:52 loop thor_nets: 3 round(s), author prompt ~/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
 12-17 01:52 round 1: author attempt 20261217-002658-train is void; resuming it
 12-17 03:48 round 1: author 20261217-015220-train, 186 turns, $2.98
 12-17 03:54 round 1: package ok: starter fails; original routing fails [] (calibration)
@@ -17,7 +17,7 @@
 12-17 07:07 round 2: package ok: starter fails; original routing fails [] (calibration)
 12-17 07:07 round 2: recorded; frontier not broken
 12-17 07:38 round 3: stopped by the user's word (wrap up by 8:30); Ergo checkpoint in runs/20261217-070711-train
-12-17 08:56 loop thor_nets: 3 round(s), author prompt /Users/user/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
+12-17 08:56 loop thor_nets: 3 round(s), author prompt ~/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
 12-17 08:56 round 1: author 20261217-015220-train, 186 turns, $2.98
 12-17 08:56 round 2: author 20261217-035427-train, 142 turns, $1.86
 12-17 08:56 round 3: author attempt 20261217-070711-train is void; resuming it

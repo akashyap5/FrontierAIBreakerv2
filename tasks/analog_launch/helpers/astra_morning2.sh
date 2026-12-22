@@ -1,7 +1,7 @@
 #!/bin/bash
 # Restart after the 09:31 kill: Astra's CP-1 review (third try) and TIA-1 re-check, together, both by 11:35.
 set -u
-P=/Users/user/ee-rlvr-project
+P=~/ee-rlvr-project
 CODEX=/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex
 DEADLINE_NOTE="Hard deadline: append your REVIEW.md section by 11:35 local time (check with \`date\`); everything is stopped at 11:50 and an unwritten review is lost. If time runs short, write the verdict with the evidence you have and list what you could not check."
 RESUME_NOTE="Your previous attempts were cut off (a usage limit, then a killed process) before writing the review; reuse the probes and results already saved in that folder where they are still valid."

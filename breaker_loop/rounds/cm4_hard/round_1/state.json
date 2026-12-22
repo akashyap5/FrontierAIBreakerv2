@@ -1,6 +1,6 @@
 {
  "author": {
-  "bundle": "/Users/user/ee-rlvr-project/tasks/_ergo_night/cm4_hard_r1/bundle",
+  "bundle": "~/ee-rlvr-project/tasks/_ergo_night/cm4_hard_r1/bundle",
   "folder": "cm4_hard_r1",
   "run_id": "20261214-054055-train",
   "turns": 46,
@@ -10,7 +10,7 @@
  },
  "package": {
   "is_ok": false,
-  "bundle": "/Users/user/ee-rlvr-project/tasks/_ergo_night/cm4_hard_r1/task_bundle",
+  "bundle": "~/ee-rlvr-project/tasks/_ergo_night/cm4_hard_r1/task_bundle",
   "title": "[BREAKER LOOP cm4_hard] CM4-STK-H-1 (authored by Ergo, round 1)",
   "original_failing": "[]"
  }

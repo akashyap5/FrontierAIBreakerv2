@@ -14,4 +14,4 @@ FINAL: All ten nets are routed and saved at `/sandbox/workspace/jetson-agx-thor-
 | CLK | F.Cu stub → In4 → B.Cu stub | 0.15 / 0.113 on In4 | 33.99 | 0.0006 | 99.8% |
 
 Every net is 100% within the 10% band and at least 99.9% within the 5% band. The impedance figure
-/Users/user/ee-rlvr-project/breaker_loop/helpers/run_claude_64k.sh: line 645: in_phase: command not found
+~/ee-rlvr-project/breaker_loop/helpers/run_claude_64k.sh: line 645: in_phase: command not found

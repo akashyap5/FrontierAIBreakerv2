@@ -1,6 +1,6 @@
 {
  "author": {
-  "bundle": "/Users/user/ee-rlvr-project/tasks/_ergo_night/thor_pcie_r3/bundle",
+  "bundle": "~/ee-rlvr-project/tasks/_ergo_night/thor_pcie_r3/bundle",
   "folder": "thor_pcie_r3",
   "run_id": "20261215-061230-train",
   "turns": 74,

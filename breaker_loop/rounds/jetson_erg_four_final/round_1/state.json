@@ -1,0 +1,9 @@
+{
+ "package": {
+  "is_ok": true,
+  "bundle": "~/ee-rlvr-project/tasks/_ergo_night/jetson_erg_four_stackup/task_bundle",
+  "title": "[BREAKER LOOP jetson_erg] JETSON-ERG-1 (four lanes, Ergo-authored task and stack-up, final version)",
+  "original_failing": "[]"
+ },
+ "_about": "12-19: package record only, so helpers/run_single_rung.py can fill missing Neon/Astra xhigh results on the final four-lane version (047d56d2)."
+}

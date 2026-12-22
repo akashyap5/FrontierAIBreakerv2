@@ -5,8 +5,8 @@ Each round, in a fixed order:
   1. Summarize (round 1 only): Ergo summarizes the task's history attempts from the config.
   2. Author: Ergo gets the author prompt, the master rules, the documented breaks, every summary so far and the lever
      ledger, and hands in a new task variant (the levers it used in its strategy report).
-  3. Package: the hand-in is built on a pod; the starter must fail, or the round stops. The original routing is
-     graded too, as a calibration record only (no gold has to pass).
+  3. Package: the hand-in is built on a pod; the original routing must pass and the starter must fail, or the round
+     stops (user 12-18: gold must pass; tiers set from the original make that possible).
   4. Ladder: Fable high, then Neon high, then Astra high; the ladder stops at the first pass.
   5. Review: Ergo summarizes this round's ladder attempts (the next round authors from them); when Fable and Neon
      both failed it also writes up each break (what failed and the trick that caught the model).
@@ -76,7 +76,7 @@ TASK_FILES = ["LEARNABLE_STRATEGY.md", "DESIGN.md", "AUTHOR_REPORT.md", "PROGRES
 STRATEGY_STUB = "(to write)\n"
 LEVERS_HEADING = "## Levers"
 STARTER_FAIL_MARK = "starter: passed=False"
-# package_handin prints the original routing's grade under the name "gold"; any real verdict counts (no pass needed)
+# package_handin prints the original routing's grade under the name "gold"; it must read passed=True
 ORIGINAL_GRADE_PATTERN = re.compile(r"^gold: passed=(True|False) .*?failed=(\[.*?\])", re.MULTILINE)
 BREAKS_MASTER_HEADING = ("## Found by the breaker loop (written by Ergo after the frontier failed; unreviewed: the "
                          "grader was not audited)")
@@ -480,8 +480,8 @@ def ergo_settings(budget_usd):
 # ---------- step 3: package ----------
 
 def package(loop, round_number, state, authored):
-    """Build the hand-in on a pod, grade the original routing (calibration) and the starter; returns the record
-    (is_ok False stops the round: the starter passed or a grade gave no result)."""
+    """Build the hand-in on a pod, grade the original routing and the starter; returns the record
+    (is_ok False stops the round: the original failed, the starter passed, or a grade gave no result)."""
     if state.get("package") is None:
         code, folder = round_code(loop, round_number), authored["folder"]
         package_handin.SCRATCHPAD = loop.state_dir               # built boards and verify grades go here
@@ -491,13 +491,14 @@ def package(loop, round_number, state, authored):
         output = run_package_steps(loop, folder, authored["run_id"], code)
         open(os.path.join(loop.state_dir, f"{folder}_package.out"), "w").write(output)
         original = ORIGINAL_GRADE_PATTERN.search(output)
-        is_ok = STARTER_FAIL_MARK in output and original is not None
+        is_original_passing = original is not None and original.group(1) == "True"
+        is_ok = STARTER_FAIL_MARK in output and is_original_passing
         original_failing = original.group(2) if original else "(no grade)"
         bundle = os.path.join(AUTHORING_ROOT, folder, "task_bundle")
         state.save("package", {"is_ok": is_ok, "bundle": bundle, "title": os.environ["TASK_TITLE"],
                                "original_failing": original_failing})
-        log(loop.state_dir, f"round {round_number}: package {'ok: starter fails' if is_ok else 'FAILED'}; "
-                            f"original routing fails {original_failing} (calibration)")
+        log(loop.state_dir, f"round {round_number}: package {'ok: original passes, starter fails' if is_ok else 'FAILED'}; "
+                            f"original routing fails {original_failing}")
     return state.get("package")
 
 

@@ -1,6 +1,6 @@
 {
  "author": {
-  "bundle": "/Users/user/ee-rlvr-project/tasks/_ergo_night/marble_r1/bundle",
+  "bundle": "~/ee-rlvr-project/tasks/_ergo_night/marble_r1/bundle",
   "folder": "marble_r1",
   "run_id": "20261215-082250-train",
   "turns": 151,
@@ -11,7 +11,7 @@
  },
  "package": {
   "is_ok": true,
-  "bundle": "/Users/user/ee-rlvr-project/tasks/_ergo_night/marble_r1/task_bundle",
+  "bundle": "~/ee-rlvr-project/tasks/_ergo_night/marble_r1/task_bundle",
   "title": "[BREAKER LOOP marble] MARBLE-1 (authored by Ergo, round 1)",
   "original_failing": "[]"
  },
@@ -20,7 +20,7 @@
   {
    "label": "NEON",
    "tag": "marble_r1_neon",
-   "out_dir": "/Users/user/ee-rlvr-project/breaker_loop/rounds/marble/runs/marble_r1_neon/out",
+   "out_dir": "~/ee-rlvr-project/breaker_loop/rounds/marble/runs/marble_r1_neon/out",
    "run_id": "20261215-100256-outside-marble_r1_neon",
    "rollout": "neon_0",
    "verdict": "FAIL",

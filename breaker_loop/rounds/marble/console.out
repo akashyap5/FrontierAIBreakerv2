@@ -1,16 +1,16 @@
-12-15 05:28 loop marble: 1 round(s), author prompt /Users/user/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
+12-15 05:28 loop marble: 1 round(s), author prompt ~/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
 12-15 05:36 round 1: author attempt 20261215-052846-train is void; resuming it
-12-15 06:08 loop marble: 1 round(s), author prompt /Users/user/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
+12-15 06:08 loop marble: 1 round(s), author prompt ~/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
 12-15 07:41 round 1: author 20261215-060839-train, 108 turns, $1.95
 12-15 07:41 round 1: package FAILED; original routing fails (no grade) (calibration)
-12-15 07:55 loop marble: 1 round(s), author prompt /Users/user/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
-12-15 08:22 loop marble: 1 round(s), author prompt /Users/user/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
+12-15 07:55 loop marble: 1 round(s), author prompt ~/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
+12-15 08:22 loop marble: 1 round(s), author prompt ~/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
 12-15 08:22 round 1: author attempt 20261215-075542-train is void; resuming it
 12-15 09:55 round 1: author 20261215-082250-train, 151 turns, $2.87
 12-15 10:02 round 1: package ok: starter fails; original routing fails [] (calibration)
 12-15 10:02 round 1: recorded; frontier not broken
 12-15 10:02 loop marble: done; Ergo spent $5.29 in all
-12-15 10:02 loop marble: 1 round(s), author prompt /Users/user/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
+12-15 10:02 loop marble: 1 round(s), author prompt ~/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
 12-15 10:02 round 1: author 20261215-082250-train, 151 turns, $2.87
 12-15 10:52 round 1: NEON FAIL lane score None stop None ['spacing_signal_ha15_FMC2_HA15_P', 'spacing_share_2h_ha15_FMC2_HA15_P', 'spacing_closest_ha15_FMC2_HA15_P', 'spacing_closest_detail_ha15_FMC2_HA15_P', 'spacing_signal_ha15_FMC2_HA15_N', 'spacing_share_2h_ha15_FMC2_HA15_N']
 12-15 10:52 loop marble: done; Ergo spent $5.29 in all

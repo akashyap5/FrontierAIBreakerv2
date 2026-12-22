@@ -1,0 +1,12 @@
+{
+ "label": "ASTRA_XHIGH",
+ "tag": "fill_thor_close1_astra_xhigh_r1_astra_xhigh",
+ "out_dir": "~/ee-rlvr-project/breaker_loop/rounds/fill_thor_close1_astra_xhigh/runs/fill_thor_close1_astra_xhigh_r1_astra_xhigh/out",
+ "run_id": "20261219-152316-outside-fill_thor_close1_astra_xhigh_r1_astra_xhigh",
+ "rollout": "astra_0",
+ "verdict": "VOID",
+ "failing_checks": [],
+ "lane_score": null,
+ "lanes_passed": {},
+ "stop_reason": null
+}

@@ -98,7 +98,9 @@
      "spacing_signal",
      "spacing_share",
      "spacing_closest",
-     "spacing_min_gap"
+     "spacing_min_gap",
+     "spacing_compliant_share",
+     "spacing_tier"
     ]
    }
   },
@@ -454,6 +456,106 @@
    "coupled_geometry_physical_sampling",
    "starter_relative_drc_and_integrity",
    "facts_stated_limits_hidden"
+  ],
+  "KRIA-NETS-1": [
+   "whole_link_blackout",
+   "target_recipe_removed",
+   "recovered_stackup_tiered_impedance",
+   "intra_pair_skew_0p1pct",
+   "hidden_dielectric_spacing_2h",
+   "reference_plane_and_return_vias",
+   "broadside_signal_hidden",
+   "coupled_geometry_physical_sampling",
+   "starter_relative_drc_and_integrity",
+   "facts_stated_limits_hidden",
+   "refill_zones_no_via_voids"
+  ],
+  "KRIA-NETS-3": [
+   "whole_link_blackout",
+   "target_recipe_removed",
+   "recovered_stackup_tiered_impedance",
+   "intra_pair_skew_0p1pct",
+   "hidden_dielectric_spacing_2h",
+   "reference_plane_and_return_vias",
+   "broadside_signal_hidden",
+   "coupled_geometry_physical_sampling",
+   "starter_relative_drc_and_integrity",
+   "facts_stated_limits_hidden",
+   "refill_zones_no_via_voids"
+  ],
+  "KRIA-NETS-4": [
+   "whole_link_blackout",
+   "target_recipe_removed",
+   "recovered_stackup_tiered_impedance",
+   "intra_pair_skew_0p1pct",
+   "hidden_dielectric_spacing_2h",
+   "reference_plane_and_return_vias",
+   "broadside_signal_hidden",
+   "coupled_geometry_physical_sampling",
+   "starter_relative_drc_and_integrity",
+   "facts_stated_limits_hidden",
+   "refill_zones_no_via_voids"
+  ],
+  "KRIA-NETS-5": [
+   "whole_link_blackout",
+   "target_recipe_removed",
+   "recovered_stackup_tiered_impedance",
+   "intra_pair_skew_0p1pct",
+   "hidden_dielectric_spacing_2h",
+   "reference_plane_and_return_vias",
+   "broadside_signal_hidden",
+   "coupled_geometry_physical_sampling",
+   "starter_relative_drc_and_integrity",
+   "facts_stated_limits_hidden",
+   "refill_zones_no_via_voids"
+  ],
+  "MARBLE-NEXT-1": [
+   "whole_link_blackout",
+   "target_recipe_removed",
+   "recovered_stackup_tiered_impedance",
+   "intra_pair_skew_0p1pct",
+   "hidden_dielectric_spacing_2h",
+   "reference_plane_and_return_vias",
+   "broadside_signal_hidden",
+   "coupled_geometry_physical_sampling",
+   "starter_relative_drc_and_integrity",
+   "facts_stated_limits_hidden",
+   "refill_zones_no_via_voids"
+  ],
+  "MNT-NEXT-1-ECON": [
+   "whole_link_blackout",
+   "target_recipe_removed",
+   "intra_pair_skew_0p1pct",
+   "recovered_stackup_tiered_impedance",
+   "hidden_dielectric_spacing_2h",
+   "reference_plane_and_return_vias",
+   "coupled_geometry_physical_sampling",
+   "starter_relative_drc_and_integrity",
+   "facts_stated_limits_hidden"
+  ],
+  "MNT-NEXT-2-ECON": [
+   "whole_link_blackout",
+   "target_recipe_removed",
+   "intra_pair_skew_0p1pct",
+   "recovered_stackup_tiered_impedance",
+   "hidden_dielectric_spacing_2h",
+   "reference_plane_and_return_vias",
+   "coupled_geometry_physical_sampling",
+   "starter_relative_drc_and_integrity",
+   "facts_stated_limits_hidden"
+  ],
+  "CM4-NETS-1": [
+   "whole_link_blackout",
+   "target_recipe_removed",
+   "recovered_stackup_tiered_impedance",
+   "intra_pair_skew_0p1pct",
+   "hidden_dielectric_spacing_2h",
+   "reference_plane_and_return_vias",
+   "broadside_signal_hidden",
+   "coupled_geometry_physical_sampling",
+   "starter_relative_drc_and_integrity",
+   "facts_stated_limits_hidden",
+   "refill_zones_no_via_voids"
   ]
  },
  "sources": {
@@ -482,7 +584,15 @@
    "THOR-NETS-1",
    "THOR-NETS-1-HARD",
    "THOR-NETS-2",
-   "THOR-NETS-3"
+   "THOR-NETS-3",
+   "KRIA-NETS-1",
+   "KRIA-NETS-3",
+   "KRIA-NETS-4",
+   "KRIA-NETS-5",
+   "MARBLE-NEXT-1",
+   "MNT-NEXT-1-ECON",
+   "MNT-NEXT-2-ECON",
+   "CM4-NETS-1"
   ],
   "introduced_in": {
    "whole_link_blackout": "JETSON-ERG-1",

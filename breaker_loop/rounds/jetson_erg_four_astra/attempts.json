@@ -3,7 +3,7 @@
   {
    "label": "ASTRA63_XHIGH",
    "tag": "jetson_erg_four_astra_r1_astra63_xhigh",
-   "out_dir": "/Users/user/ee-rlvr-project/breaker_loop/rounds/jetson_erg_four_astra/runs/jetson_erg_four_astra_r1_astra63_xhigh/out",
+   "out_dir": "~/ee-rlvr-project/breaker_loop/rounds/jetson_erg_four_astra/runs/jetson_erg_four_astra_r1_astra63_xhigh/out",
    "run_id": "20261212-111101-outside-jetson_erg_four_astra_r1_astra63_xhigh",
    "rollout": "astra_0",
    "verdict": "FAIL",

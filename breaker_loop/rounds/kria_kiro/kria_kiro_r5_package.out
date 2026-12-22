@@ -1,0 +1,7 @@
+build: target nets (10): /Camera interface/HPA05_CC_P, /Camera interface/HPA05_CC_N, /Camera interface/HPA06_P, /Camera interface/HPA06_N, /Camera interface/HPA07_P, /Camera interface/HPA07_N, /Camera interface/HPA08_P, /Camera interface/HPA08_N, /Camera interface/HPA09_P, /Camera interface/HPA09_N
+removed 13392 lines (1674 copper objects) from starter
+wrote /sandbox/workspace/pcb_task/out/starter
+wrote /sandbox/workspace/pcb_task/out/original
+wrote /sandbox/workspace/pcb_task/task_prompt.md
+gold: passed=True checks=150 failed=[] wall_s=135
+starter: passed=False checks=38 failed=['connectivity_hpa05cc_HPA05_CC_P', 'connectivity_hpa05cc_HPA05_CC_N', 'pair_geometry_hpa05cc', 'connectivity_hpa06_HPA06_P', 'connectivity_hpa06_HPA06_N', 'pair_geometry_hpa06', 'connectivity_hpa07_HPA07_P', 'connectivity_hpa07_HPA07_N', 'pair_geometry_hpa07', 'connectivity_hpa08_HPA08_P', 'connectivity_hpa08_HPA08_N', 'pair_geometry_hpa08'] wall_s=45

@@ -1,4 +1,4 @@
-12-16 18:01 loop marble_next: 3 round(s), author prompt /Users/user/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
+12-16 18:01 loop marble_next: 3 round(s), author prompt ~/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
 12-16 19:35 round 1: author 20261216-180131-train, 108 turns, $1.40
 12-16 19:40 round 1: package ok: starter fails; original routing fails [] (calibration)
 12-16 19:40 round 1: recorded; frontier not broken

@@ -3,7 +3,7 @@
   {
    "label": "NEON_XHIGH_NETS1",
    "tag": "jetson_nets1_neon_r1_neon_xhigh_nets1",
-   "out_dir": "/Users/user/ee-rlvr-project/breaker_loop/rounds/jetson_nets1_neon/runs/jetson_nets1_neon_r1_neon_xhigh_nets1/out",
+   "out_dir": "~/ee-rlvr-project/breaker_loop/rounds/jetson_nets1_neon/runs/jetson_nets1_neon_r1_neon_xhigh_nets1/out",
    "run_id": "20261214-120640-outside-jetson_nets1_neon_r1_neon_xhigh_nets1",
    "rollout": "neon_0",
    "verdict": "FAIL",

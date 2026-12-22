@@ -1,7 +1,7 @@
 {
  "package": {
   "is_ok": true,
-  "bundle": "/Users/user/ee-rlvr-project/tasks/_ergo_night/mnt_next2_econ_r1/task_bundle",
+  "bundle": "~/ee-rlvr-project/tasks/_ergo_night/mnt_next2_econ_r1/task_bundle",
   "title": "[BREAKER LOOP mnt_next2_econ] MNT-NEXT-2-ECON",
   "original_failing": "[]"
  }

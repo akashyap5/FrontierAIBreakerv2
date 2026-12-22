@@ -1,6 +1,6 @@
 {
  "summary": {
-  "bundle": "/Users/user/ee-rlvr-project/tasks/_ergo_night/jetson_brk_r1_summary/bundle",
+  "bundle": "~/ee-rlvr-project/tasks/_ergo_night/jetson_brk_r1_summary/bundle",
   "attempts": 6,
   "run_id": "20261209-231236-train",
   "turns": 17,
@@ -8,7 +8,7 @@
   "stop_reason": "submitted"
  },
  "author": {
-  "bundle": "/Users/user/ee-rlvr-project/tasks/_ergo_night/jetson_brk_r1/bundle",
+  "bundle": "~/ee-rlvr-project/tasks/_ergo_night/jetson_brk_r1/bundle",
   "folder": "jetson_brk_r1",
   "run_id": "20261209-231630-train",
   "turns": 110,
@@ -17,7 +17,7 @@
  },
  "package": {
   "is_ok": false,
-  "bundle": "/Users/user/ee-rlvr-project/tasks/_ergo_night/jetson_brk_r1/task_bundle",
+  "bundle": "~/ee-rlvr-project/tasks/_ergo_night/jetson_brk_r1/task_bundle",
   "title": "[BREAKER LOOP jetson_brk] JETSON-BRK-1 (authored by Ergo, round 1)"
  }
 }

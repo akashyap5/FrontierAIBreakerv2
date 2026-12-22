@@ -1,0 +1,207 @@
+{
+ "passed": false,
+ "reward": 0.0,
+ "checks": [
+  {
+   "name": "board_integrity",
+   "passed": true,
+   "detail": "only target copper and GND vias changed",
+   "margin": null
+  },
+  {
+   "name": "connectivity_hpa06_HPA06_P",
+   "passed": false,
+   "detail": "pad J3.26 unconnected; pad J_SOM240_1.A03 unconnected",
+   "margin": null
+  },
+  {
+   "name": "connectivity_hpa06_HPA06_N",
+   "passed": false,
+   "detail": "pad J3.25 unconnected; pad J_SOM240_1.A04 unconnected",
+   "margin": null
+  },
+  {
+   "name": "pair_geometry_hpa06",
+   "passed": false,
+   "detail": "both legs must be complete before pair geometry can be measured",
+   "margin": null
+  },
+  {
+   "name": "connectivity_hpa07_HPA07_P",
+   "passed": false,
+   "detail": "pad J3.24 unconnected; pad J_SOM240_1.B07 unconnected",
+   "margin": null
+  },
+  {
+   "name": "connectivity_hpa07_HPA07_N",
+   "passed": false,
+   "detail": "pad J3.23 unconnected; pad J_SOM240_1.B08 unconnected",
+   "margin": null
+  },
+  {
+   "name": "pair_geometry_hpa07",
+   "passed": false,
+   "detail": "both legs must be complete before pair geometry can be measured",
+   "margin": null
+  },
+  {
+   "name": "connectivity_hpa08_HPA08_P",
+   "passed": false,
+   "detail": "pad J3.22 unconnected; pad J_SOM240_1.C09 unconnected",
+   "margin": null
+  },
+  {
+   "name": "connectivity_hpa08_HPA08_N",
+   "passed": false,
+   "detail": "pad J3.21 unconnected; pad J_SOM240_1.C10 unconnected",
+   "margin": null
+  },
+  {
+   "name": "pair_geometry_hpa08",
+   "passed": false,
+   "detail": "both legs must be complete before pair geometry can be measured",
+   "margin": null
+  },
+  {
+   "name": "connectivity_hpa09_HPA09_P",
+   "passed": false,
+   "detail": "pad J3.20 unconnected; pad J_SOM240_1.D10 unconnected",
+   "margin": null
+  },
+  {
+   "name": "connectivity_hpa09_HPA09_N",
+   "passed": false,
+   "detail": "pad J3.19 unconnected; pad J_SOM240_1.D11 unconnected",
+   "margin": null
+  },
+  {
+   "name": "pair_geometry_hpa09",
+   "passed": false,
+   "detail": "both legs must be complete before pair geometry can be measured",
+   "margin": null
+  },
+  {
+   "name": "length_review_hpa06",
+   "passed": false,
+   "detail": "every net of the bus must be complete for the length review",
+   "margin": null
+  },
+  {
+   "name": "length_review_hpa07",
+   "passed": false,
+   "detail": "every net of the bus must be complete for the length review",
+   "margin": null
+  },
+  {
+   "name": "length_review_hpa08",
+   "passed": false,
+   "detail": "every net of the bus must be complete for the length review",
+   "margin": null
+  },
+  {
+   "name": "length_review_hpa09",
+   "passed": false,
+   "detail": "every net of the bus must be complete for the length review",
+   "margin": null
+  },
+  {
+   "name": "return_vias_HPA06_P",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_HPA06_N",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_HPA07_P",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_HPA07_N",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_HPA08_P",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_HPA08_N",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_HPA09_P",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_HPA09_N",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "drc_target_errors",
+   "value": 0,
+   "hi": 0,
+   "kind": "count",
+   "passed": true,
+   "margin": null
+  },
+  {
+   "name": "drc_new_errors",
+   "value": 0,
+   "hi": 0,
+   "kind": "count",
+   "passed": true,
+   "margin": null
+  },
+  {
+   "name": "drc_new_errors_detail",
+   "passed": true,
+   "detail": "{\"new\": [], \"starter_errors\": 0, \"submitted_errors\": 0}",
+   "margin": null
+  },
+  {
+   "name": "drc_unconnected",
+   "value": 8,
+   "hi": 0,
+   "kind": "count",
+   "passed": false,
+   "margin": null
+  },
+  {
+   "name": "drc_unconnected_detail",
+   "passed": false,
+   "detail": "{\"kicad_unconnected\": [{\"description\": \"Missing connection between items\", \"items\": [{\"description\": \"Pad 26 [/Camera interface/HPA06_P] of J3 on B.Cu\", \"pos\": {\"x\": 81.91, \"y\": 101.752}, \"uuid\": \"005bbe63-367a-437c-80e4-1002b9745452\"}, {\"description\": \"Pad A03 [/Camera interface/HPA06_P] of J_SOM240_1 on F.Cu\", \"pos\": {\"x\": 93.3265, \"y\": 135.0835}, \"uuid\": \"2ecf14f1-016f-4c51-8209-dedd193e1062\"}], \"severity\": \"error\", \"type\": \"unconnected_items\"}, {\"description\": \"Missing connection between ite",
+   "margin": null
+  },
+  {
+   "name": "drc_board_other_errors",
+   "passed": true,
+   "detail": "{\"count\": 0, \"note\": \"reported only; baseline is the starter DRC\", \"examples\": []}",
+   "margin": null
+  },
+  {
+   "name": "review_note",
+   "passed": true,
+   "detail": "Review-only judgement items (reported, never graded): via-stub/back-drilling, plane-void compensation, taper/arc aesthetics and general routing elegance. Economical-length flags are in length_review_* with review=true. See REVIEW_RULES.md.",
+   "margin": null
+  }
+ ],
+ "margins": {},
+ "errors": [],
+ "wall_s": 45
+}

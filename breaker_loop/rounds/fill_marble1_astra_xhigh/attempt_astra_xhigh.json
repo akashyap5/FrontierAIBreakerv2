@@ -1,0 +1,19 @@
+{
+ "label": "ASTRA_XHIGH",
+ "tag": "fill_marble1_astra_xhigh_r1_astra_xhigh",
+ "out_dir": "~/ee-rlvr-project/breaker_loop/rounds/fill_marble1_astra_xhigh/runs/fill_marble1_astra_xhigh_r1_astra_xhigh/out",
+ "run_id": "20261219-150519-outside-fill_marble1_astra_xhigh_r1_astra_xhigh",
+ "rollout": "astra_0",
+ "verdict": "FAIL",
+ "failing_checks": [
+  "spacing_signal_ha20_FMC2_HA20_P",
+  "spacing_closest_ha20_FMC2_HA20_P",
+  "spacing_closest_detail_ha20_FMC2_HA20_P",
+  "spacing_signal_ha20_FMC2_HA20_N",
+  "spacing_closest_ha20_FMC2_HA20_N",
+  "spacing_closest_detail_ha20_FMC2_HA20_N"
+ ],
+ "lane_score": null,
+ "lanes_passed": {},
+ "stop_reason": null
+}

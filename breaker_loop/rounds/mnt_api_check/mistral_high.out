@@ -8,39 +8,39 @@
 Traceback (most recent call last):
   File "<frozen runpy>", line 198, in _run_module_as_main
   File "<frozen runpy>", line 88, in _run_code
-  File "/Users/user/ee-rlvr-project/orchestrator/main.py", line 607, in <module>
+  File "~/ee-rlvr-project/orchestrator/main.py", line 607, in <module>
     sys.exit(main())
              ^^^^^^
-  File "/Users/user/ee-rlvr-project/orchestrator/main.py", line 506, in main
+  File "~/ee-rlvr-project/orchestrator/main.py", line 506, in main
     task_counts[recheck_bundle(run, args.recheck, args.feedback)] += 1
                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/user/ee-rlvr-project/orchestrator/main.py", line 564, in recheck_bundle
+  File "~/ee-rlvr-project/orchestrator/main.py", line 564, in recheck_bundle
     return process_task(run, 0, preset=Bundle(files), feedback=feedback)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/user/ee-rlvr-project/orchestrator/main.py", line 212, in process_task
+  File "~/ee-rlvr-project/orchestrator/main.py", line 212, in process_task
     bundle, gate_record = run_quality_gates(run, bundle, task_dir)
                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/user/ee-rlvr-project/orchestrator/main.py", line 138, in run_quality_gates
+  File "~/ee-rlvr-project/orchestrator/main.py", line 138, in run_quality_gates
     stage1_result = _run_stage1(run, bundle, gate_record)
                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/user/ee-rlvr-project/orchestrator/main.py", line 162, in _run_stage1
+  File "~/ee-rlvr-project/orchestrator/main.py", line 162, in _run_stage1
     result = stage1(run.pool, bundle, run.cfg)
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/user/ee-rlvr-project/orchestrator/gates.py", line 117, in stage1
+  File "~/ee-rlvr-project/orchestrator/gates.py", line 117, in stage1
     check_do_nothing_submissions_fail(sandbox, bundle, cfg, checks)
-  File "/Users/user/ee-rlvr-project/orchestrator/gates.py", line 154, in check_do_nothing_submissions_fail
+  File "~/ee-rlvr-project/orchestrator/gates.py", line 154, in check_do_nothing_submissions_fail
     graded = grade(sandbox, bundle, tree, f"nop_{label}", cfg.GRADE_TIMEOUT_S)
              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/user/ee-rlvr-project/orchestrator/gates.py", line 87, in grade
+  File "~/ee-rlvr-project/orchestrator/gates.py", line 87, in grade
     exec_result = sandbox.exec(ORACLE_COMMAND, cwd=grading_dir, timeout=timeout)
                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/user/ee-rlvr-project/orchestrator/sandbox_client.py", line 102, in exec
+  File "~/ee-rlvr-project/orchestrator/sandbox_client.py", line 102, in exec
     return self._request("POST", "/exec", json={"cmd": cmd, "cwd": cwd, "timeout": timeout},
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/user/ee-rlvr-project/orchestrator/sandbox_client.py", line 132, in _request
+  File "~/ee-rlvr-project/orchestrator/sandbox_client.py", line 132, in _request
     return _ok_or_raise(response, method, path)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/user/ee-rlvr-project/orchestrator/sandbox_client.py", line 162, in _ok_or_raise
+  File "~/ee-rlvr-project/orchestrator/sandbox_client.py", line 162, in _ok_or_raise
     raise SandboxError(f"{method} {path} -> HTTP {response.status_code}: {response.text[:ERROR_TEXT_CHARS]}")
 orchestrator.sandbox_client.SandboxError: POST /exec -> HTTP 404: {"kind":"Status","apiVersion":"v1","metadata":{},"status":"Failure","message":"pods \"ee-worker-pool-6cdcdbfd65-tr78h\" not found","reason":"NotFound","details":{"name":"ee-worker-pool-6cdcdbfd65-tr78h","kind":"pods"},"code":404}
 

@@ -1,6 +1,6 @@
 {
  "author": {
-  "bundle": "/Users/user/ee-rlvr-project/tasks/_ergo_night/kria_kiro_r2/bundle",
+  "bundle": "~/ee-rlvr-project/tasks/_ergo_night/kria_kiro_r2/bundle",
   "folder": "kria_kiro_r2",
   "run_id": "local",
   "turns": 0,
@@ -8,7 +8,7 @@
  },
  "package": {
   "is_ok": true,
-  "bundle": "/Users/user/ee-rlvr-project/tasks/_ergo_night/kria_kiro_r2/task_bundle",
+  "bundle": "~/ee-rlvr-project/tasks/_ergo_night/kria_kiro_r2/task_bundle",
   "title": "[BREAKER LOOP kria_kiro] KRIA-NETS-2 (authored by Ergo via pi on Bedrock, round 2)",
   "original_failing": "[]"
  },

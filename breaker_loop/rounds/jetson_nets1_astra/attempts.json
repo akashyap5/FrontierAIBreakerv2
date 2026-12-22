@@ -3,7 +3,7 @@
   {
    "label": "ASTRA_XHIGH_NETS1",
    "tag": "jetson_nets1_astra_r1_astra_xhigh_nets1",
-   "out_dir": "/Users/user/ee-rlvr-project/breaker_loop/rounds/jetson_nets1_astra/runs/jetson_nets1_astra_r1_astra_xhigh_nets1/out",
+   "out_dir": "~/ee-rlvr-project/breaker_loop/rounds/jetson_nets1_astra/runs/jetson_nets1_astra_r1_astra_xhigh_nets1/out",
    "run_id": "20261214-112939-outside-jetson_nets1_astra_r1_astra_xhigh_nets1",
    "rollout": "astra_0",
    "verdict": "FAIL",

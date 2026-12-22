@@ -10,7 +10,7 @@ import os
 import sys
 import time
 
-REPO = "/Users/user/ee-rlvr-project"
+REPO = "~/ee-rlvr-project"
 sys.path.insert(0, REPO)
 from orchestrator.config import Cfg  # noqa: E402
 from orchestrator.sandbox_client import SandboxPool  # noqa: E402

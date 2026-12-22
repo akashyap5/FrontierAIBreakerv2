@@ -3,7 +3,7 @@
   {
    "label": "FABLE_XHIGH_NETS2",
    "tag": "jetson_nets2_fable_r1_fable_xhigh_nets2",
-   "out_dir": "/Users/user/ee-rlvr-project/breaker_loop/rounds/jetson_nets2_fable/runs/jetson_nets2_fable_r1_fable_xhigh_nets2/out",
+   "out_dir": "~/ee-rlvr-project/breaker_loop/rounds/jetson_nets2_fable/runs/jetson_nets2_fable_r1_fable_xhigh_nets2/out",
    "run_id": "20261214-110333-outside-jetson_nets2_fable_r1_fable_xhigh_nets2",
    "rollout": "fable_0",
    "verdict": "FAIL",

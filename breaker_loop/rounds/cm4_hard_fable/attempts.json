@@ -3,7 +3,7 @@
   {
    "label": "FABLE_XHIGH_CM4H",
    "tag": "cm4_hard_fable_r1_fable_xhigh_cm4h",
-   "out_dir": "/Users/user/ee-rlvr-project/breaker_loop/rounds/cm4_hard_fable/runs/cm4_hard_fable_r1_fable_xhigh_cm4h/out",
+   "out_dir": "~/ee-rlvr-project/breaker_loop/rounds/cm4_hard_fable/runs/cm4_hard_fable_r1_fable_xhigh_cm4h/out",
    "run_id": "20261214-060431-outside-cm4_hard_fable_r1_fable_xhigh_cm4h",
    "rollout": "fable_0",
    "verdict": "FAIL",

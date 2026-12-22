@@ -1,7 +1,7 @@
 {
  "label": "ASTRA_XHIGH",
  "tag": "jetson_nets2_astra_r2_astra_xhigh",
- "out_dir": "/Users/user/ee-rlvr-project/breaker_loop/rounds/jetson_nets2_astra/runs/jetson_nets2_astra_r2_astra_xhigh/out",
+ "out_dir": "~/ee-rlvr-project/breaker_loop/rounds/jetson_nets2_astra/runs/jetson_nets2_astra_r2_astra_xhigh/out",
  "run_id": "20261215-195706-outside-jetson_nets2_astra_r2_astra_xhigh",
  "rollout": "astra_0",
  "verdict": "VOID",

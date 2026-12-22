@@ -1,7 +1,7 @@
 {
  "label": "FABLE_XHIGH",
  "tag": "marble_next1_fable_r1_fable_xhigh",
- "out_dir": "/Users/user/ee-rlvr-project/breaker_loop/rounds/marble_next1_fable/runs/marble_next1_fable_r1_fable_xhigh/out",
+ "out_dir": "~/ee-rlvr-project/breaker_loop/rounds/marble_next1_fable/runs/marble_next1_fable_r1_fable_xhigh/out",
  "run_id": "20261216-194107-outside-marble_next1_fable_r1_fable_xhigh",
  "rollout": "fable_0",
  "verdict": "FAIL",

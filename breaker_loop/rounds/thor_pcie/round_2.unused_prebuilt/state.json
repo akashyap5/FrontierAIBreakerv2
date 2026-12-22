@@ -1,6 +1,6 @@
 {
  "author": {
-  "bundle": "/Users/user/ee-rlvr-project/tasks/_ergo_night/thor_pcie_r2/bundle",
+  "bundle": "~/ee-rlvr-project/tasks/_ergo_night/thor_pcie_r2/bundle",
   "folder": "thor_pcie_r2"
  }
 }

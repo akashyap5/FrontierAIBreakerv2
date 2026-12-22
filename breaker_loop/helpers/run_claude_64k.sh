@@ -47,7 +47,7 @@ HANDIN_TIMEOUT_S=${HANDIN_TIMEOUT_S:-600}
 HANDIN_MAX_OUTPUT_TOKENS=${HANDIN_MAX_TOKENS:-100000}
 
 SCRIPTS_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-REPO_ROOT="/Users/user/ee-rlvr-project"
+REPO_ROOT="~/ee-rlvr-project"
 REPO_PYTHON=".venv/bin/python"                     # relative to REPO_ROOT
 WATCHDOG_HELPER="watchdog_eda.py"
 LIMITER_HELPER="limiter.py"
@@ -87,7 +87,7 @@ SETSID_EXEC_PY='import os, sys; os.setsid(); os.execvp(sys.argv[1], sys.argv[1:]
 FABLE_52_PRICE_JSON='{"in": 8.0, "out": 40.0, "cache_write_5m": 10.0, "cache_write_1h": 16.0, "cache_read": 0.2}'
 OPUS_55_PRICE_JSON='{"in": 4.0, "out": 20.0, "cache_write_5m": 5.0, "cache_write_1h": 8.0, "cache_read": 0.2}'
 case "$MODEL" in
-  claude-opus-5-5|opus) PRICE_JSON=$OPUS_55_PRICE_JSON ;;
+  claude-opus-5-5|claude-opus-5-6|opus) PRICE_JSON=$OPUS_55_PRICE_JSON ;;   # Opus 5.6 kept the 5.5 list prices
   claude-fable-5-2) PRICE_JSON=$FABLE_52_PRICE_JSON ;;
   *) echo "ERROR: no list price recorded for model '$MODEL'" >&2; exit 1 ;;
 esac

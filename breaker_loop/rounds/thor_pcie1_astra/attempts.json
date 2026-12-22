@@ -3,7 +3,7 @@
   {
    "label": "ASTRA_XHIGH_THOR1",
    "tag": "thor_pcie1_astra_r1_astra_xhigh_thor1",
-   "out_dir": "/Users/user/ee-rlvr-project/breaker_loop/rounds/thor_pcie1_astra/runs/thor_pcie1_astra_r1_astra_xhigh_thor1/out",
+   "out_dir": "~/ee-rlvr-project/breaker_loop/rounds/thor_pcie1_astra/runs/thor_pcie1_astra_r1_astra_xhigh_thor1/out",
    "run_id": "20261214-203159-outside-thor_pcie1_astra_r1_astra_xhigh_thor1",
    "rollout": "astra_0",
    "verdict": "FAIL",

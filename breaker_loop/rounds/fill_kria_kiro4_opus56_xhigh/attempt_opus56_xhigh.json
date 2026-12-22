@@ -1,0 +1,15 @@
+{
+ "label": "OPUS56_XHIGH",
+ "tag": "fill_kria_kiro4_opus56_xhigh_r4_opus56_xhigh",
+ "out_dir": "~/ee-rlvr-project/breaker_loop/rounds/fill_kria_kiro4_opus56_xhigh/runs/fill_kria_kiro4_opus56_xhigh_r4_opus56_xhigh/out",
+ "run_id": "20261221-132206-outside-fill_kria_kiro4_opus56_xhigh_r4_opus56_xhigh",
+ "rollout": "opus_0",
+ "verdict": "FAIL",
+ "failing_checks": [
+  "skew_hpa09",
+  "skew_fraction_hpa09"
+ ],
+ "lane_score": null,
+ "lanes_passed": {},
+ "stop_reason": "completed"
+}

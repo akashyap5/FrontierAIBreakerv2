@@ -1,9 +1,9 @@
-12-15 10:24 loop marble_dqsb: 1 round(s), author prompt /Users/user/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
+12-15 10:24 loop marble_dqsb: 1 round(s), author prompt ~/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
 12-15 12:56 round 1: author 20261215-102435-train, 144 turns, $2.83
 12-15 13:03 round 1: package ok: starter fails; original routing fails [] (calibration)
 12-15 13:03 round 1: recorded; frontier not broken
 12-15 13:03 loop marble_dqsb: done; Ergo spent $2.83 in all
-12-15 13:03 loop marble_dqsb: 1 round(s), author prompt /Users/user/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
+12-15 13:03 loop marble_dqsb: 1 round(s), author prompt ~/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
 12-15 13:03 round 1: author 20261215-102435-train, 144 turns, $2.83
 12-15 14:27 round 1: OPUS FAIL lane score None stop completed ['skew_dqs0', 'skew_fraction_dqs0', 'impedance_within_1pct_dqs0_DDR3_DQS0_P', 'impedance_within_5pct_dqs0_DDR3_DQS0_P', 'impedance_within_10pct_dqs0_DDR3_DQS0_P', 'impedance_tiers_dqs0_DDR3_DQS0_P']
 12-15 14:27 loop marble_dqsb: done; Ergo spent $2.83 in all

@@ -15,9 +15,11 @@ List the levers you use in the `## Levers` section of your strategy report (not 
   should be able to finish the route in about 50 replies if it notices what an engineer would check.
 
 ## Keep it fair
-- The blacked-out starter must fail. Run the grader once on the original routing as a
-  calibration report: record each check's value. A failure on anything other than the [EE added]
-  limits (spacing, impedance, skew) means a grader bug: fix it. Never relax an EE limit to make the original pass.
+- The original routing must pass every check of the final grader, and the blacked-out starter must fail. Where the
+  original misses an [EE added] limit (spacing, impedance, skew), tier that limit from the original's own values so
+  the original passes (spacing: per-net share of checked length, at least 95%; skew: the original's, rounded up to
+  the next 0.01%, at most 0.3%; impedance: the stated 1%/5%/10% shares, set from the original's) and keep the tier
+  hidden unless the prompt already states it. Any other failure of the original is a grader bug: fix it.
 - The review stays hidden, but the prompt states the engineering job fully: the interface, its data rate, the
   stack-up and any fact an engineer needs that is not in the board. Nothing the grader checks may contradict the
   prompt.
@@ -28,10 +30,10 @@ List the levers you use in the `## Levers` section of your strategy report (not 
 - `LEARNABLE_STRATEGY.md` (used here as the breaker strategy report): `## Levers`, `## Strategy`, `## Targets`
   (nets and why), `## Changes` (each change and the attempt evidence it answers), `## Expected result per model`.
 - `build.py`, `task_prompt.md`, `oracle_src/` (`REVIEW_RULES.md` updated), `AUTHOR_REPORT.md`, `DESIGN.md`.
-- `control_grades.json`: fresh grades of the original routing (calibration) and the starter from the final code, as
+- `control_grades.json`: fresh grades of the original routing (must pass) and the starter from the final code, as
   `{{"original": {{...}}, "starter": {{"passed": false, ...}}}}` with each check's value.
 - `PROGRESS.md`: one line per step.
-- In `AUTHOR_REPORT.md`, note where the original routing misses the EE limits (from the calibration run).
+- In `AUTHOR_REPORT.md`, list each tiered limit with the original's value it was set from.
 Then stop: no broken variants, alternate routes or extra checks.
 
 ## How to work

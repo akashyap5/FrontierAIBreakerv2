@@ -25,7 +25,7 @@ Written 12-10 on the Mac, for the session that picks this up on the new machine.
 - Put it inside the WSL2 Linux filesystem (e.g. `~/ee-rlvr-project`), not under `/mnt/c`. The bash helpers, the
   `.venv/bin/python` paths and file speed all assume Linux.
 - `configs/local.env` holds the OpenRouter key. Copy it privately and never print it.
-- Claude's memory for this project is in `~/.claude/projects/-Users-user-ee-rlvr-project/memory/` on the
+- Claude's memory for this project is in `~/.claude/projects/-Users-USER-ee-rlvr-project/memory/` on the
   Mac. Copy it to the new project's memory folder; the folder name follows the new path, e.g.
   `-home-<user>-ee-rlvr-project`.
 

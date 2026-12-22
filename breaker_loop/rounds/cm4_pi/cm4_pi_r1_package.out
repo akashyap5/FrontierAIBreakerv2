@@ -1,0 +1,8 @@
+build: removed 2998 lines (364 copper objects) from starter
+authored stack-up: outer prepregs 0.11 mm PR2116 Er 4.2; inner copper 0.018 mm
+impedance tiers: ((0.01, 0.98), (0.05, 1.0), (0.1, 1.0))
+wrote /sandbox/workspace/pcb_task/out/starter
+wrote /sandbox/workspace/pcb_task/out/original
+wrote /sandbox/workspace/pcb_task/task_prompt.md
+gold: passed=True checks=163 failed=[] wall_s=90
+starter: passed=False checks=38 failed=['connectivity_d0_CSI1.D0_P', 'connectivity_d0_CSI1.D0_N', 'pair_geometry_d0', 'connectivity_d1_CSI1.D1_P', 'connectivity_d1_CSI1.D1_N', 'pair_geometry_d1', 'connectivity_d2_CSI1.D2_P', 'connectivity_d2_CSI1.D2_N', 'pair_geometry_d2', 'connectivity_d3_CSI1.D3_P', 'connectivity_d3_CSI1.D3_N', 'pair_geometry_d3'] wall_s=30

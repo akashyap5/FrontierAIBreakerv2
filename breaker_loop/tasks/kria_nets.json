@@ -1,5 +1,5 @@
 {
- "_about": "KRIA-NETS (12-18, user): same setup as JETSON-NETS (jetson_new_nets.json), on the Kria K26 devboard, authored by Ergo in Kiro CLI instead of our harness. No reference task: the context/jetson_erg files are left out. Lever file includes the required economical-routing line and hidden length flag. 12-18: source_grader is now kria_nets_source/starting_grader = the Jetson stack-up grader plus the two-dielectric stripline fix from KRIA-NETS-2 (which was discarded for that bug). 12-18 user: later tasks should see the stack-up Ergo came up with, to avoid recomputing it: notes/kria_nets3_build.py (KRIA-NETS-3's build.py, stack-up recovered with the fixed grader).",
+ "_about": "KRIA-NETS (12-18, user): same setup as JETSON-NETS (jetson_new_nets.json), on the Kria K26 devboard, authored by Ergo in Kiro CLI instead of our harness. No reference task: the context/jetson_erg files are left out. Lever file includes the required economical-routing line and hidden length flag. 12-18: source_grader is now kria_nets_source/starting_grader = the Jetson stack-up grader plus the two-dielectric stripline fix from KRIA-NETS-2 (which was discarded for that bug). 12-18 user: later tasks should see the stack-up Ergo came up with, to avoid recomputing it: notes/kria_nets3_build.py (KRIA-NETS-3's build.py, stack-up recovered with the fixed grader). 12-18 later: source_grader is starting_grader_v2 = KRIA-NETS-3's fixed grader (per-layer copper, stack-up from the starter); the first starting_grader used 35 um copper on every layer.",
  "code_prefix": "KRIA-NETS",
  "board_label": "Antmicro Kria K26 development board (8 copper layers)",
  "history_name": "none",
@@ -14,7 +14,7 @@
  "documented_breaks": "masterPrompt/DOCUMENTED_FRONTIER_BREAKS.md",
  "source_board_dir": "tasks/_ergo_night/kria_nets_source/board",
  "source_task_code": "tasks/_ergo_night/jetson_ergo_lean_r1/handin/pcb_task",
- "source_grader": "tasks/_ergo_night/kria_nets_source/starting_grader",
+ "source_grader": "tasks/_ergo_night/kria_nets_source/starting_grader_v2",
  "pod_notes": "tasks/_ergo_night/brk_butterstick_v3/bundle/workspace/POD_NOTES.md",
  "history_prompt": "tasks/_ergo_night/jetson_erg_ergo_stackup/task_bundle/task_prompt.md",
  "history_attempts": [],
@@ -23,6 +23,6 @@
   "notes/kria_nets3_build.py": "tasks/_ergo_night/kria_kiro_r3/handin/pcb_task/build.py"
  },
  "summary_budget_usd": 1.0,
- "author_budget_usd": 5.0,
+ "author_budget_usd": 10.0,
  "ladder": []
 }

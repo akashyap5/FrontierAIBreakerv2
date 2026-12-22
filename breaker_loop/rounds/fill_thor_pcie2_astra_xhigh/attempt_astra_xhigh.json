@@ -1,0 +1,22 @@
+{
+ "label": "ASTRA_XHIGH",
+ "tag": "fill_thor_pcie2_astra_xhigh_r2_astra_xhigh",
+ "out_dir": "~/ee-rlvr-project/breaker_loop/rounds/fill_thor_pcie2_astra_xhigh/runs/fill_thor_pcie2_astra_xhigh_r2_astra_xhigh/out",
+ "run_id": "20261219-102250-outside-fill_thor_pcie2_astra_xhigh_r2_astra_xhigh",
+ "rollout": "astra_0",
+ "verdict": "FAIL",
+ "failing_checks": [
+  "reference_plane_PCIe_{C5x4}.TX0+",
+  "reference_plane_PCIe_{C5x4}.TX1-",
+  "reference_plane_PCIe_{C5x4}.TX2-",
+  "reference_plane_PCIe_{C5x4}.TX3+"
+ ],
+ "lane_score": 0.0,
+ "lanes_passed": {
+  "0": false,
+  "1": false,
+  "2": false,
+  "3": false
+ },
+ "stop_reason": null
+}

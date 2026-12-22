@@ -1,6 +1,6 @@
 {
  "author": {
-  "bundle": "/Users/user/ee-rlvr-project/tasks/_ergo_night/thor_pcie_r3/bundle",
+  "bundle": "~/ee-rlvr-project/tasks/_ergo_night/thor_pcie_r3/bundle",
   "folder": "thor_pcie_r3",
   "run_id": "20261215-032704-train",
   "turns": 130,
@@ -10,7 +10,7 @@
  },
  "package": {
   "is_ok": true,
-  "bundle": "/Users/user/ee-rlvr-project/tasks/_ergo_night/thor_pcie_r3/task_bundle",
+  "bundle": "~/ee-rlvr-project/tasks/_ergo_night/thor_pcie_r3/task_bundle",
   "title": "[BREAKER LOOP thor_pcie] THOR-PCIE-3 (authored by Ergo, round 3)",
   "original_failing": "[]"
  },
@@ -18,7 +18,7 @@
   {
    "label": "ASTRA",
    "tag": "thor_pcie_r3_astra",
-   "out_dir": "/Users/user/ee-rlvr-project/breaker_loop/rounds/thor_pcie/runs/thor_pcie_r3_astra/out",
+   "out_dir": "~/ee-rlvr-project/breaker_loop/rounds/thor_pcie/runs/thor_pcie_r3_astra/out",
    "run_id": "20261215-052735-outside-thor_pcie_r3_astra",
    "rollout": "astra_0",
    "verdict": "PASS",

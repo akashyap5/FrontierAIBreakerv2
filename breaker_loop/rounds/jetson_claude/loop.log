@@ -1,12 +1,12 @@
-12-11 00:41 loop jetson_claude: 1 round(s), author prompt /Users/user/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
+12-11 00:41 loop jetson_claude: 1 round(s), author prompt ~/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
 12-11 00:41 round 1: summary 20261209-231236-train, 6 attempts, $0.00
 12-11 00:41 round 1: author local, 0 turns, $0.00
 12-11 00:44 round 1: package ok: starter fails; original routing fails ['impedance_off_target_tx0', 'crosstalk_spacing_tx0', 'reference_planes_PCIE0_TX0_N', 'impedance_off_target_tx1', 'crosstalk_spacing_tx1', 'reference_planes_PCIE0_TX1_N', 'impedance_off_target_tx2', 'crosstalk_spacing_tx2', 'impedance_off_target_tx3', 'crosstalk_spacing_tx3', 'reference_planes_PCIE0_TX3_P'] (calibration)
 12-11 01:42 round 1: FABLE VOID []
-12-11 01:42 loop jetson_claude: 1 round(s), author prompt /Users/user/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
+12-11 01:42 loop jetson_claude: 1 round(s), author prompt ~/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
 12-11 01:42 round 1: author local, 0 turns, $0.00
 12-11 01:55 round 1: ASTRA FAIL ['drc_unconnected', 'connectivity_PCIE0_TX0_P', 'connectivity_PCIE0_TX0_N', 'lane_complete_tx0', 'connectivity_PCIE0_TX1_P', 'connectivity_PCIE0_TX1_N']
 12-11 01:55 round 1: recorded; frontier not broken
 12-11 01:55 loop jetson_claude: done; Ergo spent $0.00 in all
-12-11 06:40 loop jetson_claude: 1 round(s), author prompt /Users/user/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
+12-11 06:40 loop jetson_claude: 1 round(s), author prompt ~/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
 12-11 06:40 round 1: author local, 0 turns, $0.00

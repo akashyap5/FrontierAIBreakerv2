@@ -3,8 +3,8 @@
 #   bash run_agy_bundle.sh BUNDLE_DIR PORT TAG MAX_REPLIES MAX_OUT_TOKENS TIMEOUT_S ENV_SECTION_FILE [MODEL]
 set -u
 B=$1; PORT=$2; TAG=$3; MR=$4; MO=$5; TO=$6; ENVF=$7; MODEL=${8:-Gemini 3.8 Flash (High)}
-S=/private/tmp/claude-501/-Users-user-ee-rlvr-project/098d63fb-7a98-4f00-8e64-2159970dc060/scratchpad
-P=/Users/user/ee-rlvr-project
+S=/private/tmp/claude-501/-Users-USER-ee-rlvr-project/098d63fb-7a98-4f00-8e64-2159970dc060/scratchpad
+P=~/ee-rlvr-project
 D=$S/runs/$TAG; W=$D/work; O=$D/out
 rm -rf $D; mkdir -p $W $O
 printf '#!/bin/sh\nexec curl -s --max-time 340 --data-binary "$1" "http://127.0.0.1:%s/exec"\n' $PORT > $W/pod

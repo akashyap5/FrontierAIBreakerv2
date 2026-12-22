@@ -289,7 +289,7 @@ while True:
             except Exception: continue
             if not p.get("info"): continue
             turns += 1; tot = p["info"]["total_token_usage"]; worst = max(worst, p["info"]["last_token_usage"]["output_tokens"])
-            plan = (p.get("rate_limits") or {}).get("primary", {}).get("used_percent")
+            plan = ((p.get("rate_limits") or {}).get("primary") or {}).get("used_percent")   # primary is null when the plan window is unknown
     el = time.time() - t0
     cost = 0.0 if not tot else ((tot["input_tokens"] - tot["cached_input_tokens"]) * PRICE["in"] + tot["cached_input_tokens"] * PRICE["cached"] + tot["output_tokens"] * PRICE["out"]) / 1e6
     state = {"turns": turns, "output_tokens": tot["output_tokens"] if tot else 0, "largest_reply_tokens": worst, "api_equivalent_usd": round(cost, 2),

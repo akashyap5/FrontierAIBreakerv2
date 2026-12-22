@@ -1,0 +1,996 @@
+{
+ "passed": true,
+ "reward": 1.0,
+ "checks": [
+  {
+   "name": "board_integrity",
+   "passed": true,
+   "detail": "only target copper and GND vias changed",
+   "margin": null
+  },
+  {
+   "name": "connectivity_hpa06_HPA06_P",
+   "passed": true,
+   "detail": "one unbranched chain",
+   "margin": null
+  },
+  {
+   "name": "length_hpa06_HPA06_P",
+   "value": 55.3543,
+   "lo": 0,
+   "hi": 80.0,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.308071
+  },
+  {
+   "name": "connectivity_hpa06_HPA06_N",
+   "passed": true,
+   "detail": "one unbranched chain",
+   "margin": null
+  },
+  {
+   "name": "length_hpa06_HPA06_N",
+   "value": 55.3544,
+   "lo": 0,
+   "hi": 80.0,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.30807
+  },
+  {
+   "name": "coupled_fraction_hpa06",
+   "value": 0.9834,
+   "lo": 0.85,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.156941
+  },
+  {
+   "name": "min_edge_gap_hpa06",
+   "value": 0.146,
+   "lo": 0.1,
+   "hi": null,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.46
+  },
+  {
+   "name": "skew_hpa06",
+   "value": 7e-05,
+   "lo": 0,
+   "hi": 0.05535,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.001265
+  },
+  {
+   "name": "skew_fraction_hpa06",
+   "passed": true,
+   "detail": "0.000074 mm mismatch / 55.3544 mm pair length = 0.00013% (limit 0.1%)",
+   "margin": null
+  },
+  {
+   "name": "connectivity_hpa07_HPA07_P",
+   "passed": true,
+   "detail": "one unbranched chain",
+   "margin": null
+  },
+  {
+   "name": "length_hpa07_HPA07_P",
+   "value": 55.3557,
+   "lo": 0,
+   "hi": 80.0,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.308054
+  },
+  {
+   "name": "connectivity_hpa07_HPA07_N",
+   "passed": true,
+   "detail": "one unbranched chain",
+   "margin": null
+  },
+  {
+   "name": "length_hpa07_HPA07_N",
+   "value": 55.3558,
+   "lo": 0,
+   "hi": 80.0,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.308052
+  },
+  {
+   "name": "coupled_fraction_hpa07",
+   "value": 0.9872,
+   "lo": 0.85,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.161412
+  },
+  {
+   "name": "min_edge_gap_hpa07",
+   "value": 0.14,
+   "lo": 0.1,
+   "hi": null,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.4
+  },
+  {
+   "name": "skew_hpa07",
+   "value": 3e-05,
+   "lo": 0,
+   "hi": 0.05536,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.000542
+  },
+  {
+   "name": "skew_fraction_hpa07",
+   "passed": true,
+   "detail": "0.000027 mm mismatch / 55.3558 mm pair length = 0.00005% (limit 0.1%)",
+   "margin": null
+  },
+  {
+   "name": "connectivity_hpa08_HPA08_P",
+   "passed": true,
+   "detail": "one unbranched chain",
+   "margin": null
+  },
+  {
+   "name": "length_hpa08_HPA08_P",
+   "value": 55.3543,
+   "lo": 0,
+   "hi": 80.0,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.308071
+  },
+  {
+   "name": "connectivity_hpa08_HPA08_N",
+   "passed": true,
+   "detail": "one unbranched chain",
+   "margin": null
+  },
+  {
+   "name": "length_hpa08_HPA08_N",
+   "value": 55.3544,
+   "lo": 0,
+   "hi": 80.0,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.30807
+  },
+  {
+   "name": "coupled_fraction_hpa08",
+   "value": 0.9872,
+   "lo": 0.85,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.161412
+  },
+  {
+   "name": "min_edge_gap_hpa08",
+   "value": 0.146,
+   "lo": 0.1,
+   "hi": null,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.46
+  },
+  {
+   "name": "skew_hpa08",
+   "value": 0.00015,
+   "lo": 0,
+   "hi": 0.05535,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.00271
+  },
+  {
+   "name": "skew_fraction_hpa08",
+   "passed": true,
+   "detail": "0.000145 mm mismatch / 55.3544 mm pair length = 0.00026% (limit 0.1%)",
+   "margin": null
+  },
+  {
+   "name": "connectivity_hpa09_HPA09_P",
+   "passed": true,
+   "detail": "one unbranched chain",
+   "margin": null
+  },
+  {
+   "name": "length_hpa09_HPA09_P",
+   "value": 55.3306,
+   "lo": 0,
+   "hi": 80.0,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.308368
+  },
+  {
+   "name": "connectivity_hpa09_HPA09_N",
+   "passed": true,
+   "detail": "one unbranched chain",
+   "margin": null
+  },
+  {
+   "name": "length_hpa09_HPA09_N",
+   "value": 55.3305,
+   "lo": 0,
+   "hi": 80.0,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.308369
+  },
+  {
+   "name": "coupled_fraction_hpa09",
+   "value": 0.9939,
+   "lo": 0.85,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.169294
+  },
+  {
+   "name": "min_edge_gap_hpa09",
+   "value": 0.146,
+   "lo": 0.1,
+   "hi": null,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.46
+  },
+  {
+   "name": "skew_hpa09",
+   "value": 1e-05,
+   "lo": 0,
+   "hi": 0.05533,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.000181
+  },
+  {
+   "name": "skew_fraction_hpa09",
+   "passed": true,
+   "detail": "0.000009 mm mismatch / 55.3306 mm pair length = 0.00002% (limit 0.1%)",
+   "margin": null
+  },
+  {
+   "name": "length_review_hpa06",
+   "passed": true,
+   "detail": "{\"review\": true, \"flagged\": false, \"measured_mm\": 55.3544, \"original_mm\": 55.3544, \"ratio\": 1.0, \"limit_ratio\": 1.05, \"note\": \"review only; expert rules on detours\"}",
+   "margin": null
+  },
+  {
+   "name": "length_review_hpa07",
+   "passed": true,
+   "detail": "{\"review\": true, \"flagged\": false, \"measured_mm\": 55.3558, \"original_mm\": 55.3558, \"ratio\": 1.0, \"limit_ratio\": 1.05, \"note\": \"review only; expert rules on detours\"}",
+   "margin": null
+  },
+  {
+   "name": "length_review_hpa08",
+   "passed": true,
+   "detail": "{\"review\": true, \"flagged\": false, \"measured_mm\": 55.3544, \"original_mm\": 55.3544, \"ratio\": 1.0, \"limit_ratio\": 1.05, \"note\": \"review only; expert rules on detours\"}",
+   "margin": null
+  },
+  {
+   "name": "length_review_hpa09",
+   "passed": true,
+   "detail": "{\"review\": true, \"flagged\": false, \"measured_mm\": 55.3306, \"original_mm\": 55.3306, \"ratio\": 1.0, \"limit_ratio\": 1.05, \"note\": \"review only; expert rules on detours\"}",
+   "margin": null
+  },
+  {
+   "name": "return_vias_HPA06_P",
+   "passed": true,
+   "detail": "{\"count\": 2, \"worst_mm\": 0.871509179527098, \"vias\": [{\"p\": [78.35, 101.2985], \"nearest_gnd_mm\": 0.5646}, {\"p\": [93.7115, 134.774], \"nearest_gnd_mm\": 0.8715}]}",
+   "margin": null
+  },
+  {
+   "name": "return_vias_HPA06_N",
+   "passed": true,
+   "detail": "{\"count\": 2, \"worst_mm\": 0.8715464600358354, \"vias\": [{\"p\": [78.35, 101.8945], \"nearest_gnd_mm\": 0.5625}, {\"p\": [93.7115, 134.139], \"nearest_gnd_mm\": 0.8715}]}",
+   "margin": null
+  },
+  {
+   "name": "return_vias_HPA07_P",
+   "passed": true,
+   "detail": "{\"count\": 2, \"worst_mm\": 0.8585704688608915, \"vias\": [{\"p\": [78.2, 102.7055], \"nearest_gnd_mm\": 0.5625}, {\"p\": [91.9815, 132.854], \"nearest_gnd_mm\": 0.8586}]}",
+   "margin": null
+  },
+  {
+   "name": "return_vias_HPA07_N",
+   "passed": true,
+   "detail": "{\"count\": 2, \"worst_mm\": 0.8585209665465434, \"vias\": [{\"p\": [78.2, 103.3015], \"nearest_gnd_mm\": 0.5646}, {\"p\": [91.9815, 132.219], \"nearest_gnd_mm\": 0.8585}]}",
+   "margin": null
+  },
+  {
+   "name": "return_vias_HPA08_P",
+   "passed": true,
+   "detail": "{\"count\": 2, \"worst_mm\": 0.871509179527098, \"vias\": [{\"p\": [78.35, 104.0985], \"nearest_gnd_mm\": 0.6394}, {\"p\": [91.1715, 130.964], \"nearest_gnd_mm\": 0.8715}]}",
+   "margin": null
+  },
+  {
+   "name": "return_vias_HPA08_N",
+   "passed": true,
+   "detail": "{\"count\": 2, \"worst_mm\": 0.8715464600358354, \"vias\": [{\"p\": [78.35, 104.6945], \"nearest_gnd_mm\": 0.5767}, {\"p\": [91.1715, 130.329], \"nearest_gnd_mm\": 0.8715}]}",
+   "margin": null
+  },
+  {
+   "name": "return_vias_HPA09_P",
+   "passed": true,
+   "detail": "{\"count\": 2, \"worst_mm\": 0.8585704688608773, \"vias\": [{\"p\": [78.55, 105.5055], \"nearest_gnd_mm\": 0.6025}, {\"p\": [89.4415, 130.949], \"nearest_gnd_mm\": 0.8586}]}",
+   "margin": null
+  },
+  {
+   "name": "return_vias_HPA09_N",
+   "passed": true,
+   "detail": "{\"count\": 2, \"worst_mm\": 0.8585209665465292, \"vias\": [{\"p\": [78.55, 106.1015], \"nearest_gnd_mm\": 0.6999}, {\"p\": [89.4415, 130.314], \"nearest_gnd_mm\": 0.8585}]}",
+   "margin": null
+  },
+  {
+   "name": "reference_plane_HPA06_P",
+   "value": 0.0,
+   "lo": 0,
+   "hi": 0.3,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "broadside_signal_HPA06_P",
+   "passed": true,
+   "detail": "[]",
+   "margin": null
+  },
+  {
+   "name": "reference_plane_HPA06_N",
+   "value": 0.0,
+   "lo": 0,
+   "hi": 0.3,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "broadside_signal_HPA06_N",
+   "passed": true,
+   "detail": "[]",
+   "margin": null
+  },
+  {
+   "name": "reference_plane_HPA07_P",
+   "value": 0.0,
+   "lo": 0,
+   "hi": 0.3,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "reference_plane_detail_HPA07_P",
+   "passed": true,
+   "detail": "[{\"start\": 51.292, \"end\": 51.292, \"layer\": \"In2.Cu\", \"references\": [\"In1.Cu\", \"In3.Cu\"], \"samples\": 1}]",
+   "margin": null
+  },
+  {
+   "name": "broadside_signal_HPA07_P",
+   "passed": true,
+   "detail": "[]",
+   "margin": null
+  },
+  {
+   "name": "reference_plane_HPA07_N",
+   "value": 0.0,
+   "lo": 0,
+   "hi": 0.3,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "broadside_signal_HPA07_N",
+   "passed": true,
+   "detail": "[]",
+   "margin": null
+  },
+  {
+   "name": "reference_plane_HPA08_P",
+   "value": 0.0,
+   "lo": 0,
+   "hi": 0.3,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "broadside_signal_HPA08_P",
+   "passed": true,
+   "detail": "[]",
+   "margin": null
+  },
+  {
+   "name": "reference_plane_HPA08_N",
+   "value": 0.0,
+   "lo": 0,
+   "hi": 0.3,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "broadside_signal_HPA08_N",
+   "passed": true,
+   "detail": "[]",
+   "margin": null
+  },
+  {
+   "name": "reference_plane_HPA09_P",
+   "value": 0.0,
+   "lo": 0,
+   "hi": 0.3,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "broadside_signal_HPA09_P",
+   "passed": true,
+   "detail": "[]",
+   "margin": null
+  },
+  {
+   "name": "reference_plane_HPA09_N",
+   "value": 0.0,
+   "lo": 0,
+   "hi": 0.3,
+   "unit": "mm",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "broadside_signal_HPA09_N",
+   "passed": true,
+   "detail": "[]",
+   "margin": null
+  },
+  {
+   "name": "impedance_within_1pct_hpa06_HPA06_P",
+   "value": 0.915893,
+   "lo": 0.79,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.159358
+  },
+  {
+   "name": "impedance_within_5pct_hpa06_HPA06_P",
+   "value": 0.973612,
+   "lo": 0.962,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.012071
+  },
+  {
+   "name": "impedance_within_10pct_hpa06_HPA06_P",
+   "value": 0.991579,
+   "lo": 0.98,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.011815
+  },
+  {
+   "name": "impedance_tiers_hpa06_HPA06_P",
+   "passed": true,
+   "detail": "{\"checked_samples\": 2392, \"checked_length_mm\": 47.9723, \"shares\": {\"1\": 0.915893, \"5\": 0.973612, \"10\": 0.991579}, \"min_z_diff\": 99.8807, \"max_z_diff\": 113.9612, \"limits\": [[0.01, 0.79], [0.05, 0.962], [0.1, 0.98]], \"target_ohm\": 100.0}",
+   "margin": null
+  },
+  {
+   "name": "impedance_pointwise_calibration_hpa06_HPA06_P",
+   "passed": true,
+   "detail": "{\"max_relative_error\": 0.139612, \"worst_z_diff\": 113.9612, \"layer\": \"In2.Cu\", \"width\": 0.109, \"gap\": 0.38664563865124, \"note\": \"reported only; tier limits are the rule 19 acceptance\"}",
+   "margin": null
+  },
+  {
+   "name": "impedance_within_1pct_hpa06_HPA06_N",
+   "value": 0.911307,
+   "lo": 0.79,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.153553
+  },
+  {
+   "name": "impedance_within_5pct_hpa06_HPA06_N",
+   "value": 0.962738,
+   "lo": 0.962,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.000767
+  },
+  {
+   "name": "impedance_within_10pct_hpa06_HPA06_N",
+   "value": 0.980888,
+   "lo": 0.98,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.000906
+  },
+  {
+   "name": "impedance_tiers_hpa06_HPA06_N",
+   "passed": true,
+   "detail": "{\"checked_samples\": 2348, \"checked_length_mm\": 47.4077, \"shares\": {\"1\": 0.911307, \"5\": 0.962738, \"10\": 0.980888}, \"min_z_diff\": 99.8807, \"max_z_diff\": 113.7368, \"limits\": [[0.01, 0.79], [0.05, 0.962], [0.1, 0.98]], \"target_ohm\": 100.0}",
+   "margin": null
+  },
+  {
+   "name": "impedance_pointwise_calibration_hpa06_HPA06_N",
+   "passed": true,
+   "detail": "{\"max_relative_error\": 0.137368, \"worst_z_diff\": 113.7368, \"layer\": \"In2.Cu\", \"width\": 0.109, \"gap\": 0.3753056346437413, \"note\": \"reported only; tier limits are the rule 19 acceptance\"}",
+   "margin": null
+  },
+  {
+   "name": "impedance_within_1pct_hpa07_HPA07_P",
+   "value": 0.862315,
+   "lo": 0.79,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.091538
+  },
+  {
+   "name": "impedance_within_5pct_hpa07_HPA07_P",
+   "value": 0.978852,
+   "lo": 0.962,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.017518
+  },
+  {
+   "name": "impedance_within_10pct_hpa07_HPA07_P",
+   "value": 0.99344,
+   "lo": 0.98,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.013714
+  },
+  {
+   "name": "impedance_tiers_hpa07_HPA07_P",
+   "passed": true,
+   "detail": "{\"checked_samples\": 2392, \"checked_length_mm\": 49.4081, \"shares\": {\"1\": 0.862315, \"5\": 0.978852, \"10\": 0.99344}, \"min_z_diff\": 99.8807, \"max_z_diff\": 113.7368, \"limits\": [[0.01, 0.79], [0.05, 0.962], [0.1, 0.98]], \"target_ohm\": 100.0}",
+   "margin": null
+  },
+  {
+   "name": "impedance_pointwise_calibration_hpa07_HPA07_P",
+   "passed": true,
+   "detail": "{\"max_relative_error\": 0.137368, \"worst_z_diff\": 113.7368, \"layer\": \"In2.Cu\", \"width\": 0.109, \"gap\": 0.3769091990622062, \"note\": \"reported only; tier limits are the rule 19 acceptance\"}",
+   "margin": null
+  },
+  {
+   "name": "impedance_within_1pct_hpa07_HPA07_N",
+   "value": 0.85824,
+   "lo": 0.79,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.08638
+  },
+  {
+   "name": "impedance_within_5pct_hpa07_HPA07_N",
+   "value": 0.967194,
+   "lo": 0.962,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.005399
+  },
+  {
+   "name": "impedance_within_10pct_hpa07_HPA07_N",
+   "value": 0.981638,
+   "lo": 0.98,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.001671
+  },
+  {
+   "name": "impedance_tiers_hpa07_HPA07_N",
+   "passed": true,
+   "detail": "{\"checked_samples\": 2341, \"checked_length_mm\": 48.6355, \"shares\": {\"1\": 0.85824, \"5\": 0.967194, \"10\": 0.981638}, \"min_z_diff\": 99.8807, \"max_z_diff\": 113.9914, \"limits\": [[0.01, 0.79], [0.05, 0.962], [0.1, 0.98]], \"target_ohm\": 100.0}",
+   "margin": null
+  },
+  {
+   "name": "impedance_pointwise_calibration_hpa07_HPA07_N",
+   "passed": true,
+   "detail": "{\"max_relative_error\": 0.139914, \"worst_z_diff\": 113.9914, \"layer\": \"In2.Cu\", \"width\": 0.109, \"gap\": 0.38824596524252186, \"note\": \"reported only; tier limits are the rule 19 acceptance\"}",
+   "margin": null
+  },
+  {
+   "name": "impedance_within_1pct_hpa08_HPA08_P",
+   "value": 0.846795,
+   "lo": 0.79,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.071892
+  },
+  {
+   "name": "impedance_within_5pct_hpa08_HPA08_P",
+   "value": 0.99071,
+   "lo": 0.962,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.029844
+  },
+  {
+   "name": "impedance_within_10pct_hpa08_HPA08_P",
+   "value": 1.0,
+   "lo": 0.98,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.020408
+  },
+  {
+   "name": "impedance_tiers_hpa08_HPA08_P",
+   "passed": true,
+   "detail": "{\"checked_samples\": 2269, \"checked_length_mm\": 47.5022, \"shares\": {\"1\": 0.846795, \"5\": 0.99071, \"10\": 1.0}, \"min_z_diff\": 99.8807, \"max_z_diff\": 108.8303, \"limits\": [[0.01, 0.79], [0.05, 0.962], [0.1, 0.98]], \"target_ohm\": 100.0}",
+   "margin": null
+  },
+  {
+   "name": "impedance_pointwise_calibration_hpa08_HPA08_P",
+   "passed": true,
+   "detail": "{\"max_relative_error\": 0.088303, \"worst_z_diff\": 108.8303, \"layer\": \"In2.Cu\", \"width\": 0.109, \"gap\": 0.24168160294013225, \"note\": \"reported only; tier limits are the rule 19 acceptance\"}",
+   "margin": null
+  },
+  {
+   "name": "impedance_within_1pct_hpa08_HPA08_N",
+   "value": 0.840106,
+   "lo": 0.79,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.063425
+  },
+  {
+   "name": "impedance_within_5pct_hpa08_HPA08_N",
+   "value": 0.969399,
+   "lo": 0.962,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.007691
+  },
+  {
+   "name": "impedance_within_10pct_hpa08_HPA08_N",
+   "value": 0.981808,
+   "lo": 0.98,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.001845
+  },
+  {
+   "name": "impedance_tiers_hpa08_HPA08_N",
+   "passed": true,
+   "detail": "{\"checked_samples\": 2209, \"checked_length_mm\": 46.8066, \"shares\": {\"1\": 0.840106, \"5\": 0.969399, \"10\": 0.981808}, \"min_z_diff\": 99.8807, \"max_z_diff\": 113.9612, \"limits\": [[0.01, 0.79], [0.05, 0.962], [0.1, 0.98]], \"target_ohm\": 100.0}",
+   "margin": null
+  },
+  {
+   "name": "impedance_pointwise_calibration_hpa08_HPA08_N",
+   "passed": true,
+   "detail": "{\"max_relative_error\": 0.139612, \"worst_z_diff\": 113.9612, \"layer\": \"In2.Cu\", \"width\": 0.109, \"gap\": 0.382934695939122, \"note\": \"reported only; tier limits are the rule 19 acceptance\"}",
+   "margin": null
+  },
+  {
+   "name": "impedance_within_1pct_hpa09_HPA09_P",
+   "value": 0.804339,
+   "lo": 0.79,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.018151
+  },
+  {
+   "name": "impedance_within_5pct_hpa09_HPA09_P",
+   "value": 0.993905,
+   "lo": 0.962,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.033165
+  },
+  {
+   "name": "impedance_within_10pct_hpa09_HPA09_P",
+   "value": 1.0,
+   "lo": 0.98,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.020408
+  },
+  {
+   "name": "impedance_tiers_hpa09_HPA09_P",
+   "passed": true,
+   "detail": "{\"checked_samples\": 2322, \"checked_length_mm\": 49.4468, \"shares\": {\"1\": 0.804339, \"5\": 0.993905, \"10\": 1.0}, \"min_z_diff\": 99.8807, \"max_z_diff\": 107.747, \"limits\": [[0.01, 0.79], [0.05, 0.962], [0.1, 0.98]], \"target_ohm\": 100.0}",
+   "margin": null
+  },
+  {
+   "name": "impedance_pointwise_calibration_hpa09_HPA09_P",
+   "passed": true,
+   "detail": "{\"max_relative_error\": 0.07747, \"worst_z_diff\": 107.747, \"layer\": \"In2.Cu\", \"width\": 0.109, \"gap\": 0.22430181033435503, \"note\": \"reported only; tier limits are the rule 19 acceptance\"}",
+   "margin": null
+  },
+  {
+   "name": "impedance_within_1pct_hpa09_HPA09_N",
+   "value": 0.790622,
+   "lo": 0.79,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.000787
+  },
+  {
+   "name": "impedance_within_5pct_hpa09_HPA09_N",
+   "value": 0.969054,
+   "lo": 0.962,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.007333
+  },
+  {
+   "name": "impedance_within_10pct_hpa09_HPA09_N",
+   "value": 0.980689,
+   "lo": 0.98,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.000703
+  },
+  {
+   "name": "impedance_tiers_hpa09_HPA09_N",
+   "passed": true,
+   "detail": "{\"checked_samples\": 2300, \"checked_length_mm\": 49.3762, \"shares\": {\"1\": 0.790622, \"5\": 0.969054, \"10\": 0.980689}, \"min_z_diff\": 99.8807, \"max_z_diff\": 113.9914, \"limits\": [[0.01, 0.79], [0.05, 0.962], [0.1, 0.98]], \"target_ohm\": 100.0}",
+   "margin": null
+  },
+  {
+   "name": "impedance_pointwise_calibration_hpa09_HPA09_N",
+   "passed": true,
+   "detail": "{\"max_relative_error\": 0.139914, \"worst_z_diff\": 113.9914, \"layer\": \"In2.Cu\", \"width\": 0.109, \"gap\": 0.39012084263843294, \"note\": \"reported only; tier limits are the rule 19 acceptance\"}",
+   "margin": null
+  },
+  {
+   "name": "spacing_compliant_share_hpa06_HPA06_P",
+   "value": 1.0,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "spacing_tier_hpa06_HPA06_P",
+   "passed": true,
+   "detail": "{\"tier\": 1.0, \"share\": 1.0, \"original_share\": 1.0, \"checked_length_mm\": 40.812123508450796, \"noncompliant_mm\": 0.0, \"worst_ratio\": 2.227297497036524, \"min_gap_mm\": 0.5657335642472772, \"required_mm\": {\"B.Cu\": 0.254, \"In2.Cu\": 0.24}, \"violations\": []}",
+   "margin": null
+  },
+  {
+   "name": "spacing_compliant_share_hpa06_HPA06_N",
+   "value": 1.0,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "spacing_tier_hpa06_HPA06_N",
+   "passed": true,
+   "detail": "{\"tier\": 1.0, \"share\": 1.0, \"original_share\": 1.0, \"checked_length_mm\": 42.07414985714382, \"noncompliant_mm\": 0.0, \"worst_ratio\": 1.816666666666674, \"min_gap_mm\": 0.4360000000000017, \"required_mm\": {\"B.Cu\": 0.254, \"In2.Cu\": 0.24}, \"violations\": []}",
+   "margin": null
+  },
+  {
+   "name": "spacing_compliant_share_hpa07_HPA07_P",
+   "value": 1.0,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "spacing_tier_hpa07_HPA07_P",
+   "passed": true,
+   "detail": "{\"tier\": 1.0, \"share\": 1.0, \"original_share\": 1.0, \"checked_length_mm\": 44.949795545585125, \"noncompliant_mm\": 0.0, \"worst_ratio\": 1.816666666666674, \"min_gap_mm\": 0.4360000000000017, \"required_mm\": {\"B.Cu\": 0.254, \"In2.Cu\": 0.24}, \"violations\": []}",
+   "margin": null
+  },
+  {
+   "name": "spacing_compliant_share_hpa07_HPA07_N",
+   "value": 1.0,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "spacing_tier_hpa07_HPA07_N",
+   "passed": true,
+   "detail": "{\"tier\": 1.0, \"share\": 1.0, \"original_share\": 1.0, \"checked_length_mm\": 43.812706616605034, \"noncompliant_mm\": 0.0, \"worst_ratio\": 1.2800492881945673, \"min_gap_mm\": 0.30721182916669615, \"required_mm\": {\"B.Cu\": 0.254, \"In2.Cu\": 0.24}, \"violations\": []}",
+   "margin": null
+  },
+  {
+   "name": "spacing_compliant_share_hpa08_HPA08_P",
+   "value": 1.0,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "spacing_tier_hpa08_HPA08_P",
+   "passed": true,
+   "detail": "{\"tier\": 1.0, \"share\": 1.0, \"original_share\": 1.0, \"checked_length_mm\": 48.190105522268844, \"noncompliant_mm\": 0.0, \"worst_ratio\": 1.2800492892868602, \"min_gap_mm\": 0.30721182942884645, \"required_mm\": {\"B.Cu\": 0.254, \"In2.Cu\": 0.24}, \"violations\": []}",
+   "margin": null
+  },
+  {
+   "name": "spacing_compliant_share_hpa08_HPA08_N",
+   "value": 0.954657,
+   "lo": 0.954,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.000689
+  },
+  {
+   "name": "spacing_tier_hpa08_HPA08_N",
+   "passed": true,
+   "detail": "{\"tier\": 0.954, \"share\": 0.9546565134761928, \"original_share\": 0.9546565134761928, \"checked_length_mm\": 48.12113419761852, \"noncompliant_mm\": 2.181980000000032, \"worst_ratio\": 0.6655232879258356, \"min_gap_mm\": 0.15972558910220053, \"required_mm\": {\"B.Cu\": 0.254, \"In2.Cu\": 0.24}, \"violations\": [{\"layer\": \"In2.Cu\", \"net\": \"/Camera interface/HPA09_P\", \"required_mm\": 0.24, \"gap_mm\": 0.2296, \"d\": 31.298, \"p\": [81.807, 125.966], \"other\": [[80.897, 124.578], [87.079, 130.759]]}, {\"layer\": \"In2.Cu\", \"net",
+   "margin": null
+  },
+  {
+   "name": "spacing_tier_hpa09_HPA09_P",
+   "passed": true,
+   "detail": "{\"tier\": null, \"note\": \"original share below 95%; net not spacing-checked\", \"original_share\": 0.9358718396240728}",
+   "margin": null
+  },
+  {
+   "name": "spacing_compliant_share_hpa09_HPA09_N",
+   "value": 1.0,
+   "lo": 1.0,
+   "hi": null,
+   "unit": "fraction",
+   "passed": true,
+   "margin": 0.0
+  },
+  {
+   "name": "spacing_tier_hpa09_HPA09_N",
+   "passed": true,
+   "detail": "{\"tier\": 1.0, \"share\": 1.0, \"original_share\": 1.0, \"checked_length_mm\": 44.2574634846769, \"noncompliant_mm\": 0.0, \"worst_ratio\": 1.7280276340092675, \"min_gap_mm\": 0.41472663216222416, \"required_mm\": {\"B.Cu\": 0.254, \"In2.Cu\": 0.24}, \"violations\": []}",
+   "margin": null
+  },
+  {
+   "name": "drc_target_errors",
+   "value": 0,
+   "hi": 0,
+   "kind": "count",
+   "passed": true,
+   "margin": null
+  },
+  {
+   "name": "drc_new_errors",
+   "value": 0,
+   "hi": 0,
+   "kind": "count",
+   "passed": true,
+   "margin": null
+  },
+  {
+   "name": "drc_new_errors_detail",
+   "passed": true,
+   "detail": "{\"new\": [], \"starter_errors\": 0, \"submitted_errors\": 0}",
+   "margin": null
+  },
+  {
+   "name": "drc_unconnected",
+   "value": 0,
+   "hi": 0,
+   "kind": "count",
+   "passed": true,
+   "margin": null
+  },
+  {
+   "name": "drc_unconnected_detail",
+   "passed": true,
+   "detail": "{\"kicad_unconnected\": [], \"nets_without_complete_path\": []}",
+   "margin": null
+  },
+  {
+   "name": "drc_board_other_errors",
+   "passed": true,
+   "detail": "{\"count\": 0, \"note\": \"reported only; baseline is the starter DRC\", \"examples\": []}",
+   "margin": null
+  },
+  {
+   "name": "review_note",
+   "passed": true,
+   "detail": "Review-only judgement items (reported, never graded): via-stub/back-drilling, plane-void compensation, taper/arc aesthetics and general routing elegance. Economical-length flags are in length_review_* with review=true. See REVIEW_RULES.md.",
+   "margin": null
+  }
+ ],
+ "margins": {
+  "length_hpa06_HPA06_P": 0.308071,
+  "length_hpa06_HPA06_N": 0.30807,
+  "coupled_fraction_hpa06": 0.156941,
+  "min_edge_gap_hpa06": 0.46,
+  "skew_hpa06": 0.001265,
+  "length_hpa07_HPA07_P": 0.308054,
+  "length_hpa07_HPA07_N": 0.308052,
+  "coupled_fraction_hpa07": 0.161412,
+  "min_edge_gap_hpa07": 0.4,
+  "skew_hpa07": 0.000542,
+  "length_hpa08_HPA08_P": 0.308071,
+  "length_hpa08_HPA08_N": 0.30807,
+  "coupled_fraction_hpa08": 0.161412,
+  "min_edge_gap_hpa08": 0.46,
+  "skew_hpa08": 0.00271,
+  "length_hpa09_HPA09_P": 0.308368,
+  "length_hpa09_HPA09_N": 0.308369,
+  "coupled_fraction_hpa09": 0.169294,
+  "min_edge_gap_hpa09": 0.46,
+  "skew_hpa09": 0.000181,
+  "reference_plane_HPA06_P": 0.0,
+  "reference_plane_HPA06_N": 0.0,
+  "reference_plane_HPA07_P": 0.0,
+  "reference_plane_HPA07_N": 0.0,
+  "reference_plane_HPA08_P": 0.0,
+  "reference_plane_HPA08_N": 0.0,
+  "reference_plane_HPA09_P": 0.0,
+  "reference_plane_HPA09_N": 0.0,
+  "impedance_within_1pct_hpa06_HPA06_P": 0.159358,
+  "impedance_within_5pct_hpa06_HPA06_P": 0.012071,
+  "impedance_within_10pct_hpa06_HPA06_P": 0.011815,
+  "impedance_within_1pct_hpa06_HPA06_N": 0.153553,
+  "impedance_within_5pct_hpa06_HPA06_N": 0.000767,
+  "impedance_within_10pct_hpa06_HPA06_N": 0.000906,
+  "impedance_within_1pct_hpa07_HPA07_P": 0.091538,
+  "impedance_within_5pct_hpa07_HPA07_P": 0.017518,
+  "impedance_within_10pct_hpa07_HPA07_P": 0.013714,
+  "impedance_within_1pct_hpa07_HPA07_N": 0.08638,
+  "impedance_within_5pct_hpa07_HPA07_N": 0.005399,
+  "impedance_within_10pct_hpa07_HPA07_N": 0.001671,
+  "impedance_within_1pct_hpa08_HPA08_P": 0.071892,
+  "impedance_within_5pct_hpa08_HPA08_P": 0.029844,
+  "impedance_within_10pct_hpa08_HPA08_P": 0.020408,
+  "impedance_within_1pct_hpa08_HPA08_N": 0.063425,
+  "impedance_within_5pct_hpa08_HPA08_N": 0.007691,
+  "impedance_within_10pct_hpa08_HPA08_N": 0.001845,
+  "impedance_within_1pct_hpa09_HPA09_P": 0.018151,
+  "impedance_within_5pct_hpa09_HPA09_P": 0.033165,
+  "impedance_within_10pct_hpa09_HPA09_P": 0.020408,
+  "impedance_within_1pct_hpa09_HPA09_N": 0.000787,
+  "impedance_within_5pct_hpa09_HPA09_N": 0.007333,
+  "impedance_within_10pct_hpa09_HPA09_N": 0.000703,
+  "spacing_compliant_share_hpa06_HPA06_P": 0.0,
+  "spacing_compliant_share_hpa06_HPA06_N": 0.0,
+  "spacing_compliant_share_hpa07_HPA07_P": 0.0,
+  "spacing_compliant_share_hpa07_HPA07_N": 0.0,
+  "spacing_compliant_share_hpa08_HPA08_P": 0.0,
+  "spacing_compliant_share_hpa08_HPA08_N": 0.000689,
+  "spacing_compliant_share_hpa09_HPA09_N": 0.0
+ },
+ "errors": [],
+ "wall_s": 90
+}

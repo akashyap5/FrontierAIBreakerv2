@@ -3,7 +3,7 @@
   {
    "label": "ASTRA63_XHIGH_STACKUP",
    "tag": "jetson_erg_stackup_astra_r1_astra63_xhigh_stackup",
-   "out_dir": "/Users/user/ee-rlvr-project/breaker_loop/rounds/jetson_erg_stackup_astra/runs/jetson_erg_stackup_astra_r1_astra63_xhigh_stackup/out",
+   "out_dir": "~/ee-rlvr-project/breaker_loop/rounds/jetson_erg_stackup_astra/runs/jetson_erg_stackup_astra_r1_astra63_xhigh_stackup/out",
    "run_id": "20261213-190608-outside-jetson_erg_stackup_astra_r1_astra63_xhigh_stackup",
    "rollout": "astra_0",
    "verdict": "FAIL",

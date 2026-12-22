@@ -1,0 +1,21 @@
+{
+ "label": "ASTRA_XHIGH",
+ "tag": "fill_cm4_pi1_astra_xhigh_r1_astra_xhigh",
+ "out_dir": "~/ee-rlvr-project/breaker_loop/rounds/fill_cm4_pi1_astra_xhigh/runs/fill_cm4_pi1_astra_xhigh_r1_astra_xhigh/out",
+ "run_id": "20261219-200508-outside-fill_cm4_pi1_astra_xhigh_r1_astra_xhigh",
+ "rollout": "astra_0",
+ "verdict": "FAIL",
+ "failing_checks": [
+  "spacing_compliant_fraction_d0_CSI1.D0_P",
+  "spacing_signal_d0_CSI1.D0_P",
+  "spacing_compliant_fraction_d1_CSI1.D1_N",
+  "spacing_signal_d1_CSI1.D1_N",
+  "spacing_compliant_fraction_d2_CSI1.D2_P",
+  "spacing_signal_d2_CSI1.D2_P",
+  "spacing_compliant_fraction_clk_CSI1.CLK_P",
+  "spacing_signal_clk_CSI1.CLK_P"
+ ],
+ "lane_score": null,
+ "lanes_passed": {},
+ "stop_reason": null
+}

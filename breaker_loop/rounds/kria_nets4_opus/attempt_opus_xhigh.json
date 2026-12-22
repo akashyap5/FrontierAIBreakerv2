@@ -1,0 +1,17 @@
+{
+ "label": "OPUS_XHIGH",
+ "tag": "kria_nets4_opus_r4_opus_xhigh",
+ "out_dir": "~/ee-rlvr-project/breaker_loop/rounds/kria_nets4_opus/runs/kria_nets4_opus_r4_opus_xhigh/out",
+ "run_id": "20261218-162540-outside-kria_nets4_opus_r4_opus_xhigh",
+ "rollout": "opus_0",
+ "verdict": "FAIL",
+ "failing_checks": [
+  "skew_hpa09",
+  "skew_fraction_hpa09",
+  "spacing_compliant_share_hpa09_HPA09_N",
+  "spacing_tier_hpa09_HPA09_N"
+ ],
+ "lane_score": null,
+ "lanes_passed": {},
+ "stop_reason": "completed"
+}

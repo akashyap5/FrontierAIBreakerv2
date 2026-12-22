@@ -1,0 +1,15 @@
+{
+ "label": "ASTRA_XHIGH",
+ "tag": "fill_marble_dqsb1_astra_xhigh_r1_astra_xhigh",
+ "out_dir": "~/ee-rlvr-project/breaker_loop/rounds/fill_marble_dqsb1_astra_xhigh/runs/fill_marble_dqsb1_astra_xhigh_r1_astra_xhigh/out",
+ "run_id": "20261220-010201-outside-fill_marble_dqsb1_astra_xhigh_r1_astra_xhigh",
+ "rollout": "astra_0",
+ "verdict": "FAIL",
+ "failing_checks": [
+  "spacing_share_dqs1_DDR3_DQS1_N",
+  "spacing_signal_dqs1_DDR3_DQS1_N"
+ ],
+ "lane_score": null,
+ "lanes_passed": {},
+ "stop_reason": null
+}

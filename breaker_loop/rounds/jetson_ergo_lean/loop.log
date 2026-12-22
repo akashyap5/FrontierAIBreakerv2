@@ -1,9 +1,9 @@
-12-11 00:22 loop jetson_ergo_lean: 1 round(s), author prompt /Users/user/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
+12-11 00:22 loop jetson_ergo_lean: 1 round(s), author prompt ~/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
 12-11 01:02 round 1: author 20261211-002213-train, 59 turns, $0.92
 12-11 01:03 round 1: package FAILED; original routing fails (no grade) (calibration)
 12-11 01:03 round 1: no task (packaging failed); loop stopped
 12-11 01:03 loop jetson_ergo_lean: done; Ergo spent $0.92 in all
-12-11 01:04 loop jetson_ergo_lean: 1 round(s), author prompt /Users/user/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
+12-11 01:04 loop jetson_ergo_lean: 1 round(s), author prompt ~/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
 12-11 01:04 round 1: author 20261211-002213-train, 59 turns, $0.92
 12-11 01:06 round 1: package ok: starter fails; original routing fails ['skew_module0', 'skew_fraction_module0', 'skew_module1', 'skew_fraction_module1', 'skew_module2', 'skew_fraction_module2', 'skew_module3', 'skew_fraction_module3', 'impedance_relative_error_module0_PCIE0_TX0_P', 'impedance_pointwise_module0_PCIE0_TX0_P', 'impedance_relative_error_module0_PCIE0_TX0_N', 'impedance_pointwise_module0_PCIE0_TX0_N'] (calibration)
 12-11 01:32 round 1: FABLE FAIL ['connectivity_module0_PCIE0_TX0_P', 'connectivity_module0_PCIE0_TX0_N', 'pair_geometry_module0', 'connectivity_m2_0_C_PCIE0_TX0_P', 'connectivity_m2_0_C_PCIE0_TX0_N', 'pair_geometry_m2_0']

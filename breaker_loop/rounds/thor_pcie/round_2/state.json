@@ -1,6 +1,6 @@
 {
  "author": {
-  "bundle": "/Users/user/ee-rlvr-project/tasks/_ergo_night/thor_pcie_r2/bundle",
+  "bundle": "~/ee-rlvr-project/tasks/_ergo_night/thor_pcie_r2/bundle",
   "folder": "thor_pcie_r2",
   "run_id": "20261215-000833-train",
   "turns": 119,
@@ -10,7 +10,7 @@
  },
  "package": {
   "is_ok": true,
-  "bundle": "/Users/user/ee-rlvr-project/tasks/_ergo_night/thor_pcie_r2/task_bundle",
+  "bundle": "~/ee-rlvr-project/tasks/_ergo_night/thor_pcie_r2/task_bundle",
   "title": "[BREAKER LOOP thor_pcie] THOR-PCIE-2 (authored by Ergo, round 2)",
   "original_failing": "[]"
  },
@@ -18,7 +18,7 @@
   {
    "label": "NEON",
    "tag": "thor_pcie_r2_neon",
-   "out_dir": "/Users/user/ee-rlvr-project/breaker_loop/rounds/thor_pcie/runs/thor_pcie_r2_neon/out",
+   "out_dir": "~/ee-rlvr-project/breaker_loop/rounds/thor_pcie/runs/thor_pcie_r2_neon/out",
    "run_id": "20261215-011532-outside-thor_pcie_r2_neon",
    "rollout": "neon_0",
    "verdict": "FAIL",

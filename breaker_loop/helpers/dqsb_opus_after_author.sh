@@ -1,7 +1,7 @@
 #!/bin/bash
 # User 12-15: "run ergo B on Opus xhigh, cleared/no context". Waits for Ergo B's author-only loop (pid $1), then runs
 # Opus xhigh (fresh headless Claude Code, subscription) only if MARBLE-DQSB-1 packaged with its original passing.
-LOOP=/Users/user/ee-rlvr-project/breaker_loop
+LOOP=~/ee-rlvr-project/breaker_loop
 NOTES=$LOOP/rounds/thor_pcie/MONITOR_NOTES.md
 POLL_S=60
 while kill -0 "$1" 2>/dev/null; do sleep $POLL_S; done

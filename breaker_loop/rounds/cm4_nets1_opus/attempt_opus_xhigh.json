@@ -1,0 +1,15 @@
+{
+ "label": "OPUS_XHIGH",
+ "tag": "cm4_nets1_opus_r1_opus_xhigh",
+ "out_dir": "~/ee-rlvr-project/breaker_loop/rounds/cm4_nets1_opus/runs/cm4_nets1_opus_r1_opus_xhigh/out",
+ "run_id": "20261219-135407-outside-cm4_nets1_opus_r1_opus_xhigh",
+ "rollout": "opus_0",
+ "verdict": "FAIL",
+ "failing_checks": [
+  "spacing_compliant_fraction_d3_CSI1.D3_N",
+  "spacing_signal_d3_CSI1.D3_N"
+ ],
+ "lane_score": null,
+ "lanes_passed": {},
+ "stop_reason": "completed"
+}

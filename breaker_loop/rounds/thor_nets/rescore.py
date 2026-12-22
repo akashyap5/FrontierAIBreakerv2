@@ -1,6 +1,6 @@
 """Re-score free space on every calibration task, with poured copper of any net counted as open."""
 import glob,json,os,re,subprocess
-ROOT="/Users/user/ee-rlvr-project/tasks/_ergo_night/"; SC="/private/tmp/claude-501/s/813011735550/scratchpad/"; M=ROOT+"thor_nets_source/measure/"
+ROOT="~/ee-rlvr-project/tasks/_ergo_night/"; SC="/private/tmp/claude-501/s/813011735550/scratchpad/"; M=ROOT+"thor_nets_source/measure/"
 open(SC+"open_pours.py","w").write(open(M+"open.py").read().replace("m=mask(l,NEAR,True,False)","m=mask(l,NEAR,True,False)").replace("~mask(l,0)).sum()","~mask(l,0,with_zones=False)).sum()"))
 find_nets=open(M+"openall.py").read().split("code=r'''")[1].split("'''")[0]
 def score(name,starter,gold,nets=None):

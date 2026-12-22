@@ -1,10 +1,10 @@
-12-15 10:24 loop marble_dqsa: 1 round(s), author prompt /Users/user/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
+12-15 10:24 loop marble_dqsa: 1 round(s), author prompt ~/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
 12-15 10:42 round 1: author attempt 20261215-102434-train is void; resuming it
 12-15 11:58 round 1: author 20261215-104248-train, 114 turns, $1.48
 12-15 12:05 round 1: package ok: starter fails; original routing fails [] (calibration)
 12-15 12:05 round 1: recorded; frontier not broken
 12-15 12:05 loop marble_dqsa: done; Ergo spent $1.48 in all
-12-15 12:06 loop marble_dqsa: 1 round(s), author prompt /Users/user/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
+12-15 12:06 loop marble_dqsa: 1 round(s), author prompt ~/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
 12-15 12:06 round 1: author 20261215-104248-train, 114 turns, $1.48
 12-15 12:42 round 1: ASTRA FAIL lane score None stop None ['spacing_share_dqs1_DDR3_DQS1_P', 'spacing_share_ok_dqs1_DDR3_DQS1_P', 'spacing_min_gap_dqs1_DDR3_DQS1_P_F.Cu', 'spacing_signal_dqs1_DDR3_DQS1_P', 'spacing_share_dqs1_DDR3_DQS1_N', 'spacing_share_ok_dqs1_DDR3_DQS1_N']
 12-15 12:42 loop marble_dqsa: done; Ergo spent $1.48 in all

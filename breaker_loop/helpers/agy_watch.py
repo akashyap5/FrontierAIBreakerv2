@@ -9,7 +9,7 @@ ALLOWED = {"run_command", "command_status", "send_command_input", "view_file", "
            "find_by_name", "write_to_file", "replace_file_content", "multi_replace_file_content", "sed_file",
            "wait", "wait_5_seconds", "finish", "manage_task"}
 WRITES = {"write_file", "write_to_file"}
-SCR = "/private/tmp/claude-501/-Users-user-ee-rlvr-project/098d63fb-7a98-4f00-8e64-2159970dc060/scratchpad/"
+SCR = "/private/tmp/claude-501/-Users-USER-ee-rlvr-project/098d63fb-7a98-4f00-8e64-2159970dc060/scratchpad/"
 BLOCKED = re.compile(r"browser|web|url|subagent|mcp|plugin|marketplace|generate_image|schedule|send_message|inbox|"
                      r"knowledge|workflow|resource|permission|account|question", re.I)
 # certain leaks (hard stop): grader, references, controls, other runs' outputs, the repo, internet/browser/subagents

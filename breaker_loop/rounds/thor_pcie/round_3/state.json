@@ -1,6 +1,6 @@
 {
  "author": {
-  "bundle": "/Users/user/ee-rlvr-project/tasks/_ergo_night/thor_pcie_r3/bundle",
+  "bundle": "~/ee-rlvr-project/tasks/_ergo_night/thor_pcie_r3/bundle",
   "folder": "thor_pcie_r3",
   "run_id": "20261215-082251-train",
   "turns": 207,
@@ -11,12 +11,12 @@
  },
  "package": {
   "is_ok": true,
-  "bundle": "/Users/user/ee-rlvr-project/tasks/_ergo_night/thor_pcie_r3_fix1/task_bundle",
+  "bundle": "~/ee-rlvr-project/tasks/_ergo_night/thor_pcie_r3_fix1/task_bundle",
   "title": "[BREAKER LOOP thor_pcie] THOR-PCIE-3 (authored by Ergo, round 3)",
   "original_failing": "['spacing_share_tx0_DP1.TX0_C+', 'spacing_signal_tx0_DP1.TX0_C+', 'spacing_share_tx1_DP1.TX1_C+', 'spacing_signal_tx1_DP1.TX1_C+', 'spacing_share_tx1_DP1.TX1_C-', 'spacing_signal_tx1_DP1.TX1_C-', 'spacing_share_tx2_DP1.TX2_C+', 'spacing_signal_tx2_DP1.TX2_C+', 'spacing_share_tx2_DP1.TX2_C-', 'spacing_signal_tx2_DP1.TX2_C-', 'spacing_share_tx3_DP1.TX3_C+', 'spacing_signal_tx3_DP1.TX3_C+']"
  },
  "repair_1": {
-  "bundle": "/Users/user/ee-rlvr-project/tasks/_ergo_night/thor_pcie_r3_fix1/bundle",
+  "bundle": "~/ee-rlvr-project/tasks/_ergo_night/thor_pcie_r3_fix1/bundle",
   "folder": "thor_pcie_r3_fix1",
   "run_id": "20261215-124139-train",
   "turns": 107,
@@ -26,7 +26,7 @@
  },
  "package_failed_1": {
   "is_ok": false,
-  "bundle": "/Users/user/ee-rlvr-project/tasks/_ergo_night/thor_pcie_r3/task_bundle",
+  "bundle": "~/ee-rlvr-project/tasks/_ergo_night/thor_pcie_r3/task_bundle",
   "title": "[BREAKER LOOP thor_pcie] THOR-PCIE-3 (authored by Ergo, round 3)",
   "original_failing": "[]"
  },

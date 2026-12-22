@@ -1,0 +1,33 @@
+{
+ "label": "ASTRA_XHIGH",
+ "tag": "fill_kria_kiro5_astra_xhigh_r5_astra_xhigh",
+ "out_dir": "~/ee-rlvr-project/breaker_loop/rounds/fill_kria_kiro5_astra_xhigh/runs/fill_kria_kiro5_astra_xhigh_r5_astra_xhigh/out",
+ "run_id": "20261219-115241-outside-fill_kria_kiro5_astra_xhigh_r5_astra_xhigh",
+ "rollout": "astra_0",
+ "verdict": "FAIL",
+ "failing_checks": [
+  "skew_hpa05cc",
+  "skew_fraction_hpa05cc",
+  "skew_hpa06",
+  "skew_fraction_hpa06",
+  "skew_hpa07",
+  "skew_fraction_hpa07",
+  "skew_hpa08",
+  "skew_fraction_hpa08",
+  "skew_hpa09",
+  "skew_fraction_hpa09",
+  "spacing_compliant_share_hpa05cc_HPA05_CC_N",
+  "spacing_signal_hpa05cc_HPA05_CC_N",
+  "spacing_compliant_share_hpa06_HPA06_P",
+  "spacing_signal_hpa06_HPA06_P",
+  "spacing_compliant_share_hpa07_HPA07_N",
+  "spacing_signal_hpa07_HPA07_N",
+  "spacing_compliant_share_hpa08_HPA08_P",
+  "spacing_signal_hpa08_HPA08_P",
+  "spacing_compliant_share_hpa09_HPA09_N",
+  "spacing_signal_hpa09_HPA09_N"
+ ],
+ "lane_score": null,
+ "lanes_passed": {},
+ "stop_reason": null
+}

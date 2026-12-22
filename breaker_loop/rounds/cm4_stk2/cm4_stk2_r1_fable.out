@@ -1,8 +1,8 @@
 resuming session a833082a-a592-4fa7-841f-f530602833cb as part 2
 resuming session a833082a-a592-4fa7-841f-f530602833cb as part 3
-/Users/user/ee-rlvr-project/breaker_loop/helpers/run_claude_64k.sh: eval: line 584: syntax error near unexpected token `('
-/Users/user/ee-rlvr-project/breaker_loop/helpers/run_claude_64k.sh: eval: line 584: `COST_CAP_USD=max(cost_cap_usd - used['api_equivalent_usd']'
-/Users/user/ee-rlvr-project/breaker_loop/helpers/run_claude_64k.sh: eval: line 584: syntax error near unexpected token `('
-/Users/user/ee-rlvr-project/breaker_loop/helpers/run_claude_64k.sh: eval: line 584: `COST_CAP_USD=max(cost_cap_usd - used['api_equivalent_usd']'
-/Users/user/ee-rlvr-project/breaker_loop/helpers/run_claude_64k.sh: line 641: syntax error near unexpected token `else'
-/Users/user/ee-rlvr-project/breaker_loop/helpers/run_claude_64k.sh: line 641: `else'
+~/ee-rlvr-project/breaker_loop/helpers/run_claude_64k.sh: eval: line 584: syntax error near unexpected token `('
+~/ee-rlvr-project/breaker_loop/helpers/run_claude_64k.sh: eval: line 584: `COST_CAP_USD=max(cost_cap_usd - used['api_equivalent_usd']'
+~/ee-rlvr-project/breaker_loop/helpers/run_claude_64k.sh: eval: line 584: syntax error near unexpected token `('
+~/ee-rlvr-project/breaker_loop/helpers/run_claude_64k.sh: eval: line 584: `COST_CAP_USD=max(cost_cap_usd - used['api_equivalent_usd']'
+~/ee-rlvr-project/breaker_loop/helpers/run_claude_64k.sh: line 641: syntax error near unexpected token `else'
+~/ee-rlvr-project/breaker_loop/helpers/run_claude_64k.sh: line 641: `else'

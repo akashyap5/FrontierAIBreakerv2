@@ -1,7 +1,7 @@
-12-13 20:35 loop cm4_stk2: 1 round(s), author prompt /Users/user/ee-rlvr-project/tasks/_ergo_night/cm4_stackup_source/AUTHOR_PROMPT.md
+12-13 20:35 loop cm4_stk2: 1 round(s), author prompt ~/ee-rlvr-project/tasks/_ergo_night/cm4_stackup_source/AUTHOR_PROMPT.md
 12-13 21:16 round 1: author 20261213-203509-train, 94 turns, $1.18
 12-13 21:20 round 1: package ok: starter fails; original routing fails [] (calibration)
 12-13 22:25 FABLE: paused by the user at 99% of the 5-hour plan window; resume the Claude session after the reset, never restart
-12-14 00:23 loop cm4_stk2: 1 round(s), author prompt /Users/user/ee-rlvr-project/tasks/_ergo_night/cm4_stackup_source/AUTHOR_PROMPT.md
+12-14 00:23 loop cm4_stk2: 1 round(s), author prompt ~/ee-rlvr-project/tasks/_ergo_night/cm4_stackup_source/AUTHOR_PROMPT.md
 12-14 00:23 round 1: author 20261213-203509-train, 94 turns, $1.18
 12-14 00:58 round 1: FABLE VOID lane score None stop None []

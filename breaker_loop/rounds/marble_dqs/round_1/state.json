@@ -1,6 +1,6 @@
 {
  "author": {
-  "bundle": "/Users/user/ee-rlvr-project/tasks/_ergo_night/marble_dqs_r1/bundle",
+  "bundle": "~/ee-rlvr-project/tasks/_ergo_night/marble_dqs_r1/bundle",
   "folder": "marble_dqs_r1",
   "run_id": "local",
   "turns": 0,
@@ -8,7 +8,7 @@
  },
  "package": {
   "is_ok": true,
-  "bundle": "/Users/user/ee-rlvr-project/tasks/_ergo_night/marble_dqs_r1/task_bundle",
+  "bundle": "~/ee-rlvr-project/tasks/_ergo_night/marble_dqs_r1/task_bundle",
   "title": "[BREAKER LOOP marble_dqs] MARBLE-DQS-1 (authored by Claude, round 1)",
   "original_failing": "[]"
  },
@@ -16,7 +16,7 @@
   {
    "label": "ASTRA",
    "tag": "marble_dqs_r1_astra",
-   "out_dir": "/Users/user/ee-rlvr-project/breaker_loop/rounds/marble_dqs/runs/marble_dqs_r1_astra/out",
+   "out_dir": "~/ee-rlvr-project/breaker_loop/rounds/marble_dqs/runs/marble_dqs_r1_astra/out",
    "run_id": "20261215-104528-outside-marble_dqs_r1_astra",
    "rollout": "astra_0",
    "verdict": "FAIL",

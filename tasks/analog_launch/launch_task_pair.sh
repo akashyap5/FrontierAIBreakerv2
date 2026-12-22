@@ -5,10 +5,10 @@
 # Launch only after Astra's REVIEW.md ends with "READY TO RUN", one task at a time (two model runs at once at most).
 # Needs internet (both models are remote). Run from anywhere; results land in $S/runs/{neon_agy,fable}_TASK[SUFFIX].
 set -u
-P=/Users/user/ee-rlvr-project
+P=~/ee-rlvr-project
 KIT=$P/tasks/analog_launch/helpers
 # The helpers hard-code this scratchpad path (watchdog patterns, agy_watch.py); recreate it if it was cleared.
-S=/private/tmp/claude-501/-Users-user-ee-rlvr-project/098d63fb-7a98-4f00-8e64-2159970dc060/scratchpad
+S=/private/tmp/claude-501/-Users-USER-ee-rlvr-project/098d63fb-7a98-4f00-8e64-2159970dc060/scratchpad
 TASK=$1; TITLE=$2; SUFFIX=${3:-}
 T=$P/tasks/$TASK
 NEON_PORT=8841; FABLE_PORT=8842

@@ -2,8 +2,8 @@
 # BGR-1: Fable 5.2 (Claude Code) and Neon (agy) at $8.25 / 80 replies / 3 h wall clock, once the cluster is quiet.
 # agy's memory stores are moved aside for the run and restored when Neon finishes.
 set -u
-S=/private/tmp/claude-501/-Users-user-ee-rlvr-project/098d63fb-7a98-4f00-8e64-2159970dc060/scratchpad
-P=/Users/user/ee-rlvr-project
+S=/private/tmp/claude-501/-Users-USER-ee-rlvr-project/098d63fb-7a98-4f00-8e64-2159970dc060/scratchpad
+P=~/ee-rlvr-project
 T=$P/tasks/bgr_startup
 MAX_FIVE_MIN_LOAD=12
 WALL_S=10800

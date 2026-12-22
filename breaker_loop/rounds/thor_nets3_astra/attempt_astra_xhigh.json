@@ -1,7 +1,7 @@
 {
  "label": "ASTRA_XHIGH",
  "tag": "thor_nets3_astra_r3_astra_xhigh",
- "out_dir": "/Users/user/ee-rlvr-project/breaker_loop/rounds/thor_nets3_astra/runs/thor_nets3_astra_r3_astra_xhigh/out",
+ "out_dir": "~/ee-rlvr-project/breaker_loop/rounds/thor_nets3_astra/runs/thor_nets3_astra_r3_astra_xhigh/out",
  "run_id": "20261217-102037-outside-thor_nets3_astra_r3_astra_xhigh",
  "rollout": "astra_0",
  "verdict": "FAIL",

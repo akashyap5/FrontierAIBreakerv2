@@ -1,15 +1,15 @@
 """Deliverables checks for the breaker loop's two Ergo jobs, as grader-script templates (oracle_grade.py of each job's
 bundle), and the placeholder reference files that let the harness's stage-1 gate accept those bundles.
 
-- Authoring: the task folder's files exist, and the author's control record has a calibration grade of the original
-  routing (no pass required: no gold has to pass) and a failing starter.
+- Authoring: the task folder's files exist, and the author's control record has the original routing passing
+  (user 12-18: gold must pass) and a failing starter.
 - Review: one summary section per attempt, size limits, and, when the frontier broke, a break write-up table.
 """
 import json
 import os
 
 AUTHOR_GRADER = '''"""Deliverables check for a breaker authoring round: the task folder's files exist and are not empty, and the
-author's control record has the original routing graded (calibration, no pass required) and the starter failing."""
+author's control record has the original routing passing and the starter failing."""
 import json
 import os
 import sys
@@ -34,9 +34,9 @@ def main(grader):
         grades = json.load(open(os.path.join(folder, "control_grades.json")))
     except (OSError, ValueError):
         grades = {{}}
-    has_calibration = isinstance(grades.get("original"), dict) and bool(grades["original"])
+    original_passed = (grades.get("original") or {{}}).get("passed") is True
     starter_failed = (grades.get("starter") or {{}}).get("passed") is False
-    grader.count("original_calibration_missing", 0 if has_calibration else 1, max=0)
+    grader.count("original_missing_or_failing", 0 if original_passed else 1, max=0)
     grader.count("starter_missing_or_passing", 0 if starter_failed else 1, max=0)
 
 
@@ -108,8 +108,8 @@ def review_grader_text(labels, needs_breaks, summary_max_chars, analysis_max_cha
 
 
 def write_author_control_placeholder(reference_task_dir):
-    """control_grades.json for the authoring bundle's reference: a calibration entry and a failing starter."""
-    json.dump({"original": {"passed": False, "note": PLACEHOLDER_TEXT}, "starter": {"passed": False}},
+    """control_grades.json for the authoring bundle's reference: a passing original and a failing starter."""
+    json.dump({"original": {"passed": True, "note": PLACEHOLDER_TEXT}, "starter": {"passed": False}},
               open(os.path.join(reference_task_dir, "control_grades.json"), "w"))
 
 

@@ -1,7 +1,7 @@
 {
  "label": "FABLE_XHIGH",
  "tag": "mnt_next2_blind_r2_fable_xhigh",
- "out_dir": "/Users/user/ee-rlvr-project/breaker_loop/rounds/mnt_next2_blind/runs/mnt_next2_blind_r2_fable_xhigh/out",
+ "out_dir": "~/ee-rlvr-project/breaker_loop/rounds/mnt_next2_blind/runs/mnt_next2_blind_r2_fable_xhigh/out",
  "run_id": "20261215-150828-outside-mnt_next2_blind_r2_fable_xhigh",
  "rollout": "fable_0",
  "verdict": "PASS",

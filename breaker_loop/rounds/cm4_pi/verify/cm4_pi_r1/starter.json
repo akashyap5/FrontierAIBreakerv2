@@ -1,0 +1,243 @@
+{
+ "passed": false,
+ "reward": 0.0,
+ "checks": [
+  {
+   "name": "board_integrity",
+   "passed": true,
+   "detail": "only target copper and GND vias changed",
+   "margin": null
+  },
+  {
+   "name": "connectivity_d0_CSI1.D0_P",
+   "passed": false,
+   "detail": "pad J202.17 unconnected; pad J601.26 unconnected",
+   "margin": null
+  },
+  {
+   "name": "connectivity_d0_CSI1.D0_N",
+   "passed": false,
+   "detail": "pad J202.15 unconnected; pad J601.25 unconnected",
+   "margin": null
+  },
+  {
+   "name": "pair_geometry_d0",
+   "passed": false,
+   "detail": "both legs must be complete before pair geometry can be measured",
+   "margin": null
+  },
+  {
+   "name": "connectivity_d1_CSI1.D1_P",
+   "passed": false,
+   "detail": "pad J202.23 unconnected; pad J601.24 unconnected",
+   "margin": null
+  },
+  {
+   "name": "connectivity_d1_CSI1.D1_N",
+   "passed": false,
+   "detail": "pad J202.21 unconnected; pad J601.23 unconnected",
+   "margin": null
+  },
+  {
+   "name": "pair_geometry_d1",
+   "passed": false,
+   "detail": "both legs must be complete before pair geometry can be measured",
+   "margin": null
+  },
+  {
+   "name": "connectivity_d2_CSI1.D2_P",
+   "passed": false,
+   "detail": "pad J202.35 unconnected; pad J601.22 unconnected",
+   "margin": null
+  },
+  {
+   "name": "connectivity_d2_CSI1.D2_N",
+   "passed": false,
+   "detail": "pad J202.33 unconnected; pad J601.21 unconnected",
+   "margin": null
+  },
+  {
+   "name": "pair_geometry_d2",
+   "passed": false,
+   "detail": "both legs must be complete before pair geometry can be measured",
+   "margin": null
+  },
+  {
+   "name": "connectivity_d3_CSI1.D3_P",
+   "passed": false,
+   "detail": "pad J202.41 unconnected; pad J601.20 unconnected",
+   "margin": null
+  },
+  {
+   "name": "connectivity_d3_CSI1.D3_N",
+   "passed": false,
+   "detail": "pad J202.39 unconnected; pad J601.19 unconnected",
+   "margin": null
+  },
+  {
+   "name": "pair_geometry_d3",
+   "passed": false,
+   "detail": "both legs must be complete before pair geometry can be measured",
+   "margin": null
+  },
+  {
+   "name": "connectivity_clk_CSI1.CLK_P",
+   "passed": false,
+   "detail": "pad J202.29 unconnected; pad J601.29 unconnected",
+   "margin": null
+  },
+  {
+   "name": "connectivity_clk_CSI1.CLK_N",
+   "passed": false,
+   "detail": "pad J202.27 unconnected; pad J601.28 unconnected",
+   "margin": null
+  },
+  {
+   "name": "pair_geometry_clk",
+   "passed": false,
+   "detail": "both legs must be complete before pair geometry can be measured",
+   "margin": null
+  },
+  {
+   "name": "length_review_d0",
+   "passed": false,
+   "detail": "every net of the bus must be complete for the length review",
+   "margin": null
+  },
+  {
+   "name": "length_review_d1",
+   "passed": false,
+   "detail": "every net of the bus must be complete for the length review",
+   "margin": null
+  },
+  {
+   "name": "length_review_d2",
+   "passed": false,
+   "detail": "every net of the bus must be complete for the length review",
+   "margin": null
+  },
+  {
+   "name": "length_review_d3",
+   "passed": false,
+   "detail": "every net of the bus must be complete for the length review",
+   "margin": null
+  },
+  {
+   "name": "length_review_clk",
+   "passed": false,
+   "detail": "every net of the bus must be complete for the length review",
+   "margin": null
+  },
+  {
+   "name": "return_vias_CSI1.D0_P",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_CSI1.D0_N",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_CSI1.D1_P",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_CSI1.D1_N",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_CSI1.D2_P",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_CSI1.D2_N",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_CSI1.D3_P",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_CSI1.D3_N",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_CSI1.CLK_P",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "return_vias_CSI1.CLK_N",
+   "passed": true,
+   "detail": "no vias on this net",
+   "margin": null
+  },
+  {
+   "name": "drc_target_errors",
+   "value": 0,
+   "hi": 0,
+   "kind": "count",
+   "passed": true,
+   "margin": null
+  },
+  {
+   "name": "drc_new_errors",
+   "value": 0,
+   "hi": 0,
+   "kind": "count",
+   "passed": true,
+   "margin": null
+  },
+  {
+   "name": "drc_new_errors_detail",
+   "passed": true,
+   "detail": "{\"new\": [], \"starter_errors\": 19, \"submitted_errors\": 19}",
+   "margin": null
+  },
+  {
+   "name": "drc_unconnected",
+   "value": 10,
+   "hi": 0,
+   "kind": "count",
+   "passed": false,
+   "margin": null
+  },
+  {
+   "name": "drc_unconnected_detail",
+   "passed": false,
+   "detail": "{\"kicad_unconnected\": [{\"description\": \"Missing connection between items\", \"items\": [{\"description\": \"Pad 15 [/CSI/CSI1.D0_N] of J202 on F.Cu\", \"pos\": {\"x\": 112.473961, \"y\": 147.717}, \"uuid\": \"72b13ddc-e40f-4cf6-899a-a667dc58c0b1\"}, {\"description\": \"Pad 25 [/CSI/CSI1.D0_N] of J601 on B.Cu\", \"pos\": {\"x\": 137.467962, \"y\": 135.4665}, \"uuid\": \"1d1de959-030f-4b7c-ad1b-dbad5dd5635d\"}], \"severity\": \"error\", \"type\": \"unconnected_items\"}, {\"description\": \"Missing connection between items\", \"items\": [{\"de",
+   "margin": null
+  },
+  {
+   "name": "drc_board_other_errors",
+   "passed": true,
+   "detail": "{\"count\": 1, \"note\": \"reported only; baseline is the starter DRC\", \"examples\": [{\"type\": \"clearance\", \"severity\": \"error\", \"description\": \"Clearance violation (netclass 'PoE' clearance 0.3000 mm; actual 0.2500 mm)\", \"graded_family\": true, \"key\": [\"clearance\", \"error\", \"Clearance violation (netclass 'PoE' clearance 0.3000 mm; actual 0.2500 mm)\", [[\"Pad 5 [unconnected-(Q302-NC-Pad5)] of Q302 on B.Cu\", 61.094, 163.668], [\"Pad 6 [/Ethernet/POE_12V] of Q302 on B.Cu\", 61.094, 164.418]]], \"items\": [{\"d",
+   "margin": null
+  },
+  {
+   "name": "review_note",
+   "passed": true,
+   "detail": "Review-only judgement items (reported, never graded): via-stub/back-drilling, plane-void compensation, taper/arc aesthetics and general routing elegance. Economical-length flags are in length_review_* with review=true. See REVIEW_RULES.md.",
+   "margin": null
+  }
+ ],
+ "margins": {},
+ "errors": [],
+ "wall_s": 30
+}

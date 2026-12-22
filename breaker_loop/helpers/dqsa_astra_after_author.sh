@@ -2,7 +2,7 @@
 # User 12-15: "If Astra has token space, launch ergo A if it passes your checks." Waits for Ergo A's author-only
 # loop (pid $1); runs Astra xhigh only if: packaged with the original passing, same stack-up as MARBLE-1, the prompt
 # states no spacing share, and Codex usage leaves room.
-REPO=/Users/user/ee-rlvr-project
+REPO=~/ee-rlvr-project
 LOOP=$REPO/breaker_loop
 NOTES=$LOOP/rounds/thor_pcie/MONITOR_NOTES.md
 POLL_S=60

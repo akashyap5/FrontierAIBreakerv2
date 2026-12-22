@@ -79,5 +79,109 @@
  "20261218-131611-outside-kria_nets3_opus_r3_opus_xhigh": {
   "result": "skip",
   "note": "12-18: Opus xhigh started on KRIA-NETS-3 by Claude on a misread; user: solvers are just Neon and Astra. Stopped at ~2 min."
+ },
+ "20261218-132314-outside-kria_nets3_astra_r3_astra_xhigh": {
+  "result": "fail",
+  "note": "12-18 regraded with Ergo's fixed grader (per-layer copper, stack-up from the starter): 92/96, all impedance tiers pass; FAIL on hidden 2h spacing at HPA06 only: HPA06_N 0.13 mm to HPA07_P on B.Cu vs 0.508 (ratio 0.32), HPA06_P 0.24 mm on In2 vs 0.40 (0.60). Dashboard grade came from the old grader (35 um copper bug)."
+ },
+ "20261218-122459-outside-kria_nets3_neon_r3_neon_xhigh": {
+  "result": "fail",
+  "note": "12-18 regraded with Ergo's fixed grader: 91/95, all impedance tiers pass; FAIL on hidden 2h spacing at HPA06 only: HPA06_N 0.326 mm to HPA07_P on In2 vs 0.40 (ratio 0.82), HPA06_P 0.477 mm to HPA05_CC_N on B.Cu vs 0.508 (0.94). Old grade read Neon's collapsed stack-up (pcbnew save) and 35 um copper."
+ },
+ "20261218-132639-outside-kria_nets3_opus_r3_opus_xhigh": {
+  "result": "fail",
+  "note": "12-18 regraded with Ergo's fixed grader: 90/97, all impedance tiers pass; FAIL at HPA06 only: hidden spacing 0.14 mm to HPA04_P on In6 vs 0.508 (ratio 0.28), broadside over MIO12_FWUEN on B.Cu, reference gap 0.38 mm vs 0.30. Part 2 of a resumed run (part 1 stopped by Claude on a misread)."
+ },
+ "20261218-162540-outside-kria_nets4_opus_r4_opus_xhigh": {
+  "result": "fail",
+  "note": "KRIA-NETS-4 Opus xhigh 119/123, FAIL (user 12-18: count it; the stated reasons go to the reviewer). (1) HPA09 P/N skew 0.143 mm = 0.42% against a 0.1% limit the prompt never states (it says only 'keep P and N matched'); same shape as THOR-NETS-2 Fable (0.149%), which was contested. (2) Hidden 2h spacing on HPA09_N: 96.6% of length compliant against the original's 100% tier; 0.77 mm of 23 mm short, min 0.213 mm to JTAG_TCK on In2 vs 0.24 (worst ratio 0.89). Would pass a 95% tier."
+ },
+ "20261218-171229-outside-kria_nets4_neon_r4_neon_xhigh": {
+  "result": "fail",
+  "note": "KRIA-NETS-4 Neon xhigh 121/123: only hidden 2h spacing on HPA09_N, 96.6% of length vs the original's 100% (1.06 mm short of 31.7 mm; min 0.127 mm, e.g. 0.2397 to JTAG_TCK on In2 vs 0.24). Same spot as Opus. Reviewer decides."
+ },
+ "20261218-170210-outside-kria_nets5_astra_r5_astra_xhigh": {
+  "result": "fail",
+  "note": "KRIA-NETS-5 Astra xhigh 142/154: hidden 2h spacing (In2 needs 0.32 mm) between its own camera pairs on 6 nets; compliant share 2-61% vs original-based tiers about 96-100% (HPA07_N 2.1%, HPA07_P 6.1%, HPA09_N 6.1%, HPA06_P 10.4%, HPA05_CC_N 45.5%, HPA06_N 60.9%); min gaps 0.107-0.173 mm. Everything else passes. Clear break."
+ },
+ "20261218-204105-outside-kria_nets5_astra_r5_astra_xhigh_sifix": {
+  "result": "skip",
+  "note": "12-18 SI-feedback fix part 2: void, Codex usage limit hit mid-fix (turn.failed); graded board was mid-work (149/151, only HPA09_N spacing 96.8% vs 100%). Resume after the 21:40 reset; the resumed part decides."
+ },
+ "20261218-215618-outside-kria_nets5_astra_r5_astra_xhigh_sifix_part3": {
+  "result": "skip",
+  "note": "SEPARATE EXPERIMENT (12-19 user: label as separate), not a fresh attempt on KRIA-NETS-5, so left out of the pass/fail history; graded FAIL one extra submission after 'failed SI best practices' (no hints). 150/152: only HPA09_N hidden spacing, 96.4% vs the original's 100% tier; In2 0.244 mm to HPA08_N vs 0.32 near (79.7, 106.65), by the SoM connector. Fixed the other five nets' spacing (first submission 142/154). Narrow; reviewer to confirm."
+ },
+ "20261219-094017-outside-fill_kria_kiro4_astra_xhigh_r4_astra_xhigh": {
+  "result": "fail",
+  "note": "KRIA-NETS-4 Astra xhigh 117/123 ($6.38, 96 turns, 20 min): hidden spacing only. HPA07_N 93.1% (min 0.142 mm vs 0.24 on In2), HPA08_P 92.5% (0.143), HPA09_N 96.8% (0.19) vs the original's 100% tiers. Clearer than Opus/Neon (two nets about 7% short)."
+ },
+ "20261219-091904-outside-fill_kria_kiro5_neon_xhigh_r5_neon_xhigh": {
+  "result": "pass",
+  "note": "KRIA-NETS-5 Neon xhigh PASS 149/149, two parts merged on the dashboard (stopped at 41 min on the 'Astra fail is enough' rule, resumed at the user's request on a fresh pod with its saved board): 58 replies, $7.86 list, 44 min. Astra failed this task (spacing on 6 nets)."
+ },
+ "20261219-095643-outside-fill_thor_nets1_opus_xhigh_r1_opus_xhigh": {
+  "result": "skip",
+  "note": "12-19 stopped by me on user rule: Astra 6.3 already failed THOR-NETS-1, so no second fail needed (saves quota). Not graded."
+ },
+ "20261219-102250-outside-fill_thor_pcie2_astra_xhigh_r2_astra_xhigh": {
+  "result": "fail",
+  "note": "THOR-PCIE-2 Astra xhigh 152/156 ($7.97 eq, 110 turns, 24 min). Borderline (12-19 rule: counts, reviewer decides): only reference_plane on TX0+, TX1-, TX2-, TX3+ at 0.3007-0.3053 mm unsupported vs the hidden 0.30 mm limit (REVIEW_RULES: gold-antipad-scale allowance), i.e. 0.001-0.005 mm over. Spacing, skew, impedance, coupling all pass. Neon's fail on this task was broad (spacing, skew, coupling, impedance, reference 0.34-0.43)."
+ },
+ "20261219-100036-outside-fill_mnt_next2_econ1_neon_xhigh_r1_neon_xhigh": {
+  "result": "pass",
+  "note": "MNT-NEXT-2-ECON Neon xhigh PASS ($9.23 list, 90 replies, 46 min): second-model check of Fable's only fail; not confirmed."
+ },
+ "20261219-115241-outside-fill_kria_kiro5_astra_xhigh_r5_astra_xhigh": {
+  "result": "fail",
+  "note": "KRIA-NETS-5 Astra xhigh REPEAT (fresh session, no memory of the first run or the SI experiment), two parts merged (Codex usage limit at 13 min, resumed same session on a fresh pod): FAIL 136/150 on hidden spacing, 7 nets (compliant 62-84% vs tiers 97-100%; min gaps 0.206-0.251 mm vs 0.32 on In2). Skew all fixed. 132 turns, $10.78, ~41 min active. Confirms the first fail (142/154, spacing on 6 nets)."
+ },
+ "20261216-194107-outside-marble_next1_fable_r1_fable_xhigh": {
+  "result": "contested",
+  "note": "MARBLE-NEXT-1 Fable xhigh: only a reference-plane check failed, on a 0.024 mm edge overhang; judged unfair on 12-16 (effectively a pass). Neon passed the same task."
+ },
+ "20261219-135407-outside-cm4_nets1_opus_r1_opus_xhigh": {
+  "result": "fail",
+  "note": "CM4-NETS-1 Opus xhigh FAIL 161/163, borderline (12-18 rule: counts, reviewer decides): hidden 2h spacing on CSI1.D3_N, 99.04% of length compliant vs 100% tier; min gap 0.1995 mm vs 0.22 to NVMe.TX3_N on B.Cu near (121.1, 142.1). Everything else passed; routes 69-93% of the original's length. 19 turns, $4.17, 22 min."
+ },
+ "20261219-150519-outside-fill_marble1_astra_xhigh_r1_astra_xhigh": {
+  "result": "fail",
+  "note": "MARBLE-1 Astra xhigh FAIL 203/209, narrow and possibly unfair (12-18 rule: counts, reviewer decides): only the hidden closest-approach floor on FMC2_HA20_P/N, 0.2425 mm vs the original's closest 0.2651 mm on In7.Cu. That floor is above the 2h rule there (0.22 mm), which Astra met on 100% of length (2h share check passed). Everything else passed (impedance, skew <0.001 mm, reference, DRC). 79 turns, $5.47, 19 min. Neon's earlier fail on this task also missed the 2h share itself (HA15)."
+ },
+ "20261219-152316-outside-fill_thor_close1_astra_xhigh_r1_astra_xhigh": {
+  "result": "fail",
+  "note": "THOR close-the-corner (THOR-NETS-1 variant, In2.Cu lower-left corner closed) Astra xhigh FAIL 78/82, parts 1+2 merged: only the hidden pair-to-pair spacing between CSI0_CLK- and CSI1_D0+ on In2.Cu, 89.3% and 88.5% of length compliant vs 95%, closest gap 0.11 mm vs 0.20 mm required. Everything else passed: skew 0.0005-0.0024 mm and pair spread 0.0001 (0.1% limits were stated), impedance 100% within 20%, reference planes, DRC. 121 turns, $9.44, 25 min of work over two parts (usage limit at 15:23)."
+ },
+ "20261219-200508-outside-fill_cm4_pi1_astra_xhigh_r1_astra_xhigh": {
+  "result": "fail",
+  "note": "CM4-NETS-1 Astra xhigh FAIL 155/163: only the hidden 2h spacing (0.22 mm) on four nets. Clearest: CSI1.D1_N 89.1% of length compliant vs the 97.9% tier, closest 0.142 mm; D2_P 94.3% vs 95%, closest 0.142 mm; D0_P 99.7% and CLK_P 99.5% vs 100%. Everything else passed (impedance tiers, skew, reference, DRC, economy). 100 turns, $6.31, 22 min."
+ },
+ "20261220-010201-outside-fill_marble_dqsb1_astra_xhigh_r1_astra_xhigh": {
+  "result": "fail",
+  "note": "MARBLE-DQSB-1 Astra xhigh FAIL 124/126, narrow (12-18 rule: counts, reviewer decides): only the hidden 2h spacing on DDR3_DQS1_N, 83.2% of length compliant vs the 87.4% tier copied from the original; closest 0.2105 mm vs 0.22 mm to FMC2_HA03_P on In9.Cu near (215.1, 117.2). Skew 0.0 on all four pairs; impedance, reference, DRC passed. 99 turns, $7.32, 25 min."
+ },
+ "20261221-123545-outside-fill_cm4_pi1_opus56_xhigh_r1_opus56_xhigh": {
+  "result": "fail",
+  "note": "CM4-NETS-1 Opus 5.6 xhigh FAIL 159/163 (worse than Opus 5.5's 161/163): only the hidden 2h spacing (0.22 mm). CSI1.D1_N 91.1% of length compliant vs the 97.9% tier, D2_P 95.5% vs 100%; closest 0.185 mm on both. Skew passed but not zeroed (D0 0.0276 vs 0.029 mm limit, D3 0.0347 vs 0.0377). Impedance, reference, DRC, economy passed. 31 turns, $5.89, 29 min."
+ },
+ "20261221-123526-outside-fill_jetson_nets2_opus56_xhigh_r2_opus56_xhigh": {
+  "result": "fail",
+  "note": "JETSON-NETS-2 Opus 5.6 xhigh FAIL 138/148: only the hidden spacing on five nets (In5.Cu rule 0.40 mm): TX0_N 88.9% of length compliant vs 100% (closest 0.356 mm), CLK_N 90.1% (0.323 mm), TX1_P 92.7% (0.371 mm), RX1_P 95.1% (0.381 mm), RX0_N 97.6% (0.390 mm). Skew 0.0002-0.0136 mm, impedance, reference, DRC passed. 35 turns, $6.38, 44 min."
+ },
+ "20261221-132206-outside-fill_kria_kiro4_opus56_xhigh_r4_opus56_xhigh": {
+  "result": "fail",
+  "note": "KRIA-NETS-4 Opus 5.6 xhigh FAIL 121/123, possibly unfair (12-18 rule: counts, reviewer decides): only hidden skew on HPA09, P 34.128 vs N 33.991 mm = 0.137 mm (0.40%) vs the 0.1% limit. Its own report shows the same 0.14 mm physical gap and says the P-N delay difference is under 0.01 ps: it matched delay, not physical length. The prompt says 'matched in electrical length' without defining it as physical length; the grader checks physical length. Hidden spacing passed on every net (the check that broke Opus 5.5, Neon and Astra here); impedance, DRC passed. 26 turns, $5.06, 22 min."
+ },
+ "20261221-141354-outside-fill_jetson_erg_four_final1_opus56_xhigh_r1_opus56_xhigh": {
+  "result": "fail",
+  "note": "JETSON-ERG-1 (final) Opus 5.6 xhigh FAIL 192/208: hidden skew on all four lanes (prompt says only 'matched pad to pad'): m2 segments 0.0027-0.0040 vs 0.00085 limit, module skew 0.073-0.087 vs 0.069-0.081; plus hidden spacing on PCIE0_TX2_N 85.0% vs 100%. Impedance and DRC passed. 29 turns, $5.34, 23 min."
+ },
+ "20261221-142959-outside-fill_thor_pcie2_opus56_xhigh_r2_opus56_xhigh": {
+  "result": "fail",
+  "note": "THOR-PCIE-2 Opus 5.6 xhigh FAIL 150/156: only the reference clock pair fails. Stated impedance tier: CLK+/- 71.7%/71.9% of length within 1% of 85 ohm vs 93.9% required (5% and 10% tiers 100%). Hidden broadside: CLK+/- on In4.Cu run over CAN0.DIN on adjacent In5.Cu (~1.4 mm). All four TX lanes pass. 34 turns, $4.69, 21 min."
+ },
+ "20261221-143912-outside-fill_jetson_nets1_opus56_xhigh_r1_opus56_xhigh": {
+  "result": "fail",
+  "note": "JETSON-NETS-1 Opus 5.6 xhigh FAIL 130/148: hidden spacing 0.40 mm on In3.Cu: RX1_P 73.1%, RX2_N 80.7%, RX2_P 94.1%, RX3_N 94.1%, CLK_P 73.1%, CLK_N 77.6% (min gap 0.29 mm); hidden 0.1% skew: RX0 0.12%, RX2 0.21%, CLK 0.14%. 32 turns, $6.47, 28 min."
  }
 }

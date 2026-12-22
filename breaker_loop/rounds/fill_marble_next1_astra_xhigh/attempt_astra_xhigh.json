@@ -1,0 +1,12 @@
+{
+ "label": "ASTRA_XHIGH",
+ "tag": "fill_marble_next1_astra_xhigh_r1_astra_xhigh",
+ "out_dir": "~/ee-rlvr-project/breaker_loop/rounds/fill_marble_next1_astra_xhigh/runs/fill_marble_next1_astra_xhigh_r1_astra_xhigh/out",
+ "run_id": "20261219-202834-outside-fill_marble_next1_astra_xhigh_r1_astra_xhigh",
+ "rollout": "astra_0",
+ "verdict": "PASS",
+ "failing_checks": [],
+ "lane_score": null,
+ "lanes_passed": {},
+ "stop_reason": null
+}

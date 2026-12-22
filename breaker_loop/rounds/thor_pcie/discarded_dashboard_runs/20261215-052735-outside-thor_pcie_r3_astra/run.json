@@ -6,5 +6,5 @@
  "finished": 1797341085.0,
  "solver": "gpt-6.3-astra-xhigh",
  "harness": "Codex",
- "source": "/Users/user/ee-rlvr-project/breaker_loop/rounds/thor_pcie/runs/thor_pcie_r3_astra/out"
+ "source": "~/ee-rlvr-project/breaker_loop/rounds/thor_pcie/runs/thor_pcie_r3_astra/out"
 }

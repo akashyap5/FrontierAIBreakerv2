@@ -1,6 +1,6 @@
 {
  "author": {
-  "bundle": "/Users/user/ee-rlvr-project/tasks/_ergo_night/marble_r1/bundle",
+  "bundle": "~/ee-rlvr-project/tasks/_ergo_night/marble_r1/bundle",
   "folder": "marble_r1",
   "run_id": "20261215-060839-train",
   "turns": 108,
@@ -10,12 +10,12 @@
  },
  "package": {
   "is_ok": false,
-  "bundle": "/Users/user/ee-rlvr-project/tasks/_ergo_night/marble_r1/task_bundle",
+  "bundle": "~/ee-rlvr-project/tasks/_ergo_night/marble_r1/task_bundle",
   "title": "[BREAKER LOOP marble] MARBLE-1 (authored by Ergo, round 1)",
   "original_failing": "(no grade)"
  },
  "repair_1": {
-  "bundle": "/Users/user/ee-rlvr-project/tasks/_ergo_night/marble_r1_fix1/bundle",
+  "bundle": "~/ee-rlvr-project/tasks/_ergo_night/marble_r1_fix1/bundle",
   "folder": "marble_r1_fix1"
  }
 }

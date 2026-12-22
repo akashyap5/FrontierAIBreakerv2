@@ -1,0 +1,24 @@
+{
+ "label": "OPUS56_XHIGH",
+ "tag": "fill_thor_pcie2_opus56_xhigh_r2_opus56_xhigh",
+ "out_dir": "~/ee-rlvr-project/breaker_loop/rounds/fill_thor_pcie2_opus56_xhigh/runs/fill_thor_pcie2_opus56_xhigh_r2_opus56_xhigh/out",
+ "run_id": "20261221-142959-outside-fill_thor_pcie2_opus56_xhigh_r2_opus56_xhigh",
+ "rollout": "opus_0",
+ "verdict": "FAIL",
+ "failing_checks": [
+  "broadside_signal_PCIe_{C5x4}.CLK+",
+  "broadside_signal_PCIe_{C5x4}.CLK-",
+  "impedance_within_1pct_clk_PCIe_{C5x4}.CLK+",
+  "impedance_tiers_clk_PCIe_{C5x4}.CLK+",
+  "impedance_within_1pct_clk_PCIe_{C5x4}.CLK-",
+  "impedance_tiers_clk_PCIe_{C5x4}.CLK-"
+ ],
+ "lane_score": 0.0,
+ "lanes_passed": {
+  "0": false,
+  "1": false,
+  "2": false,
+  "3": false
+ },
+ "stop_reason": "completed"
+}

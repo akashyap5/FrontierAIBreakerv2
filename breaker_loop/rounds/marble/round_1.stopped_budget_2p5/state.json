@@ -1,6 +1,6 @@
 {
  "author": {
-  "bundle": "/Users/user/ee-rlvr-project/tasks/_ergo_night/marble_r1/bundle",
+  "bundle": "~/ee-rlvr-project/tasks/_ergo_night/marble_r1/bundle",
   "folder": "marble_r1",
   "run_id": "20261215-052846-train",
   "turns": 18,

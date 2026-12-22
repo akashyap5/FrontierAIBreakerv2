@@ -3,7 +3,7 @@
   {
    "label": "FABLE_HIGH_THOR1",
    "tag": "thor_pcie1_fable_high_r1_fable_high_thor1",
-   "out_dir": "/Users/user/ee-rlvr-project/breaker_loop/rounds/thor_pcie1_fable_high/runs/thor_pcie1_fable_high_r1_fable_high_thor1/out",
+   "out_dir": "~/ee-rlvr-project/breaker_loop/rounds/thor_pcie1_fable_high/runs/thor_pcie1_fable_high_r1_fable_high_thor1/out",
    "run_id": "20261214-182107-outside-thor_pcie1_fable_high_r1_fable_high_thor1",
    "rollout": "fable_0",
    "verdict": "VOID",

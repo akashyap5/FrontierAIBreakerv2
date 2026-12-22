@@ -1,6 +1,6 @@
 {
  "summary": {
-  "bundle": "/Users/user/ee-rlvr-project/tasks/_ergo_night/jetson_brk_r1_summary/bundle",
+  "bundle": "~/ee-rlvr-project/tasks/_ergo_night/jetson_brk_r1_summary/bundle",
   "attempts": 6,
   "run_id": "20261209-231236-train",
   "turns": 17,
@@ -10,7 +10,7 @@
   "folder": "jetson_brk_r1_summary"
  },
  "author": {
-  "bundle": "/Users/user/ee-rlvr-project/tasks/_ergo_night/jetson_brk_r1/bundle",
+  "bundle": "~/ee-rlvr-project/tasks/_ergo_night/jetson_brk_r1/bundle",
   "folder": "jetson_brk_r1",
   "run_id": "20261210-010949-train",
   "turns": 135,

@@ -1,6 +1,6 @@
 {
  "author": {
-  "bundle": "/Users/user/ee-rlvr-project/tasks/_ergo_night/marble_dqsa_r1/bundle",
+  "bundle": "~/ee-rlvr-project/tasks/_ergo_night/marble_dqsa_r1/bundle",
   "folder": "marble_dqsa_r1",
   "run_id": "20261215-104248-train",
   "turns": 114,
@@ -10,7 +10,7 @@
  },
  "package": {
   "is_ok": true,
-  "bundle": "/Users/user/ee-rlvr-project/tasks/_ergo_night/marble_dqsa_r1/task_bundle",
+  "bundle": "~/ee-rlvr-project/tasks/_ergo_night/marble_dqsa_r1/task_bundle",
   "title": "[BREAKER LOOP marble_dqsa] MARBLE-DQSA-1 (authored by Ergo, round 1)",
   "original_failing": "[]"
  },
@@ -19,7 +19,7 @@
   {
    "label": "ASTRA",
    "tag": "marble_dqsa_r1_astra",
-   "out_dir": "/Users/user/ee-rlvr-project/breaker_loop/rounds/marble_dqsa/runs/marble_dqsa_r1_astra/out",
+   "out_dir": "~/ee-rlvr-project/breaker_loop/rounds/marble_dqsa/runs/marble_dqsa_r1_astra/out",
    "run_id": "20261215-124008-outside-marble_dqsa_r1_astra",
    "rollout": "astra_0",
    "verdict": "FAIL",

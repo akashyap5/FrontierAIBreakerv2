@@ -1,6 +1,6 @@
 {
  "author": {
-  "bundle": "/Users/user/ee-rlvr-project/tasks/_ergo_night/jetson_nets_r1/bundle",
+  "bundle": "~/ee-rlvr-project/tasks/_ergo_night/jetson_nets_r1/bundle",
   "folder": "jetson_nets_r1",
   "run_id": "20261214-092511-train",
   "turns": 91,
@@ -10,7 +10,7 @@
  },
  "package": {
   "is_ok": true,
-  "bundle": "/Users/user/ee-rlvr-project/tasks/_ergo_night/jetson_nets_r1/task_bundle",
+  "bundle": "~/ee-rlvr-project/tasks/_ergo_night/jetson_nets_r1/task_bundle",
   "title": "[BREAKER LOOP jetson_nets] JETSON-NETS-1 (authored by Ergo, round 1)",
   "original_failing": "[]"
  },

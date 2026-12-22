@@ -2,7 +2,7 @@
 # User 12-15: "run Thor pcie 3 on neon if usage allows. Else run fable alone."
 # Waits for Thor's author-only loop (pid $1); starts a solver only if round 3 packaged with the original passing
 # and the same stack-up as round 1 (a tuned stack-up is held for the user).
-REPO=/Users/user/ee-rlvr-project
+REPO=~/ee-rlvr-project
 LOOP=$REPO/breaker_loop
 NOTES=$LOOP/rounds/thor_pcie/MONITOR_NOTES.md
 POLL_S=60

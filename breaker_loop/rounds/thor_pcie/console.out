@@ -1,28 +1,28 @@
-12-14 17:11 loop thor_pcie: 1 round(s), author prompt /Users/user/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
+12-14 17:11 loop thor_pcie: 1 round(s), author prompt ~/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
 12-14 17:54 round 1: author 20261214-171200-train, 86 turns, $1.24
 12-14 17:56 round 1: package ok: starter fails; original routing fails ['board_file'] (calibration)
 12-14 17:56 round 1: recorded; frontier not broken
 12-14 17:56 loop thor_pcie: done; Ergo spent $1.24 in all
-12-14 17:57 loop thor_pcie: 1 round(s), author prompt /Users/user/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
+12-14 17:57 loop thor_pcie: 1 round(s), author prompt ~/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
 12-14 17:57 round 1: author 20261214-171200-train, 86 turns, $1.24
 12-14 18:03 round 1: package ok: starter fails; original routing fails [] (calibration)
 12-14 18:03 round 1: recorded; frontier not broken
 12-14 18:03 loop thor_pcie: done; Ergo spent $1.24 in all
-12-14 22:58 loop thor_pcie: 3 round(s), author prompt /Users/user/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
+12-14 22:58 loop thor_pcie: 3 round(s), author prompt ~/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
 12-14 22:58 round 1: author 20261214-171200-train, 86 turns, $1.24
 12-14 23:01 round 2: author attempt 20261214-225828-train is void; resuming it
-12-14 23:06 loop thor_pcie: 3 round(s), author prompt /Users/user/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
+12-14 23:06 loop thor_pcie: 3 round(s), author prompt ~/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
 12-14 23:06 round 1: author 20261214-171200-train, 86 turns, $1.24
-12-15 00:00 loop thor_pcie: 2 round(s), author prompt /Users/user/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
+12-15 00:00 loop thor_pcie: 2 round(s), author prompt ~/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
 12-15 00:00 round 1: author 20261214-171200-train, 86 turns, $1.24
-12-15 00:08 loop thor_pcie: 2 round(s), author prompt /Users/user/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
+12-15 00:08 loop thor_pcie: 2 round(s), author prompt ~/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
 12-15 00:08 round 1: author 20261214-171200-train, 86 turns, $1.24
 12-15 01:09 round 2: author 20261215-000833-train, 119 turns, $1.61
 12-15 01:15 round 2: package ok: starter fails; original routing fails [] (calibration)
 12-15 03:27 round 2: NEON FAIL lane score 0.0 stop None ['coupled_fraction_tx2', 'skew_tx2', 'skew_fraction_tx2', 'coupled_fraction_clk', 'reference_plane_PCIe_{C5x4}.TX0+', 'reference_plane_PCIe_{C5x4}.TX0-']
 12-15 03:27 round 2: recorded; frontier BROKEN
 12-15 03:27 loop thor_pcie: done; Ergo spent $2.85 in all
-12-15 03:27 loop thor_pcie: 3 round(s), author prompt /Users/user/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
+12-15 03:27 loop thor_pcie: 3 round(s), author prompt ~/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
 12-15 03:27 round 1: author 20261214-171200-train, 86 turns, $1.24
 12-15 03:27 round 2: author 20261215-000833-train, 119 turns, $1.61
 12-15 04:53 round 3: author 20261215-032704-train, 130 turns, $2.52
@@ -30,41 +30,41 @@
 12-15 05:27 round 3: ASTRA PASS lane score 0.0 stop None []
 12-15 05:27 round 3: recorded; frontier not broken
 12-15 05:27 loop thor_pcie: done; Ergo spent $5.37 in all
-12-15 06:08 loop thor_pcie: 3 round(s), author prompt /Users/user/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
+12-15 06:08 loop thor_pcie: 3 round(s), author prompt ~/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
 12-15 06:08 round 1: author 20261214-171200-train, 86 turns, $1.24
 12-15 06:08 round 2: author 20261215-000833-train, 119 turns, $1.61
-12-15 06:12 loop thor_pcie: 3 round(s), author prompt /Users/user/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
+12-15 06:12 loop thor_pcie: 3 round(s), author prompt ~/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
 12-15 06:12 round 1: author 20261214-171200-train, 86 turns, $1.24
 12-15 06:12 round 2: author 20261215-000833-train, 119 turns, $1.61
 12-15 06:12 round 3: author attempt 20261215-060840-train is void; resuming it
-12-15 07:39 loop thor_pcie: 3 round(s), author prompt /Users/user/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
+12-15 07:39 loop thor_pcie: 3 round(s), author prompt ~/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
 12-15 07:39 round 1: author 20261214-171200-train, 86 turns, $1.24
 12-15 07:39 round 2: author 20261215-000833-train, 119 turns, $1.61
 12-15 07:55 round 3: author 20261215-073949-train, 42 turns, $0.54
 12-15 07:55 round 3: package FAILED; original routing fails (no grade) (calibration)
 Traceback (most recent call last):
-  File "/Users/user/ee-rlvr-project/breaker_loop/run_breaker_loop.py", line 983, in <module>
+  File "~/ee-rlvr-project/breaker_loop/run_breaker_loop.py", line 983, in <module>
     
-  File "/Users/user/ee-rlvr-project/breaker_loop/run_breaker_loop.py", line 974, in main
+  File "~/ee-rlvr-project/breaker_loop/run_breaker_loop.py", line 974, in main
     + (" (dry run)" if loop.is_dry_run else ""))
 ^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/user/ee-rlvr-project/breaker_loop/run_breaker_loop.py", line 935, in run_round
+  File "~/ee-rlvr-project/breaker_loop/run_breaker_loop.py", line 935, in run_round
     return True
            ^^^^^
-  File "/Users/user/ee-rlvr-project/breaker_loop/run_breaker_loop.py", line 539, in repair_packaging
+  File "~/ee-rlvr-project/breaker_loop/run_breaker_loop.py", line 539, in repair_packaging
     if state.get(step) is None:
                  ^^^^^^^^^^^^^^^
-  File "/Users/user/ee-rlvr-project/breaker_loop/run_breaker_loop.py", line 565, in build_repair_bundle
+  File "~/ee-rlvr-project/breaker_loop/run_breaker_loop.py", line 565, in build_repair_bundle
     copy_master_files(loop, workspace)
   File "/opt/anaconda3/lib/python3.12/shutil.py", line 598, in copytree
     with os.scandir(src) as itr:
          ^^^^^^^^^^^^^^^
-FileNotFoundError: [Errno 2] No such file or directory: '/Users/user/ee-rlvr-project/tasks/_ergo_night/thor_pcie_r3/handin/pcb_task'
-12-15 07:55 loop thor_pcie: 3 round(s), author prompt /Users/user/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
+FileNotFoundError: [Errno 2] No such file or directory: '~/ee-rlvr-project/tasks/_ergo_night/thor_pcie_r3/handin/pcb_task'
+12-15 07:55 loop thor_pcie: 3 round(s), author prompt ~/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
 12-15 07:55 round 1: author 20261214-171200-train, 86 turns, $1.24
 12-15 07:55 round 2: author 20261215-000833-train, 119 turns, $1.61
 12-15 07:55 round 3: author attempt 20261215-073949-train is void; resuming it
-12-15 08:22 loop thor_pcie: 3 round(s), author prompt /Users/user/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
+12-15 08:22 loop thor_pcie: 3 round(s), author prompt ~/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
 12-15 08:22 round 1: author 20261214-171200-train, 86 turns, $1.24
 12-15 08:22 round 2: author 20261215-000833-train, 119 turns, $1.61
 12-15 08:22 round 3: author attempt 20261215-075541-train is void; resuming it
@@ -72,33 +72,33 @@ FileNotFoundError: [Errno 2] No such file or directory: '/Users/user/ee-rlvr-pro
 12-15 11:00 round 3: package ok: starter fails; original routing fails [] (calibration)
 12-15 11:00 round 3: recorded; frontier not broken
 12-15 11:00 loop thor_pcie: done; Ergo spent $10.70 in all
-12-15 11:04 loop thor_pcie: 3 round(s), author prompt /Users/user/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
+12-15 11:04 loop thor_pcie: 3 round(s), author prompt ~/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
 12-15 11:04 round 1: author 20261214-171200-train, 86 turns, $1.24
 12-15 11:04 round 2: author 20261215-000833-train, 119 turns, $1.61
 12-15 11:04 round 3: author 20261215-082251-train, 207 turns, $3.68
-12-15 11:05 loop thor_pcie: 3 round(s), author prompt /Users/user/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
+12-15 11:05 loop thor_pcie: 3 round(s), author prompt ~/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
 12-15 11:05 round 1: author 20261214-171200-train, 86 turns, $1.24
 12-15 11:05 round 2: author 20261215-000833-train, 119 turns, $1.61
 12-15 11:05 round 3: author 20261215-082251-train, 207 turns, $3.68
 Traceback (most recent call last):
-  File "/Users/user/ee-rlvr-project/breaker_loop/run_breaker_loop.py", line 985, in <module>
+  File "~/ee-rlvr-project/breaker_loop/run_breaker_loop.py", line 985, in <module>
     main()
-  File "/Users/user/ee-rlvr-project/breaker_loop/run_breaker_loop.py", line 976, in main
+  File "~/ee-rlvr-project/breaker_loop/run_breaker_loop.py", line 976, in main
     if not run_round(loop, round_number):
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/user/ee-rlvr-project/breaker_loop/run_breaker_loop.py", line 937, in run_round
+  File "~/ee-rlvr-project/breaker_loop/run_breaker_loop.py", line 937, in run_round
     packaged = repair_packaging(loop, round_number, state, packaged)
                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/user/ee-rlvr-project/breaker_loop/run_breaker_loop.py", line 543, in repair_packaging
+  File "~/ee-rlvr-project/breaker_loop/run_breaker_loop.py", line 543, in repair_packaging
     ergo_until_finished(loop, round_number, state, step, repair_budget_usd(loop))
-  File "/Users/user/ee-rlvr-project/breaker_loop/run_breaker_loop.py", line 423, in ergo_until_finished
+  File "~/ee-rlvr-project/breaker_loop/run_breaker_loop.py", line 423, in ergo_until_finished
     resume_from = rollouts_dir(record["run_id"]) if record.get("is_void") else None
                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/user/ee-rlvr-project/breaker_loop/run_breaker_loop.py", line 459, in rollouts_dir
+  File "~/ee-rlvr-project/breaker_loop/run_breaker_loop.py", line 459, in rollouts_dir
     return glob.glob(os.path.join(REPO, "runs", run_id, "tasks", "*", "rollouts"))[0]
            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^
 IndexError: list index out of range
-12-15 11:05 loop thor_pcie: 3 round(s), author prompt /Users/user/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
+12-15 11:05 loop thor_pcie: 3 round(s), author prompt ~/ee-rlvr-project/breaker_loop/masterPrompt/FRONTIER_BREAKER_STARTER_PROMPT_JETSON.md
 12-15 11:05 round 1: author 20261214-171200-train, 86 turns, $1.24
 12-15 11:05 round 2: author 20261215-000833-train, 119 turns, $1.61
 12-15 11:05 round 3: author 20261215-082251-train, 207 turns, $3.68

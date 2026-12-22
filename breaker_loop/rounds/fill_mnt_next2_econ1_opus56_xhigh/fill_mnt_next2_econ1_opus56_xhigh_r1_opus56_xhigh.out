@@ -1,0 +1,132 @@
+RUN fill_mnt_next2_econ1_opus56_xhigh_r1_opus56_xhigh | status=pass | main_turns=90 handin_turns=0 stop_main=completed stop_handin=none wall_s=3031 flags=16 leak=none
+TOKENS in=180 out=238796 max_reply=24831 cache_w5m=0 cache_w1h=327114 cache_read=15719767
+COST api_equivalent_usd=$10.5375 reported_total_cost_usd=$10.5460
+GRADE passed=True reward=1.0
+    board_integrity value=None passed=True | only target copper and GND vias changed
+    connectivity_hdmi0_HDMI_TX0P value=None passed=True | one unbranched chain
+    length_hdmi0_HDMI_TX0P value=99.1647 passed=True | 
+    connectivity_hdmi0_HDMI_TX0N value=None passed=True | one unbranched chain
+    length_hdmi0_HDMI_TX0N value=99.1648 passed=True | 
+    coupled_fraction_hdmi0 value=0.9663 passed=True | 
+    min_edge_gap_hdmi0 value=0.1419 passed=True | 
+    skew_hdmi0 value=8e-05 passed=True | 
+    skew_fraction_hdmi0 value=None passed=True | 0.000078 mm mismatch / 99.1648 mm pair length = 0.00008% (limit 0.1%)
+    connectivity_hdmi1_HDMI_TX1P value=None passed=True | one unbranched chain
+    length_hdmi1_HDMI_TX1P value=103.3956 passed=True | 
+    connectivity_hdmi1_HDMI_TX1N value=None passed=True | one unbranched chain
+    length_hdmi1_HDMI_TX1N value=103.3957 passed=True | 
+    coupled_fraction_hdmi1 value=0.9677 passed=True | 
+    min_edge_gap_hdmi1 value=0.1792 passed=True | 
+    skew_hdmi1 value=0.0001 passed=True | 
+    skew_fraction_hdmi1 value=None passed=True | 0.000105 mm mismatch / 103.3957 mm pair length = 0.00010% (limit 0.1%)
+    connectivity_hdmi2_HDMI_TX2P value=None passed=True | one unbranched chain
+    length_hdmi2_HDMI_TX2P value=108.4459 passed=True | 
+    connectivity_hdmi2_HDMI_TX2N value=None passed=True | one unbranched chain
+    length_hdmi2_HDMI_TX2N value=108.446 passed=True | 
+    coupled_fraction_hdmi2 value=0.9692 passed=True | 
+    min_edge_gap_hdmi2 value=0.1792 passed=True | 
+    skew_hdmi2 value=0.0001 passed=True | 
+    skew_fraction_hdmi2 value=None passed=True | 0.000096 mm mismatch / 108.4460 mm pair length = 0.00009% (limit 0.1%)
+    connectivity_hdmi3_HDMI_CLKP value=None passed=True | one unbranched chain
+    length_hdmi3_HDMI_CLKP value=94.5161 passed=True | 
+    connectivity_hdmi3_HDMI_CLKN value=None passed=True | one unbranched chain
+    length_hdmi3_HDMI_CLKN value=94.5162 passed=True | 
+    coupled_fraction_hdmi3 value=0.9644 passed=True | 
+    min_edge_gap_hdmi3 value=0.1419 passed=True | 
+    skew_hdmi3 value=7e-05 passed=True | 
+    skew_fraction_hdmi3 value=None passed=True | 0.000075 mm mismatch / 94.5162 mm pair length = 0.00008% (limit 0.1%)
+    return_vias_HDMI_TX0P value=None passed=True | {"count": 3, "worst_mm": 1.2272821937130054, "vias": [{"p": [126.95, 176.2], "nearest_gnd_mm": 1.2093}, {"p": [72.4, 109.95], "nearest_gnd_mm": 0.6021}, {"p": [113.179, 1
+    return_vias_HDMI_TX0N value=None passed=True | {"count": 3, "worst_mm": 1.2093386622447895, "vias": [{"p": [73.0, 109.95], "nearest_gnd_mm": 0.6021}, {"p": [112.746, 138.3701], "nearest_gnd_mm": 0.7949}, {"p": [126.35
+    return_vias_HDMI_TX1P value=None passed=True | {"count": 3, "worst_mm": 1.209417578944908, "vias": [{"p": [128.75, 176.2], "nearest_gnd_mm": 1.2093}, {"p": [70.9, 109.95], "nearest_gnd_mm": 0.6021}, {"p": [115.0992, 1
+    return_vias_HDMI_TX1N value=None passed=True | {"count": 3, "worst_mm": 1.2093386622447966, "vias": [{"p": [114.6258, 139.1468], "nearest_gnd_mm": 0.8218}, {"p": [128.15, 176.2], "nearest_gnd_mm": 1.2093}, {"p": [71.5
+    return_vias_HDMI_TX2P value=None passed=True | {"count": 3, "worst_mm": 1.2093386622447895, "vias": [{"p": [130.55, 176.2], "nearest_gnd_mm": 1.2093}, {"p": [69.4, 109.95], "nearest_gnd_mm": 0.85}, {"p": [116.5906, 13
+    return_vias_HDMI_TX2N value=None passed=True | {"count": 3, "worst_mm": 1.2093381661061642, "vias": [{"p": [116.1344, 139.1573], "nearest_gnd_mm": 0.8215}, {"p": [129.95, 176.2], "nearest_gnd_mm": 1.2093}, {"p": [70.0
+    return_vias_HDMI_CLKP value=None passed=True | {"count": 3, "worst_mm": 1.2093386622447895, "vias": [{"p": [73.9, 109.95], "nearest_gnd_mm": 0.6021}, {"p": [125.15, 176.2], "nearest_gnd_mm": 1.2093}, {"p": [113.0991, 
+    return_vias_HDMI_CLKN value=None passed=True | {"count": 3, "worst_mm": 1.166190378969057, "vias": [{"p": [124.55, 176.2], "nearest_gnd_mm": 1.1662}, {"p": [112.6259, 141.5469], "nearest_gnd_mm": 1.1438}, {"p": [74.5,
+    reference_plane_HDMI_TX0P value=0.0 passed=True | 
+    broadside_signal_HDMI_TX0P value=None passed=True | []
+    reference_plane_HDMI_TX0N value=0.0 passed=True | 
+    broadside_signal_HDMI_TX0N value=None passed=True | []
+    reference_plane_HDMI_TX1P value=0.0 passed=True | 
+    broadside_signal_HDMI_TX1P value=None passed=True | []
+    reference_plane_HDMI_TX1N value=0.0 passed=True | 
+    broadside_signal_HDMI_TX1N value=None passed=True | []
+    reference_plane_HDMI_TX2P value=0.0 passed=True | 
+    broadside_signal_HDMI_TX2P value=None passed=True | []
+    reference_plane_HDMI_TX2N value=0.0 passed=True | 
+    broadside_signal_HDMI_TX2N value=None passed=True | []
+    reference_plane_HDMI_CLKP value=0.0 passed=True | 
+    broadside_signal_HDMI_CLKP value=None passed=True | []
+    reference_plane_HDMI_CLKN value=0.0 passed=True | 
+    broadside_signal_HDMI_CLKN value=None passed=True | []
+    impedance_within_1pct_hdmi0_HDMI_TX0P value=0.999118 passed=True | 
+    impedance_within_5pct_hdmi0_HDMI_TX0P value=1.0 passed=True | 
+    impedance_within_10pct_hdmi0_HDMI_TX0P value=1.0 passed=True | 
+    impedance_tiers_hdmi0_HDMI_TX0P value=None passed=True | {"checked_samples": 4585, "checked_length_mm": 93.332, "shares": {"1": 0.999118, "5": 1.0, "10": 1.0}, "min_z_diff": 87.0059, "max_z_diff": 90.1745, "limits": [[0.01, 0.9
+    impedance_pointwise_calibration_hdmi0_HDMI_TX0P value=None passed=True | {"max_relative_error": 0.033268, "worst_z_diff": 87.0059, "layer": "F.Cu", "width": 0.1673, "gap": 0.15335967522014826, "note": "reported only; tier limits are the rule 1
+    impedance_within_1pct_hdmi0_HDMI_TX0N value=1.0 passed=True | 
+    impedance_within_5pct_hdmi0_HDMI_TX0N value=1.0 passed=True | 
+    impedance_within_10pct_hdmi0_HDMI_TX0N value=1.0 passed=True | 
+    impedance_tiers_hdmi0_HDMI_TX0N value=None passed=True | {"checked_samples": 4556, "checked_length_mm": 91.9934, "shares": {"1": 1.0, "5": 1.0, "10": 1.0}, "min_z_diff": 90.1692, "max_z_diff": 90.1745, "limits": [[0.01, 0.975],
+    impedance_pointwise_calibration_hdmi0_HDMI_TX0N value=None passed=True | {"max_relative_error": 0.001939, "worst_z_diff": 90.1745, "layer": "F.Cu", "width": 0.1673, "gap": 0.20000008270214953, "note": "reported only; tier limits are the rule 1
+    impedance_within_1pct_hdmi1_HDMI_TX1P value=1.0 passed=True | 
+    impedance_within_5pct_hdmi1_HDMI_TX1P value=1.0 passed=True | 
+    impedance_within_10pct_hdmi1_HDMI_TX1P value=1.0 passed=True | 
+    impedance_tiers_hdmi1_HDMI_TX1P value=None passed=True | {"checked_samples": 4795, "checked_length_mm": 97.5782, "shares": {"1": 1.0, "5": 1.0, "10": 1.0}, "min_z_diff": 89.1751, "max_z_diff": 90.1745, "limits": [[0.01, 0.975],
+    impedance_pointwise_calibration_hdmi1_HDMI_TX1P value=None passed=True | {"max_relative_error": 0.009165, "worst_z_diff": 89.1751, "layer": "F.Cu", "width": 0.1673, "gap": 0.18281699828115244, "note": "reported only; tier limits are the rule 1
+    impedance_within_1pct_hdmi1_HDMI_TX1N value=1.0 passed=True | 
+    impedance_within_5pct_hdmi1_HDMI_TX1N value=1.0 passed=True | 
+    impedance_within_10pct_hdmi1_HDMI_TX1N value=1.0 passed=True | 
+    impedance_tiers_hdmi1_HDMI_TX1N value=None passed=True | {"checked_samples": 4770, "checked_length_mm": 96.3766, "shares": {"1": 1.0, "5": 1.0, "10": 1.0}, "min_z_diff": 90.1692, "max_z_diff": 90.1745, "limits": [[0.01, 0.975],
+    impedance_pointwise_calibration_hdmi1_HDMI_TX1N value=None passed=True | {"max_relative_error": 0.001939, "worst_z_diff": 90.1745, "layer": "F.Cu", "width": 0.1673, "gap": 0.1999999261078706, "note": "reported only; tier limits are the rule 19
+    impedance_within_1pct_hdmi2_HDMI_TX2P value=1.0 passed=True | 
+    impedance_within_5pct_hdmi2_HDMI_TX2P value=1.0 passed=True | 
+    impedance_within_10pct_hdmi2_HDMI_TX2P value=1.0 passed=True | 
+    impedance_tiers_hdmi2_HDMI_TX2P value=None passed=True | {"checked_samples": 5088, "checked_length_mm": 102.6205, "shares": {"1": 1.0, "5": 1.0, "10": 1.0}, "min_z_diff": 89.1751, "max_z_diff": 90.1745, "limits": [[0.01, 0.975]
+    impedance_pointwise_calibration_hdmi2_HDMI_TX2P value=None passed=True | {"max_relative_error": 0.009165, "worst_z_diff": 89.1751, "layer": "F.Cu", "width": 0.1673, "gap": 0.18281699828115244, "note": "reported only; tier limits are the rule 1
+    impedance_within_1pct_hdmi2_HDMI_TX2N value=1.0 passed=True | 
+    impedance_within_5pct_hdmi2_HDMI_TX2N value=1.0 passed=True | 
+    impedance_within_10pct_hdmi2_HDMI_TX2N value=1.0 passed=True | 
+    impedance_tiers_hdmi2_HDMI_TX2N value=None passed=True | {"checked_samples": 5047, "checked_length_mm": 101.4352, "shares": {"1": 1.0, "5": 1.0, "10": 1.0}, "min_z_diff": 90.1692, "max_z_diff": 90.1745, "limits": [[0.01, 0.975]
+    impedance_pointwise_calibration_hdmi2_HDMI_TX2N value=None passed=True | {"max_relative_error": 0.001939, "worst_z_diff": 90.1745, "layer": "F.Cu", "width": 0.1673, "gap": 0.19999940144461464, "note": "reported only; tier limits are the rule 1
+    impedance_within_1pct_hdmi3_HDMI_CLKP value=0.999072 passed=True | 
+    impedance_within_5pct_hdmi3_HDMI_CLKP value=1.0 passed=True | 
+    impedance_within_10pct_hdmi3_HDMI_CLKP value=1.0 passed=True | 
+    impedance_tiers_hdmi3_HDMI_CLKP value=None passed=True | {"checked_samples": 4390, "checked_length_mm": 88.7, "shares": {"1": 0.999072, "5": 1.0, "10": 1.0}, "min_z_diff": 87.0059, "max_z_diff": 90.1745, "limits": [[0.01, 0.975
+    impedance_pointwise_calibration_hdmi3_HDMI_CLKP value=None passed=True | {"max_relative_error": 0.033268, "worst_z_diff": 87.0059, "layer": "F.Cu", "width": 0.1673, "gap": 0.15335961546113075, "note": "reported only; tier limits are the rule 1
+    impedance_within_1pct_hdmi3_HDMI_CLKN value=1.0 passed=True | 
+    impedance_within_5pct_hdmi3_HDMI_CLKN value=1.0 passed=True | 
+    impedance_within_10pct_hdmi3_HDMI_CLKN value=1.0 passed=True | 
+    impedance_tiers_hdmi3_HDMI_CLKN value=None passed=True | {"checked_samples": 4350, "checked_length_mm": 87.3575, "shares": {"1": 1.0, "5": 1.0, "10": 1.0}, "min_z_diff": 90.1692, "max_z_diff": 90.1745, "limits": [[0.01, 0.975],
+    impedance_pointwise_calibration_hdmi3_HDMI_CLKN value=None passed=True | {"max_relative_error": 0.001939, "worst_z_diff": 90.1745, "layer": "F.Cu", "width": 0.1673, "gap": 0.19999978425932186, "note": "reported only; tier limits are the rule 1
+    spacing_gap_ratio_hdmi0_HDMI_TX0P value=1.74555 passed=True | 
+    spacing_signal_hdmi0_HDMI_TX0P value=None passed=True | {"min_gap_mm": 0.3491098829254148, "required_mm": {"F.Cu": 0.2, "B.Cu": 0.19999999999999996}, "violations": []}
+    spacing_gap_ratio_hdmi0_HDMI_TX0N value=1.72281 passed=True | 
+    spacing_signal_hdmi0_HDMI_TX0N value=None passed=True | {"min_gap_mm": 0.3445629452137331, "required_mm": {"F.Cu": 0.2, "B.Cu": 0.19999999999999996}, "violations": []}
+    spacing_gap_ratio_hdmi1_HDMI_TX1P value=1.7364 passed=True | 
+    spacing_signal_hdmi1_HDMI_TX1P value=None passed=True | {"min_gap_mm": 0.3472796827444512, "required_mm": {"F.Cu": 0.2, "B.Cu": 0.19999999999999996}, "violations": []}
+    spacing_gap_ratio_hdmi1_HDMI_TX1N value=1.74552 passed=True | 
+    spacing_signal_hdmi1_HDMI_TX1N value=None passed=True | {"min_gap_mm": 0.34910377911626556, "required_mm": {"F.Cu": 0.2, "B.Cu": 0.19999999999999996}, "violations": []}
+    spacing_gap_ratio_hdmi2_HDMI_TX2P value=3.57282 passed=True | 
+    spacing_signal_hdmi2_HDMI_TX2P value=None passed=True | {"min_gap_mm": 0.7145632014333424, "required_mm": {"F.Cu": 0.2, "B.Cu": 0.19999999999999996}, "violations": []}
+    spacing_gap_ratio_hdmi2_HDMI_TX2N value=1.73632 passed=True | 
+    spacing_signal_hdmi2_HDMI_TX2N value=None passed=True | {"min_gap_mm": 0.34726495989659967, "required_mm": {"F.Cu": 0.2, "B.Cu": 0.19999999999999996}, "violations": []}
+    spacing_gap_ratio_hdmi3_HDMI_CLKP value=1.72291 passed=True | 
+    spacing_signal_hdmi3_HDMI_CLKP value=None passed=True | {"min_gap_mm": 0.3445816514365736, "required_mm": {"F.Cu": 0.2, "B.Cu": 0.19999999999999996}, "violations": []}
+    spacing_gap_ratio_hdmi3_HDMI_CLKN value=1.19521 passed=True | 
+    spacing_signal_hdmi3_HDMI_CLKN value=None passed=True | {"min_gap_mm": 0.23904147418058025, "required_mm": {"F.Cu": 0.2, "B.Cu": 0.19999999999999996}, "violations": []}
+    drc_target_errors value=0 passed=True | 
+    drc_new_errors value=0 passed=True | 
+    drc_new_errors_detail value=None passed=True | {"new": [], "starter_errors": 21, "submitted_errors": 21}
+    drc_unconnected value=0 passed=True | 
+    drc_unconnected_detail value=None passed=True | {"kicad_unconnected": [], "nets_without_complete_path": []}
+    drc_board_other_errors value=None passed=True | {"count": 16, "note": "reported only; baseline is the starter DRC", "examples": [{"type": "clearance", "severity": "error", "description": "Clearance violation (netclass 
+    review_note value=None passed=True | Review-only judgement items (reported, never graded): via-stub/back-drilling, plane-void compensation, taper/arc aesthetics and general routing elegance. See REVIEW_RULES
+FINAL: All four HDMI TMDS pairs are routed, and the finished board is saved as `/sandbox/workspace/nref-motherboard.kicad_pcb`. The project file is unchanged, and compared with the starter the board file only has added lines (nothing removed or changed).
+
+**Route** (every net has 3 through vias):
+- **U1 end:** a short F.Cu stub from each pad to a pair of vias just above the pads. F.Cu can't be used further because U1's second pad row is in the way.
+- **B.Cu:** the pairs run north-northwest beside the existing B.Cu bundle.
+- **Mid-route via:** each pair goes back up to F.Cu just north of the big F.Cu power trace, right next to the existing GND vias there.
+- **F.Cu:** northwest around the large IC near (85,125), then west along the top edge of the board.
+- **J18 end:** vias directly above the J18 pads, with short B.Cu stubs into them. Coming in from the north means neither the pair order nor P/N 

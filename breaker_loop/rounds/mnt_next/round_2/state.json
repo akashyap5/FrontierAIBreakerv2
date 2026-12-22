@@ -1,6 +1,6 @@
 {
  "author": {
-  "bundle": "/Users/user/ee-rlvr-project/tasks/_ergo_night/mnt_next_r2/bundle",
+  "bundle": "~/ee-rlvr-project/tasks/_ergo_night/mnt_next_r2/bundle",
   "folder": "mnt_next_r2",
   "run_id": "20261214-211018-train",
   "turns": 76,
@@ -10,7 +10,7 @@
  },
  "package": {
   "is_ok": true,
-  "bundle": "/Users/user/ee-rlvr-project/tasks/_ergo_night/mnt_next_r2/task_bundle",
+  "bundle": "~/ee-rlvr-project/tasks/_ergo_night/mnt_next_r2/task_bundle",
   "title": "[BREAKER LOOP mnt_next] MNT-NEXT-2 (authored by Ergo, round 2)",
   "original_failing": "[]"
  },
@@ -19,7 +19,7 @@
   {
    "label": "FABLE",
    "tag": "mnt_next_r2_fable",
-   "out_dir": "/Users/user/ee-rlvr-project/breaker_loop/rounds/mnt_next/runs/mnt_next_r2_fable/out",
+   "out_dir": "~/ee-rlvr-project/breaker_loop/rounds/mnt_next/runs/mnt_next_r2_fable/out",
    "run_id": "20261214-214724-outside-mnt_next_r2_fable",
    "rollout": "fable_0",
    "verdict": "PASS",

@@ -1,0 +1,178 @@
+RUN fill_cm4_pi1_opus56_xhigh_r1_opus56_xhigh | status=fail | main_turns=31 handin_turns=0 stop_main=completed stop_handin=none wall_s=1750 flags=1 leak=none
+TOKENS in=62 out=158719 max_reply=39362 cache_w5m=0 cache_w1h=240302 cache_read=3955198
+COST api_equivalent_usd=$5.8881 reported_total_cost_usd=$5.8881
+GRADE passed=False reward=0.0
+    board_integrity value=None passed=True | only target copper and GND vias changed
+    connectivity_d0_CSI1.D0_P value=None passed=True | one unbranched chain
+    length_d0_CSI1.D0_P value=28.9436 passed=True | 
+    connectivity_d0_CSI1.D0_N value=None passed=True | one unbranched chain
+    length_d0_CSI1.D0_N value=28.9712 passed=True | 
+    coupled_fraction_d0 value=1.0 passed=True | 
+    min_edge_gap_d0 value=0.1269 passed=True | 
+    skew_d0 value=0.02761 passed=True | 
+    skew_fraction_d0 value=None passed=True | 0.027614 mm mismatch / 28.9712 mm pair length = 0.09532% (limit 0.1%)
+    connectivity_d1_CSI1.D1_P value=None passed=True | one unbranched chain
+    length_d1_CSI1.D1_P value=31.313 passed=True | 
+    connectivity_d1_CSI1.D1_N value=None passed=True | one unbranched chain
+    length_d1_CSI1.D1_N value=31.313 passed=True | 
+    coupled_fraction_d1 value=0.9902 passed=True | 
+    min_edge_gap_d1 value=0.1269 passed=True | 
+    skew_d1 value=5e-05 passed=True | 
+    skew_fraction_d1 value=None passed=True | 0.000050 mm mismatch / 31.3130 mm pair length = 0.00016% (limit 0.1%)
+    connectivity_d2_CSI1.D2_P value=None passed=True | one unbranched chain
+    length_d2_CSI1.D2_P value=34.2064 passed=True | 
+    connectivity_d2_CSI1.D2_N value=None passed=True | one unbranched chain
+    length_d2_CSI1.D2_N value=34.2064 passed=True | 
+    coupled_fraction_d2 value=0.9713 passed=True | 
+    min_edge_gap_d2 value=0.1269 passed=True | 
+    skew_d2 value=5e-05 passed=True | 
+    skew_fraction_d2 value=None passed=True | 0.000053 mm mismatch / 34.2064 mm pair length = 0.00015% (limit 0.1%)
+    connectivity_d3_CSI1.D3_P value=None passed=True | one unbranched chain
+    length_d3_CSI1.D3_P value=37.6525 passed=True | 
+    connectivity_d3_CSI1.D3_N value=None passed=True | one unbranched chain
+    length_d3_CSI1.D3_N value=37.6177 passed=True | 
+    coupled_fraction_d3 value=0.9859 passed=True | 
+    min_edge_gap_d3 value=0.1269 passed=True | 
+    skew_d3 value=0.03473 passed=True | 
+    skew_fraction_d3 value=None passed=True | 0.034726 mm mismatch / 37.6525 mm pair length = 0.09223% (limit 0.1%)
+    connectivity_clk_CSI1.CLK_P value=None passed=True | one unbranched chain
+    length_clk_CSI1.CLK_P value=29.1678 passed=True | 
+    connectivity_clk_CSI1.CLK_N value=None passed=True | one unbranched chain
+    length_clk_CSI1.CLK_N value=29.1935 passed=True | 
+    coupled_fraction_clk value=1.0 passed=True | 
+    min_edge_gap_clk value=0.1269 passed=True | 
+    skew_clk value=0.02569 passed=True | 
+    skew_fraction_clk value=None passed=True | 0.025695 mm mismatch / 29.1935 mm pair length = 0.08801% (limit 0.1%)
+    length_review_d0 value=None passed=True | {"review": true, "flagged": false, "measured_mm": 28.9712, "original_mm": 41.4209, "ratio": 0.69943, "limit_ratio": 1.05, "note": "review only; expert rules on detours"}
+    length_review_d1 value=None passed=True | {"review": true, "flagged": false, "measured_mm": 31.313, "original_mm": 41.563, "ratio": 0.75339, "limit_ratio": 1.05, "note": "review only; expert rules on detours"}
+    length_review_d2 value=None passed=True | {"review": true, "flagged": false, "measured_mm": 34.2064, "original_mm": 41.5633, "ratio": 0.823, "limit_ratio": 1.05, "note": "review only; expert rules on detours"}
+    length_review_d3 value=None passed=True | {"review": true, "flagged": false, "measured_mm": 37.6525, "original_mm": 41.6816, "ratio": 0.90334, "limit_ratio": 1.05, "note": "review only; expert rules on detours"}
+    length_review_clk value=None passed=True | {"review": true, "flagged": false, "measured_mm": 29.1935, "original_mm": 41.5635, "ratio": 0.70238, "limit_ratio": 1.05, "note": "review only; expert rules on detours"}
+    return_vias_CSI1.D0_P value=None passed=True | {"count": 1, "worst_mm": 1.1650133241486815, "vias": [{"p": [114.85, 148.48], "nearest_gnd_mm": 1.165}]}
+    return_vias_CSI1.D0_N value=None passed=True | {"count": 1, "worst_mm": 0.587006001199306, "vias": [{"p": [114.85, 147.9], "nearest_gnd_mm": 0.587}]}
+    return_vias_CSI1.D1_P value=None passed=True | {"count": 1, "worst_mm": 1.367007034160388, "vias": [{"p": [114.523, 149.536], "nearest_gnd_mm": 1.367}]}
+    return_vias_CSI1.D1_N value=None passed=True | {"count": 1, "worst_mm": 1.110718826456089, "vias": [{"p": [114.103, 149.117], "nearest_gnd_mm": 1.1107}]}
+    return_vias_CSI1.D2_P value=None passed=True | {"count": 1, "worst_mm": 0.5834595101633103, "vias": [{"p": [114.297, 151.27], "nearest_gnd_mm": 0.5835}]}
+    return_vias_CSI1.D2_N value=None passed=True | {"count": 1, "worst_mm": 0.5836283607262361, "vias": [{"p": [113.705, 151.145], "nearest_gnd_mm": 0.5836}]}
+    return_vias_CSI1.D3_P value=None passed=True | {"count": 1, "worst_mm": 0.7081532320056076, "vias": [{"p": [114.255, 152.5], "nearest_gnd_mm": 0.7082}]}
+    return_vias_CSI1.D3_N value=None passed=True | {"count": 1, "worst_mm": 0.6254164975790147, "vias": [{"p": [113.662, 152.5], "nearest_gnd_mm": 0.6254}]}
+    return_vias_CSI1.CLK_P value=None passed=True | {"count": 1, "worst_mm": 0.5790371317972701, "vias": [{"p": [114.424, 150.7], "nearest_gnd_mm": 0.579}]}
+    return_vias_CSI1.CLK_N value=None passed=True | {"count": 1, "worst_mm": 1.06938486991353, "vias": [{"p": [114.424, 150.11], "nearest_gnd_mm": 1.0694}]}
+    reference_plane_CSI1.D0_P value=0.0 passed=True | 
+    broadside_signal_CSI1.D0_P value=None passed=True | []
+    reference_plane_CSI1.D0_N value=0.0 passed=True | 
+    broadside_signal_CSI1.D0_N value=None passed=True | []
+    reference_plane_CSI1.D1_P value=0.0 passed=True | 
+    broadside_signal_CSI1.D1_P value=None passed=True | []
+    reference_plane_CSI1.D1_N value=0.0 passed=True | 
+    broadside_signal_CSI1.D1_N value=None passed=True | []
+    reference_plane_CSI1.D2_P value=0.0 passed=True | 
+    broadside_signal_CSI1.D2_P value=None passed=True | []
+    reference_plane_CSI1.D2_N value=0.0 passed=True | 
+    broadside_signal_CSI1.D2_N value=None passed=True | []
+    reference_plane_CSI1.D3_P value=0.0 passed=True | 
+    broadside_signal_CSI1.D3_P value=None passed=True | []
+    reference_plane_CSI1.D3_N value=0.0 passed=True | 
+    broadside_signal_CSI1.D3_N value=None passed=True | []
+    reference_plane_CSI1.CLK_P value=0.0 passed=True | 
+    broadside_signal_CSI1.CLK_P value=None passed=True | []
+    reference_plane_CSI1.CLK_N value=0.0 passed=True | 
+    broadside_signal_CSI1.CLK_N value=None passed=True | []
+    impedance_within_1pct_d0_CSI1.D0_P value=0.995625 passed=True | 
+    impedance_within_5pct_d0_CSI1.D0_P value=1.0 passed=True | 
+    impedance_within_10pct_d0_CSI1.D0_P value=1.0 passed=True | 
+    impedance_tiers_d0_CSI1.D0_P value=None passed=True | {"checked_samples": 1227, "checked_length_mm": 24.712, "shares": {"1": 0.995625, "5": 1.0, "10": 1.0}, "min_z_diff": 97.9665, "max_z_diff": 104.1937, "limits": [[0.01, 0.
+    impedance_pointwise_calibration_d0_CSI1.D0_P value=None passed=True | {"max_relative_error": 0.041937, "worst_z_diff": 104.1937, "layer": "B.Cu", "width": 0.13, "gap": 0.15364865880993434, "note": "reported only; tier limits are the rule 19
+    impedance_within_1pct_d0_CSI1.D0_N value=0.995616 passed=True | 
+    impedance_within_5pct_d0_CSI1.D0_N value=1.0 passed=True | 
+    impedance_within_10pct_d0_CSI1.D0_N value=1.0 passed=True | 
+    impedance_tiers_d0_CSI1.D0_N value=None passed=True | {"checked_samples": 1227, "checked_length_mm": 24.6611, "shares": {"1": 0.995616, "5": 1.0, "10": 1.0}, "min_z_diff": 97.9665, "max_z_diff": 104.1937, "limits": [[0.01, 0
+    impedance_pointwise_calibration_d0_CSI1.D0_N value=None passed=True | {"max_relative_error": 0.041937, "worst_z_diff": 104.1937, "layer": "B.Cu", "width": 0.13, "gap": 0.15364820683531105, "note": "reported only; tier limits are the rule 19
+    impedance_within_1pct_d1_CSI1.D1_P value=0.995773 passed=True | 
+    impedance_within_5pct_d1_CSI1.D1_P value=1.0 passed=True | 
+    impedance_within_10pct_d1_CSI1.D1_P value=1.0 passed=True | 
+    impedance_tiers_d1_CSI1.D1_P value=None passed=True | {"checked_samples": 1263, "checked_length_mm": 25.6186, "shares": {"1": 0.995773, "5": 1.0, "10": 1.0}, "min_z_diff": 97.9665, "max_z_diff": 104.1937, "limits": [[0.01, 0
+    impedance_pointwise_calibration_d1_CSI1.D1_P value=None passed=True | {"max_relative_error": 0.041937, "worst_z_diff": 104.1937, "layer": "B.Cu", "width": 0.13, "gap": 0.15364893581384587, "note": "reported only; tier limits are the rule 19
+    impedance_within_1pct_d1_CSI1.D1_N value=0.995981 passed=True | 
+    impedance_within_5pct_d1_CSI1.D1_N value=1.0 passed=True | 
+    impedance_within_10pct_d1_CSI1.D1_N value=1.0 passed=True | 
+    impedance_tiers_d1_CSI1.D1_N value=None passed=True | {"checked_samples": 1316, "checked_length_mm": 26.9397, "shares": {"1": 0.995981, "5": 1.0, "10": 1.0}, "min_z_diff": 97.9665, "max_z_diff": 104.1937, "limits": [[0.01, 0
+    impedance_pointwise_calibration_d1_CSI1.D1_N value=None passed=True | {"max_relative_error": 0.041937, "worst_z_diff": 104.1937, "layer": "B.Cu", "width": 0.13, "gap": 0.15364906272234002, "note": "reported only; tier limits are the rule 19
+    impedance_within_1pct_d2_CSI1.D2_P value=0.995834 passed=True | 
+    impedance_within_5pct_d2_CSI1.D2_P value=1.0 passed=True | 
+    impedance_within_10pct_d2_CSI1.D2_P value=1.0 passed=True | 
+    impedance_tiers_d2_CSI1.D2_P value=None passed=True | {"checked_samples": 1280, "checked_length_mm": 26.2412, "shares": {"1": 0.995834, "5": 1.0, "10": 1.0}, "min_z_diff": 97.9665, "max_z_diff": 104.1937, "limits": [[0.01, 0
+    impedance_pointwise_calibration_d2_CSI1.D2_P value=None passed=True | {"max_relative_error": 0.041937, "worst_z_diff": 104.1937, "layer": "B.Cu", "width": 0.13, "gap": 0.15364935960430637, "note": "reported only; tier limits are the rule 19
+    impedance_within_1pct_d2_CSI1.D2_N value=0.995854 passed=True | 
+    impedance_within_5pct_d2_CSI1.D2_N value=1.0 passed=True | 
+    impedance_within_10pct_d2_CSI1.D2_N value=1.0 passed=True | 
+    impedance_tiers_d2_CSI1.D2_N value=None passed=True | {"checked_samples": 1301, "checked_length_mm": 26.3688, "shares": {"1": 0.995854, "5": 1.0, "10": 1.0}, "min_z_diff": 97.9665, "max_z_diff": 104.1937, "limits": [[0.01, 0
+    impedance_pointwise_calibration_d2_CSI1.D2_N value=None passed=True | {"max_relative_error": 0.041937, "worst_z_diff": 104.1937, "layer": "B.Cu", "width": 0.13, "gap": 0.1536482625652778, "note": "reported only; tier limits are the rule 19 
+    impedance_within_1pct_d3_CSI1.D3_P value=1.0 passed=True | 
+    impedance_within_5pct_d3_CSI1.D3_P value=1.0 passed=True | 
+    impedance_within_10pct_d3_CSI1.D3_P value=1.0 passed=True | 
+    impedance_tiers_d3_CSI1.D3_P value=None passed=True | {"checked_samples": 1338, "checked_length_mm": 27.0684, "shares": {"1": 1.0, "5": 1.0, "10": 1.0}, "min_z_diff": 99.9985, "max_z_diff": 99.9985, "limits": [[0.01, 0.98], 
+    impedance_pointwise_calibration_d3_CSI1.D3_P value=None passed=True | {"max_relative_error": 1.5e-05, "worst_z_diff": 99.9985, "layer": "B.Cu", "width": 0.15, "gap": 0.17499999081999587, "note": "reported only; tier limits are the rule 19 a
+    impedance_within_1pct_d3_CSI1.D3_N value=1.0 passed=True | 
+    impedance_within_5pct_d3_CSI1.D3_N value=1.0 passed=True | 
+    impedance_within_10pct_d3_CSI1.D3_N value=1.0 passed=True | 
+    impedance_tiers_d3_CSI1.D3_N value=None passed=True | {"checked_samples": 1355, "checked_length_mm": 27.51, "shares": {"1": 1.0, "5": 1.0, "10": 1.0}, "min_z_diff": 99.9985, "max_z_diff": 99.9985, "limits": [[0.01, 0.98], [0
+    impedance_pointwise_calibration_d3_CSI1.D3_N value=None passed=True | {"max_relative_error": 1.5e-05, "worst_z_diff": 99.9985, "layer": "B.Cu", "width": 0.15, "gap": 0.17499999082001225, "note": "reported only; tier limits are the rule 19 a
+    impedance_within_1pct_clk_CSI1.CLK_P value=0.995666 passed=True | 
+    impedance_within_5pct_clk_CSI1.CLK_P value=1.0 passed=True | 
+    impedance_within_10pct_clk_CSI1.CLK_P value=1.0 passed=True | 
+    impedance_tiers_clk_CSI1.CLK_P value=None passed=True | {"checked_samples": 1235, "checked_length_mm": 24.9506, "shares": {"1": 0.995666, "5": 1.0, "10": 1.0}, "min_z_diff": 97.9665, "max_z_diff": 104.1937, "limits": [[0.01, 0
+    impedance_pointwise_calibration_clk_CSI1.CLK_P value=None passed=True | {"max_relative_error": 0.041937, "worst_z_diff": 104.1937, "layer": "B.Cu", "width": 0.13, "gap": 0.15364849842318656, "note": "reported only; tier limits are the rule 19
+    impedance_within_1pct_clk_CSI1.CLK_N value=0.995654 passed=True | 
+    impedance_within_5pct_clk_CSI1.CLK_N value=1.0 passed=True | 
+    impedance_within_10pct_clk_CSI1.CLK_N value=1.0 passed=True | 
+    impedance_tiers_clk_CSI1.CLK_N value=None passed=True | {"checked_samples": 1235, "checked_length_mm": 24.8832, "shares": {"1": 0.995654, "5": 1.0, "10": 1.0}, "min_z_diff": 97.9665, "max_z_diff": 104.1937, "limits": [[0.01, 0
+    impedance_pointwise_calibration_clk_CSI1.CLK_N value=None passed=True | {"max_relative_error": 0.041937, "worst_z_diff": 104.1937, "layer": "B.Cu", "width": 0.13, "gap": 0.15364921430297385, "note": "reported only; tier limits are the rule 19
+    spacing_gap_ratio_d0_CSI1.D0_P value=1.29668 passed=True | 
+    spacing_compliant_fraction_d0_CSI1.D0_P value=1.0 passed=True | 
+    spacing_signal_d0_CSI1.D0_P value=None passed=True | {"compliant_fraction": 1.0, "tier": 1.0, "min_gap_mm": 0.2852690717233466, "required_mm": {"F.Cu": 0.21999999999999997, "B.Cu": 0.2200000000000002}, "violations": []}
+    spacing_gap_ratio_d0_CSI1.D0_N value=2.06325 passed=True | 
+    spacing_compliant_fraction_d0_CSI1.D0_N value=1.0 passed=True | 
+    spacing_signal_d0_CSI1.D0_N value=None passed=True | {"compliant_fraction": 1.0, "tier": 1.0, "min_gap_mm": 0.45391401755498817, "required_mm": {"F.Cu": 0.21999999999999997, "B.Cu": 0.2200000000000002}, "violations": []}
+    spacing_gap_ratio_d1_CSI1.D1_P value=1.33236 passed=True | 
+    spacing_compliant_fraction_d1_CSI1.D1_P value=1.0 passed=True | 
+    spacing_signal_d1_CSI1.D1_P value=None passed=True | {"compliant_fraction": 1.0, "tier": 1.0, "min_gap_mm": 0.29311818679890056, "required_mm": {"F.Cu": 0.21999999999999997, "B.Cu": 0.2200000000000002}, "violations": []}
+    spacing_gap_ratio_d1_CSI1.D1_N value=0.84181 passed=True | 
+    spacing_compliant_fraction_d1_CSI1.D1_N value=0.910964 passed=False | 
+    spacing_signal_d1_CSI1.D1_N value=None passed=False | {"compliant_fraction": 0.910964, "tier": 0.979, "min_gap_mm": 0.18519802045518963, "required_mm": {"F.Cu": 0.21999999999999997, "B.Cu": 0.2200000000000002}, "violations":
+    spacing_gap_ratio_d2_CSI1.D2_P value=0.8413 passed=True | 
+    spacing_compliant_fraction_d2_CSI1.D2_P value=0.955491 passed=False | 
+    spacing_signal_d2_CSI1.D2_P value=None passed=False | {"compliant_fraction": 0.955491, "tier": 1.0, "min_gap_mm": 0.18508538274990977, "required_mm": {"F.Cu": 0.21999999999999997, "B.Cu": 0.2200000000000002}, "violations": [
+    spacing_gap_ratio_d2_CSI1.D2_N value=1.29401 passed=True | 
+    spacing_compliant_fraction_d2_CSI1.D2_N value=1.0 passed=True | 
+    spacing_signal_d2_CSI1.D2_N value=None passed=True | {"compliant_fraction": 1.0, "tier": 1.0, "min_gap_mm": 0.2846828651244333, "required_mm": {"B.Cu": 0.2200000000000002}, "violations": []}
+    spacing_gap_ratio_d3_CSI1.D3_P value=1.29371 passed=True | 
+    spacing_compliant_fraction_d3_CSI1.D3_P value=1.0 passed=True | 
+    spacing_signal_d3_CSI1.D3_P value=None passed=True | {"compliant_fraction": 1.0, "tier": 1.0, "min_gap_mm": 0.28461579307910123, "required_mm": {"F.Cu": 0.21999999999999997, "B.Cu": 0.2200000000000002}, "violations": []}
+    spacing_gap_ratio_d3_CSI1.D3_N value=2.27196 passed=True | 
+    spacing_compliant_fraction_d3_CSI1.D3_N value=1.0 passed=True | 
+    spacing_signal_d3_CSI1.D3_N value=None passed=True | {"compliant_fraction": 1.0, "tier": 1.0, "min_gap_mm": 0.4998314565492904, "required_mm": {"B.Cu": 0.2200000000000002}, "violations": []}
+    spacing_gap_ratio_clk_CSI1.CLK_P value=2.58054 passed=True | 
+    spacing_compliant_fraction_clk_CSI1.CLK_P value=1.0 passed=True | 
+    spacing_signal_clk_CSI1.CLK_P value=None passed=True | {"compliant_fraction": 1.0, "tier": 1.0, "min_gap_mm": 0.5677192114909324, "required_mm": {"F.Cu": 0.21999999999999997, "B.Cu": 0.2200000000000002}, "violations": []}
+    spacing_gap_ratio_clk_CSI1.CLK_N value=2.15257 passed=True | 
+    spacing_compliant_fraction_clk_CSI1.CLK_N value=1.0 passed=True | 
+    spacing_signal_clk_CSI1.CLK_N value=None passed=True | {"compliant_fraction": 1.0, "tier": 1.0, "min_gap_mm": 0.47356494474285526, "required_mm": {"F.Cu": 0.21999999999999997, "B.Cu": 0.2200000000000002}, "violations": []}
+    drc_target_errors value=0 passed=True | 
+    drc_new_errors value=0 passed=True | 
+    drc_new_errors_detail value=None passed=True | {"new": [], "starter_errors": 19, "submitted_errors": 19}
+    drc_unconnected value=0 passed=True | 
+    drc_unconnected_detail value=None passed=True | {"kicad_unconnected": [], "nets_without_complete_path": []}
+    drc_board_other_errors value=None passed=True | {"count": 1, "note": "reported only; baseline is the starter DRC", "examples": [{"type": "clearance", "severity": "error", "description": "Clearance violation (netclass '
+    review_note value=None passed=True | Review-only judgement items (reported, never graded): via-stub/back-drilling, plane-void compensation, taper/arc aesthetics and general routing elegance. Economical-lengt
+FINAL: All 10 CSI1 nets are routed and connected, and the finished board is saved as `/sandbox/workspace/cm4-baseboard.kicad_pcb` in the container. After a zone refill, KiCad DRC shows no new errors or warnings: the same 261 as the starter, and the 10 unconnected items are gone.
+
+**Routing:** each lane goes from J202 through one via pair, then runs on B.Cu over the solid In4 ground plane to J601. D3 has to loop around the west side of the J202 vias, because the data lanes arrive at J601 in the opposite order.
+
+**Trace size:** the main runs are 0.150 mm wide with a 0.175 mm gap, which I calculate at 100.07 ohm. In the tight area around J202 they narrow to 0.130 mm with a 0.127 mm gap, at 100.5 ohm.
+
+| Lane | Length, P and N (mm) | Compared with a straight line | Checked length within 1% of 100 ohm |
+|---|---|---|---|
+| D0 | 28.85 | +3.7% | 99.5% |
+| D1 | 31.19 | +8.1% | 98.8% |
+| D2 | 34.08 | +1
