@@ -12,8 +12,8 @@ from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
-from orchestrator import diagnose
-from orchestrator.errors import DiagnoseError
+from orchestrator import diagnose, expert_review
+from orchestrator.errors import DiagnoseError, ExpertReviewError
 from orchestrator.run_store import RunStore
 
 # ---- paths -------------------------------------------------------------------------------------------------
@@ -644,6 +644,22 @@ def diagnose_reply(body):
         return HTTPStatus.BAD_GATEWAY, {"error": str(e)}
 
 
+# ---- expert review ----------------------------------------------------------------------------------------
+REVIEW_ACTIONS = {
+    "/api/review/add": lambda body: expert_review.add_task(body.get("key"), body.get("label")),
+    "/api/review/update": lambda body: expert_review.update_task(body.get("key"), body.get("changes")),
+    "/api/review/remove": lambda body: expert_review.remove_task(body.get("key")),
+}
+
+
+def review_reply(path, body):
+    """Apply one change to the expert review list: (HTTP status, the whole list or an error)."""
+    try:
+        return HTTPStatus.OK, REVIEW_ACTIONS[path](body)
+    except ExpertReviewError as e:
+        return HTTPStatus.BAD_REQUEST, {"error": str(e)}
+
+
 # ---- HTTP server -------------------------------------------------------------------------------------------
 class DashboardRequestHandler(BaseHTTPRequestHandler):
     """Serves the page and its JSON API."""
@@ -662,7 +678,7 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
         self.wfile.write(payload)
 
     def do_GET(self):
-        """/ (the page), /api/state, /api/task?run=&task=, /api/render?run=&task=&file=, /api/log."""
+        """/ (the page), /api/state, /api/task?run=&task=, /api/render?run=&task=&file=, /api/log, /api/review."""
         url = urlparse(self.path)
         query = {key: values[0] for key, values in parse_qs(url.query).items()}
         if url.path == "/":
@@ -676,6 +692,8 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
             return self.send_board_render(query.get("run", ""), query.get("task", ""), query.get("file", ""))
         if url.path == "/api/log":
             return self.send_body(HTTPStatus.OK, {"log": launch_log_tail()})
+        if url.path == "/api/review":
+            return self.send_body(HTTPStatus.OK, expert_review.load_review())
         self.send_body(HTTPStatus.NOT_FOUND, {"error": "not found"})
 
     def send_task_detail(self, run_id, task_id):
@@ -695,7 +713,7 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
         self.send_body(HTTPStatus.OK, content, SVG_CONTENT_TYPE)
 
     def do_POST(self):
-        """/api/launch, /api/stop and /api/diagnose, from this page only."""
+        """/api/launch, /api/stop, /api/diagnose and the /api/review/* edits, from this page only."""
         if self.is_cross_origin():
             return self.send_body(HTTPStatus.FORBIDDEN, {"error": "cross-origin request refused"})
         body_length = int(self.headers.get("Content-Length") or 0)
@@ -709,6 +727,8 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
             return self.send_body(*stop())
         if self.path == "/api/diagnose":
             return self.send_body(*diagnose_reply(body))
+        if self.path in REVIEW_ACTIONS:
+            return self.send_body(*review_reply(self.path, body))
         self.send_body(HTTPStatus.NOT_FOUND, {"error": "not found"})
 
     def is_cross_origin(self):

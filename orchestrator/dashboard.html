@@ -130,6 +130,23 @@ ul.tl { list-style: none; margin: 0; padding: 0; font-size: 12.5px; } ul.tl li {
 .diagform { border-top: 1px solid var(--line); padding: 10px 14px; display: flex; gap: 8px; }
 .diagform textarea { flex: 1; min-height: 64px; font: inherit; font-size: 13px; resize: vertical; }
 .diagform button { width: auto; margin: 0; align-self: flex-end; }
+/* Expert review tab */
+.revhead { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; margin: 4px 0 12px; }
+table.review { font-size: 13px; table-layout: fixed; } table.review th { position: sticky; top: 0; background: var(--bg); z-index: 1; }
+table.review td { padding: 10px 8px; } table.review tr.revrow > td { border-bottom: 0; } table.review tr.revruns > td { padding-top: 0; }
+.revtask b { display: block; font-size: 13.5px; } .revtask .rid { display: block; font: 11px var(--mono); color: var(--muted); margin: 2px 0 6px; }
+.revnotes { white-space: pre-wrap; line-height: 1.45; }
+.revnotes .empty { color: var(--muted); font-style: italic; }
+.revtally { display: flex; flex-wrap: wrap; gap: 4px; } .revtally .chip { border: 1px solid transparent; }
+table.review textarea { width: 100%; min-height: 130px; font: inherit; font-size: 12.5px; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 7px; padding: 7px; resize: vertical; }
+.revcheck { display: flex; gap: 6px; align-items: center; margin: 0; color: var(--ink); font-size: 13px; cursor: pointer; } .revcheck input { width: auto; margin: 0; }
+.savestate { font-size: 11px; color: var(--muted); height: 14px; }
+.linkbtn { width: auto; margin: 4px 8px 0 0; padding: 2px 8px; font-size: 12px; font-weight: 500; background: transparent; color: var(--accent); border: 1px solid var(--line); }
+.linkbtn.danger { color: var(--bad); }
+.chip.verdict-fair { background: var(--okbg); color: var(--ok); } .chip.verdict-caveats { background: var(--warnbg); color: var(--warn); }
+.chip.verdict-questionable, .chip.verdict-unfair { background: var(--badbg); color: var(--bad); }
+tr.revrow.done { opacity: .75; }
+.wrap.wide { grid-template-columns: minmax(0, 1fr); max-width: 1900px; } .wrap.wide > aside { display: none; }   /* review: full width */
 </style>
 </head>
 <body>
@@ -209,6 +226,13 @@ const DOMAIN_FAMILY = { analog_spice: "analog", pcb: "routing", pcb_si: "routing
 const ANALOG_TITLE_PATTERN = /SKY130|\bLDO\b|\bOTA\b|\bADC\b|bandgap|amplifier|Analog Design Bench|comparator|charge pump/i;
 const ROUTING_TITLE_PATTERN = /PKG-SI|PCB-SI|\bBGA\b|bump-to-ball|\broute\b|layout|substrate/i;
 const STORAGE_KEY_FAMILY = "family";
+// Expert review: a task is '<breaker loop> <task code>' from titles like "[BREAKER LOOP kria_kiro] KRIA-NETS-4 (...) - Model effort",
+// which joins every model's runs on one task version; authoring runs ("... Ergo 1.0 authors ...") never match. Other tasks use
+// their title without the trailing " - <model> <effort>".
+const REVIEW_KEY_PATTERN = /^\[BREAKER LOOP (\w+)\]\s+([A-Z][A-Z0-9]+(?:-[A-Z0-9]+)+)/;
+const MODEL_SUFFIX_PATTERN = /\s+-\s+[\w.]+\s+(?:low|medium|high|xhigh|max)$/;
+const REVIEW_SAVE_DELAY_MS = 800;                // typing pause before improvement notes are saved
+const VERDICT_CLASSES = { "fair": "verdict-fair", "fair with caveats": "verdict-caveats", "questionable": "verdict-questionable", "unfair": "verdict-unfair" };
 // Breaker tabs sit beside the family tabs and cut across families: a task is listed when a model whose id matches one
 // of the patterns has a finished, non-void failed attempt on it (a budget or turn stop counts as a fail).
 // DeepSeek V4 Pro only: the weaker Flash failing says nothing about the task.
@@ -231,6 +255,9 @@ const openAttemptKeys = new Set();                // attempts the user expanded,
 const cardModelTab = {};                          // per task card: which model tab is open
 let cardModelTabsForGlobalModel = null;           // the global model tab cardModelTab was chosen under
 let selectedFamily = ALL_FAMILIES;                // task family filter, shared by both views
+let reviewList = { tasks: [] };                   // last /api/review response
+const reviewDrafts = {};                          // improvement notes typed but not saved yet, by review key
+const openReviewKeys = new Set();                 // review rows whose runs are shown
 try { selectedFamily = localStorage.getItem(STORAGE_KEY_FAMILY) || ALL_FAMILIES; } catch (e) {}
 try { currentView = localStorage.getItem(STORAGE_KEY_VIEW) || "runs"; lookupSelection = Object.assign(lookupSelection, JSON.parse(localStorage.getItem(STORAGE_KEY_LOOKUP) || "{}")); } catch (e) {}
 
@@ -378,8 +405,11 @@ function render() {
   renderLauncherPanel();
   const main = byId("main"); main.replaceChildren();
   const taskGroups = groupTasksByTitle();
-  if (currentView !== "runs" && currentView !== "lookup") currentView = "runs";
-  main.append(viewTabs(taskGroups.length), familyTabs(taskGroups));
+  if (!["runs", "lookup", "review"].includes(currentView)) currentView = "runs";
+  main.append(viewTabs(taskGroups.length));
+  main.parentElement.classList.toggle("wide", currentView === "review");
+  if (currentView === "review") return renderReviewView(main, taskGroups);
+  main.append(familyTabs(taskGroups));
   if (currentView === "runs") renderRunsView(main, taskGroups);
   else renderLookupView(main, taskGroups.filter(isGroupShown));
 }
@@ -442,7 +472,8 @@ function renderLauncherPanel() {
     : "Runs use configs/local.env; the selections above override the tool, difficulty, task count and solver models.";
 }
 function viewTabs(taskGroupCount) {
-  const views = [["runs", `All runs (${dashboardState.runs.length})`], ["lookup", `Task lookup (${taskGroupCount} tasks)`]];
+  const views = [["runs", `All runs (${dashboardState.runs.length})`], ["lookup", `Task lookup (${taskGroupCount} tasks)`],
+    ["review", `Expert review (${reviewList.tasks.length})`]];
   return element("div", { class: "tabs" }, views.map(([viewId, label]) => element("div", { class: "tab" + (currentView === viewId ? " on" : ""),
     on: { click: () => { currentView = viewId; saveToStorage(STORAGE_KEY_VIEW, viewId); render(); } } }, label)));
 }
@@ -551,6 +582,86 @@ function tallyTaskGroup(group) {
     legit: group.items.some(([run]) => run.legit), live: group.items.some(([run]) => run.live) };
 }
 
+// ---- expert review view -----------------------------------------------------------------------------------
+/** The review key of a run title (see REVIEW_KEY_PATTERN). */
+function reviewKeyForTitle(title) {
+  const match = REVIEW_KEY_PATTERN.exec(title || "");
+  return match ? `${match[1]} ${match[2]}` : (title || "").replace(MODEL_SUFFIX_PATTERN, "");
+}
+const findReviewEntry = key => reviewList.tasks.find(entry => entry.key === key || (entry.aliases || []).includes(key));
+/** One table of the listed tasks: task and per-model results, Claude's fairness notes, the expert's checkbox and notes. */
+function renderReviewView(main, taskGroups) {
+  const entries = reviewList.tasks, reviewedCount = entries.filter(entry => entry.reviewed).length;
+  main.append(element("div", { class: "revhead" }, element("b", {}, `${entries.length} tasks · ${reviewedCount} reviewed`),
+    element("span", { class: "hint" }, "Add a task from Task lookup with \u201cMove to expert review\u201d on its card. Notes save as you type.")));
+  if (!entries.length) { main.append(element("div", { class: "empty" }, "No tasks in review yet.")); return; }
+  const table = element("table", { class: "review" }, element("colgroup", {}, ["17%", "8%", "47%", "28%"].map(width => element("col", { style: `width:${width}` }))),
+    element("tr", {}, ["Task · results by model", "Verdict", "Fairness notes (Claude's grader critique)", "Expert review"].map(heading => element("th", {}, heading))));
+  for (const entry of entries) table.append(...reviewRows(entry, reviewGroupFor(entry, taskGroups)));
+  main.append(table);
+}
+/** Every run of the entry's task (its key and aliases), as one task group with per-model tallies. */
+function reviewGroupFor(entry, taskGroups) {
+  const keys = [entry.key, ...(entry.aliases || [])];
+  const groups = taskGroups.filter(group => keys.includes(reviewKeyForTitle(group.title || group.key)));
+  const merged = { key: "review:" + entry.key, title: (groups[0] || {}).title || entry.label, family: "ergo", items: groups.flatMap(group => group.items) };
+  Object.assign(merged, tallyTaskGroup(merged));
+  merged.externalAttempts = groups.flatMap(group => group.externalAttempts || []);
+  return merged;
+}
+function reviewRows(entry, group) {
+  const isOpen = openReviewKeys.has(entry.key);
+  const row = element("tr", { class: "revrow" + (entry.reviewed ? " done" : "") },
+    element("td", { class: "revtask" }, element("b", {}, entry.label || entry.key), element("span", { class: "rid" }, entry.key + (entry.board ? " · " + entry.board : "")),
+      reviewTallyChips(group),
+      element("button", { type: "button", class: "linkbtn", on: { click: () => { isOpen ? openReviewKeys.delete(entry.key) : openReviewKeys.add(entry.key); render(); } } },
+        isOpen ? "Hide runs" : `Show runs (${group.items.length})`),
+      element("button", { type: "button", class: "linkbtn danger", title: "Take this task out of the review list (its notes are deleted)",
+        on: { click: () => { if (confirm(`Remove ${entry.key} from expert review? Its notes are deleted.`)) changeReview("remove", { key: entry.key }); } } }, "Remove")),
+    element("td", {}, entry.verdict ? element("span", { class: "chip " + (VERDICT_CLASSES[entry.verdict] || "") }, entry.verdict) : element("span", { class: "hint" }, "not critiqued yet")),
+    element("td", { class: "revnotes" }, entry.fairness_notes || element("span", { class: "empty" }, "No fairness notes yet.")),
+    element("td", {}, reviewExpertCell(entry)));
+  if (!isOpen) return [row];
+  if (!(group.key in cardModelTab)) cardModelTab[group.key] = ALL_MODELS;   // review cards open on every model's runs
+  return [row, element("tr", { class: "revruns" }, element("td", { colspan: 4 }, taskGroupCard(group)))];
+}
+/** One chip per model: passes / finished attempts on this task. */
+function reviewTallyChips(group) {
+  return element("div", { class: "revtally" }, Object.entries(group.tallyByModel).filter(([, [, finished]]) => finished)
+    .map(([model, [passes, finished]]) => element("span", { class: "chip tally " + passTallyClass(passes, finished), title: "passes / finished attempts" }, `${model} ${passes}/${finished}`)));
+}
+function reviewExpertCell(entry) {
+  const status = element("div", { class: "savestate" }, reviewDrafts[entry.key] !== undefined ? "not saved yet" : (entry.updated_at ? "saved " + entry.updated_at : ""));
+  const checkbox = element("input", { type: "checkbox", checked: entry.reviewed ? "" : null,
+    on: { change: event => changeReview("update", { key: entry.key, changes: { reviewed: event.target.checked } }) } });
+  const notes = element("textarea", { placeholder: "Improvement notes: what to change in the task or grader, whether each fail is real…",
+    on: { input: event => queueNotesSave(entry.key, event.target.value, status) } });
+  notes.value = reviewDrafts[entry.key] !== undefined ? reviewDrafts[entry.key] : (entry.improvement_notes || "");
+  return [element("label", { class: "revcheck" }, checkbox, "Reviewed"), element("label", {}, "Improvement notes"), notes, status];
+}
+const notesSaveTimers = {};
+/** Keep the typed text as a draft and save it after a short pause. */
+function queueNotesSave(key, text, status) {
+  reviewDrafts[key] = text; status.textContent = "not saved yet";
+  clearTimeout(notesSaveTimers[key]);
+  notesSaveTimers[key] = setTimeout(async () => {
+    const isSaved = await changeReview("update", { key, changes: { improvement_notes: reviewDrafts[key] } }, false);
+    if (isSaved && reviewDrafts[key] === text) delete reviewDrafts[key];
+    status.textContent = isSaved ? "saved" : "save failed — keep this tab open and try again";
+  }, REVIEW_SAVE_DELAY_MS);
+}
+/** POST one review change ("add", "update", "remove"); the reply is the whole list. Redraws unless told not to. */
+async function changeReview(action, body, shouldRender = true) {
+  try {
+    const response = await fetch("/api/review/" + action, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    const result = await response.json();
+    if (!response.ok) { alert(result.error || "review change failed"); return false; }
+    reviewList = result;
+    if (shouldRender) render();
+    return true;
+  } catch (error) { alert(String(error)); return false; }
+}
+
 // ---- task group card (lookup view) -------------------------------------------------------------------------
 /** One task's card: model tabs, curated legit notes, and a table of its attempts grouped by model. */
 function taskGroupCard(group, globalModel = ALL_MODELS) {
@@ -580,7 +691,15 @@ function taskGroupHeader(group) {
   const lastRunDate = runStartDate(group.items[0][0]), runCount = group.items.length;
   return element("div", { class: "grouphead" }, element("span", { class: "gtitle" }, group.title || "(no title)"),
     group.live && element("span", { class: "chip run" }, "running"), group.legit && element("span", { class: "chip legit" }, "legit failure"),
-    element("span", { class: "rid" }, `${runCount} run${runCount > 1 ? "s" : ""}` + (lastRunDate ? " · last " + formatDate(lastRunDate) : "")));
+    element("span", { class: "rid" }, `${runCount} run${runCount > 1 ? "s" : ""}` + (lastRunDate ? " · last " + formatDate(lastRunDate) : "")),
+    reviewMoveButton(group));
+}
+/** "Move to expert review", or a chip once the task (by its review key) is listed there. */
+function reviewMoveButton(group) {
+  const key = reviewKeyForTitle(group.title || group.key);
+  if (findReviewEntry(key)) return element("span", { class: "chip ok", title: "listed in the Expert review tab as " + key }, "in expert review");
+  return element("button", { type: "button", class: "linkbtn", title: "List this task (all models' runs on it) in the Expert review tab",
+    on: { click: event => { event.stopPropagation(); changeReview("add", { key, label: key.split(" ").pop() }); } } }, "Move to expert review");
 }
 function cardModelTabs(group, models, cardModel) {
   const tabs = [[ALL_MODELS, "All models"], ...models.map(model => [model, `${model} ${group.tallyByModel[model][0]}/${group.tallyByModel[model][1]}`])];
@@ -892,10 +1011,12 @@ async function refresh() {
   isRefreshing = true;
   try {
     dashboardState = await (await fetch("/api/state")).json();
+    reviewList = await (await fetch("/api/review")).json();
     const scrollPosition = scrollY;
     const openSection = document.querySelector("main details[open]:not(.keep)");
     const isPickingFromDropdown = document.activeElement && document.activeElement.tagName === "SELECT" && document.activeElement.closest("main");
-    const isRedrawSafe = !openSection || detailTab === "rollouts";      // attempt sections keep their open state themselves
+    const isTyping = document.activeElement && document.activeElement.tagName === "TEXTAREA" && document.activeElement.closest("main");
+    const isRedrawSafe = (!openSection || detailTab === "rollouts") && !isTyping;  // attempt sections keep their open state themselves
     if (!isPickingFromDropdown && isRedrawSafe) { render(); scrollTo(0, scrollPosition); }
     if (dashboardState.launcher.started) byId("log").textContent = (await (await fetch("/api/log")).json()).log || "(starting…)";
     if (selectedTaskKey && detailTab !== "files" && detailTab !== "prompt" && isRedrawSafe) { await loadSelectedTaskDetail(); scrollTo(0, scrollPosition); }

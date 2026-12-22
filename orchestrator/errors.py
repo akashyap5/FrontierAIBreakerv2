@@ -24,3 +24,7 @@ class NoZeroDataRetentionHost(RuntimeError):
 class RunStoreSyncError(RuntimeError):
     """Moving run data to or from R2 failed: missing credentials, a blob whose hash does not match, or a folder
     that changed on disk after it was pushed."""
+
+
+class ExpertReviewError(ValueError):
+    """A request to change the expert review list that names no task or carries bad fields."""

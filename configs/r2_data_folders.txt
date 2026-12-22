@@ -35,3 +35,6 @@ breaker_loop/rounds/kria_pi/pi_r*
 breaker_loop/rounds/kria_kiro/kiro_r1
 breaker_loop/rounds/kria_nets3_regrade/controls*
 breaker_loop/rounds/thor_pi/close_r1
+
+# Downloaded source boards and benchmark clones (only task build scripts read them; licence keeps them out of git)
+third_party/*

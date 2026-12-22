@@ -215,5 +215,9 @@
  "20261221-192639-outside-fill_jetson_erg_any1_opus56_xhigh_r1_opus56_xhigh": {
   "result": "fail",
   "note": "JETSON-ERG-1-ANY Opus 5.6 xhigh FAIL: routed lane 0 only (as asked; the other lanes' connectivity fails are expected). Lane 0 itself fails: stated impedance, worst 93.6 ohm on In3.Cu (0.16 mm / 0.337 mm gap) and 92.8 ohm on B.Cu, about 10% from target vs 1%; hidden 0.1% skew 0.133% on module0 and 0.132% on the M.2 segment; M.2 segment coupled 77.4% vs 80%. 24 turns, $3.58, 18 min."
+ },
+ "20261222-132216-outside-fill_jetson_erg_any_fix1_opus56_xhigh_r1_opus56_xhigh": {
+  "result": "fail",
+  "note": "JETSON-ERG-1-ANY (Ergo fix 12-22, gold passes 211/211) Opus 5.6 xhigh FAIL: routed lane TX3; impedance tiers, spacing, coupling, reference/return vias and DRC pass. Only hidden 0.1% skew: module side 0.129 mm on 60.4 mm (0.213%), M.2 stub 2.5 um on 0.87 mm (0.284%, sub-micron-scale limit). 27 turns, $3.51, 21 min. First grade was VOID (.pyc files in the bundle); regraded the same hand-in."
  }
 }

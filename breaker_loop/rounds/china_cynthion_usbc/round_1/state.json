@@ -1,0 +1,9 @@
+{
+ "package": {
+  "is_ok": true,
+  "bundle": "~/ee-rlvr-project/tasks/_ergo_night/cynthion_usbc_target/task_bundle",
+  "title": "[12-04] CYNTHION-USBC-TARGET (authored by Ergo): group routing task, night ladder",
+  "original_failing": "[]"
+ },
+ "_about": "12-22: package record of a China Breaker task (DeepSeek V4 Pro fails, Ergo-authored), for helpers/run_single_rung.py (Opus 5.6 xhigh)."
+}
