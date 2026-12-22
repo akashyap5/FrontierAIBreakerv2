@@ -37,7 +37,7 @@ Solvers run through their own CLIs, each signed in by you:
 .venv/bin/python scripts/run_store_sync.py fetch tasks/_ergo_night/jetson_erg_any_fix
 ```
 
-**Start the UI**, which serves http://127.0.0.1:8787:
+**Start the UI**, which serves http://localhost:8787:
 
 ```bash
 make dashboard
@@ -82,7 +82,7 @@ flowchart LR
         RUNG["helpers/run_single_rung.py<br/>one model on a packaged task"]
         CLIS["Solver CLIs<br/>Claude Code · Codex · agy"]
         PI["pi agent (Docker)<br/>Ergo fix and authoring jobs"]
-        DASH["orchestrator/dashboard.py<br/>127.0.0.1:8787"]
+        DASH["orchestrator/dashboard.py<br/>localhost:8787"]
         RUNS[("runs/ folders<br/>live and recent runs")]
         DB[("data/runs.db<br/>SQLite run store")]
         SYNC["scripts/run_store_sync.py"]
@@ -109,6 +109,55 @@ flowchart LR
     RUNS <-->|push / fetch| SYNC
     SYNC <--> R2
 ```
+
+## How a launch flows through the code
+
+**Authoring round** (`breaker_loop/run_breaker_loop.py`). `main()` calls `run_round()` once per round. Each step
+saves its result to `rounds/<loop>/round_<n>/state.json`, and a re-run skips steps that already finished.
+
+1. **`author()`**
+   - `build_author_bundle()` gathers the author's inputs into `tasks/_ergo_night/<folder>/bundle`: the master
+     rules, the board, the lever ledger and, with `--with-history`, past summaries.
+   - `ergo_until_finished()` runs Ergo through `orchestrator.main --recheck` on a sandbox pod, with Ergo called
+     through OpenRouter on Bedrock. A void attempt is resumed from its checkpoint, never restarted.
+2. **`package()`**
+   - `run_package_steps()` uses `package_handin` to extract the hand-in, build the starter and gold boards on a
+     pod, assemble `task_bundle/`, and grade gold and the starter.
+   - The round continues only if gold passes and the starter fails. `repair_packaging()` gives Ergo up to two tries
+     (`MAX_PACKAGE_REPAIRS`) at fixing a failed package.
+3. **`run_ladder()`** calls `run_rung()` for each model in the config's `ladder` until one passes (see below). A
+   void attempt stops the loop so a person can look at it.
+4. **`review()` and `record()`** write summaries and break notes (with history only) and append the round's row
+   to the lever ledger.
+
+**One model on one task** (`run_rung()`, also what `helpers/run_single_rung.py` calls).
+
+1. `write_env_file()` writes the solver's budget notes.
+2. The rung's `runner` picks a shell runner:
+   - `claude`: `helpers/run_claude_64k.sh`, with API keys removed so the plan is used;
+   - `codex`: `scripts/outside_run_codex.sh`;
+   - `agy`: `helpers/run_agy_bundle.sh`, with agy's memory set aside.
+3. The runner (Claude shown; the others are similar):
+   - `start_bridge()` launches `scripts/outside_bridge.py`, which claims a pool pod and loads the starter
+     workspace. The CLI's commands run on that pod through a local `./pod` wrapper.
+   - `run_main_phase()` starts the CLI session together with `limiter.py`, which enforces the turn, token,
+     dollar and time caps, and `watchdog_eda.py`, which flags leaks such as reading oracle paths or using the web.
+   - `run_handin_phase()` gives a few extra turns to hand in if a cap stopped the main session.
+   - `finish_and_grade()` asks the bridge for the deliverable (`/finish`), then runs `scripts/grade_controls.py`.
+     That grades the hand-in in a fresh pod holding only the oracle and the submission, and writes `grade.json`.
+   - `write_attempt_summary()` records the status, usage and grade.
+4. Back in Python, `read_verdict()` and `read_lane_score()` turn `grade.json` into PASS, FAIL or VOID (VOID means
+   no grade) and a per-lane score.
+5. `scripts/outside_run_to_dashboard.py` keeps `runs/<run_id>/` up to date while the run is live and after it is
+   graded.
+
+**Dashboard** (`orchestrator/dashboard.py`).
+
+- `main()` serves `dashboard.html` from a stdlib HTTP server.
+- The page polls `/api/state` every 3 s. That merges live `runs/` folders with `data/runs.db`, and
+  `/api/task` returns one task's checks, rollouts and board renders.
+- The Expert review list is `breaker_loop/expert_review.json`, read and written through `/api/review*` by
+  `orchestrator/expert_review.py`.
 
 ## Where run data lives
 
