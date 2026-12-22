@@ -1,0 +1,37 @@
+# Data folders that live in Cloudflare R2 instead of git (scripts/run_store_sync.py push / fetch).
+# One repo-relative folder per line; shell globs allowed. Fetch one before a run that needs it:
+#   .venv/bin/python scripts/run_store_sync.py fetch tasks/open_kria_dp0
+# Keep .gitignore in step with this list.
+
+# Task bundles with boards, netlists and authoring workspaces (everything over ~1 MB under tasks/)
+tasks/_ergo_author_*
+tasks/_ergo_fix_*
+tasks/_flash_*
+tasks/_sonnet_dryrun_pkg
+tasks/analog_ldo_closure
+tasks/bgr_startup
+tasks/blackout
+tasks/chargepump_pll
+tasks/comparator_strongarm
+tasks/gen_analog_night
+tasks/hs_diff_bga_route
+tasks/jetson_csi2_group
+tasks/jetson_pcie2_rx0
+tasks/jetson_usbss2_tx
+tasks/open_cm4_nvme_rx0
+tasks/open_kria_dp0
+tasks/pcb_bga_breakout_sonnet
+tasks/pcb_bga_breakout_sonnet_v2
+tasks/pkg_substrate_route
+tasks/pkg_substrate_route_v2
+tasks/pkg_substrate_route_v3
+tasks/powerpath_hotloop_direct
+tasks/review
+tasks/review_gen
+tasks/tia_optical
+
+# Authoring and regrade workspaces of breaker-loop rounds
+breaker_loop/rounds/kria_pi/pi_r*
+breaker_loop/rounds/kria_kiro/kiro_r1
+breaker_loop/rounds/kria_nets3_regrade/controls*
+breaker_loop/rounds/thor_pi/close_r1

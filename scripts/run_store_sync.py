@@ -17,6 +17,7 @@ import argparse
 import concurrent.futures
 import os
 import shutil
+import glob
 import stat
 import sys
 import time
@@ -30,8 +31,11 @@ from orchestrator.r2_store import R2Store, hash_file  # noqa: E402
 RUNS_DIR = "runs"
 ROUNDS_DIR = os.path.join("breaker_loop", "rounds")
 TASK_BUNDLES_DIR = os.path.join("tasks", "_ergo_night")
+CODE_FOLDERS = (os.path.join(TASK_BUNDLES_DIR, "learnable"),)   # loop code under the bundle folder: stays in git
 RUN_TASKS_DIR_NAME = "tasks"                    # a run folder has one; logs/, .ids and empty train folders do not
 RAW_ROUND_SUBDIRS = ("runs", "checkpoints", "bundles", "built", "pi_r1", "void_codex_config_flag")
+DATA_FOLDERS_LIST = os.path.join("configs", "r2_data_folders.txt")   # task bundles and authoring workspaces
+COMMENT_PREFIX = "#"
 HASH_WORKERS = 8                                # one per CPU core
 TRANSFER_WORKERS = 16                           # uploads and downloads wait on the network, not the CPU
 PROGRESS_EVERY_ITEMS = 1000
@@ -86,19 +90,27 @@ def default_folders(command, ledger):
     if command == "verify":
         return ledger.pushed_folders()
     if command == "clean":
-        return ledger.pushed_folders(is_verified_only=True)
+        return [folder for folder in ledger.pushed_folders(is_verified_only=True) if folder not in CODE_FOLDERS]
     raise RunStoreSyncError(f"{command} needs folder names")
 
 
 def list_archive_folders():
-    """Every folder this store holds: run folders, raw breaker-loop outputs and task bundle folders."""
+    """Every folder this store holds: run folders, raw breaker-loop outputs, night task bundles and listed data folders."""
     run_folders = [os.path.join(RUNS_DIR, name) for name in sorted(os.listdir(RUNS_DIR))
                    if os.path.isdir(os.path.join(RUNS_DIR, name, RUN_TASKS_DIR_NAME))]
     round_folders = [os.path.join(ROUNDS_DIR, loop, subdir) for loop in sorted(os.listdir(ROUNDS_DIR))
                      for subdir in RAW_ROUND_SUBDIRS if os.path.isdir(os.path.join(ROUNDS_DIR, loop, subdir))]
     bundle_folders = [os.path.join(TASK_BUNDLES_DIR, name) for name in sorted(os.listdir(TASK_BUNDLES_DIR))
-                      if os.path.isdir(os.path.join(TASK_BUNDLES_DIR, name))]
-    return run_folders + round_folders + bundle_folders
+                      if os.path.isdir(os.path.join(TASK_BUNDLES_DIR, name))
+                      and os.path.join(TASK_BUNDLES_DIR, name) not in CODE_FOLDERS]
+    return run_folders + round_folders + bundle_folders + list_data_folders()
+
+
+def list_data_folders():
+    """The folders named (by path or glob) in the data-folder list that exist on disk."""
+    with open(DATA_FOLDERS_LIST, encoding="utf-8") as list_file:
+        patterns = [line.strip() for line in list_file if line.strip() and not line.startswith(COMMENT_PREFIX)]
+    return [folder for pattern in patterns for folder in sorted(glob.glob(pattern)) if os.path.isdir(folder)]
 
 
 # --- push ------------------------------------------------------------------------------------------------
