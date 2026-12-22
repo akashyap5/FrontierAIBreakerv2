@@ -34,8 +34,11 @@ Solvers run through their own CLIs, each signed in by you:
 
 ```bash
 .venv/bin/python scripts/run_store_sync.py status
-.venv/bin/python scripts/run_store_sync.py fetch tasks/_ergo_night/jetson_erg_any_fix
+.venv/bin/python scripts/run_store_sync.py fetch tasks/_ergo_night/<TASK_FOLDER>
 ```
+
+For example, `<TASK_FOLDER>` = `jetson_erg_any_fix` restores the fixed JETSON-ERG-1-ANY bundle.
+`breaker_loop/rounds/<loop>/round_1/state.json` names the bundle folder a round uses.
 
 **Start the UI**, which serves http://localhost:8787:
 
@@ -47,19 +50,41 @@ make dashboard
 it. The settings are in `breaker_loop/tasks/*.json`.
 
 ```bash
-.venv/bin/python breaker_loop/run_breaker_loop.py --task breaker_loop/tasks/jetson.json --rounds 1
-.venv/bin/python breaker_loop/run_breaker_loop.py --task breaker_loop/tasks/jetson.json --dry-run   # bundles only
+.venv/bin/python breaker_loop/run_breaker_loop.py --task breaker_loop/tasks/<TASK_CONFIG>.json --rounds 1
+.venv/bin/python breaker_loop/run_breaker_loop.py --task breaker_loop/tasks/<TASK_CONFIG>.json --dry-run   # bundles only
 ```
 
-**Run a specific model** on a task that is already packaged. A rung label comes from a solver config's `ladder`
-(`NEON_XHIGH`, `ASTRA_XHIGH`, `OPUS_XHIGH`, `OPUS56_XHIGH` in `breaker_loop/tasks/kria_solvers.json`). The
-source loop and round name a `breaker_loop/rounds/<loop>/round_<n>/state.json` that points at the bundle.
+For example, `<TASK_CONFIG>` = `jetson` authors from the Jetson Orin PCIe task, and `kria_nets` from the Kria
+board.
+
+**Run a specific model** on a task that is already packaged:
 
 ```bash
 cd breaker_loop
 env -u ANTHROPIC_API_KEY ../.venv/bin/python helpers/run_single_rung.py \
-  tasks/kria_solvers.json my_rerun OPUS56_XHIGH jetson_erg_any_fix 1
+  tasks/<SOLVER_CONFIG>.json <NEW_LOOP_NAME> <RUNG_LABEL> <SOURCE_LOOP> <ROUND>
 ```
+
+- `<SOLVER_CONFIG>`: a file in `breaker_loop/tasks/` whose `ladder` contains the rung (see the table).
+- `<NEW_LOOP_NAME>`: any new name. The attempt's files go to `breaker_loop/rounds/<NEW_LOOP_NAME>/`.
+- `<RUNG_LABEL>`: the model and effort, from the table.
+- `<SOURCE_LOOP>` and `<ROUND>`: the packaged task, read from `breaker_loop/rounds/<SOURCE_LOOP>/round_<ROUND>/state.json`.
+
+For example, to run Opus 5.6 at xhigh on the fixed JETSON-ERG-1-ANY task:
+`tasks/kria_solvers.json my_rerun OPUS56_XHIGH jetson_erg_any_fix 1`.
+
+| `<RUNG_LABEL>` | Model | Effort | CLI | A `<SOLVER_CONFIG>` that has it |
+|---|---|---|---|---|
+| `OPUS56_XHIGH` | Claude Opus 5.6 (`claude-opus-5-6`) | xhigh | Claude Code | `kria_solvers`, `cm4_solvers` |
+| `OPUS_XHIGH` | Claude Opus 5.5 (`claude-opus-5-5`) | xhigh | Claude Code | `kria_solvers`, `cm4_solvers` |
+| `FABLE_XHIGH` | Claude Fable 5.2 (`claude-fable-5-2`) | xhigh | Claude Code | `marble_next_solvers`, `thor_nets_solvers` |
+| `ASTRA_XHIGH` | GPT-6.3 Astra (`gpt-6.3-astra`) | xhigh | Codex CLI | `kria_solvers`, `cm4_solvers` |
+| `NEON_XHIGH` | Gemini 4 Neon (`gemini-4-neon-xhigh`) | xhigh | agy | `kria_solvers`, `cm4_solvers` |
+
+Older configs also use plain labels (`FABLE`, `NEON`, `ASTRA`, `OPUS`), whose effort differs from config to config.
+Read the config's `ladder` for its model, effort and budget caps (`cost_cap_usd`, `max_replies`, `timeout_s`).
+Each rung has its own bridge `port`, so two runs at the same time need different ports. For example,
+`OPUS56_XHIGH` is 8931 in `kria_solvers` and 8932 in `cm4_solvers`, so those two can run side by side.
 
 ## What this is
 
