@@ -31,3 +31,15 @@ runs/20261124-outside-pcbworld-*/
 runs/*-outside-edabench-*/
 # SQLite run store (scripts/index_runs.py): rebuilt from run folders, backed up to object storage
 data/
+# Run data lives in Cloudflare R2 (scripts/run_store_sync.py push / fetch); the dashboard and the history scripts
+# read finished runs from data/runs.db. Run folders, raw breaker-loop outputs and night task bundles stay local.
+runs/*/
+breaker_loop/rounds/*/runs/
+breaker_loop/rounds/*/checkpoints/
+breaker_loop/rounds/*/bundles/
+breaker_loop/rounds/*/built/
+breaker_loop/rounds/*/pi_r1/
+breaker_loop/rounds/*/void_codex_config_flag/
+tasks/_ergo_night/
+# CLI runtimes that authoring runs unpack into their output folders (third-party node_modules)
+breaker_loop/rounds/*/*/out/runtime/

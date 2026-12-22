@@ -47,7 +47,7 @@ HANDIN_TIMEOUT_S=${HANDIN_TIMEOUT_S:-600}
 HANDIN_MAX_OUTPUT_TOKENS=${HANDIN_MAX_TOKENS:-100000}
 
 SCRIPTS_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-REPO_ROOT="~/ee-rlvr-project"
+REPO_ROOT="$HOME/ee-rlvr-project"
 REPO_PYTHON=".venv/bin/python"                     # relative to REPO_ROOT
 WATCHDOG_HELPER="watchdog_eda.py"
 LIMITER_HELPER="limiter.py"

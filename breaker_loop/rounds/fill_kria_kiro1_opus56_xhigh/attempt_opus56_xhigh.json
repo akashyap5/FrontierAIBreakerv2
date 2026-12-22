@@ -1,0 +1,27 @@
+{
+ "label": "OPUS56_XHIGH",
+ "tag": "fill_kria_kiro1_opus56_xhigh_r1_opus56_xhigh",
+ "out_dir": "~/ee-rlvr-project/breaker_loop/rounds/fill_kria_kiro1_opus56_xhigh/runs/fill_kria_kiro1_opus56_xhigh_r1_opus56_xhigh/out",
+ "run_id": "20261221-165824-outside-fill_kria_kiro1_opus56_xhigh_r1_opus56_xhigh",
+ "rollout": "opus_0",
+ "verdict": "FAIL",
+ "failing_checks": [
+  "connectivity_pcie_m2c_GTR_DP3_M2C_P",
+  "connectivity_pcie_m2c_GTR_DP3_M2C_N",
+  "pair_geometry_pcie_m2c",
+  "connectivity_pcie_m2c_c_GTR_DP3_M2C_C_P",
+  "connectivity_pcie_m2c_c_GTR_DP3_M2C_C_N",
+  "pair_geometry_pcie_m2c_c",
+  "connectivity_pcie_c2m_GTR_DP3_C2M_P",
+  "connectivity_pcie_c2m_GTR_DP3_C2M_N",
+  "pair_geometry_pcie_c2m",
+  "connectivity_pcie_clk_GTR_REFCLK3_C2M_P",
+  "connectivity_pcie_clk_GTR_REFCLK3_C2M_N",
+  "pair_geometry_pcie_clk",
+  "drc_unconnected",
+  "drc_unconnected_detail"
+ ],
+ "lane_score": null,
+ "lanes_passed": {},
+ "stop_reason": "completed"
+}

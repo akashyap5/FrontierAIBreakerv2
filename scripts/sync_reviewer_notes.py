@@ -4,19 +4,21 @@ Each failed or contested attempt on a task in the since-Jetson scope of breaker_
 the operator's note from breaker_loop/result_overrides.json when there is one, otherwise a summary of the checks the
 grade failed. Notes written by hand earlier are kept; notes this script wrote are refreshed.
 """
-import glob
 import json
 import os
 import re
 import sys
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from orchestrator import run_records  # noqa: E402  (needs the repo root on the path)
 
 RUNS_DIR = "runs"
 CURATION_PATH = os.path.join(RUNS_DIR, "curation.json")
 OVERRIDES_PATH = "breaker_loop/result_overrides.json"
 LEVER_CATALOG_PATH = "breaker_loop/routing_levers.json"
 BREAK_SCOPE_KEY = "since_jetson_break"
-ROLLOUT_GLOB = "tasks/*/rollouts/*.json"
-STATUS_GLOB = "tasks/*/status.json"
+OUTSIDE_RUN_PATTERN = "*-outside-*"         # run ids of frontier models run through their own CLIs
+JSON_SUFFIX = ".json"
 AUTO_NOTE_PREFIX = "Fail reason: "          # marks notes this script owns, so a rerun may replace them
 OPERATOR_NOTE_PREFIX = "Fail reason (operator): "
 NOTED_RESULTS = ("fail", "contested")       # override results that describe a fail
@@ -32,36 +34,36 @@ def main():
     curation = json.load(open(CURATION_PATH))
     notes = curation.setdefault("notes", {})
     written = 0
-    for run_dir in sorted(glob.glob(os.path.join(RUNS_DIR, "*-outside-*"))):
-        if not run_title_codes(run_dir) & scope_codes:
+    for run_id in run_records.list_run_ids(RUNS_DIR, OUTSIDE_RUN_PATTERN):
+        tasks = run_records.read_run_tasks(RUNS_DIR, run_id)
+        if not run_title_codes(tasks) & scope_codes:
             continue
-        written += note_run(run_dir, overrides, notes)
+        written += note_run(run_id, tasks, overrides, notes)
     open(CURATION_PATH, "w").write(json.dumps(curation, indent=1, ensure_ascii=False) + "\n")
     print(f"wrote {written} reviewer notes into {CURATION_PATH}")
 
 
-def run_title_codes(run_dir):
+def run_title_codes(tasks):
     """Task codes named in the run's dashboard title."""
     codes = set()
-    for status_path in glob.glob(os.path.join(run_dir, STATUS_GLOB)):
-        codes |= set(TASK_CODE.findall(json.load(open(status_path)).get("title") or ""))
+    for task in tasks:
+        codes |= set(TASK_CODE.findall((task["status"] or {}).get("title") or ""))
     return codes
 
 
-def note_run(run_dir, overrides, notes):
+def note_run(run_id, tasks, overrides, notes):
     """Set the note of each failed attempt in one run; returns how many notes were set."""
-    run_id = os.path.basename(run_dir)
     override = overrides.get(run_id) or {}
     written = 0
-    for rollout_path in sorted(glob.glob(os.path.join(run_dir, ROLLOUT_GLOB))):
-        rollout = json.load(open(rollout_path))
-        key = f"{run_id}/{os.path.basename(rollout_path)[:-len('.json')]}"
-        if is_hand_written(notes.get(key)):
-            continue
-        note = fail_note(rollout, override)
-        if note:
-            notes[key] = note
-            written += 1
+    for task in tasks:
+        for file_name, rollout in task["rollouts"]:
+            key = f"{run_id}/{file_name[:-len(JSON_SUFFIX)]}"
+            if rollout is None or is_hand_written(notes.get(key)):
+                continue
+            note = fail_note(rollout, override)
+            if note:
+                notes[key] = note
+                written += 1
     return written
 
 

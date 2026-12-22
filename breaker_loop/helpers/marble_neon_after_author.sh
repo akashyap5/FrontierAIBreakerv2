@@ -1,7 +1,7 @@
 #!/bin/bash
 # User 12-15: let Marble's authoring finish, then hand MARBLE-1 to Neon xhigh as an easier-task run.
 # Waits for the author-only loop (pid $1), then runs the Neon rung only if packaging succeeded.
-REPO=~/ee-rlvr-project
+REPO=$HOME/ee-rlvr-project
 NOTES=$REPO/breaker_loop/rounds/thor_pcie/MONITOR_NOTES.md
 POLL_S=60
 while kill -0 "$1" 2>/dev/null; do sleep $POLL_S; done

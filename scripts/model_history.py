@@ -1,6 +1,6 @@
 """Build MODEL_HISTORY.md: pass/fail of the frontier models on the routing frontier-breaker tasks, for task authors.
 
-Reads the dashboard's run folders (runs/*/tasks/*/{bundle,rollouts}) and keeps only the frontier breakers:
+Reads every run (its folder under runs/, or the run store once the folder has moved to R2) and keeps only the frontier breakers:
 outside runs (Fable, Opus, Astra, Neon through their subscription CLIs) on high-speed routing tasks. Analog
 tasks, harness-model runs, authoring jobs and the non-breaker boards (motor driver, PCBWorld, ...) are left out.
 It writes one markdown file with
@@ -15,12 +15,14 @@ A task version is one exact task_prompt.md; edits to a prompt make a new version
 Usage: python scripts/model_history.py [RUNS_DIR] [OUTPUT_MD]
 """
 import collections
-import glob
 import hashlib
 import json
 import os
 import re
 import sys
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from orchestrator import run_records  # noqa: E402  (needs the repo root on the path)
 
 DEFAULT_RUNS_DIR = "runs"
 DEFAULT_OUTPUT_PATH = "breaker_loop/MODEL_HISTORY.md"
@@ -33,8 +35,6 @@ READABLE_MODEL_NAMES = {"claude-fable-5-2": "Fable 5.2", "claude-opus-5-5": "Opu
 DIFFICULTY_KIND = "difficulty"
 BREAK_LEVERS_PATH = "breaker_loop/JETSON_BREAK_LEVERS.md"
 BREAK_SCOPE_KEY = "since_jetson_break"
-PROMPT_FILE_NAME = "task_prompt.md"
-META_FILE_NAME = "meta.json"
 VERSION_ID_LENGTH = 8           # hex characters of the prompt hash shown per task version
 # The run launcher appends its own section (paths, reply and dollar budget) that differs per solver; the task
 # version is the prompt above it.
@@ -95,28 +95,32 @@ def write_break_levers(results, versions, catalog):
 # --- Collecting --------------------------------------------------------------------------------------
 
 def collect_results(runs_dir):
-    """One record per rollout: model, result, task version, title, run id, failed check categories."""
-    results = []
-    for rollout_path in sorted(glob.glob(os.path.join(runs_dir, "*", "tasks", "*", "rollouts", "*.json"))):
-        task_dir = os.path.dirname(os.path.dirname(rollout_path))
-        record = read_record(rollout_path, task_dir)
-        if record:
-            results.append(record)
-    return results
+    """One record per rollout: model, result, task version, title, run id, failed check categories.
+    Runs whose folder has moved to R2 are read from the run store; records keep the on-disk path order."""
+    keyed_records = []
+    for run_id in run_records.list_run_ids(runs_dir):
+        for task in run_records.read_run_tasks(runs_dir, run_id):
+            for file_name, rollout in task["rollouts"]:
+                record = read_record(task, rollout)
+                if record:
+                    keyed_records.append((rollout_sort_key(run_id, task["task_id"], file_name), record))
+    return [record for _, record in sorted(keyed_records, key=lambda keyed: keyed[0])]
 
 
-def read_record(rollout_path, task_dir):
+def rollout_sort_key(run_id, task_id, file_name):
+    """The rollout's path under the runs folder, the order the history has always listed runs in."""
+    return "/".join((run_id, "tasks", task_id, "rollouts", file_name))
+
+
+def read_record(task, rollout):
     """The record for one rollout, or None when the rollout or its task prompt cannot be read."""
-    prompt_path = os.path.join(task_dir, "bundle", PROMPT_FILE_NAME)
-    try:
-        rollout = json.load(open(rollout_path))
-        prompt_text = open(prompt_path).read()
-    except (OSError, ValueError):
+    prompt_text = task["prompt_text"]
+    if rollout is None or prompt_text is None:
         return None
     return {"model": rollout.get("model") or "unknown", "result": classify(rollout),
             "version": task_version(prompt_text),
-            "heading": prompt_heading(prompt_text), "title": bundle_title(task_dir),
-            "run": os.path.basename(task_dir).rsplit("-t", 1)[0], "failed": failed_check_categories(rollout),
+            "heading": prompt_heading(prompt_text), "title": bundle_title(task["meta"]),
+            "run": task["task_id"].rsplit("-t", 1)[0], "failed": failed_check_categories(rollout),
             "failed_checks": failed_check_names(rollout)}
 
 
@@ -167,12 +171,9 @@ def prompt_heading(prompt_text):
     return "(empty prompt)"
 
 
-def bundle_title(task_dir):
+def bundle_title(meta):
     """The run title stored in the bundle's meta.json, or an empty string."""
-    try:
-        return json.load(open(os.path.join(task_dir, "bundle", META_FILE_NAME))).get("title") or ""
-    except (OSError, ValueError):
-        return ""
+    return (meta or {}).get("title") or ""
 
 
 def failed_check_categories(rollout):

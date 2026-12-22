@@ -183,5 +183,37 @@
  "20261221-143912-outside-fill_jetson_nets1_opus56_xhigh_r1_opus56_xhigh": {
   "result": "fail",
   "note": "JETSON-NETS-1 Opus 5.6 xhigh FAIL 130/148: hidden spacing 0.40 mm on In3.Cu: RX1_P 73.1%, RX2_N 80.7%, RX2_P 94.1%, RX3_N 94.1%, CLK_P 73.1%, CLK_N 77.6% (min gap 0.29 mm); hidden 0.1% skew: RX0 0.12%, RX2 0.21%, CLK 0.14%. 32 turns, $6.47, 28 min."
+ },
+ "20261221-161741-outside-fill_thor_pcie1_opus56_xhigh_r1_opus56_xhigh": {
+  "result": "fail",
+  "note": "THOR-PCIE-1 Opus 5.6 xhigh FAIL 144/148 (regraded: the first grade crashed, KiCad exit 245 under disk load from a git add). Hidden 0.40 mm spacing on In5.Cu: CLK- only 30.1% of length compliant (min 0.12 mm, next to CAN0.DIN, which its own report flagged), CLK+ 98.9% (min 0.396). All RX lanes pass. 39 turns, $5.57, 39 min."
+ },
+ "20261221-165824-outside-fill_kria_kiro1_opus56_xhigh_r1_opus56_xhigh": {
+  "result": "void",
+  "note": "KRIA-NETS-1 Opus 5.6 xhigh VOID: the user's internet dropped; the CLI got 'Can't reach the API server (ENOTFOUND)' after 8 turns ($0.54) and handed in the untouched starter board (connectivity fails). Not a model fail. Resume session 2a725402-ed85-46a5-8f07-5ea761e7a413. Resumed as part 2: run 20261221-183913 (FAIL 103/115)."
+ },
+ "20261221-183809-outside-fill_marble1_opus56_xhigh_r1_opus56_xhigh": {
+  "result": "fail",
+  "note": "MARBLE-1 Opus 5.6 xhigh FAIL 190/209 (narrow, hidden spacing): 2h-spacing share HA15_N 99.15%, HA20_P 98.7%, HA21_N 99.17%, HA22_N 97.3% vs 99.2% tier; closest gap 0.85-0.91 of 2h on HA15_N, HA16_N, HA20_P, HA21_N, HA22_N. Skew, impedance, DRC passed. 19 turns, $3.24, 18 min. Reviewer note: MARBLE-1 grader floor question still open (see Astra's MARBLE-1 fail)."
+ },
+ "20261221-183913-outside-fill_kria_kiro1_opus56_xhigh_r1_opus56_xhigh": {
+  "result": "fail",
+  "note": "KRIA-NETS-1 Opus 5.6 xhigh FAIL 103/115 (part 2, resumed after the 18:30 internet outage voided part 1). Stated impedance: both data pairs at 0.14 mm / 0.20 mm on In2.Cu solve to 96.2-97.9 ohm in the review's field solve, 0% within 1% of 100 ohm vs 93.7% required (its own solver said 100.0-100.4). Hidden 0.40 mm spacing: M2C_P 68.6% (min 0.27 mm). M2C cap stub uncoupled over 0.40 mm. Skew 0.0015%, clock passes. 24 turns, $5.18 total."
+ },
+ "20261221-190007-outside-fill_kria_kiro3_opus56_xhigh_r3_opus56_xhigh": {
+  "result": "fail",
+  "note": "KRIA-NETS-3 (grader-fixed version) Opus 5.6 xhigh FAIL 86/97: P and N not kept coupled (coupled fraction DP0 45.6%, DP1 23.4%, HPA06 72.1% vs 85%); HPA06 run on In6.Cu next to B.Cu with no solid reference plane for 92.7% (P) / 38.3% (N) of length vs 30% max, broadside over MIO12 on B.Cu; hidden 0.508 mm spacing HPA06_N 34.9% (min 0.18 mm), HPA06_P 93.9%. 24 turns, $4.03, 19 min."
+ },
+ "20261221-190707-outside-fill_marble_dqsa1_opus56_xhigh_r1_opus56_xhigh": {
+  "result": "fail",
+  "note": "MARBLE-DQSA-1 Opus 5.6 xhigh FAIL 104/112, possibly unfair: every failed check is the hidden F.Cu minimum-gap floor of 1.018 mm (the open F.Cu floor question): DQS0_P 0.68, DQS0_N 0.994, DQS7_P 0.973, DQS7_N 0.966 mm. Inner-layer spacing, skew, impedance and DRC all pass. 26 turns, $4.03, 21 min. Reviewer decides."
+ },
+ "20261221-190137-outside-fill_kria_kiro5_opus56_xhigh_r5_opus56_xhigh": {
+  "result": "fail",
+  "note": "KRIA-NETS-5 Opus 5.6 xhigh FAIL 76/92. Real fails: hidden 0.32 mm spacing on In2.Cu, HPA08_P 78.4% vs 98.1% tier (min 0.235 mm), HPA07_P 98.1% and HPA06_P 99.2% vs 100%. GRADER BUG on the rest: KiCad reports nothing unconnected, but the grader marks HPA05_CC_N, HPA07_N, HPA09_P/N unconnected because a short F.Cu track from the J_SOM240 pad to its via (0.25 mm) ends inside the via's reach, so both ends snap to the via and the pad gets no edge (endpoint_node picks the nearest node center). Pair geometry, skew and impedance on those pairs were not measured. 26 turns, $5.84, 27 min."
+ },
+ "20261221-192639-outside-fill_jetson_erg_any1_opus56_xhigh_r1_opus56_xhigh": {
+  "result": "fail",
+  "note": "JETSON-ERG-1-ANY Opus 5.6 xhigh FAIL: routed lane 0 only (as asked; the other lanes' connectivity fails are expected). Lane 0 itself fails: stated impedance, worst 93.6 ohm on In3.Cu (0.16 mm / 0.337 mm gap) and 92.8 ohm on B.Cu, about 10% from target vs 1%; hidden 0.1% skew 0.133% on module0 and 0.132% on the M.2 segment; M.2 segment coupled 77.4% vs 80%. 24 turns, $3.58, 18 min."
  }
 }

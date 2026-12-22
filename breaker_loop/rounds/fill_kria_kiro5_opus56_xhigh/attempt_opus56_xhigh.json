@@ -1,0 +1,29 @@
+{
+ "label": "OPUS56_XHIGH",
+ "tag": "fill_kria_kiro5_opus56_xhigh_r5_opus56_xhigh",
+ "out_dir": "~/ee-rlvr-project/breaker_loop/rounds/fill_kria_kiro5_opus56_xhigh/runs/fill_kria_kiro5_opus56_xhigh_r5_opus56_xhigh/out",
+ "run_id": "20261221-190137-outside-fill_kria_kiro5_opus56_xhigh_r5_opus56_xhigh",
+ "rollout": "opus_0",
+ "verdict": "FAIL",
+ "failing_checks": [
+  "connectivity_hpa05cc_HPA05_CC_N",
+  "pair_geometry_hpa05cc",
+  "connectivity_hpa07_HPA07_N",
+  "pair_geometry_hpa07",
+  "connectivity_hpa09_HPA09_P",
+  "connectivity_hpa09_HPA09_N",
+  "pair_geometry_hpa09",
+  "length_review_hpa09",
+  "spacing_compliant_share_hpa06_HPA06_P",
+  "spacing_signal_hpa06_HPA06_P",
+  "spacing_compliant_share_hpa07_HPA07_P",
+  "spacing_signal_hpa07_HPA07_P",
+  "spacing_compliant_share_hpa08_HPA08_P",
+  "spacing_signal_hpa08_HPA08_P",
+  "drc_unconnected",
+  "drc_unconnected_detail"
+ ],
+ "lane_score": null,
+ "lanes_passed": {},
+ "stop_reason": "completed"
+}

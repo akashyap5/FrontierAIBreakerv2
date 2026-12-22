@@ -7,7 +7,7 @@ HOLD_FILE="$(cd "$(dirname "$0")/.." && pwd)/holds/$3"
 if [ -f "$HOLD_FILE" ]; then echo "held by $HOLD_FILE"; exit 3; fi
 B=$1; PORT=$2; TAG=$3; MR=$4; MO=$5; TO=$6; ENVF=$7; MODEL=${8:-Gemini 3.8 Flash (High)}
 S="$(cd "$(dirname "$0")" && pwd)"
-P=~/ee-rlvr-project
+P=$HOME/ee-rlvr-project
 D=${OUTSIDE_RUNS_DIR:-$S/runs}/$TAG; W=$D/work; O=$D/out
 rm -rf $D; mkdir -p $W $O
 printf '#!/bin/sh\nexec curl -s --max-time 340 --data-binary "$1" "http://127.0.0.1:%s/exec"\n' $PORT > $W/pod

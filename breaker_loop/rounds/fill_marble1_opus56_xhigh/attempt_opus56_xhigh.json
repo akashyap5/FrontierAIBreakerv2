@@ -1,0 +1,32 @@
+{
+ "label": "OPUS56_XHIGH",
+ "tag": "fill_marble1_opus56_xhigh_r1_opus56_xhigh",
+ "out_dir": "~/ee-rlvr-project/breaker_loop/rounds/fill_marble1_opus56_xhigh/runs/fill_marble1_opus56_xhigh_r1_opus56_xhigh/out",
+ "run_id": "20261221-183809-outside-fill_marble1_opus56_xhigh_r1_opus56_xhigh",
+ "rollout": "opus_0",
+ "verdict": "FAIL",
+ "failing_checks": [
+  "spacing_signal_ha15_FMC2_HA15_N",
+  "spacing_share_2h_ha15_FMC2_HA15_N",
+  "spacing_closest_ha15_FMC2_HA15_N",
+  "spacing_closest_detail_ha15_FMC2_HA15_N",
+  "spacing_signal_ha16_FMC2_HA16_N",
+  "spacing_closest_ha16_FMC2_HA16_N",
+  "spacing_closest_detail_ha16_FMC2_HA16_N",
+  "spacing_signal_ha20_FMC2_HA20_P",
+  "spacing_share_2h_ha20_FMC2_HA20_P",
+  "spacing_closest_ha20_FMC2_HA20_P",
+  "spacing_closest_detail_ha20_FMC2_HA20_P",
+  "spacing_signal_ha21_FMC2_HA21_N",
+  "spacing_share_2h_ha21_FMC2_HA21_N",
+  "spacing_closest_ha21_FMC2_HA21_N",
+  "spacing_closest_detail_ha21_FMC2_HA21_N",
+  "spacing_signal_ha22_FMC2_HA22_N",
+  "spacing_share_2h_ha22_FMC2_HA22_N",
+  "spacing_closest_ha22_FMC2_HA22_N",
+  "spacing_closest_detail_ha22_FMC2_HA22_N"
+ ],
+ "lane_score": null,
+ "lanes_passed": {},
+ "stop_reason": "completed"
+}

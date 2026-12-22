@@ -19,3 +19,8 @@ class DiagnoseError(RuntimeError):
 
 class NoZeroDataRetentionHost(RuntimeError):
     """OpenRouter has no zero-data-retention host for the model (HTTP 404 at its data-policy routing step)."""
+
+
+class RunStoreSyncError(RuntimeError):
+    """Moving run data to or from R2 failed: missing credentials, a blob whose hash does not match, or a folder
+    that changed on disk after it was pushed."""

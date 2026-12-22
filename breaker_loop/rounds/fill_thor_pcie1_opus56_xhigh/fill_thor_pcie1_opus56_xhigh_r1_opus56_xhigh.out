@@ -1,0 +1,18 @@
+RUN fill_thor_pcie1_opus56_xhigh_r1_opus56_xhigh | status=infra_error | main_turns=39 handin_turns=0 stop_main=completed stop_handin=none wall_s=2340 flags=1 leak=none
+TOKENS in=78 out=131443 max_reply=34195 cache_w5m=0 cache_w1h=230590 cache_read=5477327
+COST api_equivalent_usd=$5.5694 reported_total_cost_usd=$5.5694
+GRADE passed=False reward=0.0
+FINAL: All ten nets are routed, and the finished board is saved in the container at `/sandbox/workspace/jetson-agx-thor-baseboard.kicad_pcb`. The project and rules files next to it are unchanged.
+
+## Results
+DRC after a zone refill shows no new errors: 362 violations before and after. Unconnected items went from 10 to 0. One old warning at R359 names slightly different items from run to run, and the untouched starter does the same.
+
+| Pair | Length P / N (mm) | Signal vias per leg | Checked length within 1% of 85 Ω |
+|---|---|---|---|
+| RX0 | 42.961 / 42.967 | 1 | 100% |
+| RX1 | 29.336 / 29.332 | 1 | 100% |
+| RX2 | 24.896 / 24.892 | 1 | 100% |
+| RX3 | 13.639 / 13.644 | 1 | 100% |
+| CLK | 61.098 / 61.098 | 2 | 100% |
+
+The impedance figures come from my own 2-D field solver, using your exclusion zones measured from pad and via centres. It gives 84.9 Ω for the geometry used, so your checker may di

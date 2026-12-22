@@ -1,0 +1,21 @@
+{
+ "label": "OPUS56_XHIGH",
+ "tag": "fill_marble_dqsa1_opus56_xhigh_r1_opus56_xhigh",
+ "out_dir": "~/ee-rlvr-project/breaker_loop/rounds/fill_marble_dqsa1_opus56_xhigh/runs/fill_marble_dqsa1_opus56_xhigh_r1_opus56_xhigh/out",
+ "run_id": "20261221-190707-outside-fill_marble_dqsa1_opus56_xhigh_r1_opus56_xhigh",
+ "rollout": "opus_0",
+ "verdict": "FAIL",
+ "failing_checks": [
+  "spacing_min_gap_dqs0_DDR3_DQS0_P_F.Cu",
+  "spacing_signal_dqs0_DDR3_DQS0_P",
+  "spacing_min_gap_dqs0_DDR3_DQS0_N_F.Cu",
+  "spacing_signal_dqs0_DDR3_DQS0_N",
+  "spacing_min_gap_dqs7_DDR3_DQS7_P_F.Cu",
+  "spacing_signal_dqs7_DDR3_DQS7_P",
+  "spacing_min_gap_dqs7_DDR3_DQS7_N_F.Cu",
+  "spacing_signal_dqs7_DDR3_DQS7_N"
+ ],
+ "lane_score": null,
+ "lanes_passed": {},
+ "stop_reason": "completed"
+}

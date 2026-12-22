@@ -205,3 +205,45 @@
 - 12-21 16:17: opus 5.6 lane: OPUS56_XHIGH on thor_pcie round 1 (loop fill_thor_pcie1_opus56_xhigh)
 - 12-21 16:58: opus 5.6 lane: thor_pcie round 1 finished: 12-21 16:58 OPUS56_XHIGH VOID stop completed []
 - 12-21 16:58: opus 5.6 lane: OPUS56_XHIGH on kria_kiro round 1 (loop fill_kria_kiro1_opus56_xhigh)
+- 12-21 18:36: Opus 5.6 xhigh FAILED THOR-PCIE-1 144/148 on regrade (CLK- 30% at hidden 0.40 mm spacing next to CAN0.DIN).
+- 12-21 18:37: opus 5.6 lane: kria_kiro round 1 finished: 12-21 18:37 OPUS56_XHIGH FAIL stop completed ['connectivity_pcie_m2c_GTR_DP3_M2C_P', 'connectivity_pcie_m2c_GTR_DP3_M2C_N', 'pair_geometry_pcie_m2c', 'connectivity_pcie_m2c_c_GTR_DP3_M2C_C_P', 'connec
+- 12-21 18:37: opus 5.6 lane: OPUS56_XHIGH on marble round 1 (loop fill_marble1_opus56_xhigh)
+- 12-21 18:38: KRIA-NETS-1 Opus 5.6 VOID (internet outage, API unreachable after 8 turns); resume session 2a725402-ed85-46a5-8f07-5ea761e7a413 later.
+- 12-21 18:44: opus 5.6 lane: thor_nets round 1 finished: 12-21 18:44 OPUS56_XHIGH PASS stop completed []
+- 12-21 18:44: opus 5.6 lane: OPUS56_XHIGH on cm4_hard round 1 (loop fill_cm4_hard1_opus56_xhigh)
+- 12-21 18:44: Opus 5.6 xhigh PASSED THOR-NETS-1 (original).
+- 12-21 18:57: opus 5.6: THOR-NETS-1-HARD (Claude-hardened) removed from the queue by the user; lane A continues with JETSON-ERG-1-ANY after MARBLE-1.
+- 12-21 18:58: opus 5.6 lane: OPUS56_XHIGH on kria_kiro round 3 (loop fill_kria_kiro3_opus56_xhigh)
+- 12-21 18:58: opus 5.6 lane: kria_kiro round 3 finished: 
+- 12-21 18:58: opus 5.6 lane: OPUS56_XHIGH on kria_kiro round 5 (loop fill_kria_kiro5_opus56_xhigh)
+- 12-21 18:58: opus 5.6 lane: kria_kiro round 5 finished: 
+- 12-21 18:58: opus 5.6 lane: OPUS56_XHIGH on marble_dqsa round 1 (loop fill_marble_dqsa1_opus56_xhigh)
+- 12-21 18:58: opus 5.6 lane: marble_dqsa round 1 finished: 
+- 12-21 18:58: opus 5.6 lane: OPUS56_XHIGH on jetson_erg_any round 1 (loop fill_jetson_erg_any1_opus56_xhigh)
+- 12-21 18:58: opus 5.6 lane: jetson_erg_any round 1 finished: 
+- 12-21 18:58: opus 5.6 lane: worker (kria_solvers.json
+2252
+marble_round_1
+fill_marble1_opus56_xhigh) done
+- 12-21 18:58: opus 5.6 lane: worker (cm4_solvers.json
+3403
+cm4_hard_round_1
+fill_cm4_hard1_opus56_xhigh) done
+- 12-21 18:58: opus 5.6 lane: worker (opus56_port8933.json) done
+- 12-21 18:58: opus 5.6: correction: the 18:58 'finished' lines for kria_kiro 3/5, marble_dqsa, jetson_erg_any were misstarted workers (bad arguments, nothing ran); queue restored.
+- 12-21 18:59: opus 5.6 lane: marble round 1 finished: 12-21 18:59 OPUS56_XHIGH FAIL stop completed ['spacing_signal_ha15_FMC2_HA15_N', 'spacing_share_2h_ha15_FMC2_HA15_N', 'spacing_closest_ha15_FMC2_HA15_N', 'spacing_closest_detail_ha15_FMC2_HA15_N', 'sp
+- 12-21 18:59: opus 5.6 lane: OPUS56_XHIGH on kria_kiro round 3 (loop fill_kria_kiro3_opus56_xhigh)
+- 12-21 19:01: opus 5.6 lane: OPUS56_XHIGH on kria_kiro round 5 (loop fill_kria_kiro5_opus56_xhigh)
+- 12-21 19:01: Opus 5.6 xhigh FAILED KRIA-NETS-1 103/115 after resume (stated 1% impedance: 97.9 ohm vs 100; hidden spacing).
+- 12-21 19:06: opus 5.6 lane: cm4_hard round 1 finished: 12-21 19:06 OPUS56_XHIGH PASS stop completed []
+- 12-21 19:06: opus 5.6 lane: OPUS56_XHIGH on marble_dqsa round 1 (loop fill_marble_dqsa1_opus56_xhigh)
+- 12-21 19:26: opus 5.6 lane: kria_kiro round 3 finished: 12-21 19:26 OPUS56_XHIGH FAIL stop completed ['coupled_fraction_dp0', 'coupled_fraction_dp1', 'coupled_fraction_hpa06', 'reference_plane_HPA06_P', 'broadside_signal_HPA06_P', 'reference_plane_HPA06_N'
+- 12-21 19:26: opus 5.6 lane: OPUS56_XHIGH on jetson_erg_any round 1 (loop fill_jetson_erg_any1_opus56_xhigh)
+- 12-21 19:31: opus 5.6 lane: marble_dqsa round 1 finished: 12-21 19:31 OPUS56_XHIGH FAIL stop completed ['spacing_min_gap_dqs0_DDR3_DQS0_P_F.Cu', 'spacing_signal_dqs0_DDR3_DQS0_P', 'spacing_min_gap_dqs0_DDR3_DQS0_N_F.Cu', 'spacing_signal_dqs0_DDR3_DQS0_N', 's
+- 12-21 19:31: opus 5.6 lane: worker (cm4_solvers.json) done
+- 12-21 19:31: opus 5.6 lane: kria_kiro round 5 finished: 12-21 19:31 OPUS56_XHIGH FAIL stop completed ['connectivity_hpa05cc_HPA05_CC_N', 'pair_geometry_hpa05cc', 'connectivity_hpa07_HPA07_N', 'pair_geometry_hpa07', 'connectivity_hpa09_HPA09_P', 'connectivi
+- 12-21 19:31: opus 5.6 lane: worker (opus56_port8933.json) done
+- 12-21 19:32: Opus 5.6 KRIA-NETS-5 FAIL 76/92 (hidden spacing real; connectivity part is a grader snapping bug). MARBLE-DQSA-1 FAIL 104/112 only on the disputed F.Cu 1.018 mm floor.
+- 12-21 19:45: opus 5.6 lane: jetson_erg_any round 1 finished: 12-21 19:45 OPUS56_XHIGH FAIL stop completed ['skew_module0', 'skew_fraction_module0', 'coupled_fraction_m2_0', 'skew_m2_0', 'skew_fraction_m2_0', 'connectivity_module1_PCIE0_TX1_P', 'connectivity_mod
+- 12-21 19:45: opus 5.6 lane: worker (kria_solvers.json) done
+- 12-21 19:46: Opus 5.6 sweep DONE: 5 pass (Thor close, MARBLE-DQSB-1, MNT-NEXT-2-ECON, THOR-NETS-1, CM4-STK-H-1), 14 fail incl. 2 possibly unfair (KRIA-NETS-4 skew, MARBLE-DQSA-1 F.Cu floor) and KRIA-NETS-5 grader connectivity bug. Ledgers updated.

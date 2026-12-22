@@ -16,10 +16,12 @@ ARGUMENT_COUNT = 5
 
 
 def packaged_round(source_loop, round_number):
-    """The package record (bundle path and title) of a finished round."""
+    """The package record (bundle path and title) of a finished round. Older rounds stored the bundle as an
+    absolute path, written as ~/ee-rlvr-project/... once the username was scrubbed from the repo."""
     state_path = os.path.join(LOOP_DIR, "rounds", source_loop, f"round_{round_number}", "state.json")
     with open(state_path) as state_file:
-        return json.load(state_file)["package"]
+        package = json.load(state_file)["package"]
+    return package | {"bundle": os.path.expanduser(package["bundle"])}
 
 
 def open_loop(config_path, loop_name):
