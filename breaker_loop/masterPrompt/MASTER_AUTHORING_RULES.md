@@ -104,3 +104,10 @@ the run that taught it is in brackets. Put this page, not long guides, into an a
     and 10 % of target; each tier's minimum is the original's worst net, floored to 0.1 %. State the three tiers in
     the prompt. Report both measurements (before and after the stack-up) with numbers. [JETSON-ERG four lanes:
     93.8 / 98.2 / 98.7 %; pointwise 1 % was impossible for the original, whose own gap varies by 2.1 ohm]
+
+## Reference planes and neighbouring layers
+39. Wherever impedance is checked along the signal (rule 19), check at that same point that GND planes exist above
+    and below the trace on the adjacent copper layers (for a trace on an outer layer, the plane below). A checked
+    point without them fails. [user added 12-23]
+40. No signal may overlap another signal on an adjacent layer: check along the whole route that no other net's track
+    runs directly over or under the target nets' copper on the next copper layer. [user added 12-23]
