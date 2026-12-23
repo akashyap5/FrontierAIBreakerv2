@@ -28,3 +28,8 @@ class RunStoreSyncError(RuntimeError):
 
 class ExpertReviewError(ValueError):
     """A request to change the expert review list that names no task or carries bad fields."""
+
+
+class RunBundleError(RuntimeError):
+    """An outside run's task bundle could not be listed or restored: unknown bundle, never pushed to R2, missing
+    R2 keys, or a fetch that failed."""

@@ -3,14 +3,10 @@
   "configurations": [
     {
       "name": "ee-rlvr-dashboard",
-      "runtimeExecutable": ".venv/bin/python",
+      "runtimeExecutable": "zsh",
       "runtimeArgs": [
-        "-m",
-        "orchestrator.dashboard",
-        "--env",
-        "configs/local.env",
-        "--port",
-        "8787"
+        "-ic",
+        "exec .venv/bin/python -m orchestrator.dashboard --env configs/local.env --port 8787"
       ],
       "port": 8787
     },

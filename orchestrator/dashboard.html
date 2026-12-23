@@ -132,21 +132,22 @@ ul.tl { list-style: none; margin: 0; padding: 0; font-size: 12.5px; } ul.tl li {
 .diagform button { width: auto; margin: 0; align-self: flex-end; }
 /* Expert review tab */
 .revhead { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; margin: 4px 0 12px; }
-table.review { font-size: 13px; table-layout: fixed; } table.review th { position: sticky; top: 0; background: var(--bg); z-index: 1; }
-table.review td { padding: 10px 8px; } table.review tr.revrow > td { border-bottom: 0; } table.review tr.revruns > td { padding-top: 0; }
-.revtask b { display: block; font-size: 13.5px; } .revtask .rid { display: block; font: 11px var(--mono); color: var(--muted); margin: 2px 0 6px; }
-.revnotes { white-space: pre-wrap; line-height: 1.45; }
-.revnotes .empty { color: var(--muted); font-style: italic; }
-.revtally { display: flex; flex-wrap: wrap; gap: 4px; } .revtally .chip { border: 1px solid transparent; }
-table.review textarea { width: 100%; min-height: 130px; font: inherit; font-size: 12.5px; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 7px; padding: 7px; resize: vertical; }
-.revcheck { display: flex; gap: 6px; align-items: center; margin: 0; color: var(--ink); font-size: 13px; cursor: pointer; } .revcheck input { width: auto; margin: 0; }
+.revnotes { white-space: pre-wrap; line-height: 1.45; font-size: 13px; }
+.revnotes.empty { color: var(--muted); font-style: italic; }
+.revpanel textarea { width: 100%; min-height: 140px; font: inherit; font-size: 13px; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 7px; padding: 7px; resize: vertical; }
+.revcheck { display: flex; gap: 6px; align-items: center; margin: 6px 0; color: var(--ink); font-size: 13px; cursor: pointer; } .revcheck input { width: auto; margin: 0; }
 .savestate { font-size: 11px; color: var(--muted); height: 14px; }
-.linkbtn { width: auto; margin: 4px 8px 0 0; padding: 2px 8px; font-size: 12px; font-weight: 500; background: transparent; color: var(--accent); border: 1px solid var(--line); }
+.linkbtn { width: auto; margin: 0; padding: 2px 8px; font-size: 12px; font-weight: 500; background: transparent; color: var(--accent); border: 1px solid var(--line); }
 .linkbtn.danger { color: var(--bad); }
 .chip.verdict-fair { background: var(--okbg); color: var(--ok); } .chip.verdict-caveats { background: var(--warnbg); color: var(--warn); }
 .chip.verdict-questionable, .chip.verdict-unfair { background: var(--badbg); color: var(--bad); }
-tr.revrow.done { opacity: .75; }
-.wrap.wide { grid-template-columns: minmax(0, 1fr); max-width: 1900px; } .wrap.wide > aside { display: none; }   /* review: full width */
+.revactions { display: flex; gap: 10px; align-items: center; margin-top: 10px; } .revactions button { width: auto; margin: 0; }
+.flist .fsec { cursor: default; font: 600 11px var(--sans, inherit); text-transform: uppercase; letter-spacing: .04em; color: var(--muted); padding: 10px 8px 4px; }
+.jobrow { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; margin: 6px 0; font-size: 13px; }
+.jobrow .rid { font: 11.5px var(--mono); color: var(--muted); } .jobmsg { white-space: pre-wrap; margin: 4px 0; }
+.revactions button[disabled] { opacity: .5; cursor: not-allowed; }
+.fetchbox { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; } .fetchbox button { width: auto; margin: 0; }
+.fsize { color: var(--muted); } .flist .fsec .fpath { font: 11px var(--mono); text-transform: none; letter-spacing: 0; padding: 2px 0 0; cursor: default; }
 </style>
 </head>
 <body>
@@ -230,6 +231,7 @@ const STORAGE_KEY_FAMILY = "family";
 // which joins every model's runs on one task version; authoring runs ("... Ergo 1.0 authors ...") never match. Other tasks use
 // their title without the trailing " - <model> <effort>".
 const REVIEW_KEY_PATTERN = /^\[BREAKER LOOP (\w+)\]\s+([A-Z][A-Z0-9]+(?:-[A-Z0-9]+)+)/;
+const BREAKER_REVIEW_KEY_PATTERN = /^\w+ [A-Z][A-Z0-9]+(?:-[A-Z0-9]+)+$/;   // a review key made by REVIEW_KEY_PATTERN
 const MODEL_SUFFIX_PATTERN = /\s+-\s+[\w.]+\s+(?:low|medium|high|xhigh|max)$/;
 const REVIEW_SAVE_DELAY_MS = 800;                // typing pause before improvement notes are saved
 const VERDICT_CLASSES = { "fair": "verdict-fair", "fair with caveats": "verdict-caveats", "questionable": "verdict-questionable", "unfair": "verdict-unfair" };
@@ -257,7 +259,9 @@ let cardModelTabsForGlobalModel = null;           // the global model tab cardMo
 let selectedFamily = ALL_FAMILIES;                // task family filter, shared by both views
 let reviewList = { tasks: [] };                   // last /api/review response
 const reviewDrafts = {};                          // improvement notes typed but not saved yet, by review key
-const openReviewKeys = new Set();                 // review rows whose runs are shown
+const bundleListings = {};                        // outside run id -> /api/bundle reply, or LOADING while it is asked for
+const bundleFileTexts = {};                       // "<run id>/<bundle path>" -> file text, or LOADING
+const LOADING = "loading";
 try { selectedFamily = localStorage.getItem(STORAGE_KEY_FAMILY) || ALL_FAMILIES; } catch (e) {}
 try { currentView = localStorage.getItem(STORAGE_KEY_VIEW) || "runs"; lookupSelection = Object.assign(lookupSelection, JSON.parse(localStorage.getItem(STORAGE_KEY_LOOKUP) || "{}")); } catch (e) {}
 
@@ -405,10 +409,9 @@ function render() {
   renderLauncherPanel();
   const main = byId("main"); main.replaceChildren();
   const taskGroups = groupTasksByTitle();
-  if (!["runs", "lookup", "review"].includes(currentView)) currentView = "runs";
+  if (!["runs", "lookup", "review", "approved"].includes(currentView)) currentView = "runs";
   main.append(viewTabs(taskGroups.length));
-  main.parentElement.classList.toggle("wide", currentView === "review");
-  if (currentView === "review") return renderReviewView(main, taskGroups);
+  if (currentView === "review" || currentView === "approved") return renderReviewView(main, taskGroups, currentView === "approved");
   main.append(familyTabs(taskGroups));
   if (currentView === "runs") renderRunsView(main, taskGroups);
   else renderLookupView(main, taskGroups.filter(isGroupShown));
@@ -473,7 +476,8 @@ function renderLauncherPanel() {
 }
 function viewTabs(taskGroupCount) {
   const views = [["runs", `All runs (${dashboardState.runs.length})`], ["lookup", `Task lookup (${taskGroupCount} tasks)`],
-    ["review", `Expert review (${reviewList.tasks.length})`]];
+    ["review", `Expert review (${reviewList.tasks.filter(entry => !entry.approved).length})`],
+    ["approved", `Expert approved (${reviewList.tasks.filter(entry => entry.approved).length})`]];
   return element("div", { class: "tabs" }, views.map(([viewId, label]) => element("div", { class: "tab" + (currentView === viewId ? " on" : ""),
     on: { click: () => { currentView = viewId; saveToStorage(STORAGE_KEY_VIEW, viewId); render(); } } }, label)));
 }
@@ -589,46 +593,100 @@ function reviewKeyForTitle(title) {
   return match ? `${match[1]} ${match[2]}` : (title || "").replace(MODEL_SUFFIX_PATTERN, "");
 }
 const findReviewEntry = key => reviewList.tasks.find(entry => entry.key === key || (entry.aliases || []).includes(key));
-/** One table of the listed tasks: task and per-model results, Claude's fairness notes, the expert's checkbox and notes. */
-function renderReviewView(main, taskGroups) {
-  const entries = reviewList.tasks, reviewedCount = entries.filter(entry => entry.reviewed).length;
-  main.append(element("div", { class: "revhead" }, element("b", {}, `${entries.length} tasks · ${reviewedCount} reviewed`),
-    element("span", { class: "hint" }, "Add a task from Task lookup with \u201cMove to expert review\u201d on its card. Notes save as you type.")));
-  if (!entries.length) { main.append(element("div", { class: "empty" }, "No tasks in review yet.")); return; }
-  const table = element("table", { class: "review" }, element("colgroup", {}, ["17%", "8%", "47%", "28%"].map(width => element("col", { style: `width:${width}` }))),
-    element("tr", {}, ["Task · results by model", "Verdict", "Fairness notes (Claude's grader critique)", "Expert review"].map(heading => element("th", {}, heading))));
-  for (const entry of entries) table.append(...reviewRows(entry, reviewGroupFor(entry, taskGroups)));
-  main.append(table);
+/** The listed tasks still in review (or, in the approved view, those the expert submitted) as Task lookup cards;
+ *  open a run for its "Expert review" tab. */
+function renderReviewView(main, taskGroups, isApprovedView) {
+  const entries = reviewList.tasks.filter(entry => Boolean(entry.approved) === isApprovedView);
+  const reviewedCount = entries.filter(entry => entry.reviewed).length;
+  const hint = isApprovedView ? "Tasks the expert submitted. Open a run's \u201cExpert review\u201d tab to read the notes or move a task back to review."
+    : "Open a run and switch to its \u201cExpert review\u201d tab for the fairness notes and your review; Submit moves the task to Expert approved. "
+      + "Add tasks from Task lookup with \u201cMove to expert review\u201d.";
+  main.append(element("div", { class: "revhead" }, element("b", {}, isApprovedView ? `${entries.length} approved tasks` : `${entries.length} tasks · ${reviewedCount} reviewed`),
+    element("span", { class: "hint" }, hint)));
+  if (!entries.length) { main.append(element("div", { class: "empty" }, isApprovedView ? "No approved tasks yet." : "No tasks in review yet.")); return; }
+  for (const entry of entries) main.append(taskGroupCard(reviewGroupFor(entry, taskGroups)));
 }
 /** Every run of the entry's task (its key and aliases), as one task group with per-model tallies. */
 function reviewGroupFor(entry, taskGroups) {
   const keys = [entry.key, ...(entry.aliases || [])];
   const groups = taskGroups.filter(group => keys.includes(reviewKeyForTitle(group.title || group.key)));
-  const merged = { key: "review:" + entry.key, title: (groups[0] || {}).title || entry.label, family: "ergo", items: groups.flatMap(group => group.items) };
+  const merged = { key: "review:" + entry.key, title: entry.label || entry.key, family: "ergo", items: groups.flatMap(group => group.items), reviewEntry: entry };
   Object.assign(merged, tallyTaskGroup(merged));
   merged.externalAttempts = groups.flatMap(group => group.externalAttempts || []);
   return merged;
 }
-function reviewRows(entry, group) {
-  const isOpen = openReviewKeys.has(entry.key);
-  const row = element("tr", { class: "revrow" + (entry.reviewed ? " done" : "") },
-    element("td", { class: "revtask" }, element("b", {}, entry.label || entry.key), element("span", { class: "rid" }, entry.key + (entry.board ? " · " + entry.board : "")),
-      reviewTallyChips(group),
-      element("button", { type: "button", class: "linkbtn", on: { click: () => { isOpen ? openReviewKeys.delete(entry.key) : openReviewKeys.add(entry.key); render(); } } },
-        isOpen ? "Hide runs" : `Show runs (${group.items.length})`),
-      element("button", { type: "button", class: "linkbtn danger", title: "Take this task out of the review list (its notes are deleted)",
-        on: { click: () => { if (confirm(`Remove ${entry.key} from expert review? Its notes are deleted.`)) changeReview("remove", { key: entry.key }); } } }, "Remove")),
-    element("td", {}, entry.verdict ? element("span", { class: "chip " + (VERDICT_CLASSES[entry.verdict] || "") }, entry.verdict) : element("span", { class: "hint" }, "not critiqued yet")),
-    element("td", { class: "revnotes" }, entry.fairness_notes || element("span", { class: "empty" }, "No fairness notes yet.")),
-    element("td", {}, reviewExpertCell(entry)));
-  if (!isOpen) return [row];
-  if (!(group.key in cardModelTab)) cardModelTab[group.key] = ALL_MODELS;   // review cards open on every model's runs
-  return [row, element("tr", { class: "revruns" }, element("td", { colspan: 4 }, taskGroupCard(group)))];
+/** Header chips of a card in the review view: verdict, reviewed state, and a button to take it off the list. */
+function reviewEntryChips(entry) {
+  const stateChip = entry.approved ? element("span", { class: "chip ok", title: "submitted " + (entry.approved_at || "") }, "expert approved")
+    : entry.reviewed ? element("span", { class: "chip ok" }, "reviewed") : element("span", { class: "chip" }, "not reviewed");
+  return [verdictChip(entry), stateChip,
+    element("button", { type: "button", class: "linkbtn danger", title: "Take this task out of the review list (its notes are deleted)",
+      on: { click: event => { event.stopPropagation(); if (confirm(`Remove ${entry.key} from expert review? Its notes are deleted.`)) changeReview("remove", { key: entry.key }); } } }, "Remove")];
 }
-/** One chip per model: passes / finished attempts on this task. */
-function reviewTallyChips(group) {
-  return element("div", { class: "revtally" }, Object.entries(group.tallyByModel).filter(([, [, finished]]) => finished)
-    .map(([model, [passes, finished]]) => element("span", { class: "chip tally " + passTallyClass(passes, finished), title: "passes / finished attempts" }, `${model} ${passes}/${finished}`)));
+const verdictChip = entry => entry.verdict ? element("span", { class: "chip " + (VERDICT_CLASSES[entry.verdict] || ""), title: "Claude's fairness verdict" }, entry.verdict) : null;
+/** The "Expert review" tab of a run's detail panel: Claude's verdict and notes (with a chat about them), the expert's
+ *  checkbox, notes and Submit, the re-author buttons, and the task's review jobs. */
+function reviewTab(entry, run) {
+  const analysisJob = latestJob(entry, ["analysis"]);
+  return [element("div", { class: "revpanel" },
+    element("div", { class: "grouphead" }, element("b", {}, entry.label || entry.key), verdictChip(entry),
+      element("button", { type: "button", class: "linkbtn", on: { click: () => openReviewChat(entry) } }, "Discuss with Claude"),
+      isJobLive(analysisJob) ? element("span", { class: "chip run" }, "Claude is analysing…")
+        : element("button", { type: "button", class: "linkbtn", title: "Claude re-reads the task, grader, gold and hand-ins and rewrites the verdict and notes",
+            on: { click: () => startReviewJob(entry, "analysis", run, "Re-run Claude's analysis? It replaces the verdict and fairness notes.") } },
+            entry.fairness_notes ? "Redo Claude analysis" : "Run Claude analysis")),
+    element("div", { class: "sec" }, "Fairness notes (Claude's grader critique)" + (entry.analysed_at ? " · " + entry.analysed_at : "")),
+    entry.fairness_notes ? element("div", { class: "revnotes" }, entry.fairness_notes)
+      : element("div", { class: "revnotes empty" }, isJobLive(analysisJob) ? "Claude is writing them (a few minutes)…" : "No fairness notes yet."),
+    element("div", { class: "sec" }, "Expert review"), ...reviewExpertCell(entry),
+    element("div", { class: "sec" }, "Re-author"), reauthorButtons(entry, run),
+    ...reviewJobNodes(entry))];
+}
+const REAUTHOR_KINDS = ["reauthor", "reauthor_rerun"];
+const latestJob = (entry, kinds) => (entry.jobs || []).filter(job => kinds.includes(job.kind)).slice(-1)[0];
+const isJobLive = job => Boolean(job) && ["starting", "running"].includes((job.status || {}).state);
+/** The two re-author buttons; they use this run's task bundle and the saved improvement notes. */
+function reauthorButtons(entry, run) {
+  const bundle = (run.bundle || {}).bundle_dir || "this run's task bundle";
+  const notesText = reviewDrafts[entry.key] !== undefined ? reviewDrafts[entry.key] : (entry.improvement_notes || "");
+  const blocker = !run.bundle ? "This run has no task bundle on record: open an outside run of this task."
+    : !notesText.trim() ? "Write improvement notes first: Ergo re-authors from them."
+    : isJobLive(latestJob(entry, REAUTHOR_KINDS)) ? "A re-author job is running on this task." : null;
+  const button = (kind, label, question) => element("button", { type: "button", disabled: blocker ? "" : null,
+    on: { click: () => startReviewJob(entry, kind, run, question) } }, label);
+  return element("div", { class: "revactions" },
+    button("reauthor", "Re-author with Ergo and regrade only",
+      `Start Ergo on ${bundle} with your improvement notes ($${reviewList.reauthor_cap_usd} cap on Bedrock), then regrade gold, the starter and the earlier hand-ins in pods?`),
+    button("reauthor_rerun", "Re-author with Ergo, rerun Opus 5.6 and regrade",
+      `Start Ergo on ${bundle} with your improvement notes ($${reviewList.reauthor_cap_usd} cap on Bedrock), regrade, then run Opus 5.6 xhigh (subscription, up to 6 h) on the re-authored task if gold passes?`),
+    element("span", { class: "hint" }, blocker || "Uses your saved improvement notes and this run's task bundle; the result appears below and as new runs of this task."));
+}
+/** Save pending notes, confirm, then start one review job on the server. */
+async function startReviewJob(entry, kind, run, question) {
+  if (!confirm(question)) return;
+  if (reviewDrafts[entry.key] !== undefined) {
+    clearTimeout(notesSaveTimers[entry.key]);
+    if (!await changeReview("update", { key: entry.key, changes: { improvement_notes: reviewDrafts[entry.key] } }, false)) return;
+    delete reviewDrafts[entry.key];
+  }
+  await changeReview("job", { key: entry.key, kind, run: run.run_id });
+}
+const JOB_LABELS = { analysis: "Claude analysis", reauthor: "Ergo re-author + regrade", reauthor_rerun: "Ergo re-author + Opus 5.6 rerun + regrade" };
+const JOB_STATE_CLASSES = { starting: "run", running: "run", done: "ok", failed: "bad", stopped: "bad", missing: "bad" };
+/** The task's review jobs, newest first: what each did, where it stands, and its results. */
+function reviewJobNodes(entry) {
+  const jobs = (entry.jobs || []).slice().reverse();
+  if (!jobs.length) return [];
+  return [element("div", { class: "sec" }, "Jobs"), ...jobs.map(job => {
+    const status = job.status || {};
+    const regrade = Object.entries(status.regrade || {}).map(([control, line]) => element("div", { class: "rid" }, control + ": " + line));
+    return element("div", { class: "jobrow" }, element("div", {}, element("b", {}, JOB_LABELS[job.kind] || job.kind), " ",
+        element("span", { class: "chip " + (JOB_STATE_CLASSES[status.state] || "") }, status.state || "?"),
+        element("span", { class: "rid" }, " started " + job.started_at + (status.ergo_cost_usd != null ? ` · Ergo $${status.ergo_cost_usd}` : ""))),
+      isJobLive(job) && status.step ? element("div", { class: "hint" }, status.step + "…") : null,
+      status.message ? element("div", { class: "jobmsg" }, status.message) : null, ...regrade,
+      element("div", { class: "rid" }, job.job_dir + (status.new_bundle ? " → " + status.new_bundle : "")));
+  })];
 }
 function reviewExpertCell(entry) {
   const status = element("div", { class: "savestate" }, reviewDrafts[entry.key] !== undefined ? "not saved yet" : (entry.updated_at ? "saved " + entry.updated_at : ""));
@@ -637,7 +695,20 @@ function reviewExpertCell(entry) {
   const notes = element("textarea", { placeholder: "Improvement notes: what to change in the task or grader, whether each fail is real…",
     on: { input: event => queueNotesSave(entry.key, event.target.value, status) } });
   notes.value = reviewDrafts[entry.key] !== undefined ? reviewDrafts[entry.key] : (entry.improvement_notes || "");
-  return [element("label", { class: "revcheck" }, checkbox, "Reviewed"), element("label", {}, "Improvement notes"), notes, status];
+  return [element("label", { class: "revcheck" }, checkbox, "Reviewed"), element("label", {}, "Improvement notes"), notes, status, reviewSubmitRow(entry, notes)];
+}
+/** Submit (saves the notes, marks the task reviewed and approved: it moves to Expert approved), or, once approved,
+ *  a button that moves it back to review. */
+function reviewSubmitRow(entry, notes) {
+  if (entry.approved) return element("div", { class: "revactions" }, element("span", { class: "chip ok" }, "Expert approved " + (entry.approved_at || "")),
+    element("button", { type: "button", class: "linkbtn", on: { click: () => changeReview("update", { key: entry.key, changes: { approved: false } }) } }, "Move back to review"));
+  const submit = async () => {
+    clearTimeout(notesSaveTimers[entry.key]);
+    const isSaved = await changeReview("update", { key: entry.key, changes: { improvement_notes: notes.value, reviewed: true, approved: true } });
+    if (isSaved) delete reviewDrafts[entry.key];
+  };
+  return element("div", { class: "revactions" }, element("button", { type: "button", on: { click: submit } }, "Submit"),
+    element("span", { class: "hint" }, "Saves your notes and moves this task to Expert approved."));
 }
 const notesSaveTimers = {};
 /** Keep the typed text as a draft and save it after a short pause. */
@@ -692,15 +763,20 @@ function taskGroupHeader(group) {
   return element("div", { class: "grouphead" }, element("span", { class: "gtitle" }, group.title || "(no title)"),
     group.live && element("span", { class: "chip run" }, "running"), group.legit && element("span", { class: "chip legit" }, "legit failure"),
     element("span", { class: "rid" }, `${runCount} run${runCount > 1 ? "s" : ""}` + (lastRunDate ? " · last " + formatDate(lastRunDate) : "")),
-    reviewMoveButton(group));
+    ...(group.reviewEntry ? reviewEntryChips(group.reviewEntry) : [reviewMoveButton(group)]));
 }
 /** "Move to expert review", or a chip once the task (by its review key) is listed there. */
 function reviewMoveButton(group) {
   const key = reviewKeyForTitle(group.title || group.key);
   if (findReviewEntry(key)) return element("span", { class: "chip ok", title: "listed in the Expert review tab as " + key }, "in expert review");
   return element("button", { type: "button", class: "linkbtn", title: "List this task (all models' runs on it) in the Expert review tab",
-    on: { click: event => { event.stopPropagation(); changeReview("add", { key, label: key.split(" ").pop() }); } } }, "Move to expert review");
+    on: { click: async event => {
+      event.stopPropagation();
+      if (await changeReview("add", { key, label: reviewLabelForKey(key) })) fetchBundles(group.items.map(([run]) => run).filter(isBundleMissing));
+    } } }, "Move to expert review");
 }
+/** A new review entry's label: the task code for a breaker-loop key ("<loop> <CODE>"), else the whole title. */
+const reviewLabelForKey = key => BREAKER_REVIEW_KEY_PATTERN.test(key) ? key.split(" ").pop() : key;
 function cardModelTabs(group, models, cardModel) {
   const tabs = [[ALL_MODELS, "All models"], ...models.map(model => [model, `${model} ${group.tallyByModel[model][0]}/${group.tallyByModel[model][1]}`])];
   return element("div", { class: "ctabs", role: "tablist" }, tabs.map(([model, label]) => {
@@ -780,7 +856,26 @@ function runHeader(run) {
     run.tools && element("span", { class: "chip" }, "tools: " + run.tools.split(",").map(toolName).join(", ")), run.difficulty && element("span", { class: "chip" }, run.difficulty),
     run.cost_usd != null && element("span", { class: "chip" }, "$" + run.cost_usd.toFixed(2)),
     run.started && run.finished && element("span", { class: "chip" }, "took " + formatDuration(run.finished - run.started)),
-    element("span", { class: "rid", title: "run folder under runs/" }, run.run_id));
+    bundleChip(run), element("span", { class: "rid", title: "run folder under runs/" }, run.run_id));
+}
+const isBundleMissing = run => Boolean(run.bundle) && !run.bundle.is_local && (run.bundle.fetch || {}).state !== "running";
+/** For an outside run whose task bundle is not on this machine: a button that restores it from R2, or its progress. */
+function bundleChip(run) {
+  const bundle = run.bundle;
+  if (!bundle || bundle.is_local) return null;
+  const fetch = bundle.fetch || {};
+  if (fetch.state === "running") return element("span", { class: "chip run", title: fetch.message }, "fetching files…");
+  const label = fetch.state === "failed" ? "Fetch failed: retry" : "Fetch files from R2";
+  return element("button", { type: "button", class: "linkbtn" + (fetch.state === "failed" ? " danger" : ""),
+    title: fetch.message || "The task bundle (starter, grader, gold) is kept in R2, not on this machine. Download it.",
+    on: { click: event => { event.stopPropagation(); fetchBundles([run]); } } }, label);
+}
+/** Ask the server to restore these runs' bundles from R2; progress shows on the next poll. */
+async function fetchBundles(runs) {
+  if (!runs.length) return;
+  const response = await fetch("/api/fetch", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ runs: runs.map(run => run.run_id) }) });
+  if (!response.ok) alert((await response.json()).error || "fetch failed");
+  refresh();
 }
 function taskCard(run, task, isClickable, isSelected) {
   const clickHandler = isClickable ? { on: { click: () => toggleTaskSelection(run.run_id, task.task_id) } } : {};
@@ -814,12 +909,21 @@ function taskDetailPanel(run) {
   const panel = element("div", { class: "detail", on: { click: event => event.stopPropagation() } });
   const detail = selectedTaskDetail;
   if (!detail) { panel.append("loading…"); return panel; }
-  const tabs = [["overview", "Overview"], ["prompt", "Task prompt"], ["files", `Files (${Object.keys(detail.files).length})`], ["gates", `Gates (${detail.gates.length})`], ["rollouts", `Solver attempts (${detail.rollouts.length})`]];
+  const tabs = [["overview", "Overview"], ["prompt", "Task prompt"], ["files", `Files (${filesCount(detail, run)})`], ["gates", `Gates (${detail.gates.length})`], ["rollouts", `Solver attempts (${detail.rollouts.length})`]];
   if (detail.board_render) tabs.push(["board", "Board"]);
+  const reviewEntry = selectedReviewEntry(run);
+  if (reviewEntry) tabs.push(["review", "Expert review"]);
+  if (!tabs.some(([tabId]) => tabId === detailTab)) detailTab = "overview";
   panel.append(element("div", { class: "tabs" }, tabs.map(([tabId, label]) => element("div", { class: "tab" + (detailTab === tabId ? " on" : ""), on: { click: () => { detailTab = tabId; render(); } } }, label))));
-  const tabContent = { overview: overviewTab, prompt: promptTab, files: filesTab, gates: gatesTab, rollouts: attemptsTab, board: boardTab }[detailTab];
+  const tabContent = { overview: overviewTab, prompt: promptTab, files: run.bundle ? outsideFilesTab : filesTab, gates: gatesTab, rollouts: attemptsTab, board: boardTab,
+    review: () => reviewTab(reviewEntry, run) }[detailTab];
   if (tabContent) panel.append(...tabContent(detail, run));
   return panel;
+}
+/** The review-list entry of the selected task, by its title's review key, or undefined. */
+function selectedReviewEntry(run) {
+  const task = (run.tasks || []).find(candidate => taskKey(run, candidate) === selectedTaskKey);
+  return task ? findReviewEntry(reviewKeyForTitle(task.title)) : undefined;
 }
 function overviewTab(detail) {
   const status = detail.status || {}, summary = detail.summary || {}, events = status.events || [];
@@ -859,6 +963,55 @@ function filesTab(detail) {
   return [element("div", { class: "files" }, element("div", { class: "flist" }, fileNames.map(fileEntry), element("div", { class: "hint" }, "🔒 = hidden from the solver")),
     element("pre", {}, fileNames.length ? detail.files[selectedFileName] : "(bundle not written yet)"))];
 }
+const filesCount = (detail, run) => Object.keys(detail.files).length + ((bundleListings[run.run_id] || {}).files || []).length;
+/** Files of an outside run: the two the run keeps (prompt as given, meta) and its whole task bundle when that is on
+ *  this machine; otherwise a button that fetches the bundle from R2. */
+function outsideFilesTab(detail, run) {
+  const bundle = run.bundle, listing = bundleListings[run.run_id];
+  if (bundle.is_local && !listing) loadBundleListing(run.run_id);
+  const runEntries = Object.keys(detail.files).sort().map(name => ({ id: "run:" + name, label: name, isVisible: name === PROMPT_FILE }));
+  const bundleEntries = (listing && listing.files || []).map(file => ({ id: "bundle:" + file.path, label: file.path, size: file.size_bytes,
+    isVisible: file.path === PROMPT_FILE || file.path.startsWith(SOLVER_VISIBLE_PREFIX) }));
+  const entries = [...runEntries, ...bundleEntries];
+  if (!entries.some(entry => entry.id === selectedFileName)) selectedFileName = (bundleEntries.find(entry => entry.label === PREFERRED_FILE) || entries[0] || {}).id;
+  const fileRow = entry => element("div", { class: (entry.id === selectedFileName ? "on " : "") + (entry.isVisible ? "" : "hid"),
+    on: { click: () => { selectedFileName = entry.id; render(); } } }, (entry.isVisible ? "" : "🔒 ") + entry.label,
+    entry.size != null ? element("span", { class: "fsize" }, " · " + formatBytes(entry.size)) : null);
+  const list = element("div", { class: "flist" }, element("div", { class: "fsec" }, "This run"), runEntries.map(fileRow),
+    element("div", { class: "fsec", title: bundle.bundle_dir || "" }, "Task bundle", bundle.bundle_dir ? element("div", { class: "fpath" }, bundle.bundle_dir) : null),
+    bundle.is_local ? (listing === LOADING || !listing ? element("div", { class: "hint" }, "loading…") : bundleEntries.map(fileRow)) : bundleFetchBox(run),
+    element("div", { class: "hint" }, "🔒 = hidden from the solver"));
+  return [element("div", { class: "files" }, list, element("pre", {}, selectedFileText(detail, run)))];
+}
+function bundleFetchBox(run) {
+  const fetch = run.bundle.fetch || {};
+  if (fetch.state === "running") return element("div", { class: "fetchbox hint" }, "Fetching from R2: " + fetch.message);
+  return element("div", { class: "fetchbox" }, element("div", { class: "hint" }, "Not on this machine (kept in R2)."),
+    fetch.state === "failed" ? element("div", { class: "hint", style: "color: var(--bad)" }, fetch.message) : null,
+    element("button", { type: "button", on: { click: () => fetchBundles([run]) } }, "Fetch files from R2"));
+}
+function selectedFileText(detail, run) {
+  if (!selectedFileName) return "(no files)";
+  if (selectedFileName.startsWith("run:")) return detail.files[selectedFileName.slice(4)] || "";
+  const path = selectedFileName.slice(7), textKey = run.run_id + "/" + path;
+  if (bundleFileTexts[textKey] === undefined) loadBundleFile(run.run_id, path);
+  return bundleFileTexts[textKey] === undefined || bundleFileTexts[textKey] === LOADING ? "loading…" : bundleFileTexts[textKey];
+}
+async function loadBundleListing(runId) {
+  bundleListings[runId] = LOADING;
+  const response = await fetch(`/api/bundle?run=${encodeURIComponent(runId)}`);
+  bundleListings[runId] = response.ok ? await response.json() : { files: [] };   // never undefined: that would ask again
+  render();
+}
+async function loadBundleFile(runId, path) {
+  const textKey = runId + "/" + path;
+  bundleFileTexts[textKey] = LOADING;
+  const reply = await (await fetch(`/api/bundle/file?run=${encodeURIComponent(runId)}&path=${encodeURIComponent(path)}`)).json();
+  bundleFileTexts[textKey] = reply.text !== undefined ? reply.text : "(" + reply.error + ")";
+  render();
+}
+const BYTES_PER_KB = 1024;
+const formatBytes = bytes => bytes < BYTES_PER_KB ? bytes + " B" : bytes < BYTES_PER_KB ** 2 ? (bytes / BYTES_PER_KB).toFixed(0) + " KB" : (bytes / BYTES_PER_KB ** 2).toFixed(1) + " MB";
 /** KiCad plots of each copper layer the solver added tracks to, cropped to that copper, which is highlighted. */
 function boardTab(detail) {
   const render = detail.board_render, [runId, taskId] = selectedTaskKey.split("/");
@@ -1041,7 +1194,17 @@ refresh(); setInterval(refresh, REFRESH_INTERVAL_MS);
 // ---- Diagnose chat (Claude Code, read-only, on the local subscription) -------------------------------------
 const DIAGNOSE_FIRST_QUESTION = "Why did this attempt fail? For each failed check, is it a real engineering problem or a grader artifact, and what evidence shows it?";
 const DIAGNOSE_PASSED_QUESTION = "Summarize how this attempt solved the task and anything a reviewer should double-check.";
-let diagnoseChat = null;   // { run, task, attempt, label, sessionId, messages: [{ who, text }], isBusy }
+let diagnoseChat = null;   // { run, task, attempt, label, sessionId, messages: [{ who, text }], isBusy, reviewKey? }
+const REVIEW_CHAT_FIRST_QUESTION = "Is each model's fail on this task real? What should I check first?";
+/** Open the chat panel on a review task: Claude is primed with the task, its notes, runs and files. */
+function openReviewChat(entry) {
+  if (!diagnoseChat || diagnoseChat.reviewKey !== entry.key)
+    diagnoseChat = { reviewKey: entry.key, label: entry.label || entry.key, sessionId: null, messages: [], isBusy: false };
+  byId("diagnose").hidden = false;
+  if (!diagnoseChat.messages.length) byId("diagInput").value = REVIEW_CHAT_FIRST_QUESTION;
+  renderDiagnose();
+  byId("diagInput").focus();
+}
 function openDiagnose(rollout) {
   const [run, task] = selectedTaskKey.split("/");
   const label = `${rollout.model || rollout.step} · attempt ${(rollout.idx ?? 0) + 1}`;
@@ -1054,12 +1217,13 @@ function openDiagnose(rollout) {
 }
 function renderDiagnose() {
   if (!diagnoseChat) return;
-  byId("diagTitle").textContent = `Diagnose · ${diagnoseChat.label} · ${diagnoseChat.run}`;
+  byId("diagTitle").textContent = diagnoseChat.reviewKey ? `Discuss · ${diagnoseChat.label}` : `Diagnose · ${diagnoseChat.label} · ${diagnoseChat.run}`;
   const log = byId("diagLog");
   log.replaceChildren(...diagnoseChat.messages.map(message => element("div", { class: "diagmsg " + message.who }, message.text)),
     diagnoseChat.isBusy ? element("div", { class: "hint" }, "Claude is reading the attempt's files… (a first answer can take a few minutes)") : "",
     diagnoseChat.messages.length || diagnoseChat.isBusy ? "" : element("div", { class: "hint" },
-      "Claude (high effort, read-only: it can open the run's files but not change anything) answers about this attempt. Edit the question or send it as is."));
+      diagnoseChat.reviewKey ? "Claude (read-only) knows this task's fairness notes, your improvement notes and every run on it, and can open the bundle, grader and hand-ins. Edit the question or send it as is."
+        : "Claude (high effort, read-only: it can open the run's files but not change anything) answers about this attempt. Edit the question or send it as is."));
   log.scrollTop = log.scrollHeight;
   byId("diagSend").disabled = diagnoseChat.isBusy;
 }
@@ -1070,8 +1234,9 @@ async function sendDiagnose(event) {
   const chat = diagnoseChat;
   chat.messages.push({ who: "user", text }); chat.isBusy = true; byId("diagInput").value = ""; renderDiagnose();
   try {
-    const response = await fetch("/api/diagnose", { method: "POST", headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ run: chat.run, task: chat.task, attempt: chat.attempt, message: text, session_id: chat.sessionId }) });
+    const [url, body] = chat.reviewKey ? ["/api/review/chat", { key: chat.reviewKey, message: text, session_id: chat.sessionId }]
+      : ["/api/diagnose", { run: chat.run, task: chat.task, attempt: chat.attempt, message: text, session_id: chat.sessionId }];
+    const response = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
     const result = await response.json();
     if (!response.ok) chat.messages.push({ who: "error", text: result.error || "request failed" });
     else { chat.sessionId = result.session_id; chat.messages.push({ who: "claude", text: result.reply }); }
@@ -1082,7 +1247,7 @@ async function sendDiagnose(event) {
 byId("diagForm").addEventListener("submit", sendDiagnose);
 byId("diagInput").addEventListener("keydown", event => { if (event.key === "Enter" && !event.shiftKey) sendDiagnose(event); });
 byId("diagClose").addEventListener("click", () => { byId("diagnose").hidden = true; });
-byId("diagNew").addEventListener("click", () => { if (diagnoseChat && !diagnoseChat.isBusy) { diagnoseChat.sessionId = null; diagnoseChat.messages = []; byId("diagInput").value = DIAGNOSE_FIRST_QUESTION; renderDiagnose(); } });
+byId("diagNew").addEventListener("click", () => { if (diagnoseChat && !diagnoseChat.isBusy) { diagnoseChat.sessionId = null; diagnoseChat.messages = []; byId("diagInput").value = diagnoseChat.reviewKey ? REVIEW_CHAT_FIRST_QUESTION : DIAGNOSE_FIRST_QUESTION; renderDiagnose(); } });
 </script>
 </body>
 </html>

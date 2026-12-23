@@ -183,6 +183,14 @@ saves its result to `rounds/<loop>/round_<n>/state.json`, and a re-run skips ste
   `/api/task` returns one task's checks, rollouts and board renders.
 - The Expert review list is `breaker_loop/expert_review.json`, read and written through `/api/review*` by
   `orchestrator/expert_review.py`.
+- Review jobs: `/api/review/job` starts `scripts/review_job.py` in its own process
+  (`orchestrator/review_jobs.py`), with progress in the job folder's `job.json`. There are three kinds:
+  - a Claude analysis, which starts by itself when a task moves to review (`data/review_jobs/`);
+  - an Ergo re-author from the expert's notes, capped at `REVIEW_REAUTHOR_CAP_USD`, followed by a pod regrade of
+    gold, the starter and the earlier hand-ins (`breaker_loop/rounds/<loop>_rfix<n>/`, new bundle under
+    `tasks/_ergo_night/`);
+  - the same plus a rerun with `REVIEW_RERUN_RUNG`.
+- `/api/review/chat` is the "Discuss with Claude" panel (`orchestrator/review_claude.py`).
 
 ## Where run data lives
 
@@ -191,7 +199,10 @@ saves its result to `rounds/<loop>/round_<n>/state.json`, and a re-run skips ste
 outputs under `breaker_loop/rounds/<loop>/`. Each round's `state.json`, ledgers, notes and logs stay in git.
 
 **SQLite (`data/runs.db`).** `scripts/index_runs.py` copies each finished run folder into one SQLite file. The
-dashboard reads a run from its folder while that folder exists, and from SQLite afterwards; it never calls R2.
+dashboard reads a run from its folder while that folder exists, and from SQLite afterwards. It calls R2 only
+when you press **Fetch files from R2** on an outside run (or move a task to Expert review). That restores the run's
+task bundle (starter, grader, gold) into its own place, so the Files tab can list it
+(`orchestrator/run_bundle.py`). Start the dashboard from a shell that has the `R2_*` keys for this to work.
 The file holds, per run:
 
 - `run.json`;

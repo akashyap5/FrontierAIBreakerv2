@@ -1,5 +1,5 @@
 """The expert review list: breaker tasks handed to a human expert, with Claude's fairness notes and the
-expert's reviewed flag and improvement notes. Stored as breaker_loop/expert_review.json (kept in git);
+expert's reviewed flag, improvement notes and approval (Submit moves a task to the Expert approved tab). Stored as breaker_loop/expert_review.json (kept in git);
 the dashboard's Expert review tab reads and edits it."""
 import json
 import os
@@ -12,11 +12,12 @@ PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REVIEW_PATH = os.path.join(PROJECT_ROOT, "breaker_loop", "expert_review.json")
 REVIEW_DOC = ("Breaker tasks for expert review. key = '<breaker loop> <task code>' as in run titles "
               "'[BREAKER LOOP <loop>] <CODE> ...'; aliases are other keys of the same task version. fairness_notes "
-              "and verdict are Claude's grader critique; reviewed and improvement_notes are the expert's.")
+              "and verdict are Claude's grader critique; reviewed, improvement_notes and approved are the expert's.")
 TIME_FORMAT = "%Y-%m-%d %H:%M"
 KEY_MAX_CHARS = 200
 NOTES_MAX_CHARS = 20_000
-EXPERT_FIELDS = {"reviewed": bool, "improvement_notes": str}   # what the page may change on an entry
+EXPERT_FIELDS = {"reviewed": bool, "improvement_notes": str, "approved": bool}   # what the page may change on an entry
+VERDICTS = ("fair", "fair with caveats", "questionable", "unfair")   # Claude's fairness verdicts, as the page colours them
 _file_lock = threading.Lock()
 
 
@@ -40,15 +41,19 @@ def add_task(key, label):
 
 
 def update_task(key, changes):
-    """Set the expert's fields (reviewed, improvement_notes) on one listed task."""
+    """Set the expert's fields (reviewed, improvement_notes, approved) on one listed task. Approving also stamps
+    approved_at; taking approval back clears it."""
     key = checked_key(key)
     with _file_lock:
         review = load_review()
         entry = find_entry(review, key)
         if entry is None:
             raise ExpertReviewError(f"{key} is not in the review list")
-        entry.update(checked_changes(changes))
+        accepted = checked_changes(changes)
+        entry.update(accepted)
         entry["updated_at"] = time.strftime(TIME_FORMAT)
+        if "approved" in accepted:
+            entry["approved_at"] = entry["updated_at"] if accepted["approved"] else ""
         save_review(review)
         return review
 
@@ -59,6 +64,38 @@ def remove_task(key):
     with _file_lock:
         review = load_review()
         review["tasks"] = [entry for entry in review["tasks"] if entry["key"] != key]
+        save_review(review)
+        return review
+
+
+def set_analysis(key, verdict, fairness_notes):
+    """Write Claude's verdict and fairness notes on a listed task (from a review analysis job)."""
+    if verdict not in VERDICTS:
+        raise ExpertReviewError(f"unknown verdict {verdict!r}")
+    return edit_entry(key, lambda entry: entry.update({"verdict": verdict, "fairness_notes": str(fairness_notes)[:NOTES_MAX_CHARS],
+                                                       "analysed_at": time.strftime(TIME_FORMAT)}))
+
+
+def add_alias(key, alias):
+    """List another review key (e.g. a re-authored loop of the same task) under this entry, so its runs show here."""
+    return edit_entry(key, lambda entry: entry["aliases"].append(alias) if alias not in entry["aliases"] else None)
+
+
+def add_job(key, job_dir, kind):
+    """Record a review job (analysis or re-author) on the entry; its live status is read from the job folder."""
+    job = {"kind": kind, "job_dir": job_dir, "started_at": time.strftime(TIME_FORMAT)}
+    return edit_entry(key, lambda entry: entry.setdefault("jobs", []).append(job))
+
+
+def edit_entry(key, change):
+    """Apply change(entry) to one listed task and save."""
+    key = checked_key(key)
+    with _file_lock:
+        review = load_review()
+        entry = find_entry(review, key)
+        if entry is None:
+            raise ExpertReviewError(f"{key} is not in the review list")
+        change(entry)
         save_review(review)
         return review
 

@@ -40,6 +40,10 @@ breaker_loop/rounds/*/bundles/
 breaker_loop/rounds/*/built/
 breaker_loop/rounds/*/pi_r1/
 breaker_loop/rounds/*/void_codex_config_flag/
+# Expert-review re-author jobs (scripts/review_job.py): Ergo's copy of the bundle, its pi workspace, regraded boards
+breaker_loop/rounds/*/fix_bundle/
+breaker_loop/rounds/*_rfix*/pi_*/
+breaker_loop/rounds/*/regrade/
 tasks/_ergo_night/*
 # the breaker loop imports its graders and packagers from here: code, so it stays in git
 !tasks/_ergo_night/learnable/

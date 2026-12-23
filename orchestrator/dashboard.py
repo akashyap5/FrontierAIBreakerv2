@@ -12,8 +12,8 @@ from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
-from orchestrator import diagnose, expert_review
-from orchestrator.errors import DiagnoseError, ExpertReviewError
+from orchestrator import diagnose, expert_review, review_claude, review_context, review_jobs, run_bundle
+from orchestrator.errors import DiagnoseError, ExpertReviewError, RunBundleError
 from orchestrator.run_store import RunStore
 
 # ---- paths -------------------------------------------------------------------------------------------------
@@ -368,6 +368,8 @@ def build_state():
     curation = load_curation()
     runs = [run for run in (load_run(run_name, curation) for run_name in list_run_names()) if run is not None]
     external = external_attempts_not_in_runs(curation.get("external", {}), {run["run_id"] for run in runs})
+    for run in runs:
+        run["bundle"] = run_bundle.bundle_status(run["run_id"], run)
     return {"runs": runs, "external": external, "tools": tool_options(), "stages": PIPELINE_STAGES,
             "now": time.time(), "ladder": default_ladder(), "launcher": launcher_status()}
 
@@ -652,12 +654,82 @@ REVIEW_ACTIONS = {
 }
 
 
-def review_reply(path, body):
-    """Apply one change to the expert review list: (HTTP status, the whole list or an error)."""
+def bundle_files_reply(run_id):
+    """(HTTP status, the outside run's bundle folder and its file list) when the bundle is on disk."""
+    status = run_bundle.bundle_status(run_id, read_run_info(run_id) or {})
+    if not status or not status["is_local"]:
+        return HTTPStatus.NOT_FOUND, {"error": "the task bundle is not on this machine", "bundle": status}
+    return HTTPStatus.OK, {"bundle": status, "files": run_bundle.list_bundle_files(status["bundle_dir"])}
+
+
+def bundle_file_reply(run_id, relative_path):
+    """(HTTP status, {path, text}) for one file of the outside run's local bundle."""
+    status = run_bundle.bundle_status(run_id, read_run_info(run_id) or {})
+    if not status or not status["is_local"]:
+        return HTTPStatus.NOT_FOUND, {"error": "the task bundle is not on this machine"}
     try:
-        return HTTPStatus.OK, REVIEW_ACTIONS[path](body)
+        return HTTPStatus.OK, {"path": relative_path, "text": run_bundle.read_bundle_file(status["bundle_dir"], relative_path, BUNDLE_FILE_MAX_CHARS)}
+    except RunBundleError as e:
+        return HTTPStatus.NOT_FOUND, {"error": str(e)}
+
+
+def fetch_reply(body):
+    """(HTTP status, queued run ids) after starting to restore the bundles of the named outside runs from R2."""
+    run_ids = [run_id for run_id in body.get("runs") or [] if isinstance(run_id, str) and SAFE_ID_PATTERN.match(run_id)]
+    runs = {run_id: info for run_id, info in ((run_id, read_run_info(run_id)) for run_id in run_ids) if info and info.get("source")}
+    if not runs:
+        return HTTPStatus.BAD_REQUEST, {"error": "no outside runs named"}
+    return HTTPStatus.OK, {"queued": run_bundle.start_fetch(runs)}
+
+
+def review_reply(path, body):
+    """Apply one change to the expert review list: (HTTP status, the whole list with job states, or an error). A task
+    newly moved into review without fairness notes gets a Claude analysis job."""
+    try:
+        review = REVIEW_ACTIONS[path](body)
+        if path == "/api/review/add":
+            start_analysis_if_missing(body.get("key"))
+        return HTTPStatus.OK, review_jobs.attach_job_status(expert_review.load_review())
     except ExpertReviewError as e:
         return HTTPStatus.BAD_REQUEST, {"error": str(e)}
+
+
+def start_analysis_if_missing(key):
+    """Start Claude's analysis of a review task that has no fairness notes and no analysis yet."""
+    entry = expert_review.find_entry(expert_review.load_review(), key)
+    if entry and not entry.get("fairness_notes") and not any(job["kind"] == "analysis" for job in entry.get("jobs", [])):
+        review_jobs.start_job("analysis", review_context.build_context(entry, state()["runs"]))
+
+
+def review_job_reply(body):
+    """(HTTP status, the review list) after starting an analysis or re-author job on one review task."""
+    entry = expert_review.find_entry(expert_review.load_review(), str(body.get("key", "")))
+    run_id = body.get("run")
+    if entry is None:
+        return HTTPStatus.BAD_REQUEST, {"error": "not in the review list"}
+    if run_id is not None and not (isinstance(run_id, str) and SAFE_ID_PATTERN.match(run_id)):
+        return HTTPStatus.BAD_REQUEST, {"error": "bad run id"}
+    try:
+        review_jobs.start_job(body.get("kind"), review_context.build_context(entry, state()["runs"], run_id))
+    except ExpertReviewError as e:
+        return HTTPStatus.BAD_REQUEST, {"error": str(e)}
+    return HTTPStatus.OK, review_jobs.attach_job_status(expert_review.load_review())
+
+
+def review_chat_reply(body):
+    """(HTTP status, Claude's reply) for one review-chat message about a task in review."""
+    entry = expert_review.find_entry(expert_review.load_review(), str(body.get("key", "")))
+    message, session_id = str(body.get("message", "")).strip(), body.get("session_id") or None
+    if entry is None:
+        return HTTPStatus.BAD_REQUEST, {"error": "not in the review list"}
+    if session_id and not SESSION_ID_PATTERN.match(session_id):
+        return HTTPStatus.BAD_REQUEST, {"error": "bad session id"}
+    if not message or len(message) > DIAGNOSE_MESSAGE_MAX_CHARS:
+        return HTTPStatus.BAD_REQUEST, {"error": f"message must be 1-{DIAGNOSE_MESSAGE_MAX_CHARS} characters"}
+    try:
+        return HTTPStatus.OK, review_claude.answer(review_context.build_context(entry, state()["runs"]), message, session_id)
+    except DiagnoseError as e:
+        return HTTPStatus.BAD_GATEWAY, {"error": str(e)}
 
 
 # ---- HTTP server -------------------------------------------------------------------------------------------
@@ -678,7 +750,8 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
         self.wfile.write(payload)
 
     def do_GET(self):
-        """/ (the page), /api/state, /api/task?run=&task=, /api/render?run=&task=&file=, /api/log, /api/review."""
+        """/ (the page), /api/state, /api/task?run=&task=, /api/render?run=&task=&file=, /api/log, /api/review,
+        /api/bundle?run= and /api/bundle/file?run=&path= (an outside run's task bundle)."""
         url = urlparse(self.path)
         query = {key: values[0] for key, values in parse_qs(url.query).items()}
         if url.path == "/":
@@ -693,7 +766,9 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
         if url.path == "/api/log":
             return self.send_body(HTTPStatus.OK, {"log": launch_log_tail()})
         if url.path == "/api/review":
-            return self.send_body(HTTPStatus.OK, expert_review.load_review())
+            return self.send_body(HTTPStatus.OK, review_jobs.attach_job_status(expert_review.load_review()))
+        if url.path in ("/api/bundle", "/api/bundle/file"):
+            return self.send_bundle(url.path, query.get("run", ""), query.get("path", ""))
         self.send_body(HTTPStatus.NOT_FOUND, {"error": "not found"})
 
     def send_task_detail(self, run_id, task_id):
@@ -701,6 +776,14 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
         if not (SAFE_ID_PATTERN.match(run_id) and SAFE_ID_PATTERN.match(task_id)):
             return self.send_body(HTTPStatus.BAD_REQUEST, {"error": "bad id"})
         self.send_body(HTTPStatus.OK, task_detail(run_id, task_id))
+
+    def send_bundle(self, path, run_id, relative_path):
+        """An outside run's bundle file list, or one file of it, after checking the run id is a plain name."""
+        if not SAFE_ID_PATTERN.match(run_id):
+            return self.send_body(HTTPStatus.BAD_REQUEST, {"error": "bad id"})
+        if path == "/api/bundle":
+            return self.send_body(*bundle_files_reply(run_id))
+        self.send_body(*bundle_file_reply(run_id, relative_path))
 
     def send_board_render(self, run_id, task_id, file_name):
         """One SVG from a task's board_render folder, after checking every part of the path is a plain name."""
@@ -713,7 +796,8 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
         self.send_body(HTTPStatus.OK, content, SVG_CONTENT_TYPE)
 
     def do_POST(self):
-        """/api/launch, /api/stop, /api/diagnose and the /api/review/* edits, from this page only."""
+        """/api/launch, /api/stop, /api/diagnose, /api/fetch, the /api/review/* edits, /api/review/job (analysis or
+        re-author job) and /api/review/chat, from this page only."""
         if self.is_cross_origin():
             return self.send_body(HTTPStatus.FORBIDDEN, {"error": "cross-origin request refused"})
         body_length = int(self.headers.get("Content-Length") or 0)
@@ -727,6 +811,12 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
             return self.send_body(*stop())
         if self.path == "/api/diagnose":
             return self.send_body(*diagnose_reply(body))
+        if self.path == "/api/fetch":
+            return self.send_body(*fetch_reply(body))
+        if self.path == "/api/review/job":
+            return self.send_body(*review_job_reply(body))
+        if self.path == "/api/review/chat":
+            return self.send_body(*review_chat_reply(body))
         if self.path in REVIEW_ACTIONS:
             return self.send_body(*review_reply(self.path, body))
         self.send_body(HTTPStatus.NOT_FOUND, {"error": "not found"})

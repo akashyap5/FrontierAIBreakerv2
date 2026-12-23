@@ -46,11 +46,16 @@ def answer(run_id, task_id, attempt_name, message, session_id=None):
     cfg = Cfg.load()
     rollout_path = attempt_path(run_id, task_id, attempt_name)
     prompt = message if session_id else brief(run_id, task_id, attempt_name, rollout_path) + "\n\nUser: " + message
+    return ask_claude(prompt, session_id, cfg.DIAGNOSE_MODEL, cfg.DIAGNOSE_EFFORT, cfg.DIAGNOSE_TIMEOUT_S)
+
+
+def ask_claude(prompt, session_id, model, effort, timeout_s):
+    """One read-only headless Claude Code turn (a new session, or resuming one); returns parse_reply's dict."""
     try:       # the prompt goes on stdin: the tool-list flags would swallow a trailing prompt argument
-        completed = subprocess.run(claude_command(cfg, session_id), input=prompt, cwd=PROJECT_ROOT, env=subscription_env(),
-                                   capture_output=True, text=True, timeout=cfg.DIAGNOSE_TIMEOUT_S)
+        completed = subprocess.run(claude_command(model, effort, session_id), input=prompt, cwd=PROJECT_ROOT,
+                                   env=subscription_env(), capture_output=True, text=True, timeout=timeout_s)
     except subprocess.TimeoutExpired:
-        raise DiagnoseError(f"Claude did not answer within {cfg.DIAGNOSE_TIMEOUT_S} s")
+        raise DiagnoseError(f"Claude did not answer within {timeout_s} s")
     return parse_reply(completed)
 
 
@@ -97,10 +102,10 @@ def task_folder(run_id, task_id):
     return exported if os.path.isdir(os.path.join(PROJECT_ROOT, exported)) else os.path.join("runs", run_id, "tasks", task_id)
 
 
-def claude_command(cfg, session_id):
+def claude_command(model, effort, session_id):
     """The headless, read-only Claude Code command line (the prompt is sent on stdin)."""
-    command = [find_claude_binary(), "-p", "--output-format", "json", "--model", cfg.DIAGNOSE_MODEL,
-               "--effort", cfg.DIAGNOSE_EFFORT, "--allowedTools", READ_ONLY_TOOLS, "--disallowedTools", BLOCKED_TOOLS]
+    command = [find_claude_binary(), "-p", "--output-format", "json", "--model", model,
+               "--effort", effort, "--allowedTools", READ_ONLY_TOOLS, "--disallowedTools", BLOCKED_TOOLS]
     if session_id:
         command += ["--resume", session_id]
     return command
