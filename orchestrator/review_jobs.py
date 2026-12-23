@@ -12,6 +12,7 @@ import os
 import re
 import subprocess
 import sys
+import threading
 import time
 
 from orchestrator import expert_review, review_context
@@ -81,6 +82,7 @@ def launch(job_dir):
     with open(log_path, "a") as log:
         process = subprocess.Popen([sys.executable, JOB_SCRIPT, job_dir], cwd=PROJECT_ROOT, stdout=log,
                                    stderr=subprocess.STDOUT, start_new_session=True)
+    threading.Thread(target=process.wait, daemon=True).start()   # collect its exit, so a killed job reads as stopped
     update_status(job_dir, {"pid": process.pid})
 
 

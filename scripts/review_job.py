@@ -80,11 +80,12 @@ def fetch_task_files(job_dir, context):
     """Bring every run's bundle and output folder onto this machine (skipping what is already here)."""
     set_status(job_dir, step="fetching bundles and hand-ins from R2")
     for attempt in context["runs"]:
-        for path in (attempt.get("bundle_dir"), attempt.get("output_dir")):
-            if path:
-                try_fetch(path)
-        if not attempt.get("bundle_dir") and attempt.get("output_dir"):
+        if attempt.get("output_dir"):
+            try_fetch(attempt["output_dir"])
+        if not attempt.get("bundle_dir") and attempt.get("output_dir"):     # bundle_dir.txt is in the output folder
             attempt["bundle_dir"] = run_bundle.known_bundle_dir(attempt["run_id"], attempt)
+        if attempt.get("bundle_dir"):
+            try_fetch(attempt["bundle_dir"])
 
 
 def try_fetch(path):
