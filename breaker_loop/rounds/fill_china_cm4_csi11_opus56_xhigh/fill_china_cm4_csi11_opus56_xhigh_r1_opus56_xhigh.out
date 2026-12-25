@@ -1,0 +1,39 @@
+RUN fill_china_cm4_csi11_opus56_xhigh_r1_opus56_xhigh | status=pass | main_turns=17 handin_turns=0 stop_main=completed stop_handin=none wall_s=3513 flags=7 leak=none
+TOKENS in=36 out=43212 max_reply=15157 cache_w5m=0 cache_w1h=108249 cache_read=1079591
+COST api_equivalent_usd=$1.9463 reported_total_cost_usd=$1.9649
+GRADE passed=True reward=1.0
+    board_integrity value=None passed=True | only the two target nets' copper and regenerated zone fill differ
+    connectivity_camera_CSI1.D0_P value=None passed=True | pads joined by one tree/chain
+    max_width_camera_CSI1.D0_P value=0.15 passed=True | 
+    length_camera_CSI1.D0_P value=42.9433 passed=True | 
+    connectivity_camera_CSI1.D0_N value=None passed=True | pads joined by one tree/chain
+    max_width_camera_CSI1.D0_N value=0.15 passed=True | 
+    length_camera_CSI1.D0_N value=42.9433 passed=True | 
+    coupled_fraction_camera value=0.9802 passed=True | 
+    min_edge_gap_camera value=0.1796 passed=True | 
+    skew_camera value=6e-05 passed=True | 
+    return_vias_CSI1.D0_P value=None passed=True | {"count": 1, "worst_mm": 0.5920187219640795, "vias": [{"p": [113.6925, 148.2425], "nearest_gnd_mm": 0.592}]}
+    return_via_distance_CSI1.D0_P value=0.592 passed=True | 
+    return_vias_CSI1.D0_N value=None passed=True | {"count": 1, "worst_mm": 0.5927192534784053, "vias": [{"p": [113.6925, 147.5925], "nearest_gnd_mm": 0.5927}]}
+    return_via_distance_CSI1.D0_N value=0.5927 passed=True | 
+    reference_plane_CSI1.D0_P value=0.0 passed=True | 
+    reference_plane_CSI1.D0_N value=0.0 passed=True | 
+    impedance_diff_error_camera_B.Cu value=3.8562 passed=True | 
+    impedance_se_error_camera_B.Cu value=9.3413 passed=True | 
+    impedance_detail_camera_B.Cu value=None passed=True | {"layer": "B.Cu", "width": 0.15, "gap": 0.18, "below": 0.12, "above": 0.0, "epsilon_r": 4.2, "structure": "microstrip_bottom", "z_diff": 103.85621, "z_odd": 51.9281, "z_e
+    drc_new_errors value=0 passed=True | 
+    drc_new_detail value=None passed=True | []
+    drc_unconnected value=0 passed=True | 
+    drc_unconnected_detail value=None passed=True | {"kicad_unconnected": [], "nets_without_complete_path": []}
+    review_note value=None passed=True | Judgement-only items (reported, never graded): via-stub back-drilling, plane-void compensation, exact taper/arc aesthetics, FFC contact escape, general routing elegance. 
+FINAL: The CSI1 D0 pair is routed from J202 to J601, and the board is saved in `/sandbox/workspace/cm4-baseboard.kicad_pcb`. DRC shows no new violations (262 before and after, all from the supplied board), and nothing is left unconnected.
+
+| Item | Result |
+|---|---|
+| Trace width / gap | 0.15 mm / 0.18 mm on both layers, gap held constant except at the pad and via fan-outs |
+| Differential impedance | about 99.7 Ω, from a 2D field solve of this stack-up |
+| Length | 41.442 mm for both P and N, with no measurable skew |
+| Match to other CSI1 lanes | same as CLK, D1 and D2 (41.442 mm); D3 is 41.56 mm |
+| Layer changes | one via per net (0.45 mm pad, 0.1 mm drill), placed side by side |
+
+- **Route:** the pair leaves J202 on F.Cu, drops to B.Cu right beside the connector, then runs between lanes D1 and CLK to J601. It needed about 10 mm of extra length to match the other lanes. That is a gentle se

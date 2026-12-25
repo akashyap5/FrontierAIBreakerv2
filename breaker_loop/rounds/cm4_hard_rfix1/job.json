@@ -1,0 +1,20 @@
+{
+ "kind": "reauthor",
+ "key": "cm4_hard CM4-STK-H-1",
+ "state": "done",
+ "step": "finished",
+ "started_at": "2026-12-25 00:24",
+ "pid": 32348,
+ "ergo_cost_usd": 0.38,
+ "new_bundle": "tasks/_ergo_night/cm4_hard_rfix1/task_bundle",
+ "has_fix_report": false,
+ "regrade": {
+  "claude-fable-5-2-xhigh_20261214-060431": "FAIL 158/160: spacing_gap_ratio_DSI.D3_DSI.D3_N, spacing_signal_DSI.D3_DSI.D3_N",
+  "claude-opus-5-6-xhigh_20261221-184409": "PASS 160/160",
+  "gemini-4-neon-xhigh_20261214-074009": "FAIL 128/135: connectivity_DSI.D1_DSI.D1_P, connectivity_DSI.D1_DSI.D1_N, pair_geometry_DSI.D1, inter_lane_skew, inter_lane_skew_detail, drc_unconnected \u2026",
+  "gold": "PASS 160/160",
+  "starter": "FAIL 16/35: connectivity_DSI.D0_DSI.D0_P, connectivity_DSI.D0_DSI.D0_N, pair_geometry_DSI.D0, connectivity_DSI.D1_DSI.D1_P, connectivity_DSI.D1_DSI.D1_N, pair_geometry_DSI.D1 \u2026"
+ },
+ "message": "Ergo $0.38 -> tasks/_ergo_night/cm4_hard_rfix1/task_bundle. Regrade: claude-fable-5-2-xhigh_20261214-060431 FAIL 158/160: spacing_gap_ratio_DSI.D3_DSI.D3_N, spacing_signal_DSI.D3_DSI.D3_N; claude-opus-5-6-xhigh_20261221-184409 PASS 160/160; gemini-4-neon-xhigh_20261214-074009 FAIL 128/135: connectivity_DSI.D1_DSI.D1_P, connectivity_DSI.D1_DSI.D1_N, pair_geometry_DSI.D1, inter_lane_skew, inter_lane_skew_detail, drc_unconnected \u2026; gold PASS 160/160; starter FAIL 16/35: connectivity_DSI.D0_DSI.D0_P, connectivity_DSI.D0_DSI.D0_N, pair_geometry_DSI.D0, connectivity_DSI.D1_DSI.D1_P, connectivity_DSI.D1_DSI.D1_N, pair_geometry_DSI.D1 \u2026",
+ "finished_at": "2026-12-25 00:38"
+}

@@ -1,0 +1,55 @@
+RUN fill_china_kintex_tx01_opus56_xhigh_r1_opus56_xhigh | status=pass | main_turns=36 handin_turns=0 stop_main=completed stop_handin=none wall_s=848 flags=0 leak=none
+TOKENS in=72 out=86485 max_reply=10253 cache_w5m=0 cache_w1h=150098 cache_read=2870862
+COST api_equivalent_usd=$3.5049 reported_total_cost_usd=$3.5113
+GRADE passed=True reward=1.0
+    board_integrity value=None passed=True | only the four target nets' copper and regenerated zone fill differ
+    connectivity_fpga_PCIE_TX0_P value=None passed=True | pads joined by one tree/chain
+    max_width_fpga_PCIE_TX0_P value=0.31 passed=True | 
+    length_fpga_PCIE_TX0_P value=32.9091 passed=True | 
+    connectivity_fpga_PCIE_TX0_N value=None passed=True | pads joined by one tree/chain
+    max_width_fpga_PCIE_TX0_N value=0.31 passed=True | 
+    length_fpga_PCIE_TX0_N value=32.9091 passed=True | 
+    coupled_fraction_fpga value=0.9898 passed=True | 
+    min_edge_gap_fpga value=0.1998 passed=True | 
+    skew_fpga value=0.0 passed=True | 
+    connectivity_edge_PCIE_TX0_C_P value=None passed=True | pads joined by one tree/chain
+    max_width_edge_PCIE_TX0_C_P value=0.28 passed=True | 
+    length_edge_PCIE_TX0_C_P value=4.77 passed=True | 
+    connectivity_edge_PCIE_TX0_C_N value=None passed=True | pads joined by one tree/chain
+    max_width_edge_PCIE_TX0_C_N value=0.28 passed=True | 
+    length_edge_PCIE_TX0_C_N value=4.77 passed=True | 
+    min_edge_gap_edge value=0.72 passed=True | 
+    skew_edge value=0.0 passed=True | 
+    return_vias_PCIE_TX0_P value=None passed=True | {"count": 1, "worst_mm": 1.0, "vias": [{"p": [97.0, 98.0], "nearest_gnd_mm": 1.0}]}
+    return_via_distance_PCIE_TX0_P value=1.0 passed=True | 
+    return_vias_PCIE_TX0_N value=None passed=True | {"count": 1, "worst_mm": 1.0, "vias": [{"p": [98.0, 98.0], "nearest_gnd_mm": 1.0}]}
+    return_via_distance_PCIE_TX0_N value=1.0 passed=True | 
+    return_vias_PCIE_TX0_C_P value=None passed=True | no vias on this net
+    return_vias_PCIE_TX0_C_N value=None passed=True | no vias on this net
+    reference_plane_PCIE_TX0_P value=0.2 passed=True | 
+    reference_plane_detail_PCIE_TX0_P value=None passed=True | [{"start": 31.1541, "end": 31.3541, "layer": "B.Cu", "references": ["In4.Cu", "In6.Cu"], "samples": 352}]
+    reference_plane_PCIE_TX0_N value=0.2 passed=True | 
+    reference_plane_detail_PCIE_TX0_N value=None passed=True | [{"start": 31.1541, "end": 31.3541, "layer": "B.Cu", "references": ["In4.Cu", "In6.Cu"], "samples": 352}]
+    reference_plane_PCIE_TX0_C_P value=0.2004 passed=True | 
+    reference_plane_detail_PCIE_TX0_C_P value=None passed=True | [{"start": 0.01, "end": 0.2104, "layer": "B.Cu", "references": ["In4.Cu", "In6.Cu"], "samples": 319}]
+    reference_plane_PCIE_TX0_C_N value=0.2004 passed=True | 
+    reference_plane_detail_PCIE_TX0_C_N value=None passed=True | [{"start": 0.01, "end": 0.2104, "layer": "B.Cu", "references": ["In4.Cu", "In6.Cu"], "samples": 319}]
+    impedance_diff_error_fpga_B.Cu value=7.0515 passed=True | 
+    impedance_se_error_fpga_B.Cu value=13.5548 passed=True | 
+    impedance_detail_fpga_B.Cu value=None passed=True | {"layer": "B.Cu", "width": 0.31, "gap": 0.2, "below": 0.22071, "above": 0.0, "epsilon_r": 4.5, "structure": "microstrip_bottom", "z_diff": 92.05149, "z_odd": 46.02575, "z
+    impedance_note_edge value=None passed=True | no coupled section >= 2.0 mm: connector fan-out only; impedance is graded on longer controlled-impedance sections
+    drc_new_errors value=0 passed=True | 
+    drc_new_detail value=None passed=True | []
+    drc_unconnected value=0 passed=True | 
+    drc_unconnected_detail value=None passed=True | {"kicad_unconnected": [], "nets_without_complete_path": []}
+    review_note value=None passed=True | Judgement-only items (reported, never graded): via-stub back-drilling, plane-void compensation, exact taper/arc aesthetics, AC-cap orientation, general routing elegance. 
+FINAL: PCIe TX lane 0 is routed, and the finished board is saved at `/sandbox/workspace/kintex-pcie.kicad_pcb`. All four nets are connected, DRC shows no new violations (186 before, 186 after, all already on the supplied board), and nothing changed except the added copper.
+
+**Trace size for 85 Ω**
+- The default class size (0.2032 mm wide, 0.2032 mm gap) gives about 105 Ω on this board's outer layers, so I didn't use it.
+- I wrote a small 2D field solver and checked it against known formulas (within about 1%).
+- With **0.31 mm traces and a 0.20 mm gap** on B.Cu over the In6 GND plane, it gives **86.3 Ω**, or about 84.3 Ω with the 10 µm solder mask. Simpler formulas give 81–90 Ω for the same size.
+- I didn't change the `diff_pair` net class in the project file; the geometry is only in the copper.
+
+**FPGA to capacitors (`PCIE_TX0_P` / `PCIE_TX0_N`)**
+- **Layer change:** a 0.35/0.2 mm via in each F

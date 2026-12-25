@@ -1,0 +1,11 @@
+{
+ "kind": "reauthor",
+ "key": "kria_kiro KRIA-NETS-3",
+ "state": "failed",
+ "step": "stopped",
+ "started_at": "2026-12-24 21:20",
+ "pid": 25004,
+ "message": "Stopped by hand 12-24: nets skipped by name and exception tied to the gold file; relaunched with JETSON-ERG-1 as a sample.",
+ "ergo_cost_usd": 1.67,
+ "finished_at": "2026-12-24 22:34"
+}

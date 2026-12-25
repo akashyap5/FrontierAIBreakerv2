@@ -1,0 +1,22 @@
+{
+ "kind": "reauthor",
+ "key": "jetson_nets JETSON-NETS-2",
+ "state": "done",
+ "step": "finished",
+ "started_at": "2026-12-25 00:43",
+ "pid": 33666,
+ "ergo_cost_usd": 0.56,
+ "new_bundle": "tasks/_ergo_night/jetson_nets_rfix3/task_bundle",
+ "has_fix_report": false,
+ "regrade": {
+  "claude-fable-5-2-xhigh_20261214-110333": "FAIL 26/43: connectivity_module_tx0_PCIE2_TX0_P, connectivity_module_tx0_PCIE2_TX0_N, pair_geometry_module_tx0, connectivity_module_tx1_PCIE2_TX1_P, connectivity_module_tx1_PCIE2_TX1_N, pair_geometry_module_tx1 \u2026",
+  "claude-opus-5-6-xhigh_20261221-123526": "FAIL 158/168: spacing_gap_ratio_module_tx0_PCIE2_TX0_N, spacing_signal_module_tx0_PCIE2_TX0_N, spacing_gap_ratio_module_tx1_PCIE2_TX1_P, spacing_signal_module_tx1_PCIE2_TX1_P, spacing_gap_ratio_module_rx0_PCIE2_RX0_N, spacing_signal_module_rx0_PCIE2_RX0_N \u2026",
+  "gemini-4-neon-xhigh_20261215-163902": "FAIL 140/170: skew_module_tx0, skew_fraction_module_tx0, skew_module_tx1, skew_fraction_module_tx1, skew_module_rx0, skew_fraction_module_rx0 \u2026",
+  "gold": "PASS 169/169",
+  "gpt-6.3-astra-xhigh_20261215-195706": "FAIL 98/119: connectivity_module_rx0_PCIE2_RX0_P, connectivity_module_rx0_PCIE2_RX0_N, pair_geometry_module_rx0, connectivity_module_rx1_PCIE2_RX1_P, connectivity_module_rx1_PCIE2_RX1_N, pair_geometry_module_rx1 \u2026",
+  "gpt-6.3-astra-xhigh_20261215-203120": "FAIL 98/119: connectivity_module_rx0_PCIE2_RX0_P, connectivity_module_rx0_PCIE2_RX0_N, pair_geometry_module_rx0, connectivity_module_rx1_PCIE2_RX1_P, connectivity_module_rx1_PCIE2_RX1_N, pair_geometry_module_rx1 \u2026",
+  "starter": "FAIL 26/43: connectivity_module_tx0_PCIE2_TX0_P, connectivity_module_tx0_PCIE2_TX0_N, pair_geometry_module_tx0, connectivity_module_tx1_PCIE2_TX1_P, connectivity_module_tx1_PCIE2_TX1_N, pair_geometry_module_tx1 \u2026"
+ },
+ "message": "Ergo $0.56 -> tasks/_ergo_night/jetson_nets_rfix3/task_bundle. Regrade: claude-fable-5-2-xhigh_20261214-110333 FAIL 26/43: connectivity_module_tx0_PCIE2_TX0_P, connectivity_module_tx0_PCIE2_TX0_N, pair_geometry_module_tx0, connectivity_module_tx1_PCIE2_TX1_P, connectivity_module_tx1_PCIE2_TX1_N, pair_geometry_module_tx1 \u2026; claude-opus-5-6-xhigh_20261221-123526 FAIL 158/168: spacing_gap_ratio_module_tx0_PCIE2_TX0_N, spacing_signal_module_tx0_PCIE2_TX0_N, spacing_gap_ratio_module_tx1_PCIE2_TX1_P, spacing_signal_module_tx1_PCIE2_TX1_P, spacing_gap_ratio_module_rx0_PCIE2_RX0_N, spacing_signal_module_rx0_PCIE2_RX0_N \u2026; gemini-4-neon-xhigh_20261215-163902 FAIL 140/170: skew_module_tx0, skew_fraction_module_tx0, skew_module_tx1, skew_fraction_module_tx1, skew_module_rx0, skew_fraction_module_rx0 \u2026; gold PASS 169/169; gpt-6.3-astra-xhigh_20261215-195706 FAIL 98/119: connectivity_module_rx0_PCIE2_RX0_P, connectivity_module_rx0_PCIE2_RX0_N, pair_geometry_module_rx0, connectivity_module_rx1_PCIE2_RX1_P, connectivity_module_rx1_PCIE2_RX1_N, pair_geometry_module_rx1 \u2026; gpt-6.3-astra-xhigh_20261215-203120 FAIL 98/119: connectivity_module_rx0_PCIE2_RX0_P, connectivity_module_rx0_PCIE2_RX0_N, pair_geometry_module_rx0, connectivity_module_rx1_PCIE2_RX1_P, connectivity_module_rx1_PCIE2_RX1_N, pair_geometry_module_rx1 \u2026; starter FAIL 26/43: connectivity_module_tx0_PCIE2_TX0_P, connectivity_module_tx0_PCIE2_TX0_N, pair_geometry_module_tx0, connectivity_module_tx1_PCIE2_TX1_P, connectivity_module_tx1_PCIE2_TX1_N, pair_geometry_module_tx1 \u2026",
+ "finished_at": "2026-12-25 01:05"
+}

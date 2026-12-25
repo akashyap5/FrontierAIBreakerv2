@@ -1,0 +1,20 @@
+{
+ "kind": "reauthor",
+ "key": "thor_pcie THOR-PCIE-2",
+ "state": "done",
+ "step": "finished",
+ "started_at": "2026-12-23 00:49",
+ "pid": 84049,
+ "ergo_cost_usd": 1.41,
+ "new_bundle": "tasks/_ergo_night/thor_pcie_rfix2/task_bundle",
+ "has_fix_report": true,
+ "regrade": {
+  "claude-opus-5-6-xhigh_20261221-142959": "FAIL 168/176: broadside_signal_PCIe_{C5x4}.CLK+, adjacent_signal_overlap_PCIe_{C5x4}.CLK+, broadside_signal_PCIe_{C5x4}.CLK-, adjacent_signal_overlap_PCIe_{C5x4}.CLK-, impedance_within_1pct_clk_PCIe_{C5x4}.CLK+, impedance_tiers_clk_PCIe_{C5x4}.CLK+ \u2026",
+  "gemini-4-neon-xhigh_20261215-011532": "FAIL 153/174: coupled_fraction_tx2, skew_tx2, skew_fraction_tx2, coupled_fraction_clk, reference_plane_PCIe_{C5x4}.TX0+, reference_plane_PCIe_{C5x4}.TX0- \u2026",
+  "gold": "PASS 172/172",
+  "gpt-6.3-astra-xhigh_20261219-102250": "FAIL 172/176: reference_plane_PCIe_{C5x4}.TX0+, reference_plane_PCIe_{C5x4}.TX1-, reference_plane_PCIe_{C5x4}.TX2-, reference_plane_PCIe_{C5x4}.TX3+",
+  "starter": "FAIL 16/33: connectivity_tx0_PCIe_{C5x4}.TX0+, connectivity_tx0_PCIe_{C5x4}.TX0-, pair_geometry_tx0, connectivity_tx1_PCIe_{C5x4}.TX1+, connectivity_tx1_PCIe_{C5x4}.TX1-, pair_geometry_tx1 \u2026"
+ },
+ "message": "Ergo $1.41 -> tasks/_ergo_night/thor_pcie_rfix2/task_bundle. Regrade: claude-opus-5-6-xhigh_20261221-142959 FAIL 168/176: broadside_signal_PCIe_{C5x4}.CLK+, adjacent_signal_overlap_PCIe_{C5x4}.CLK+, broadside_signal_PCIe_{C5x4}.CLK-, adjacent_signal_overlap_PCIe_{C5x4}.CLK-, impedance_within_1pct_clk_PCIe_{C5x4}.CLK+, impedance_tiers_clk_PCIe_{C5x4}.CLK+ \u2026; gemini-4-neon-xhigh_20261215-011532 FAIL 153/174: coupled_fraction_tx2, skew_tx2, skew_fraction_tx2, coupled_fraction_clk, reference_plane_PCIe_{C5x4}.TX0+, reference_plane_PCIe_{C5x4}.TX0- \u2026; gold PASS 172/172; gpt-6.3-astra-xhigh_20261219-102250 FAIL 172/176: reference_plane_PCIe_{C5x4}.TX0+, reference_plane_PCIe_{C5x4}.TX1-, reference_plane_PCIe_{C5x4}.TX2-, reference_plane_PCIe_{C5x4}.TX3+; starter FAIL 16/33: connectivity_tx0_PCIe_{C5x4}.TX0+, connectivity_tx0_PCIe_{C5x4}.TX0-, pair_geometry_tx0, connectivity_tx1_PCIe_{C5x4}.TX1+, connectivity_tx1_PCIe_{C5x4}.TX1-, pair_geometry_tx1 \u2026",
+ "finished_at": "2026-12-23 02:03"
+}

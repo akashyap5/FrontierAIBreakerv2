@@ -1,0 +1,21 @@
+{
+ "kind": "reauthor",
+ "key": "thor_pcie THOR-PCIE-1",
+ "state": "done",
+ "step": "finished",
+ "started_at": "2026-12-23 00:44",
+ "pid": 83878,
+ "ergo_cost_usd": 0.77,
+ "new_bundle": "tasks/_ergo_night/thor_pcie_rfix1/task_bundle",
+ "has_fix_report": true,
+ "regrade": {
+  "claude-fable-5-2-high_20261214-180347": "FAIL 158/166: broadside_signal_PCIe_{C5x4}.CLK+, adjacent_signal_overlap_PCIe_{C5x4}.CLK+, broadside_signal_PCIe_{C5x4}.CLK-, adjacent_signal_overlap_PCIe_{C5x4}.CLK-, impedance_within_1pct_clk_PCIe_{C5x4}.CLK+, impedance_tiers_clk_PCIe_{C5x4}.CLK+ \u2026",
+  "claude-fable-5-2-high_20261214-182107": "FAIL 158/166: broadside_signal_PCIe_{C5x4}.CLK+, adjacent_signal_overlap_PCIe_{C5x4}.CLK+, broadside_signal_PCIe_{C5x4}.CLK-, adjacent_signal_overlap_PCIe_{C5x4}.CLK-, impedance_within_1pct_clk_PCIe_{C5x4}.CLK+, impedance_tiers_clk_PCIe_{C5x4}.CLK+ \u2026",
+  "claude-opus-5-6-xhigh_20261221-161741": "FAIL 164/168: spacing_gap_ratio_clk_PCIe_{C5x4}.CLK+, spacing_signal_clk_PCIe_{C5x4}.CLK+, spacing_gap_ratio_clk_PCIe_{C5x4}.CLK-, spacing_signal_clk_PCIe_{C5x4}.CLK-",
+  "gold": "PASS 168/168",
+  "gpt-6.3-astra-xhigh_20261214-203159": "FAIL 152/168: broadside_signal_PCIe_{C5x4}.RX0+, adjacent_signal_overlap_PCIe_{C5x4}.RX0+, broadside_signal_PCIe_{C5x4}.RX0-, adjacent_signal_overlap_PCIe_{C5x4}.RX0-, broadside_signal_PCIe_{C5x4}.RX2+, adjacent_signal_overlap_PCIe_{C5x4}.RX2+ \u2026",
+  "starter": "FAIL 16/33: connectivity_rx0_PCIe_{C5x4}.RX0+, connectivity_rx0_PCIe_{C5x4}.RX0-, pair_geometry_rx0, connectivity_rx1_PCIe_{C5x4}.RX1+, connectivity_rx1_PCIe_{C5x4}.RX1-, pair_geometry_rx1 \u2026"
+ },
+ "message": "Ergo $0.77 -> tasks/_ergo_night/thor_pcie_rfix1/task_bundle. Regrade: claude-fable-5-2-high_20261214-180347 FAIL 158/166: broadside_signal_PCIe_{C5x4}.CLK+, adjacent_signal_overlap_PCIe_{C5x4}.CLK+, broadside_signal_PCIe_{C5x4}.CLK-, adjacent_signal_overlap_PCIe_{C5x4}.CLK-, impedance_within_1pct_clk_PCIe_{C5x4}.CLK+, impedance_tiers_clk_PCIe_{C5x4}.CLK+ \u2026; claude-fable-5-2-high_20261214-182107 FAIL 158/166: broadside_signal_PCIe_{C5x4}.CLK+, adjacent_signal_overlap_PCIe_{C5x4}.CLK+, broadside_signal_PCIe_{C5x4}.CLK-, adjacent_signal_overlap_PCIe_{C5x4}.CLK-, impedance_within_1pct_clk_PCIe_{C5x4}.CLK+, impedance_tiers_clk_PCIe_{C5x4}.CLK+ \u2026; claude-opus-5-6-xhigh_20261221-161741 FAIL 164/168: spacing_gap_ratio_clk_PCIe_{C5x4}.CLK+, spacing_signal_clk_PCIe_{C5x4}.CLK+, spacing_gap_ratio_clk_PCIe_{C5x4}.CLK-, spacing_signal_clk_PCIe_{C5x4}.CLK-; gold PASS 168/168; gpt-6.3-astra-xhigh_20261214-203159 FAIL 152/168: broadside_signal_PCIe_{C5x4}.RX0+, adjacent_signal_overlap_PCIe_{C5x4}.RX0+, broadside_signal_PCIe_{C5x4}.RX0-, adjacent_signal_overlap_PCIe_{C5x4}.RX0-, broadside_signal_PCIe_{C5x4}.RX2+, adjacent_signal_overlap_PCIe_{C5x4}.RX2+ \u2026; starter FAIL 16/33: connectivity_rx0_PCIe_{C5x4}.RX0+, connectivity_rx0_PCIe_{C5x4}.RX0-, pair_geometry_rx0, connectivity_rx1_PCIe_{C5x4}.RX1+, connectivity_rx1_PCIe_{C5x4}.RX1-, pair_geometry_rx1 \u2026",
+ "finished_at": "2026-12-23 01:51"
+}

@@ -1,0 +1,20 @@
+{
+ "kind": "reauthor",
+ "key": "thor_close THOR-NETS-1",
+ "state": "done",
+ "step": "finished",
+ "started_at": "2026-12-25 03:16",
+ "pid": 40235,
+ "ergo_cost_usd": 0.25,
+ "new_bundle": "tasks/_ergo_night/thor_close_rfix1/task_bundle",
+ "has_fix_report": false,
+ "regrade": {
+  "gemini-4-neon-xhigh_20261218-094928": "FAIL 84/94: spacing_gap_share_cam1_csi0_clk_CAM1.CSI0_CLK-, spacing_signal_cam1_csi0_clk_CAM1.CSI0_CLK-, spacing_gap_share_cam1_csi1_d0_CAM1.CSI1_D0+, spacing_signal_cam1_csi1_d0_CAM1.CSI1_D0+, spacing_gap_share_cam1_csi1_d0_CAM1.CSI1_D0-, spacing_signal_cam1_csi1_d0_CAM1.CSI1_D0- \u2026",
+  "gold": "PASS 97/97",
+  "gpt-6.3-astra-xhigh_20261219-152316": "FAIL 90/94: spacing_gap_share_cam1_csi0_clk_CAM1.CSI0_CLK-, spacing_signal_cam1_csi0_clk_CAM1.CSI0_CLK-, spacing_gap_share_cam1_csi1_d0_CAM1.CSI1_D0+, spacing_signal_cam1_csi1_d0_CAM1.CSI1_D0+",
+  "starter": "FAIL 12/24: connectivity_cam1_csi0_clk_CAM1.CSI0_CLK+, connectivity_cam1_csi0_clk_CAM1.CSI0_CLK-, pair_geometry_cam1_csi0_clk, connectivity_cam1_csi1_d0_CAM1.CSI1_D0+, connectivity_cam1_csi1_d0_CAM1.CSI1_D0-, pair_geometry_cam1_csi1_d0 \u2026",
+  "claude-opus-5-6-xhigh_20261221-130651": "PASS 94/94"
+ },
+ "message": "Ergo $0.25 -> tasks/_ergo_night/thor_close_rfix1/task_bundle. Regrade: gemini-4-neon-xhigh_20261218-094928 FAIL 84/94: spacing_gap_share_cam1_csi0_clk_CAM1.CSI0_CLK-, spacing_signal_cam1_csi0_clk_CAM1.CSI0_CLK-, spacing_gap_share_cam1_csi1_d0_CAM1.CSI1_D0+, spacing_signal_cam1_csi1_d0_CAM1.CSI1_D0+, spacing_gap_share_cam1_csi1_d0_CAM1.CSI1_D0-, spacing_signal_cam1_csi1_d0_CAM1.CSI1_D0- \u2026; gold PASS 97/97; gpt-6.3-astra-xhigh_20261219-152316 FAIL 90/94: spacing_gap_share_cam1_csi0_clk_CAM1.CSI0_CLK-, spacing_signal_cam1_csi0_clk_CAM1.CSI0_CLK-, spacing_gap_share_cam1_csi1_d0_CAM1.CSI1_D0+, spacing_signal_cam1_csi1_d0_CAM1.CSI1_D0+; starter FAIL 12/24: connectivity_cam1_csi0_clk_CAM1.CSI0_CLK+, connectivity_cam1_csi0_clk_CAM1.CSI0_CLK-, pair_geometry_cam1_csi0_clk, connectivity_cam1_csi1_d0_CAM1.CSI1_D0+, connectivity_cam1_csi1_d0_CAM1.CSI1_D0-, pair_geometry_cam1_csi1_d0 \u2026; claude-opus-5-6-xhigh_20261221-130651 PASS 94/94",
+ "finished_at": "2026-12-25 03:39"
+}

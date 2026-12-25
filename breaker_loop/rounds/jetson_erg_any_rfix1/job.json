@@ -1,0 +1,21 @@
+{
+ "kind": "reauthor",
+ "key": "jetson_erg_any JETSON-ERG-1-ANY",
+ "state": "done",
+ "step": "finished",
+ "started_at": "2026-12-25 00:01",
+ "pid": 31273,
+ "ergo_cost_usd": 0.28,
+ "new_bundle": "tasks/_ergo_night/jetson_erg_any_rfix1/task_bundle",
+ "has_fix_report": false,
+ "regrade": {
+  "claude-fable-5-2-xhigh_20261211-092200": "FAIL 73/102: connectivity_module0_PCIE0_TX0_P, connectivity_module0_PCIE0_TX0_N, pair_geometry_module0, connectivity_m2_0_C_PCIE0_TX0_P, connectivity_m2_0_C_PCIE0_TX0_N, pair_geometry_m2_0 \u2026",
+  "claude-opus-5-6-xhigh_20261221-192639": "FAIL 72/102: skew_module0, skew_fraction_module0, coupled_fraction_m2_0, skew_m2_0, skew_fraction_m2_0, connectivity_module1_PCIE0_TX1_P \u2026",
+  "claude-opus-5-6-xhigh_20261222-132216": "FAIL 73/102: connectivity_module0_PCIE0_TX0_P, connectivity_module0_PCIE0_TX0_N, pair_geometry_module0, connectivity_m2_0_C_PCIE0_TX0_P, connectivity_m2_0_C_PCIE0_TX0_N, pair_geometry_m2_0 \u2026",
+  "gemini-4-neon-xhigh_20261211-111343": "FAIL 46/77: connectivity_module0_PCIE0_TX0_P, connectivity_module0_PCIE0_TX0_N, pair_geometry_module0, connectivity_m2_0_C_PCIE0_TX0_P, connectivity_m2_0_C_PCIE0_TX0_N, pair_geometry_m2_0 \u2026",
+  "gold": "PASS 243/243",
+  "starter": "FAIL 23/56: connectivity_module0_PCIE0_TX0_P, connectivity_module0_PCIE0_TX0_N, pair_geometry_module0, connectivity_m2_0_C_PCIE0_TX0_P, connectivity_m2_0_C_PCIE0_TX0_N, pair_geometry_m2_0 \u2026"
+ },
+ "message": "Ergo $0.28 -> tasks/_ergo_night/jetson_erg_any_rfix1/task_bundle. Regrade: claude-fable-5-2-xhigh_20261211-092200 FAIL 73/102: connectivity_module0_PCIE0_TX0_P, connectivity_module0_PCIE0_TX0_N, pair_geometry_module0, connectivity_m2_0_C_PCIE0_TX0_P, connectivity_m2_0_C_PCIE0_TX0_N, pair_geometry_m2_0 \u2026; claude-opus-5-6-xhigh_20261221-192639 FAIL 72/102: skew_module0, skew_fraction_module0, coupled_fraction_m2_0, skew_m2_0, skew_fraction_m2_0, connectivity_module1_PCIE0_TX1_P \u2026; claude-opus-5-6-xhigh_20261222-132216 FAIL 73/102: connectivity_module0_PCIE0_TX0_P, connectivity_module0_PCIE0_TX0_N, pair_geometry_module0, connectivity_m2_0_C_PCIE0_TX0_P, connectivity_m2_0_C_PCIE0_TX0_N, pair_geometry_m2_0 \u2026; gemini-4-neon-xhigh_20261211-111343 FAIL 46/77: connectivity_module0_PCIE0_TX0_P, connectivity_module0_PCIE0_TX0_N, pair_geometry_module0, connectivity_m2_0_C_PCIE0_TX0_P, connectivity_m2_0_C_PCIE0_TX0_N, pair_geometry_m2_0 \u2026; gold PASS 243/243; starter FAIL 23/56: connectivity_module0_PCIE0_TX0_P, connectivity_module0_PCIE0_TX0_N, pair_geometry_module0, connectivity_m2_0_C_PCIE0_TX0_P, connectivity_m2_0_C_PCIE0_TX0_N, pair_geometry_m2_0 \u2026",
+ "finished_at": "2026-12-25 00:19"
+}

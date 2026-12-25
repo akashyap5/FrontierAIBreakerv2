@@ -3,7 +3,10 @@
  "tasks": [
   {
    "key": "jetson_erg JETSON-ERG-1",
-   "aliases": [],
+   "aliases": [
+    "jetson_erg_rfix1 JETSON-ERG-1",
+    "jetson_erg_rfix2 JETSON-ERG-1"
+   ],
    "label": "JETSON-ERG-1 — Jetson Orin baseboard, four PCIe Gen3 TX lanes J15 → AC caps → M.2 J2 (16 nets)",
    "board": "Antmicro Jetson Orin baseboard",
    "verdict": "questionable",
@@ -11,12 +14,25 @@
    "reviewed": false,
    "improvement_notes": "",
    "added_at": "2026-12-22 09:51",
-   "updated_at": "2026-12-22 16:41"
+   "updated_at": "2026-12-22 16:41",
+   "jobs": [
+    {
+     "kind": "reauthor",
+     "job_dir": "breaker_loop/rounds/jetson_erg_rfix1",
+     "started_at": "2026-12-24 21:20"
+    },
+    {
+     "kind": "reauthor",
+     "job_dir": "breaker_loop/rounds/jetson_erg_rfix2",
+     "started_at": "2026-12-24 21:53"
+    }
+   ]
   },
   {
    "key": "jetson_erg_any JETSON-ERG-1-ANY",
    "aliases": [
-    "jetson_erg_any_fix JETSON-ERG-1-ANY"
+    "jetson_erg_any_fix JETSON-ERG-1-ANY",
+    "jetson_erg_any_rfix1 JETSON-ERG-1-ANY"
    ],
    "label": "JETSON-ERG-1-ANY — Jetson Orin baseboard, any one PCIe Gen3 TX lane J15 → AC cap → M.2 (4 nets)",
    "board": "Antmicro Jetson Orin baseboard",
@@ -25,23 +41,47 @@
    "reviewed": false,
    "improvement_notes": "",
    "added_at": "2026-12-22 09:51",
-   "updated_at": ""
+   "updated_at": "",
+   "jobs": [
+    {
+     "kind": "reauthor",
+     "job_dir": "breaker_loop/rounds/jetson_erg_any_rfix1",
+     "started_at": "2026-12-25 00:01"
+    }
+   ]
   },
   {
    "key": "jetson_nets JETSON-NETS-1",
-   "aliases": [],
+   "aliases": [
+    "jetson_nets_rfix1 JETSON-NETS-1",
+    "jetson_nets_rfix2 JETSON-NETS-1"
+   ],
    "label": "JETSON-NETS-1 — Jetson Orin baseboard, four PCIe Gen3 RX lanes + 100 MHz refclk, M.2 J2 → module J15 (10 nets)",
    "board": "Antmicro Jetson Orin baseboard",
    "verdict": "fair with caveats",
    "fairness_notes": "Route four PCIe Gen3 RX pairs and the refclk (10 nets) from M.2 J2 to J15 at 85 ohm on the recovered FR408HR stack-up. Stated: impedance tiers 89.0/97.0/98.9%. Hidden: 0.1% P/N skew (physical length plus via barrels), 2h spacing at every sample (0.40 mm on In3, 0.15 mm outer), reference gaps ≤0.30 mm, return vias, coupling ≥85%. Gold (original) passes 148/148. Its worst spacing ratio is 1.73 and its tightest skew 0.0715%, so the limits are achievable. This grader refills the board before the plane and spacing checks (oracle_grade.py:108), and the starter has no leaked via voids. Caveats: Ergo removed the designer's PCIe clearance block from the .kicad_dru, so visible DRC is 0.125 mm against a hidden 0.40 mm. The prompt says 'electrical lengths' without defining them. Opus matched delay (0.04–0.16 ps) and failed physical skew on RX0/RX2/CLK (0.12–0.21%), a possible interpretation artifact. Spacing values on the dashboard (e.g. '73.1%') are worst gap ratios, not length shares. All four models fail the hidden In3 spacing. Astra: only spacing, 0.13–0.36 mm. Fable: 0.16 mm, and skew 0.42–0.47%. Opus: 0.29 mm, pinches up to ~2 mm long. Neon: spacing plus RX2 skew. The spacing fails are real under the 2h rule; Opus's skew fails need the expert's call.\n\nHidden from the solver:\n• P/N skew ≤0.1% of pad-to-pad length, physical track outside pad/via lands plus via barrels (prompt: 'electrical lengths ... matched', no number)\n• Spacing ≥2 × dielectric height at every sample: 0.40 mm on In3.Cu, 0.15 mm on F.Cu/B.Cu (100% compliance; no share tier)\n• Reference plane: ≤0.30 mm longest unsupported interval\n• Same-span GND return via at every signal via; no broadside foreign signal\n• Coupled fraction ≥0.85 (centres within 0.50 mm); coupled edge gap ≥0.10 mm; length ≤120 mm\n\nGrader issues:\n• Skew is graded on physical length (oracle_grade.py:169) while the prompt says 'electrical lengths'. Opus deliberately delay-matched (RX2: 0.11 mm physical, 0.07 ps) and fails skew_rx0/rx2/clk at 0.120/0.212/0.138%\n• spacing_check treats foreign pads as zero-width points (si_checks.py:1005, sqrt of nm / 1e6): lenient near connector pins\n• Spacing is all-or-nothing (spacing_gap_ratio ≥1.0 at every sample). The grader reports only the worst ratio, so the expert cannot apply the ≥95% length-share precedent without re-measuring\n• Minor: zdiff2d raises on negative gap (zdiff2d.py:123); an overlapping P/N would crash grading rather than fail it\n\nSuggested fixes:\n• Define length as in JETSON-NETS-2's prompt, or grade delay skew\n• Report each net's length share below 2h and the closest approach, and consider a ≥95% share tier with a floor\n• Keep the designer's (commented) pcie_clearance note in the starter .kicad_dru, or accept that the hidden 0.40 mm is 3.2× the visible DRC rule as a deliberate lever\n• Fix the pad-width formula in spacing_check",
    "reviewed": false,
-   "improvement_notes": "",
+   "improvement_notes": "check both physical and electrical length in the grader. ",
    "added_at": "2026-12-22 09:51",
-   "updated_at": ""
+   "updated_at": "2026-12-23 00:20",
+   "jobs": [
+    {
+     "kind": "reauthor",
+     "job_dir": "breaker_loop/rounds/jetson_nets_rfix1",
+     "started_at": "2026-12-23 00:20"
+    },
+    {
+     "kind": "reauthor",
+     "job_dir": "breaker_loop/rounds/jetson_nets_rfix2",
+     "started_at": "2026-12-25 00:17"
+    }
+   ]
   },
   {
    "key": "jetson_nets JETSON-NETS-2",
-   "aliases": [],
+   "aliases": [
+    "jetson_nets_rfix3 JETSON-NETS-2"
+   ],
    "label": "JETSON-NETS-2 — Jetson Orin baseboard, PCIe2 x2 expansion link (2 TX, 2 RX, refclk) J15 → J11 (10 nets)",
    "board": "Antmicro Jetson Orin baseboard",
    "verdict": "fair with caveats",
@@ -49,35 +89,74 @@
    "reviewed": false,
    "improvement_notes": "",
    "added_at": "2026-12-22 09:51",
-   "updated_at": ""
+   "updated_at": "",
+   "jobs": [
+    {
+     "kind": "reauthor",
+     "job_dir": "breaker_loop/rounds/jetson_nets_rfix3",
+     "started_at": "2026-12-25 00:43"
+    }
+   ]
   },
   {
    "key": "thor_pcie THOR-PCIE-1",
-   "aliases": [],
+   "aliases": [
+    "thor_pcie_rfix1 THOR-PCIE-1",
+    "thor_pcie_rfix3 THOR-PCIE-1"
+   ],
    "label": "THOR-PCIE-1 — Jetson AGX Thor baseboard, M.2 Gen5 x4 RX lanes J13→J1 plus 100 MHz refclk, 85 Ω tiers",
    "board": "Antmicro Jetson AGX Thor baseboard",
    "verdict": "fair with caveats",
-   "fairness_notes": "The task asks for four Gen5 RX pairs from J13 to J1 plus the 100 MHz refclk, at 85 Ω. Stated: impedance tiers per net (1%: 93.5%, 5%: 98.3%, 10%: 98.6% of checked length), DRC and through vias. Hidden: 0.1% P/N skew (the prompt only says 'matched') and 2h spacing on 100% of length (0.176 mm outer, 0.40 mm In4/In5). Also hidden: broadside, reference ≤0.30 mm, return vias and coupling ≥0.85. The prompt does not say which layers are planes. Gold passes 148/148 with near-zero margin (RX3+ 1% share 0.9353 vs 0.935). The main issue is that the field solve uses the next copper layer as the reference. In4 is therefore solved against In5, a signal layer, while the broadside check treats In5 as signal. Because of this, Fable's CLK impedance fail (82.5 Ω on In4) and Astra's RX0/RX2 fails (83.8 Ω on In4) are contestable; the 12-14 operator note agrees. Each still has an uncontested hidden fail: broadside over CAN0.DIN/CAN1.DOUT on In5. Opus 5.6 is marked void on the dashboard after a KiCad crash; its regrade is FAIL 144/148. It failed the hidden In5 spacing on CLK-: 30.1% compliant, 0.12 mm to CAN0.DIN, a clear fail. CLK+ at 98.9% (0.396 mm) is a 4 µm miss.\n\nHidden from the solver:\n• P/N skew <=0.1% of pair length (prompt: 'matched' only)\n• 2h spacing on 100% of checked length (worst ratio >=1.0): 0.176 mm on F/B.Cu, 0.40 mm on In4/In5\n• broadside_signal: no foreign signal on the adjacent copper layer (e.g. CAN nets on In5 under an In4 route), crossings included\n• reference_plane <=0.30 mm unsupported\n• return_vias, coupled_fraction >=0.85, min coupled edge gap >=0.10 mm\n• Which layers are GND planes is not stated (In1/In3/In6/In8); the solver must infer it from the board\n\nGrader issues:\n• field_solve() takes heights to the adjacent copper layers as the stripline planes (oracle_src/si_checks.py:1131-1147 via layer_dielectric :192 / dielectric_gaps :215): In4 is solved against In5 and In5 against In4, both signal layers. Physically In4/In5 is a dual stripline between In3 and In6. Fable's and Astra's In4 impedance fails depend on this\n• Internal inconsistency: the same In5 copper is a reference plane for impedance but a signal layer for broadside_signal_check (oracle_src/si_checks.py:865)\n• broadside_signal_check flags any sample within trace footprint + 0.15 mm of an adjacent-layer signal, so an orthogonal crossing fails the same as a parallel run; CAN (≈1 Mb/s) aggressors are treated like high-speed nets\n• Gold margins are essentially zero by construction (RX3+ 0.935292 vs 0.935; CLK+ 0.939138), so any refill or version change could flip gold\n• Pads modelled as points in spacing_check (oracle_src/si_checks.py:997); lenient\n• Opus 5.6 attempt is still flagged void in the dashboard although the operator regraded it FAIL 144/148 (result_overrides.json)\n\nSuggested fixes:\n• Solve inner-layer impedance against the nearest declared GND planes (In1/In3/In6/In8) or state in the prompt that adjacent copper is treated as reference; recalibrate tiers from gold afterwards\n• Let broadside allow short near-orthogonal crossings (e.g. overlap length cap or angle test), or state the rule\n• State the plane layers in the prompt as THOR-PCIE-2 does\n• Clear the void flag on the Opus 5.6 attempt or record why it stays void",
+   "fairness_notes": "New-rule fails, sorted 12-25 (rule 39: ground above and below; rule 40: no signal on the next layer).\nGood fails: 2 boards. Questionable: 0.\n• Good: Fable 5.2 (its two runs are the same board). The whole CLK pair, about 32 mm per trace, is on In4 beside In5, a signal layer with no ground. It crosses 12 CAN and UART signals.\n• Good: Astra 6.3. RX0 (about 21 mm) and RX2 (about 14 mm) have the same problem. RX0 crosses 12 signals and RX2 crosses 4.\n\nEarlier analysis (before rules 39 and 40):\nThe task asks for four Gen5 RX pairs from J13 to J1 plus the 100 MHz refclk, at 85 Ω. Stated: impedance tiers per net (1%: 93.5%, 5%: 98.3%, 10%: 98.6% of checked length), DRC and through vias. Hidden: 0.1% P/N skew (the prompt only says 'matched') and 2h spacing on 100% of length (0.176 mm outer, 0.40 mm In4/In5). Also hidden: broadside, reference ≤0.30 mm, return vias and coupling ≥0.85. The prompt does not say which layers are planes. Gold passes 148/148 with near-zero margin (RX3+ 1% share 0.9353 vs 0.935). The main issue is that the field solve uses the next copper layer as the reference. In4 is therefore solved against In5, a signal layer, while the broadside check treats In5 as signal. Because of this, Fable's CLK impedance fail (82.5 Ω on In4) and Astra's RX0/RX2 fails (83.8 Ω on In4) are contestable; the 12-14 operator note agrees. Each still has an uncontested hidden fail: broadside over CAN0.DIN/CAN1.DOUT on In5. Opus 5.6 is marked void on the dashboard after a KiCad crash; its regrade is FAIL 144/148. It failed the hidden In5 spacing on CLK-: 30.1% compliant, 0.12 mm to CAN0.DIN, a clear fail. CLK+ at 98.9% (0.396 mm) is a 4 µm miss.\n\nHidden from the solver:\n• P/N skew <=0.1% of pair length (prompt: 'matched' only)\n• 2h spacing on 100% of checked length (worst ratio >=1.0): 0.176 mm on F/B.Cu, 0.40 mm on In4/In5\n• broadside_signal: no foreign signal on the adjacent copper layer (e.g. CAN nets on In5 under an In4 route), crossings included\n• reference_plane <=0.30 mm unsupported\n• return_vias, coupled_fraction >=0.85, min coupled edge gap >=0.10 mm\n• Which layers are GND planes is not stated (In1/In3/In6/In8); the solver must infer it from the board\n\nGrader issues:\n• field_solve() takes heights to the adjacent copper layers as the stripline planes (oracle_src/si_checks.py:1131-1147 via layer_dielectric :192 / dielectric_gaps :215): In4 is solved against In5 and In5 against In4, both signal layers. Physically In4/In5 is a dual stripline between In3 and In6. Fable's and Astra's In4 impedance fails depend on this\n• Internal inconsistency: the same In5 copper is a reference plane for impedance but a signal layer for broadside_signal_check (oracle_src/si_checks.py:865)\n• broadside_signal_check flags any sample within trace footprint + 0.15 mm of an adjacent-layer signal, so an orthogonal crossing fails the same as a parallel run; CAN (≈1 Mb/s) aggressors are treated like high-speed nets\n• Gold margins are essentially zero by construction (RX3+ 0.935292 vs 0.935; CLK+ 0.939138), so any refill or version change could flip gold\n• Pads modelled as points in spacing_check (oracle_src/si_checks.py:997); lenient\n• Opus 5.6 attempt is still flagged void in the dashboard although the operator regraded it FAIL 144/148 (result_overrides.json)\n\nSuggested fixes:\n• Solve inner-layer impedance against the nearest declared GND planes (In1/In3/In6/In8) or state in the prompt that adjacent copper is treated as reference; recalibrate tiers from gold afterwards\n• Let broadside allow short near-orthogonal crossings (e.g. overlap length cap or angle test), or state the rule\n• State the plane layers in the prompt as THOR-PCIE-2 does\n• Clear the void flag on the Opus 5.6 attempt or record why it stays void",
    "reviewed": false,
-   "improvement_notes": "",
+   "improvement_notes": "Whenever impedance is checked along the signal, make sure to check GND planes above and below exist.\n\nMake sure no signals are overlapping on adjacent layers.\n\nChange the grader.",
    "added_at": "2026-12-22 09:51",
-   "updated_at": ""
+   "updated_at": "2026-12-23 00:44",
+   "jobs": [
+    {
+     "kind": "reauthor",
+     "job_dir": "breaker_loop/rounds/thor_pcie_rfix1",
+     "started_at": "2026-12-23 00:44"
+    },
+    {
+     "kind": "reauthor",
+     "job_dir": "breaker_loop/rounds/thor_pcie_rfix3",
+     "started_at": "2026-12-25 01:47"
+    }
+   ]
   },
   {
    "key": "thor_pcie THOR-PCIE-2",
-   "aliases": [],
+   "aliases": [
+    "thor_pcie_rfix2 THOR-PCIE-2",
+    "thor_pcie_rfix4 THOR-PCIE-2"
+   ],
    "label": "THOR-PCIE-2 — Jetson AGX Thor baseboard, M.2 Gen5 x4 module-side TX lanes J1→AC caps plus 100 MHz refclk, 85 Ω tiers",
    "board": "Antmicro Jetson AGX Thor baseboard",
    "verdict": "questionable",
-   "fairness_notes": "The task asks for four Gen5 TX pairs from J1 to the AC-coupling caps C181-C188, plus the refclk, at 85 Ω. Stated: the same tier table (1% tier 93.9%), and that In1/In3/In6/In8 are the solid GND planes. Hidden: 0.1% skew, 100% 2h spacing, broadside, reference ≤0.30 mm, return vias and coupling ≥0.85. The cap pads get no breakout exemption. Gold passes 152/152 with zero margin on the CLK+ 1% share (0.9391 vs 0.939). The main problem is that the grader solves In4/In5 striplines against the adjacent copper layer. In5 is therefore In4's 'plane', which contradicts the prompt's own plane list. Opus 5.6's only stated fail is the CLK 1% tier (71.7%/71.9% vs 93.9%), caused by a ~9.7 mm In4 hop that solves to 82.5 Ω in the grader's model. A design made against In3/In6 would solve higher, so this fail is contestable. Its other fail is hidden broadside over CAN0.DIN (~1.4 mm, In5). Astra 6.3's only fails are reference_plane 0.3007-0.3053 vs 0.30 mm on four B.Cu legs, late in each leg. That is 1-5 µm over with a 0.02 mm sample step: borderline, at the limit of measurement resolution. Neon's broad fail (spacing, skew 0.111%, coupling 0.744, reference 0.34-0.43 mm) is a clean engineering fail.\n\nHidden from the solver:\n• P/N skew <=0.1% (prompt: 'matched')\n• 2h spacing on 100% of checked length: 0.176 mm on F/B.Cu, 0.40 mm on In4/In5\n• broadside_signal: no signal on the adjacent copper layer (In4 routes over In5 CAN nets fail)\n• reference_plane <=0.30 mm unsupported, including next to the AC-cap endpoints (caps have no 1.5 mm breakout exemption, only 0.5 mm impedance fan-out)\n• return_vias, coupled_fraction >=0.85, min coupled edge gap >=0.10 mm\n\nGrader issues:\n• Impedance model contradicts the prompt: field_solve() uses the adjacent copper layer as the plane (oracle_src/si_checks.py:1129-1145; heights from dielectric_gaps :213), so In4 is referenced to In5 although the prompt says only In1/In3/In6/In8 are planes. Opus 5.6's CLK 1% tier fail (In4 w 0.16/g 0.1215 -> 82.51 Ω) depends on this\n• reference_plane fails for Astra are 0.0007-0.0053 mm over 0.30 mm while samples are 0.02 mm apart (SAMPLE_STEP, oracle_src/si_checks.py:83; interval = last-first bad sample in reference_support :815); the 0.30 limit is a generic antipad allowance, not calibrated from gold (gold 0.0)\n• Astra's unsupported intervals are on B.Cu over In8 at d 29.1-44.6 mm (end of each leg), consistent with a plane void at the C181-C188 pads, which get no breakout exemption; not verified\n• broadside_signal_check treats any overlap (crossing or parallel) with any adjacent-layer signal, including slow CAN, as a fail (oracle_src/si_checks.py:863)\n• Gold CLK+ 1% share 0.939138 vs 0.939 tier: zero-margin calibration\n• Pads modelled as points in spacing_check (oracle_src/si_checks.py:995); lenient\n\nSuggested fixes:\n• Solve In4/In5 against In3/In6 (the stated planes), or say in the prompt that the adjacent signal layer is modelled as reference; regrade Opus 5.6 under the corrected model before counting its fail\n• Give the reference_plane check a tolerance of at least one sample step (e.g. 0.30 + 0.02 mm), or exclude the last 0.5 mm before a non-connector endpoint pad, or calibrate the limit from gold\n• Allow short orthogonal broadside crossings; keep parallel overlap as a fail\n• Treat Neon as the clean break; mark Astra borderline and Opus contestable in the tally",
+   "fairness_notes": "New-rule fails, sorted 12-25 (rule 39: ground above and below; rule 40: no signal on the next layer).\nGood fails: 1 board. Questionable: 0.\n• Good: Opus 5.6. About 9 mm of each CLK trace is on In4 beside In5, a signal layer with no ground, and it crosses four CAN signals.\n\nEarlier analysis (before rules 39 and 40):\nThe task asks for four Gen5 TX pairs from J1 to the AC-coupling caps C181-C188, plus the refclk, at 85 Ω. Stated: the same tier table (1% tier 93.9%), and that In1/In3/In6/In8 are the solid GND planes. Hidden: 0.1% skew, 100% 2h spacing, broadside, reference ≤0.30 mm, return vias and coupling ≥0.85. The cap pads get no breakout exemption. Gold passes 152/152 with zero margin on the CLK+ 1% share (0.9391 vs 0.939). The main problem is that the grader solves In4/In5 striplines against the adjacent copper layer. In5 is therefore In4's 'plane', which contradicts the prompt's own plane list. Opus 5.6's only stated fail is the CLK 1% tier (71.7%/71.9% vs 93.9%), caused by a ~9.7 mm In4 hop that solves to 82.5 Ω in the grader's model. A design made against In3/In6 would solve higher, so this fail is contestable. Its other fail is hidden broadside over CAN0.DIN (~1.4 mm, In5). Astra 6.3's only fails are reference_plane 0.3007-0.3053 vs 0.30 mm on four B.Cu legs, late in each leg. That is 1-5 µm over with a 0.02 mm sample step: borderline, at the limit of measurement resolution. Neon's broad fail (spacing, skew 0.111%, coupling 0.744, reference 0.34-0.43 mm) is a clean engineering fail.\n\nHidden from the solver:\n• P/N skew <=0.1% (prompt: 'matched')\n• 2h spacing on 100% of checked length: 0.176 mm on F/B.Cu, 0.40 mm on In4/In5\n• broadside_signal: no signal on the adjacent copper layer (In4 routes over In5 CAN nets fail)\n• reference_plane <=0.30 mm unsupported, including next to the AC-cap endpoints (caps have no 1.5 mm breakout exemption, only 0.5 mm impedance fan-out)\n• return_vias, coupled_fraction >=0.85, min coupled edge gap >=0.10 mm\n\nGrader issues:\n• Impedance model contradicts the prompt: field_solve() uses the adjacent copper layer as the plane (oracle_src/si_checks.py:1129-1145; heights from dielectric_gaps :213), so In4 is referenced to In5 although the prompt says only In1/In3/In6/In8 are planes. Opus 5.6's CLK 1% tier fail (In4 w 0.16/g 0.1215 -> 82.51 Ω) depends on this\n• reference_plane fails for Astra are 0.0007-0.0053 mm over 0.30 mm while samples are 0.02 mm apart (SAMPLE_STEP, oracle_src/si_checks.py:83; interval = last-first bad sample in reference_support :815); the 0.30 limit is a generic antipad allowance, not calibrated from gold (gold 0.0)\n• Astra's unsupported intervals are on B.Cu over In8 at d 29.1-44.6 mm (end of each leg), consistent with a plane void at the C181-C188 pads, which get no breakout exemption; not verified\n• broadside_signal_check treats any overlap (crossing or parallel) with any adjacent-layer signal, including slow CAN, as a fail (oracle_src/si_checks.py:863)\n• Gold CLK+ 1% share 0.939138 vs 0.939 tier: zero-margin calibration\n• Pads modelled as points in spacing_check (oracle_src/si_checks.py:995); lenient\n\nSuggested fixes:\n• Solve In4/In5 against In3/In6 (the stated planes), or say in the prompt that the adjacent signal layer is modelled as reference; regrade Opus 5.6 under the corrected model before counting its fail\n• Give the reference_plane check a tolerance of at least one sample step (e.g. 0.30 + 0.02 mm), or exclude the last 0.5 mm before a non-connector endpoint pad, or calibrate the limit from gold\n• Allow short orthogonal broadside crossings; keep parallel overlap as a fail\n• Treat Neon as the clean break; mark Astra borderline and Opus contestable in the tally",
    "reviewed": false,
-   "improvement_notes": "",
+   "improvement_notes": "Whenever impedance is checked along the signal, make sure to check GND planes above and below exist.\n\nMake sure no signals are overlapping on adjacent layers.",
    "added_at": "2026-12-22 09:51",
-   "updated_at": ""
+   "updated_at": "2026-12-23 00:47",
+   "jobs": [
+    {
+     "kind": "reauthor",
+     "job_dir": "breaker_loop/rounds/thor_pcie_rfix2",
+     "started_at": "2026-12-23 00:49"
+    },
+    {
+     "kind": "reauthor",
+     "job_dir": "breaker_loop/rounds/thor_pcie_rfix4",
+     "started_at": "2026-12-25 02:22"
+    }
+   ]
   },
   {
    "key": "thor_nets THOR-NETS-1",
-   "aliases": [],
+   "aliases": [
+    "thor_nets_rfix1 THOR-NETS-1"
+   ],
    "label": "THOR-NETS-1 — Jetson AGX Thor baseboard, 3 Camera-1 CSI-2 pairs J1→J11 with 0.1% pair-to-pair length match",
    "board": "Antmicro Jetson AGX Thor baseboard",
    "verdict": "fair",
@@ -85,11 +164,20 @@
    "reviewed": false,
    "improvement_notes": "",
    "added_at": "2026-12-22 09:51",
-   "updated_at": ""
+   "updated_at": "",
+   "jobs": [
+    {
+     "kind": "reauthor",
+     "job_dir": "breaker_loop/rounds/thor_nets_rfix1",
+     "started_at": "2026-12-25 02:46"
+    }
+   ]
   },
   {
    "key": "thor_close THOR-NETS-1",
-   "aliases": [],
+   "aliases": [
+    "thor_close_rfix1 THOR-NETS-1"
+   ],
    "label": "THOR-NETS-1 (close-the-corner) — Jetson AGX Thor baseboard, 3 Camera-1 CSI-2 pairs J1→J11 with the In2.Cu lower-left corner closed",
    "board": "Antmicro Jetson AGX Thor baseboard",
    "verdict": "fair",
@@ -97,95 +185,186 @@
    "reviewed": false,
    "improvement_notes": "",
    "added_at": "2026-12-22 09:51",
-   "updated_at": ""
+   "updated_at": "",
+   "jobs": [
+    {
+     "kind": "reauthor",
+     "job_dir": "breaker_loop/rounds/thor_close_rfix1",
+     "started_at": "2026-12-25 03:16"
+    }
+   ]
   },
   {
    "key": "kria_kiro KRIA-NETS-1",
-   "aliases": [],
+   "aliases": [
+    "kria_kiro_rfix6 KRIA-NETS-1"
+   ],
    "label": "KRIA-NETS-1 — Kria K26 devboard, PCIe Gen2 x1 to M.2 Key E (TX, RX, AC-cap split, 100 MHz refclk)",
    "board": "Antmicro Kria K26 devboard",
    "verdict": "unfair",
-   "fairness_notes": "Route 8 nets (4 pairs) J_SOM240 to M.2 J12, through vias only. Stated: 1/5/10% impedance tiers 93.7/96.9/98.0%, 0.1% skew, length convention. Hidden: pointwise 2h spacing (0.40 mm on In2), coupling >=85% within 0.50 mm centre spacing, 0.30 mm reference gaps, broadside, return vias. Gold passes, but only by 0.07% on the 1% tier (93.77% vs 93.7%). Grader bug: the In2 stripline is solved with one Er (4.3) and the prompt's Er 3.9 core above In2 is ignored (zdiff2d.py:11, si_checks.py:238-256). This is the bug that got KRIA-NETS-2 discarded (~1.7% low). All three solvers got the same systematic low reading: Opus 5.6's 0.14/0.20 mm solves 100.2 ohm in its own solver and 97.86 in the grader. Neon reads flat 97.76 and Astra has 59% within 1%. With the fix, gold's In2 pairs (99.6 now) would likely leave the 1% band (not re-run). coupled_fraction_pcie_m2c_c also fails all three on a 0.40 mm cap-to-connector stub (questionable). Real fails remain: hidden spacing, Opus 5.6 0.274 mm vs 0.40 (worst ratio 0.686; the dashboard's '68.6%' is this ratio, not a share), Neon 0.236 mm, Astra ratios 0.34-0.75, plus Astra's clock reference gap 0.78 mm. The breaks stand on spacing only.\n\nHidden from the solver:\n• Rule 18 spacing: edge gap >= 2 x dielectric height to any other signal, pointwise (100% of checked length): In2 0.40 mm, F.Cu 0.32, B.Cu 0.28, In4 0.29; gold's worst ratio 1.069\n• coupled_fraction >= 0.85 of the P leg with N centreline within 0.50 mm, also on the 0.45 mm pcie_m2c_c AC-cap stub\n• min_edge_gap >= 0.10 mm where coupled\n• reference_plane: <= 0.30 mm unsupported interval on a freshly refilled board\n• broadside_signal: no other signal directly above/below without a plane between\n• return_vias: a GND via on the same span at every target via\n• length_review flag at >105% of the original (review-only)\n\nGrader issues:\n• Single-dielectric stripline model: In2 is solved with Er 4.3 throughout, but the prompt says it sits between a 0.24 mm IS400 core (Er 3.9) and 0.20 mm 2116 prepreg (Er 4.3). Reads about 2% low (graders/tasks/_ergo_night/kria_kiro_r1/task_bundle/oracle/pcb_task/oracle_src/zdiff2d.py:11 'homogeneous dielectric'; si_checks.py:238-256 layer_dielectric picks the below-layer epsilon; si_checks.py:1185-1194 field_solve). The KRIA-NETS-2 grader was fixed for exactly this and that task was discarded; this bundle still carries the old solver\n• The 1% tier (si_checks.py:65, 93.7%) was calibrated on the biased solver; gold clears it by 0.07% (control_grades.json original M2C_N share 0.937716). A corrected solver would probably shift gold's In2 legs (min 99.63 ohm) above 101 ohm and fail gold. Unverified: no numpy locally\n• coupled_fraction_pcie_m2c_c (si_checks.py:74-75; oracle_grade.py:168-170) grades coupling on a 0.40-0.45 mm cap-to-connector stub that lies wholly inside J12's 1.5 mm breakout, where impedance and spacing are exempt. Opus 5.6, Neon and Astra all score 0.0 with straight stubs. Meeting it needs jogs, against the prompt's 'be economical' requirement\n• Latent: endpoint_node nearest-centre snapping (si_checks.py:496) is the same code that falsely disconnected KRIA-NETS-5 pads. It did not trigger here\n• Dashboard detail for the Opus 5.6 part-2 run (20261221-183913) shows part 1's starter-board connectivity failures, not the 103/115 grade. Use breaker_loop/rounds/fill_kria_kiro1_opus56_xhigh/*.resume.out\n\nSuggested fixes:\n• Swap in the two-dielectric zdiff2d/si_checks from KRIA-NETS-3/4/5, re-grade gold, then either re-derive the 1% tier from gold or drop it to the 5/10% tiers\n• Re-grade Opus 5.6, Neon and Astra with the fixed solver. Record the break as spacing-only if impedance then passes\n• Exempt the pcie_m2c_c stub from coupled_fraction (pairs shorter than about 1 mm, or inside breakout zones), or state the coupling requirement\n• Fix endpoint_node to prefer the pad a track end lies on over a nearer via centre\n• Point the dashboard detail for the resumed run at the part-2 grade",
+   "fairness_notes": "New-rule fails, sorted 12-25 (rule 39: ground above and below; rule 40: no signal on the next layer).\nGood fails: 1 board. Questionable: 0.\n• Good, but short: Astra 6.3. REFCLK3 runs 0.4-0.5 mm on F.Cu over a hole in the In1 ground, up to 0.42 mm from its edge. F.Cu has no second ground, so nothing covers it. The older reference-plane check fails there too.\n\nEarlier analysis (before rules 39 and 40):\nRoute 8 nets (4 pairs) J_SOM240 to M.2 J12, through vias only. Stated: 1/5/10% impedance tiers 93.7/96.9/98.0%, 0.1% skew, length convention. Hidden: pointwise 2h spacing (0.40 mm on In2), coupling >=85% within 0.50 mm centre spacing, 0.30 mm reference gaps, broadside, return vias. Gold passes, but only by 0.07% on the 1% tier (93.77% vs 93.7%). Grader bug: the In2 stripline is solved with one Er (4.3) and the prompt's Er 3.9 core above In2 is ignored (zdiff2d.py:11, si_checks.py:238-256). This is the bug that got KRIA-NETS-2 discarded (~1.7% low). All three solvers got the same systematic low reading: Opus 5.6's 0.14/0.20 mm solves 100.2 ohm in its own solver and 97.86 in the grader. Neon reads flat 97.76 and Astra has 59% within 1%. With the fix, gold's In2 pairs (99.6 now) would likely leave the 1% band (not re-run). coupled_fraction_pcie_m2c_c also fails all three on a 0.40 mm cap-to-connector stub (questionable). Real fails remain: hidden spacing, Opus 5.6 0.274 mm vs 0.40 (worst ratio 0.686; the dashboard's '68.6%' is this ratio, not a share), Neon 0.236 mm, Astra ratios 0.34-0.75, plus Astra's clock reference gap 0.78 mm. The breaks stand on spacing only.\n\nHidden from the solver:\n• Rule 18 spacing: edge gap >= 2 x dielectric height to any other signal, pointwise (100% of checked length): In2 0.40 mm, F.Cu 0.32, B.Cu 0.28, In4 0.29; gold's worst ratio 1.069\n• coupled_fraction >= 0.85 of the P leg with N centreline within 0.50 mm, also on the 0.45 mm pcie_m2c_c AC-cap stub\n• min_edge_gap >= 0.10 mm where coupled\n• reference_plane: <= 0.30 mm unsupported interval on a freshly refilled board\n• broadside_signal: no other signal directly above/below without a plane between\n• return_vias: a GND via on the same span at every target via\n• length_review flag at >105% of the original (review-only)\n\nGrader issues:\n• Single-dielectric stripline model: In2 is solved with Er 4.3 throughout, but the prompt says it sits between a 0.24 mm IS400 core (Er 3.9) and 0.20 mm 2116 prepreg (Er 4.3). Reads about 2% low (graders/tasks/_ergo_night/kria_kiro_r1/task_bundle/oracle/pcb_task/oracle_src/zdiff2d.py:11 'homogeneous dielectric'; si_checks.py:238-256 layer_dielectric picks the below-layer epsilon; si_checks.py:1185-1194 field_solve). The KRIA-NETS-2 grader was fixed for exactly this and that task was discarded; this bundle still carries the old solver\n• The 1% tier (si_checks.py:65, 93.7%) was calibrated on the biased solver; gold clears it by 0.07% (control_grades.json original M2C_N share 0.937716). A corrected solver would probably shift gold's In2 legs (min 99.63 ohm) above 101 ohm and fail gold. Unverified: no numpy locally\n• coupled_fraction_pcie_m2c_c (si_checks.py:74-75; oracle_grade.py:168-170) grades coupling on a 0.40-0.45 mm cap-to-connector stub that lies wholly inside J12's 1.5 mm breakout, where impedance and spacing are exempt. Opus 5.6, Neon and Astra all score 0.0 with straight stubs. Meeting it needs jogs, against the prompt's 'be economical' requirement\n• Latent: endpoint_node nearest-centre snapping (si_checks.py:496) is the same code that falsely disconnected KRIA-NETS-5 pads. It did not trigger here\n• Dashboard detail for the Opus 5.6 part-2 run (20261221-183913) shows part 1's starter-board connectivity failures, not the 103/115 grade. Use breaker_loop/rounds/fill_kria_kiro1_opus56_xhigh/*.resume.out\n\nSuggested fixes:\n• Swap in the two-dielectric zdiff2d/si_checks from KRIA-NETS-3/4/5, re-grade gold, then either re-derive the 1% tier from gold or drop it to the 5/10% tiers\n• Re-grade Opus 5.6, Neon and Astra with the fixed solver. Record the break as spacing-only if impedance then passes\n• Exempt the pcie_m2c_c stub from coupled_fraction (pairs shorter than about 1 mm, or inside breakout zones), or state the coupling requirement\n• Fix endpoint_node to prefer the pad a track end lies on over a nearer via centre\n• Point the dashboard detail for the resumed run at the part-2 grade",
    "reviewed": false,
    "improvement_notes": "",
    "added_at": "2026-12-22 09:51",
-   "updated_at": ""
+   "updated_at": "",
+   "jobs": [
+    {
+     "kind": "reauthor",
+     "job_dir": "breaker_loop/rounds/kria_kiro_rfix6",
+     "started_at": "2026-12-25 02:17"
+    }
+   ]
   },
   {
    "key": "kria_kiro KRIA-NETS-3",
-   "aliases": [],
+   "aliases": [
+    "kria_kiro_rfix3 KRIA-NETS-3"
+   ],
    "label": "KRIA-NETS-3 — Kria K26 devboard, DisplayPort main-link lanes DP0/DP1 (module side) plus MIPI CSI-2 lane HPA06",
    "board": "Antmicro Kria K26 devboard",
    "verdict": "fair with caveats",
-   "fairness_notes": "Route 6 nets: DP0/DP1 from the AC caps C6-C9 to J_SOM240, and HPA06 from J3 (B.Cu) to J_SOM240. Stated: per-net tiers. DP is 0/0/0, so DP impedance is ungraded. HPA06 needs only >=93.5/92.3% within 10%. Hidden: 0.1% skew (prompt says only 'matched in electrical length'), pointwise 2h spacing (0.24 F.Cu, 0.40 In2/In4, 0.508 In6/B.Cu), coupling >=85% within 0.50 mm, 0.30 mm reference gap (In6 is referenced to In5 only), broadside, return vias. Gold passes the final grader (95/95). The copper and stack-up grader bug was fixed 12-18 and the old runs were regraded (kria_nets3_regrade/grades*.json). The dashboard detail for those runs still shows old-grader impedance fails; ignore them. Caveat: the prompt calls the stack-up 'the recovered 100-ohm stack-up used by the original', but the grader's own control solves the original at 110-134 ohm (DP) and 106-131 (HPA06). The 0.508 mm spacing on In6/B.Cu comes from this fitted 0.254 mm dielectric. Fails, all on HPA06 spacing and real: Astra ratio 0.32 (0.13 mm on B.Cu). Opus 5.5 ratio 0.28 plus broadside over MIO12 and a 0.38 mm reference gap. Neon is narrower (0.82 on In2, 0.94 on B.Cu). Opus 5.6: DP0/DP1/HPA06 coupled only 45.6/23.4/72.1%, unreferenced intervals of 0.93/0.38 mm (not percentages), broadside, HPA06_N 0.177 mm vs 0.508.\n\nHidden from the solver:\n• 0.1% P/N skew over pad-to-pad track plus via barrels; the prompt says 'matched in electrical length' with no number\n• Rule 18 spacing pointwise (worst ratio >= 1.0): 0.240 mm F.Cu, 0.400 mm In2/In4, 0.508 mm In6/B.Cu; gold's HPA06_N worst ratio is 1.09\n• coupled_fraction >= 0.85 with N centreline within 0.50 mm\n• reference_plane <= 0.30 mm unsupported; In6.Cu is referenced only to In5.Cu and B.Cu only to In6.Cu (si_checks.py:117)\n• broadside_signal and return_vias as in the other Kria tasks\n• length_review flag at >105% of the original (review-only)\n\nGrader issues:\n• The prompt's '100-ohm stack-up' claim contradicts the grader's control: the original solves at min 110.16 ohm on DP and 105.87 on HPA06 (handin control_grades.json). REVIEW_RULES.md still quotes the pre-fix 101.3/100.6 ohm. Harmless for scoring because the DP tiers are 0 (graders/tasks/_ergo_night/kria_kiro_r3/task_bundle/oracle/pcb_task/oracle_src/si_checks.py:65-74), but the stack-up (and the 2h spacing derived from it) is a fit, not the board's real build\n• Dashboard details for the 12-18 Opus 5.5, Astra and Neon runs still carry the old grader's impedance fails (tiers 0.6/93.2/94.4, 35 um inner copper); the valid grades are breaker_loop/rounds/kria_nets3_regrade/grades.json and grades_opus.json\n• Opus 5.6 operator note reads reference_plane values as percentages ('92.7%/38.3% vs 30%'); they are unsupported interval lengths of 0.927/0.383 mm vs 0.30 mm\n• HPA06_P for Opus 5.6 includes a 0.5073 vs 0.508 mm violation (sub-micron). The fail stands only because its worst ratio is 0.939 (0.477 mm) and HPA06_N is 0.177 mm\n• Stale text: REVIEW_RULES title says 'DisplayPort and M.2 USB'; the ledger's B2/B6/B11 levers (0.6/93.2/94.4 tiers, DP1 gap trap) no longer apply\n• Latent endpoint_node snapping bug present (si_checks.py:593)\n\nSuggested fixes:\n• State plainly that the stack-up is a fitted model and that DP impedance is not graded, or re-fit the stack so the original lands near 100 ohm and restore DP tiers\n• Define 'matched' as physical pad-to-pad length within 0.1% (or grade delay), so the skew check matches the wording\n• Give the spacing check a small absolute tolerance (for example 1 um) so sub-micron arc and chord readings cannot fail a net alone\n• Point the dashboard at the regrade JSONs for the 12-18 runs\n• Fix endpoint_node snapping before further runs",
-   "reviewed": false,
+   "fairness_notes": "New-rule fails, sorted 12-25 (rule 39: ground above and below; rule 40: no signal on the next layer).\nGood fails: 2 boards. Questionable: 0.\n• Good: Opus 5.5. HPA06 has 3.8 mm (P) and 5.6 mm (N) without the needed ground, 0.4-0.7 mm of it with no ground on either side. It crosses MIO12_FWUEN_C2M_L, the PL_3V3 power track and its own partner trace.\n• Good: Opus 5.6. HPA06 has 4.1 mm (P) and 3.5 mm (N) without the needed ground, 0.8-1.2 mm of it with no ground on either side. It crosses MIO12_FWUEN_C2M_L and PL_3V3.\n\nEarlier analysis (before rules 39 and 40):\nRoute 6 nets: DP0/DP1 from the AC caps C6-C9 to J_SOM240, and HPA06 from J3 (B.Cu) to J_SOM240. Stated: per-net tiers. DP is 0/0/0, so DP impedance is ungraded. HPA06 needs only >=93.5/92.3% within 10%. Hidden: 0.1% skew (prompt says only 'matched in electrical length'), pointwise 2h spacing (0.24 F.Cu, 0.40 In2/In4, 0.508 In6/B.Cu), coupling >=85% within 0.50 mm, 0.30 mm reference gap (In6 is referenced to In5 only), broadside, return vias. Gold passes the final grader (95/95). The copper and stack-up grader bug was fixed 12-18 and the old runs were regraded (kria_nets3_regrade/grades*.json). The dashboard detail for those runs still shows old-grader impedance fails; ignore them. Caveat: the prompt calls the stack-up 'the recovered 100-ohm stack-up used by the original', but the grader's own control solves the original at 110-134 ohm (DP) and 106-131 (HPA06). The 0.508 mm spacing on In6/B.Cu comes from this fitted 0.254 mm dielectric. Fails, all on HPA06 spacing and real: Astra ratio 0.32 (0.13 mm on B.Cu). Opus 5.5 ratio 0.28 plus broadside over MIO12 and a 0.38 mm reference gap. Neon is narrower (0.82 on In2, 0.94 on B.Cu). Opus 5.6: DP0/DP1/HPA06 coupled only 45.6/23.4/72.1%, unreferenced intervals of 0.93/0.38 mm (not percentages), broadside, HPA06_N 0.177 mm vs 0.508.\n\nHidden from the solver:\n• 0.1% P/N skew over pad-to-pad track plus via barrels; the prompt says 'matched in electrical length' with no number\n• Rule 18 spacing pointwise (worst ratio >= 1.0): 0.240 mm F.Cu, 0.400 mm In2/In4, 0.508 mm In6/B.Cu; gold's HPA06_N worst ratio is 1.09\n• coupled_fraction >= 0.85 with N centreline within 0.50 mm\n• reference_plane <= 0.30 mm unsupported; In6.Cu is referenced only to In5.Cu and B.Cu only to In6.Cu (si_checks.py:117)\n• broadside_signal and return_vias as in the other Kria tasks\n• length_review flag at >105% of the original (review-only)\n\nGrader issues:\n• The prompt's '100-ohm stack-up' claim contradicts the grader's control: the original solves at min 110.16 ohm on DP and 105.87 on HPA06 (handin control_grades.json). REVIEW_RULES.md still quotes the pre-fix 101.3/100.6 ohm. Harmless for scoring because the DP tiers are 0 (graders/tasks/_ergo_night/kria_kiro_r3/task_bundle/oracle/pcb_task/oracle_src/si_checks.py:65-74), but the stack-up (and the 2h spacing derived from it) is a fit, not the board's real build\n• Dashboard details for the 12-18 Opus 5.5, Astra and Neon runs still carry the old grader's impedance fails (tiers 0.6/93.2/94.4, 35 um inner copper); the valid grades are breaker_loop/rounds/kria_nets3_regrade/grades.json and grades_opus.json\n• Opus 5.6 operator note reads reference_plane values as percentages ('92.7%/38.3% vs 30%'); they are unsupported interval lengths of 0.927/0.383 mm vs 0.30 mm\n• HPA06_P for Opus 5.6 includes a 0.5073 vs 0.508 mm violation (sub-micron). The fail stands only because its worst ratio is 0.939 (0.477 mm) and HPA06_N is 0.177 mm\n• Stale text: REVIEW_RULES title says 'DisplayPort and M.2 USB'; the ledger's B2/B6/B11 levers (0.6/93.2/94.4 tiers, DP1 gap trap) no longer apply\n• Latent endpoint_node snapping bug present (si_checks.py:593)\n\nSuggested fixes:\n• State plainly that the stack-up is a fitted model and that DP impedance is not graded, or re-fit the stack so the original lands near 100 ohm and restore DP tiers\n• Define 'matched' as physical pad-to-pad length within 0.1% (or grade delay), so the skew check matches the wording\n• Give the spacing check a small absolute tolerance (for example 1 um) so sub-micron arc and chord readings cannot fail a net alone\n• Point the dashboard at the regrade JSONs for the 12-18 runs\n• Fix endpoint_node snapping before further runs",
+   "reviewed": true,
    "improvement_notes": "",
    "added_at": "2026-12-22 09:51",
-   "updated_at": ""
+   "updated_at": "2026-12-23 00:52",
+   "approved": true,
+   "approved_at": "2026-12-23 00:52",
+   "jobs": [
+    {
+     "kind": "reauthor",
+     "job_dir": "breaker_loop/rounds/kria_kiro_rfix1",
+     "started_at": "2026-12-24 21:20"
+    },
+    {
+     "kind": "reauthor",
+     "job_dir": "breaker_loop/rounds/kria_kiro_rfix2",
+     "started_at": "2026-12-24 22:34"
+    },
+    {
+     "kind": "reauthor",
+     "job_dir": "breaker_loop/rounds/kria_kiro_rfix3",
+     "started_at": "2026-12-24 23:06"
+    }
+   ]
   },
   {
    "key": "kria_kiro KRIA-NETS-4",
-   "aliases": [],
+   "aliases": [
+    "kria_kiro_rfix4 KRIA-NETS-4"
+   ],
    "label": "KRIA-NETS-4 — Kria K26 devboard, four MIPI CSI-2 data lanes HPA06-HPA09 (J3 FFC to SoM)",
    "board": "Antmicro Kria K26 devboard",
    "verdict": "fair with caveats",
-   "fairness_notes": "Route 8 nets (4 lanes, 1.5 Gb/s) from J3 (B.Cu) to J_SOM240 (F.Cu) on a stack-up re-fitted for this net set (differs from NETS-1/3/5). Stated: 79.0/96.2/98.0% impedance tiers. Hidden: 0.1% skew (the prompt says 'matched in electrical length' and defines no length convention), and 2h spacing per-net tiers taken from the original: 100% on six nets, HPA08_N 95.4%, HPA09_P exempt (In2 0.24 mm, B.Cu 0.254). Also coupling, reference, broadside and return vias. Gold passes (124 checks). Spacing tiers are >=95%, within the allowed rules. Fails: Astra's hidden spacing (HPA07_N 93.1%, HPA08_P 92.5%, min 0.142 mm vs 0.24) is clear. Neon is narrow: HPA09_N at 96.6% with min 0.127 mm near JTAG_TCK on In2. Opus 5.5 is narrow (spacing 96.6%, min 0.213 mm) plus 0.42% skew. Opus 5.6 failed only skew_fraction_hpa09: 0.137 mm physical (0.40%). Its report shows it matched delay (<0.01 ps) and knowingly left 32.75/32.61 mm. That complies with the literal wording; the grader measures physical length. About 0.9 ps at 1.5 Gb/s is electrically negligible. Opus 5.6's fail is likely unfair.\n\nHidden from the solver:\n• 0.1% P/N skew on physical pad-to-pad length plus via barrels (si_checks.py:68); the prompt says only 'matched in electrical length'\n• Rule 18 spacing per-net tiers from the original: 1.0 on HPA06_P/N, HPA07_P/N, HPA08_P, HPA09_N; 0.954 on HPA08_N; HPA09_P exempt (original 93.6%); required 0.24 mm on In2/F.Cu, 0.254 on B.Cu\n• coupled_fraction >= 0.85 within 0.50 mm centre spacing; min edge gap 0.10 mm\n• reference_plane <= 0.30 mm, broadside_signal, return_vias\n• length_review flag at >105% of the original 55.33-55.36 mm (review-only)\n\nGrader issues:\n• Wording mismatch on skew: the prompt asks for matching 'in electrical length', but the grader checks physical length (graders/tasks/_ergo_night/kria_kiro_r4/task_bundle/oracle/pcb_task/oracle_src/si_checks.py:68, oracle_grade.py:170). Opus 5.6 matched delay to <0.01 ps and fails 0.40% physical; this is the only check it failed (121/123)\n• Spacing tier asymmetry: HPA09_N must be 100% compliant while its mate HPA09_P is exempt. Every spacing fail on this task sits at HPA09_N near JTAG_TCK on In2 or in the HPA07/HPA08 In2 bundle. Fair by the >=95% rule, but worth the expert's eye\n• One Neon violation is 0.2397 vs 0.24 mm (sub-micron); the fail stands on its 0.127 mm minimum\n• The stack-up is fitted per task (1.3506 mm here, vs 1.4344 in NETS-3 and 1.274 in NETS-5) so that the original's geometry lands at 100 ohm. It is stated in the prompt, but it is not the board's real build\n• Latent endpoint_node snapping bug present (si_checks.py:637)\n\nSuggested fixes:\n• Change the prompt to 'P and N physical lengths (pad to pad, including via barrels) within 0.1%', or grade delay skew; re-judge Opus 5.6 under whichever is chosen\n• Add NETS-1's explicit length-convention sentence to the prompt\n• Give the spacing check a small absolute tolerance (for example 1 um)\n• Fix endpoint_node snapping before further runs",
+   "fairness_notes": "New-rule fails, sorted 12-25 (rule 39: ground above and below; rule 40: no signal on the next layer).\nGood fails: 1 board. Questionable: 0.\n• Good, but mild: Astra 6.3. All six HPA06, HPA07 and HPA08 traces cross a gap in the In1 ground for 0.8-2.4 mm, up to 0.42 mm from its edge. In3 is still ground on the other side. The original avoids this gap.\n\nEarlier analysis (before rules 39 and 40):\nRoute 8 nets (4 lanes, 1.5 Gb/s) from J3 (B.Cu) to J_SOM240 (F.Cu) on a stack-up re-fitted for this net set (differs from NETS-1/3/5). Stated: 79.0/96.2/98.0% impedance tiers. Hidden: 0.1% skew (the prompt says 'matched in electrical length' and defines no length convention), and 2h spacing per-net tiers taken from the original: 100% on six nets, HPA08_N 95.4%, HPA09_P exempt (In2 0.24 mm, B.Cu 0.254). Also coupling, reference, broadside and return vias. Gold passes (124 checks). Spacing tiers are >=95%, within the allowed rules. Fails: Astra's hidden spacing (HPA07_N 93.1%, HPA08_P 92.5%, min 0.142 mm vs 0.24) is clear. Neon is narrow: HPA09_N at 96.6% with min 0.127 mm near JTAG_TCK on In2. Opus 5.5 is narrow (spacing 96.6%, min 0.213 mm) plus 0.42% skew. Opus 5.6 failed only skew_fraction_hpa09: 0.137 mm physical (0.40%). Its report shows it matched delay (<0.01 ps) and knowingly left 32.75/32.61 mm. That complies with the literal wording; the grader measures physical length. About 0.9 ps at 1.5 Gb/s is electrically negligible. Opus 5.6's fail is likely unfair.\n\nHidden from the solver:\n• 0.1% P/N skew on physical pad-to-pad length plus via barrels (si_checks.py:68); the prompt says only 'matched in electrical length'\n• Rule 18 spacing per-net tiers from the original: 1.0 on HPA06_P/N, HPA07_P/N, HPA08_P, HPA09_N; 0.954 on HPA08_N; HPA09_P exempt (original 93.6%); required 0.24 mm on In2/F.Cu, 0.254 on B.Cu\n• coupled_fraction >= 0.85 within 0.50 mm centre spacing; min edge gap 0.10 mm\n• reference_plane <= 0.30 mm, broadside_signal, return_vias\n• length_review flag at >105% of the original 55.33-55.36 mm (review-only)\n\nGrader issues:\n• Wording mismatch on skew: the prompt asks for matching 'in electrical length', but the grader checks physical length (graders/tasks/_ergo_night/kria_kiro_r4/task_bundle/oracle/pcb_task/oracle_src/si_checks.py:68, oracle_grade.py:170). Opus 5.6 matched delay to <0.01 ps and fails 0.40% physical; this is the only check it failed (121/123)\n• Spacing tier asymmetry: HPA09_N must be 100% compliant while its mate HPA09_P is exempt. Every spacing fail on this task sits at HPA09_N near JTAG_TCK on In2 or in the HPA07/HPA08 In2 bundle. Fair by the >=95% rule, but worth the expert's eye\n• One Neon violation is 0.2397 vs 0.24 mm (sub-micron); the fail stands on its 0.127 mm minimum\n• The stack-up is fitted per task (1.3506 mm here, vs 1.4344 in NETS-3 and 1.274 in NETS-5) so that the original's geometry lands at 100 ohm. It is stated in the prompt, but it is not the board's real build\n• Latent endpoint_node snapping bug present (si_checks.py:637)\n\nSuggested fixes:\n• Change the prompt to 'P and N physical lengths (pad to pad, including via barrels) within 0.1%', or grade delay skew; re-judge Opus 5.6 under whichever is chosen\n• Add NETS-1's explicit length-convention sentence to the prompt\n• Give the spacing check a small absolute tolerance (for example 1 um)\n• Fix endpoint_node snapping before further runs",
    "reviewed": false,
    "improvement_notes": "",
    "added_at": "2026-12-22 09:51",
-   "updated_at": ""
+   "updated_at": "",
+   "jobs": [
+    {
+     "kind": "reauthor",
+     "job_dir": "breaker_loop/rounds/kria_kiro_rfix4",
+     "started_at": "2026-12-25 01:27"
+    }
+   ]
   },
   {
    "key": "kria_kiro KRIA-NETS-5",
-   "aliases": [],
+   "aliases": [
+    "kria_kiro_rfix5 KRIA-NETS-5"
+   ],
    "label": "KRIA-NETS-5 — Kria K26 devboard, full MIPI CSI-2 bank (HPA05_CC clock + HPA06-HPA09)",
    "board": "Antmicro Kria K26 devboard",
    "verdict": "fair with caveats",
-   "fairness_notes": "Route 10 nets (clock plus 4 data pairs) J3 to J_SOM240 next to the surviving HPA00-04 bank, on another re-fitted stack-up. Stated tiers 0.6/93.2/94.4% are lenient: they were copied from NETS-3, while the original's worst net here is 82.0/96.7/98.1. Hidden: 0.1% skew ('matched in electrical length'), 2h spacing per-net tiers (100% on six nets, HPA07_N 97.3%, HPA08_P 98.05%, HPA08_N/HPA09_P exempt; In2 0.32 mm, B.Cu 0.234), coupling, reference, broadside, return vias. Gold passes (150 checks) and Neon passed 149/149, so the task is solvable. Grader bug: endpoint_node (si_checks.py:621-642) snaps a short pad-to-via track's pad end to the nearer via centre. Opus 5.6 got false connectivity fails on HPA05_CC_N, HPA07_N and HPA09_P/N, plus drc_unconnected=4, while KiCad lists nothing unconnected. Those pairs' skew, coupling and impedance went unmeasured. Real fails remain: Opus 5.6 HPA08_P spacing 78.4% vs 98.05% (min 0.235 mm vs 0.32), with narrow ones on HPA06_P (99.2%) and HPA07_P (98.1% vs 100%). Astra failed twice, clearly: spacing 2-61% and then 62-84% on 6-7 nets, with gaps of 0.107-0.25 mm.\n\nHidden from the solver:\n• 0.1% P/N skew on physical pad-to-pad length plus via barrels; the prompt says only 'matched in electrical length'\n• Rule 18 spacing per-net tiers: 1.0 on HPA05_CC_P/N, HPA06_P/N, HPA07_P, HPA09_N; 0.973099 HPA07_N; 0.980506 HPA08_P; HPA08_N and HPA09_P exempt; required 0.32 mm on In2, 0.234 on B.Cu/F.Cu\n• coupled_fraction >= 0.85 within 0.50 mm centre spacing\n• reference_plane <= 0.30 mm, broadside_signal, return_vias\n• length_review flag (review-only)\n\nGrader issues:\n• Connectivity snapping bug (graders/tasks/_ergo_night/kria_kiro_r5/task_bundle/oracle/pcb_task/oracle_src/si_checks.py:621-642, endpoint_node): the nearest node centre among all nodes in reach wins. A 0.25 mm F.Cu track from a J_SOM240 pad to its via gets both ends on the via, leaving the pad unconnected and the via at degree 1. False fails: connectivity_hpa05cc_HPA05_CC_N, connectivity_hpa07_HPA07_N, connectivity_hpa09_HPA09_P/N, pair_geometry_*, drc_unconnected (value 4, kicad_unconnected [])\n• IMPEDANCE_TIERS (si_checks.py:67) carry NETS-3's 0.6/93.2/94.4 under a comment saying they are this original's worst net (actual 81.97/96.7/98.1 per control_grades.json). Lenient, not unfair\n• ORIGINAL_BUS_LENGTHS (si_checks.py:97) sets every bus to HPA06's 55.5219 mm, so the review-only length flag uses the wrong baseline for the other four pairs\n• HPA06_P's single violation is 0.3139 vs 0.32 mm (99.2% share). It is narrow, and by the user's rule it counts\n\nSuggested fixes:\n• Fix endpoint_node to bind a track end to the pad polygon it lies in before considering via reach (or bind to every node in reach). Re-grade Opus 5.6 so the HPA05_CC/HPA07/HPA09 pairs get measured\n• Regenerate the impedance tiers from this task's own original (or state that they are intentionally lenient) and fix ORIGINAL_BUS_LENGTHS\n• Clarify that 'matched' means physical length within 0.1%\n• Keep the SI-feedback Astra runs out of the pass/fail tally (already labelled as a separate experiment)",
-   "reviewed": false,
+   "fairness_notes": "New-rule fails, sorted 12-25 (rule 39: ground above and below; rule 40: no signal on the next layer).\nGood fails: 1 board. Questionable: 1 board.\n• Questionable: Neon. This is its only fail; it passed before the new rules. Five traces miss ground for 0.02-0.04 mm each, at most 0.014 mm past the ground edge (1-2 of about 2,400 points per trace). That is about the size of the 0.02 mm measuring step. Suggested for an override.\n• Good, but mild: Astra 6.3, the 12-18 run. Five traces cross a gap in the In1 ground for 0.8-1.3 mm, up to 0.42 mm from its edge. In3 is still ground on the other side. The 12-19 run breaks neither rule.\n\nEarlier analysis (before rules 39 and 40):\nRoute 10 nets (clock plus 4 data pairs) J3 to J_SOM240 next to the surviving HPA00-04 bank, on another re-fitted stack-up. Stated tiers 0.6/93.2/94.4% are lenient: they were copied from NETS-3, while the original's worst net here is 82.0/96.7/98.1. Hidden: 0.1% skew ('matched in electrical length'), 2h spacing per-net tiers (100% on six nets, HPA07_N 97.3%, HPA08_P 98.05%, HPA08_N/HPA09_P exempt; In2 0.32 mm, B.Cu 0.234), coupling, reference, broadside, return vias. Gold passes (150 checks) and Neon passed 149/149, so the task is solvable. Grader bug: endpoint_node (si_checks.py:621-642) snaps a short pad-to-via track's pad end to the nearer via centre. Opus 5.6 got false connectivity fails on HPA05_CC_N, HPA07_N and HPA09_P/N, plus drc_unconnected=4, while KiCad lists nothing unconnected. Those pairs' skew, coupling and impedance went unmeasured. Real fails remain: Opus 5.6 HPA08_P spacing 78.4% vs 98.05% (min 0.235 mm vs 0.32), with narrow ones on HPA06_P (99.2%) and HPA07_P (98.1% vs 100%). Astra failed twice, clearly: spacing 2-61% and then 62-84% on 6-7 nets, with gaps of 0.107-0.25 mm.\n\nHidden from the solver:\n• 0.1% P/N skew on physical pad-to-pad length plus via barrels; the prompt says only 'matched in electrical length'\n• Rule 18 spacing per-net tiers: 1.0 on HPA05_CC_P/N, HPA06_P/N, HPA07_P, HPA09_N; 0.973099 HPA07_N; 0.980506 HPA08_P; HPA08_N and HPA09_P exempt; required 0.32 mm on In2, 0.234 on B.Cu/F.Cu\n• coupled_fraction >= 0.85 within 0.50 mm centre spacing\n• reference_plane <= 0.30 mm, broadside_signal, return_vias\n• length_review flag (review-only)\n\nGrader issues:\n• Connectivity snapping bug (graders/tasks/_ergo_night/kria_kiro_r5/task_bundle/oracle/pcb_task/oracle_src/si_checks.py:621-642, endpoint_node): the nearest node centre among all nodes in reach wins. A 0.25 mm F.Cu track from a J_SOM240 pad to its via gets both ends on the via, leaving the pad unconnected and the via at degree 1. False fails: connectivity_hpa05cc_HPA05_CC_N, connectivity_hpa07_HPA07_N, connectivity_hpa09_HPA09_P/N, pair_geometry_*, drc_unconnected (value 4, kicad_unconnected [])\n• IMPEDANCE_TIERS (si_checks.py:67) carry NETS-3's 0.6/93.2/94.4 under a comment saying they are this original's worst net (actual 81.97/96.7/98.1 per control_grades.json). Lenient, not unfair\n• ORIGINAL_BUS_LENGTHS (si_checks.py:97) sets every bus to HPA06's 55.5219 mm, so the review-only length flag uses the wrong baseline for the other four pairs\n• HPA06_P's single violation is 0.3139 vs 0.32 mm (99.2% share). It is narrow, and by the user's rule it counts\n\nSuggested fixes:\n• Fix endpoint_node to bind a track end to the pad polygon it lies in before considering via reach (or bind to every node in reach). Re-grade Opus 5.6 so the HPA05_CC/HPA07/HPA09 pairs get measured\n• Regenerate the impedance tiers from this task's own original (or state that they are intentionally lenient) and fix ORIGINAL_BUS_LENGTHS\n• Clarify that 'matched' means physical length within 0.1%\n• Keep the SI-feedback Astra runs out of the pass/fail tally (already labelled as a separate experiment)",
+   "reviewed": true,
    "improvement_notes": "",
    "added_at": "2026-12-22 09:51",
-   "updated_at": ""
+   "updated_at": "2026-12-23 01:34",
+   "approved": true,
+   "approved_at": "2026-12-23 01:34",
+   "jobs": [
+    {
+     "kind": "reauthor",
+     "job_dir": "breaker_loop/rounds/kria_kiro_rfix5",
+     "started_at": "2026-12-25 02:00"
+    }
+   ]
   },
   {
    "key": "marble MARBLE-1",
-   "aliases": [],
+   "aliases": [
+    "marble_rfix1 MARBLE-1"
+   ],
    "label": "MARBLE-1 — Marble (LBNL Kintex-7 FMC carrier), six FMC2 HA 100-ohm pairs P2 to U1",
    "board": "Berkeley Lab Marble",
    "verdict": "questionable",
-   "fairness_notes": "Route six adjacent FMC2 HA pairs (FMC P2 to Kintex-7 BGA U1) at 100 ohm differential, P/N matched. Stated: stack-up and impedance tiers (>=56.4% within 1%, 100% within 5% and 10%). Hidden: 0.1% skew, coupled fraction 0.85, the 2h spacing rule as a share tier (>=99.2% of checked length per net), a closest-approach floor per layer copied from the original (In7 0.265 mm, In9 0.183 mm), reference gap <=0.30 mm, broadside, return vias. The original passes (verify/gold.json 211/211). Problems: (1) the In7 floor of 0.265 mm is stricter than the 2h rule itself (0.22 mm), while In9's floor (0.183) is looser, so a route can meet 2h on 100% of its length and still fail. Astra's only fail is exactly this: HA20 at 0.2425 mm on In7 with a 100% 2h share. That is a grader artifact. (2) The impedance stack uses an invented Er 3.66 'Rogers' dielectric. Berkeley Lab's published stack lists Dk 4.3, and the sister DQSA/DQSB tasks on the same board use 4.3 with a 92.5-ohm target. The prompt states 3.66, so solvers aren't misled, but it contradicts the real board. Opus 5.6's fail looks real but narrow: 2h shares were 97.3-99.17% against 99.2%, with its own pairs only 0.164 mm apart on In9 (HA15_N to HA20_P), under both limits. Neon fails clearly (93.7-94.2%).\n\nHidden from the solver:\n• intra-pair skew <= 0.1% of pair length (prompt says only 'matched')\n• 2h signal spacing (h = 0.11 mm, 0.22 mm edge gap): >= 99.2% of each net's checked length\n• closest-approach floor per layer: In7.Cu 0.26505 mm, In9.Cu 0.18325 mm; the smaller (0.183) on any other layer\n• coupled fraction >= 0.85 (P/N centres within 0.50 mm); coupled edge gap >= 0.10 mm\n• reference plane: unsupported interval <= 0.30 mm on refilled board\n• no broadside signal on the adjacent layer without a plane between\n• every target via needs a same-span GND via (no distance limit)\n• route length <= 120 mm; no new DRC errors anywhere vs starter\n\nGrader issues:\n• The closest-approach floor is above the 2h rule on In7 (0.26505 mm vs 0.22 mm), so it fails routes that are 100% 2h-compliant. This decided Astra's only fail (SPACING_MIN_GAP_BY_LAYER, oracle_src/si_checks.py:81; applied in spacing_check oracle_src/si_checks.py:1074-1088)\n• Foreign pad width is computed as sqrt(bbox in nm)/1e6, about 0.0007 mm, so other nets' pads are treated as points and spacing to pads is under-measured (lenient) (oracle_src/si_checks.py:1018)\n• Overlapping or duplicate collinear segments are not deduplicated in the connectivity graph, so redundant copper can show as a degree>2 'branch or stub' (NetGraph.normalise, oracle_src/si_checks.py:258). Latent here; it decided a CM4 result\n• The stack-up dielectric is Er 3.66 (RO4350B-class), chosen so the original's 0.10/0.19 mm hits about 100 ohm. The published Marble stack is Dk 4.3 (REVIEW_RULES.md 'Stack-up')\n• The prompt names starter/marble.kicad_pcb in lowercase; the file is starter/Marble.kicad_pcb (cosmetic)\n\nSuggested fixes:\n• Cap each per-layer closest-approach floor at the 2h value (min(original closest, 2h)), or drop the floor where the share tier already binds; then regrade Astra\n• Decide on one Marble stack-up. Either use the published Dk 4.3 with the 92.5-ohm target the geometry gives (as DQSA/DQSB do), or state plainly that the dielectric is a fictional substitute\n• Fix the pad-width units bug and dedupe parallel graph edges in the shared si_checks library\n• Fix the starter filename case in the prompt",
+   "fairness_notes": "New-rule fails, sorted 12-25 (rule 39: ground above and below; rule 40: no signal on the next layer).\nGood fails: 0. Questionable: 1 board.\nWhere ground is missing there is a solid power plane, and the layer on the other side is ground. The original runs HA16 for its whole checked length, about 55 mm per trace, beside the same power planes and is excused for it, so whether a board fails depends on where the original happened to do it.\n• Questionable: Astra 6.3. HA20 does what the original does on HA16, for its whole checked length (about 52 mm per trace). Its other fail is the In7 closest-gap limit, which the notes below call a grader artifact, so its whole result is in doubt.\nTo decide: is a solid power plane an acceptable reference here? If yes, this rule-39 fail goes away.\n\nEarlier analysis (before rules 39 and 40):\nRoute six adjacent FMC2 HA pairs (FMC P2 to Kintex-7 BGA U1) at 100 ohm differential, P/N matched. Stated: stack-up and impedance tiers (>=56.4% within 1%, 100% within 5% and 10%). Hidden: 0.1% skew, coupled fraction 0.85, the 2h spacing rule as a share tier (>=99.2% of checked length per net), a closest-approach floor per layer copied from the original (In7 0.265 mm, In9 0.183 mm), reference gap <=0.30 mm, broadside, return vias. The original passes (verify/gold.json 211/211). Problems: (1) the In7 floor of 0.265 mm is stricter than the 2h rule itself (0.22 mm), while In9's floor (0.183) is looser, so a route can meet 2h on 100% of its length and still fail. Astra's only fail is exactly this: HA20 at 0.2425 mm on In7 with a 100% 2h share. That is a grader artifact. (2) The impedance stack uses an invented Er 3.66 'Rogers' dielectric. Berkeley Lab's published stack lists Dk 4.3, and the sister DQSA/DQSB tasks on the same board use 4.3 with a 92.5-ohm target. The prompt states 3.66, so solvers aren't misled, but it contradicts the real board. Opus 5.6's fail looks real but narrow: 2h shares were 97.3-99.17% against 99.2%, with its own pairs only 0.164 mm apart on In9 (HA15_N to HA20_P), under both limits. Neon fails clearly (93.7-94.2%).\n\nHidden from the solver:\n• intra-pair skew <= 0.1% of pair length (prompt says only 'matched')\n• 2h signal spacing (h = 0.11 mm, 0.22 mm edge gap): >= 99.2% of each net's checked length\n• closest-approach floor per layer: In7.Cu 0.26505 mm, In9.Cu 0.18325 mm; the smaller (0.183) on any other layer\n• coupled fraction >= 0.85 (P/N centres within 0.50 mm); coupled edge gap >= 0.10 mm\n• reference plane: unsupported interval <= 0.30 mm on refilled board\n• no broadside signal on the adjacent layer without a plane between\n• every target via needs a same-span GND via (no distance limit)\n• route length <= 120 mm; no new DRC errors anywhere vs starter\n\nGrader issues:\n• The closest-approach floor is above the 2h rule on In7 (0.26505 mm vs 0.22 mm), so it fails routes that are 100% 2h-compliant. This decided Astra's only fail (SPACING_MIN_GAP_BY_LAYER, oracle_src/si_checks.py:81; applied in spacing_check oracle_src/si_checks.py:1074-1088)\n• Foreign pad width is computed as sqrt(bbox in nm)/1e6, about 0.0007 mm, so other nets' pads are treated as points and spacing to pads is under-measured (lenient) (oracle_src/si_checks.py:1018)\n• Overlapping or duplicate collinear segments are not deduplicated in the connectivity graph, so redundant copper can show as a degree>2 'branch or stub' (NetGraph.normalise, oracle_src/si_checks.py:258). Latent here; it decided a CM4 result\n• The stack-up dielectric is Er 3.66 (RO4350B-class), chosen so the original's 0.10/0.19 mm hits about 100 ohm. The published Marble stack is Dk 4.3 (REVIEW_RULES.md 'Stack-up')\n• The prompt names starter/marble.kicad_pcb in lowercase; the file is starter/Marble.kicad_pcb (cosmetic)\n\nSuggested fixes:\n• Cap each per-layer closest-approach floor at the 2h value (min(original closest, 2h)), or drop the floor where the share tier already binds; then regrade Astra\n• Decide on one Marble stack-up. Either use the published Dk 4.3 with the 92.5-ohm target the geometry gives (as DQSA/DQSB do), or state plainly that the dielectric is a fictional substitute\n• Fix the pad-width units bug and dedupe parallel graph edges in the shared si_checks library\n• Fix the starter filename case in the prompt",
    "reviewed": false,
    "improvement_notes": "",
    "added_at": "2026-12-22 09:51",
-   "updated_at": ""
+   "updated_at": "",
+   "jobs": [
+    {
+     "kind": "reauthor",
+     "job_dir": "breaker_loop/rounds/marble_rfix1",
+     "started_at": "2026-12-25 01:10"
+    }
+   ]
   },
   {
    "key": "marble_dqsa MARBLE-DQSA-1",
-   "aliases": [],
+   "aliases": [
+    "marble_dqsa_rfix1 MARBLE-DQSA-1"
+   ],
    "label": "MARBLE-DQSA-1 — Marble (LBNL Kintex-7 carrier), DDR3 DQS0/DQS1/DQS7 strobes U1 to SO-DIMM SK1",
    "board": "Berkeley Lab Marble",
    "verdict": "unfair",
-   "fairness_notes": "Route three DDR3-1600 strobe pairs (U1 BGA to SO-DIMM SK1) at 92.5 ohm differential on the published Dk 4.3 stack. DQS2 stays in place as a live neighbour. Stated: stack-up, impedance tiers 89.7/92.0/99.4%. Hidden: 0.1% skew, the 2h spacing share (>=94.3% per net), per-layer closest-approach floors (F.Cu 1.018, In7 0.122, In9 0.143 mm), reference gap <=0.65 mm, broadside, return vias. Gold passes (112/112). The F.Cu floor is the main problem. It comes from a single DQS7 launch in the original (AUTHOR_REPORT: DQS7 F.Cu 1.01883 mm; DQS0/1 have no graded F.Cu), yet it applies to every pair, and it is 4.6x the 2h requirement (0.22 mm). Opus 5.6's eight failed checks are all spacing_min_gap_*_F.Cu, at 0.68-0.994 mm with 2h ratios of 1.08 or more. In other words it met the spacing rule and failed a calibration accident, so treat that fail as a grader artifact. Astra's fail stands without the floor: DQS1 2h shares were 85.9%/85.8% against 94.3%, with In9 gaps of 0.150-0.168 mm to DDR3_DQ10 and FMC2_HA03_P. The 94.3% tier is also below the user's 95% eligibility for share tiers (an operator override), so the original is not a clean 2h layout here. The prompt's 'Published role' column copies Altium's names, which disagree with KiCad's (GND8.Cu labelled 'Int8 (Sign)', In9.Cu labelled 'Int9 (GND)') and could mislead.\n\nHidden from the solver:\n• intra-pair skew <= 0.1%\n• 2h spacing share >= 94.3% of checked length per net (h = 0.11 mm)\n• closest-approach floors: F.Cu 1.018 mm, In7.Cu 0.122 mm, In9.Cu 0.143 mm\n• reference plane unsupported interval <= 0.65 mm\n• coupled fraction >= 0.85; coupled edge gap >= 0.10 mm; length <= 90 mm\n• no broadside signal; same-span GND via at every target via; no new DRC errors\n\nGrader issues:\n• The F.Cu closest-approach floor of 1.018 mm (from one DQS7 launch) is applied to all pairs and is 4.6x the 2h limit. It alone failed Opus 5.6, and four of Astra's checks (SPACING_MIN_GAP_MM, oracle_src/si_checks.py:90-94; spacing_min_gap_* in oracle_grade.py:272-274)\n• The 2h share tier of 94.3% is below the user's >=95% eligibility for hidden share tiers (SPACING_MIN_SHARE, oracle_src/si_checks.py:85)\n• The pad-width units bug makes foreign pads near-zero-width points (oracle_src/si_checks.py:1062)\n• Parallel or duplicate graph edges are not deduplicated in NetGraph.normalise (oracle_src/si_checks.py:318). Latent\n• The prompt's stack-up 'Published role' column contradicts the KiCad layer names (GND8.Cu = 'Int8 (Sign)', In9.Cu = 'Int9 (GND)', In2.Cu = 'Int2 (PWR)'), and no plane/signal type is given\n\nSuggested fixes:\n• Drop the per-layer floors or cap them at 2h. DQSB's single absolute group floor (0.1053 mm) is the better model. Then regrade Opus 5.6, which should pass\n• Either raise the task to the >=95% share rule (pick a group where the original meets it) or record the user's sign-off on 94.3%\n• Replace the 'Published role' column with an explicit plane/signal column that matches the zones in the board\n• Fix the shared pad-width and edge-dedupe bugs",
+   "fairness_notes": "New-rule fails, sorted 12-25 (rule 39: ground above and below; rule 40: no signal on the next layer).\nGood fails: 0. Questionable: 2 boards, both on DQS0.\nWhere ground is missing there is a solid power plane, and the layer on the other side is ground. The original runs DQS0 for about 38 mm per trace beside the same power planes and is excused for it, so whether a board fails depends on where the original happened to do it.\n• Questionable: Opus 5.6, 0.6-1.1 mm per trace beyond the excused stretch. Its other fails are the F.Cu closest-gap limit, which the notes below call a grader artifact, so its whole result is in doubt.\n• Questionable: Astra 6.3, 4.2-6.0 mm. It also fails an older check that stands (DQS1 spacing).\nTo decide: is a solid power plane an acceptable reference here? If yes, both rule-39 fails go away.\n\nEarlier analysis (before rules 39 and 40):\nRoute three DDR3-1600 strobe pairs (U1 BGA to SO-DIMM SK1) at 92.5 ohm differential on the published Dk 4.3 stack. DQS2 stays in place as a live neighbour. Stated: stack-up, impedance tiers 89.7/92.0/99.4%. Hidden: 0.1% skew, the 2h spacing share (>=94.3% per net), per-layer closest-approach floors (F.Cu 1.018, In7 0.122, In9 0.143 mm), reference gap <=0.65 mm, broadside, return vias. Gold passes (112/112). The F.Cu floor is the main problem. It comes from a single DQS7 launch in the original (AUTHOR_REPORT: DQS7 F.Cu 1.01883 mm; DQS0/1 have no graded F.Cu), yet it applies to every pair, and it is 4.6x the 2h requirement (0.22 mm). Opus 5.6's eight failed checks are all spacing_min_gap_*_F.Cu, at 0.68-0.994 mm with 2h ratios of 1.08 or more. In other words it met the spacing rule and failed a calibration accident, so treat that fail as a grader artifact. Astra's fail stands without the floor: DQS1 2h shares were 85.9%/85.8% against 94.3%, with In9 gaps of 0.150-0.168 mm to DDR3_DQ10 and FMC2_HA03_P. The 94.3% tier is also below the user's 95% eligibility for share tiers (an operator override), so the original is not a clean 2h layout here. The prompt's 'Published role' column copies Altium's names, which disagree with KiCad's (GND8.Cu labelled 'Int8 (Sign)', In9.Cu labelled 'Int9 (GND)') and could mislead.\n\nHidden from the solver:\n• intra-pair skew <= 0.1%\n• 2h spacing share >= 94.3% of checked length per net (h = 0.11 mm)\n• closest-approach floors: F.Cu 1.018 mm, In7.Cu 0.122 mm, In9.Cu 0.143 mm\n• reference plane unsupported interval <= 0.65 mm\n• coupled fraction >= 0.85; coupled edge gap >= 0.10 mm; length <= 90 mm\n• no broadside signal; same-span GND via at every target via; no new DRC errors\n\nGrader issues:\n• The F.Cu closest-approach floor of 1.018 mm (from one DQS7 launch) is applied to all pairs and is 4.6x the 2h limit. It alone failed Opus 5.6, and four of Astra's checks (SPACING_MIN_GAP_MM, oracle_src/si_checks.py:90-94; spacing_min_gap_* in oracle_grade.py:272-274)\n• The 2h share tier of 94.3% is below the user's >=95% eligibility for hidden share tiers (SPACING_MIN_SHARE, oracle_src/si_checks.py:85)\n• The pad-width units bug makes foreign pads near-zero-width points (oracle_src/si_checks.py:1062)\n• Parallel or duplicate graph edges are not deduplicated in NetGraph.normalise (oracle_src/si_checks.py:318). Latent\n• The prompt's stack-up 'Published role' column contradicts the KiCad layer names (GND8.Cu = 'Int8 (Sign)', In9.Cu = 'Int9 (GND)', In2.Cu = 'Int2 (PWR)'), and no plane/signal type is given\n\nSuggested fixes:\n• Drop the per-layer floors or cap them at 2h. DQSB's single absolute group floor (0.1053 mm) is the better model. Then regrade Opus 5.6, which should pass\n• Either raise the task to the >=95% share rule (pick a group where the original meets it) or record the user's sign-off on 94.3%\n• Replace the 'Published role' column with an explicit plane/signal column that matches the zones in the board\n• Fix the shared pad-width and edge-dedupe bugs",
    "reviewed": false,
    "improvement_notes": "",
    "added_at": "2026-12-22 09:51",
-   "updated_at": ""
+   "updated_at": "",
+   "jobs": [
+    {
+     "kind": "reauthor",
+     "job_dir": "breaker_loop/rounds/marble_dqsa_rfix1",
+     "started_at": "2026-12-25 01:33"
+    }
+   ]
   },
   {
    "key": "marble_dqsb MARBLE-DQSB-1",
-   "aliases": [],
+   "aliases": [
+    "marble_dqsb_rfix2 MARBLE-DQSB-1"
+   ],
    "label": "MARBLE-DQSB-1 — Marble (LBNL Kintex-7 carrier), DDR3 DQS0/1/2/7 strobes U1 to SO-DIMM SK1",
    "board": "Berkeley Lab Marble",
    "verdict": "fair with caveats",
-   "fairness_notes": "Route all four DDR3-1600 strobe pairs (DQS0/1/2/7, U1 BGA to SO-DIMM SK1) at about 92.5 ohm on the published Dk 4.3 stack. The original's 0.10/0.19 mm solves to 92.48 ohm. Stated: stack-up, ground planes In1/3/5/8/10, impedance tiers 89.7/92.0/99.5%, the length convention. Hidden: 0.1% skew, the 2h spacing share (>=87.4% per net), one absolute closest-approach floor of 0.1053 mm (per-layer values are diagnostics only), reference gap <=0.34 mm, broadside, return vias. Gold passes (126/126). The floor here is below 2h, so the MARBLE-1/DQSA floor problem does not apply. Opus 5.6 passed (127/127; shares 94-100%, skew <=0.007 mm). Astra's fail is a real but narrow engineering miss: DQS1_N 2h share 83.2% against 87.4%, with 0.2105 mm to FMC2_HA03_P on In9 (2h = 0.22), and everything else passed. Opus 5.5's fail is a clean skew break (DQS0 0.213% against 0.1%). Its impedance fail (Zdiff 77-94 ohm on In7) is contested: the prompt lists only ground planes, but the field solve also uses the PWR6 (In6) plane 0.11 mm above In7. Physically that plane is a valid reference, but the prompt invites the error. Caveat: the 87.4% tier is far below the user's 95% eligibility (operator override). The original itself breaks 2h on 12.6% of DQS2_P.\n\nHidden from the solver:\n• intra-pair skew <= 0.1%\n• 2h spacing share >= 87.4% of checked length per net (h = 0.11 mm)\n• absolute closest approach >= 0.1053 mm on any layer\n• reference plane unsupported interval <= 0.34 mm\n• coupled fraction >= 0.85; coupled edge gap >= 0.10 mm; length <= 120 mm\n• no broadside signal; same-span GND via at every target via; no new DRC errors\n\nGrader issues:\n• The field solve treats PWR6.Cu (In6) as In7's upper reference, while the prompt names only the GND planes as references. This decided Opus 5.5's impedance checks (layer_dielectric / stack heights, oracle_src/si_checks.py:265-283; prompt 'Stack-up' paragraph)\n• The 2h share tier of 87.4% is below the user's >=95% eligibility (SPACING_SHARE_MIN, oracle_src/si_checks.py:98)\n• The pad-width units bug makes foreign pads near-zero-width points (oracle_src/si_checks.py:1072, 1125)\n• Parallel or duplicate graph edges are not deduplicated in NetGraph.normalise (oracle_src/si_checks.py:329). Latent\n• Same board as DQSA, but the prompts state different solder-mask thickness (25 um here, 10 um in DQSA). No effect, since mask is excluded from the solve\n\nSuggested fixes:\n• State in the prompt that PWR6/In6 is a solid plane and a valid reference for In7 (or list every plane layer)\n• Get the user's sign-off on the 87.4% share tier, or note it as an exception for the reviewer\n• Fix the shared pad-width and edge-dedupe bugs",
+   "fairness_notes": "New-rule fails, sorted 12-25 (rule 39: ground above and below; rule 40: no signal on the next layer).\nGood fails: 0. Questionable: 3 boards, all on DQS0.\nWhere ground is missing there is a solid power plane, and the layer on the other side is ground. The original runs DQS0 for about 38 mm per trace beside the same power planes and is excused for it, so whether a board fails depends on where the original happened to do it.\n• Questionable: Opus 5.6, 9.0-10.8 mm per trace beyond the excused stretch. This is its only fail; it passed before the new rules. The project owner chose on 12-24 to keep it as a fail for now.\n• Questionable: Opus 5.5, 0.3-1.8 mm. It also fails older checks (DQS0 skew and impedance).\n• Questionable: Astra 6.3, 6.9-9.7 mm. It also fails an older check (DQS1_N spacing).\nTo decide: is a solid power plane an acceptable reference here? If yes, these three rule-39 fails go away.\n\nEarlier analysis (before rules 39 and 40):\nRoute all four DDR3-1600 strobe pairs (DQS0/1/2/7, U1 BGA to SO-DIMM SK1) at about 92.5 ohm on the published Dk 4.3 stack. The original's 0.10/0.19 mm solves to 92.48 ohm. Stated: stack-up, ground planes In1/3/5/8/10, impedance tiers 89.7/92.0/99.5%, the length convention. Hidden: 0.1% skew, the 2h spacing share (>=87.4% per net), one absolute closest-approach floor of 0.1053 mm (per-layer values are diagnostics only), reference gap <=0.34 mm, broadside, return vias. Gold passes (126/126). The floor here is below 2h, so the MARBLE-1/DQSA floor problem does not apply. Opus 5.6 passed (127/127; shares 94-100%, skew <=0.007 mm). Astra's fail is a real but narrow engineering miss: DQS1_N 2h share 83.2% against 87.4%, with 0.2105 mm to FMC2_HA03_P on In9 (2h = 0.22), and everything else passed. Opus 5.5's fail is a clean skew break (DQS0 0.213% against 0.1%). Its impedance fail (Zdiff 77-94 ohm on In7) is contested: the prompt lists only ground planes, but the field solve also uses the PWR6 (In6) plane 0.11 mm above In7. Physically that plane is a valid reference, but the prompt invites the error. Caveat: the 87.4% tier is far below the user's 95% eligibility (operator override). The original itself breaks 2h on 12.6% of DQS2_P.\n\nHidden from the solver:\n• intra-pair skew <= 0.1%\n• 2h spacing share >= 87.4% of checked length per net (h = 0.11 mm)\n• absolute closest approach >= 0.1053 mm on any layer\n• reference plane unsupported interval <= 0.34 mm\n• coupled fraction >= 0.85; coupled edge gap >= 0.10 mm; length <= 120 mm\n• no broadside signal; same-span GND via at every target via; no new DRC errors\n\nGrader issues:\n• The field solve treats PWR6.Cu (In6) as In7's upper reference, while the prompt names only the GND planes as references. This decided Opus 5.5's impedance checks (layer_dielectric / stack heights, oracle_src/si_checks.py:265-283; prompt 'Stack-up' paragraph)\n• The 2h share tier of 87.4% is below the user's >=95% eligibility (SPACING_SHARE_MIN, oracle_src/si_checks.py:98)\n• The pad-width units bug makes foreign pads near-zero-width points (oracle_src/si_checks.py:1072, 1125)\n• Parallel or duplicate graph edges are not deduplicated in NetGraph.normalise (oracle_src/si_checks.py:329). Latent\n• Same board as DQSA, but the prompts state different solder-mask thickness (25 um here, 10 um in DQSA). No effect, since mask is excluded from the solve\n\nSuggested fixes:\n• State in the prompt that PWR6/In6 is a solid plane and a valid reference for In7 (or list every plane layer)\n• Get the user's sign-off on the 87.4% share tier, or note it as an exception for the reviewer\n• Fix the shared pad-width and edge-dedupe bugs",
    "reviewed": false,
    "improvement_notes": "",
    "added_at": "2026-12-22 09:51",
-   "updated_at": ""
+   "updated_at": "",
+   "jobs": [
+    {
+     "kind": "reauthor",
+     "job_dir": "breaker_loop/rounds/marble_dqsb_rfix1",
+     "started_at": "2026-12-24 21:20"
+    },
+    {
+     "kind": "reauthor",
+     "job_dir": "breaker_loop/rounds/marble_dqsb_rfix2",
+     "started_at": "2026-12-24 22:34"
+    }
+   ]
   },
   {
    "key": "cm4_hard CM4-STK-H-1",
-   "aliases": [],
+   "aliases": [
+    "cm4_hard_rfix1 CM4-STK-H-1"
+   ],
    "label": "CM4-STK-H-1 — Antmicro CM4 baseboard, four MIPI DSI lanes + clock J202 to J701 through ESD parts",
    "board": "Antmicro CM4 baseboard",
    "verdict": "fair with caveats",
@@ -193,11 +372,20 @@
    "reviewed": false,
    "improvement_notes": "",
    "added_at": "2026-12-22 09:51",
-   "updated_at": ""
+   "updated_at": "",
+   "jobs": [
+    {
+     "kind": "reauthor",
+     "job_dir": "breaker_loop/rounds/cm4_hard_rfix1",
+     "started_at": "2026-12-25 00:24"
+    }
+   ]
   },
   {
    "key": "cm4_pi CM4-NETS-1",
-   "aliases": [],
+   "aliases": [
+    "cm4_pi_rfix1 CM4-NETS-1"
+   ],
    "label": "CM4-NETS-1 — Antmicro CM4 baseboard, full CSI1 camera link (D0-D3 + CLK) J202→J601, 100 Ω tiers",
    "board": "Antmicro CM4 baseboard",
    "verdict": "fair with caveats",
@@ -205,11 +393,20 @@
    "reviewed": false,
    "improvement_notes": "",
    "added_at": "2026-12-22 09:51",
-   "updated_at": ""
+   "updated_at": "",
+   "jobs": [
+    {
+     "kind": "reauthor",
+     "job_dir": "breaker_loop/rounds/cm4_pi_rfix1",
+     "started_at": "2026-12-25 01:05"
+    }
+   ]
   },
   {
    "key": "mnt_next2_econ MNT-NEXT-2-ECON",
-   "aliases": [],
+   "aliases": [
+    "mnt_next2_econ_rfix1 MNT-NEXT-2-ECON"
+   ],
    "label": "MNT-NEXT-2-ECON — MNT Reform Next motherboard, HDMI TMDS 3 data + clock pairs U1 → J18 (8 nets), economical-length line",
    "board": "MNT Reform Next motherboard",
    "verdict": "fair with caveats",
@@ -217,7 +414,14 @@
    "reviewed": false,
    "improvement_notes": "",
    "added_at": "2026-12-22 09:51",
-   "updated_at": ""
+   "updated_at": "",
+   "jobs": [
+    {
+     "kind": "reauthor",
+     "job_dir": "breaker_loop/rounds/mnt_next2_econ_rfix1",
+     "started_at": "2026-12-25 01:23"
+    }
+   ]
   }
  ]
 }

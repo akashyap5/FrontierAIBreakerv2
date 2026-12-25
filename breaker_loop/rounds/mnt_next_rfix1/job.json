@@ -1,0 +1,8 @@
+{
+ "kind": "reauthor",
+ "key": "mnt_next MNT-NEXT-1",
+ "state": "running",
+ "step": "Ergo is re-authoring (cap $5.00)",
+ "started_at": "2026-12-22 16:48",
+ "pid": 80782
+}

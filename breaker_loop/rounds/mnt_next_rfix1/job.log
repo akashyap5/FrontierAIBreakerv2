@@ -1,0 +1,9 @@
+2026-12-22 16:48 {"state": "running", "step": "starting", "pid": 80782}
+2026-12-22 16:48 {"step": "fetching bundles and hand-ins from R2"}
+breaker_loop/rounds/mnt_next1_fable_high/runs/mnt_next1_fable_high_r1_fable_high_mnt1/out is on disk
+restored tasks/_ergo_night/mnt_next_r1
+breaker_loop/rounds/mnt_next1_astra/runs/mnt_next1_astra_r1_astra_xhigh_mnt1/out is on disk
+tasks/_ergo_night/mnt_next_r1/task_bundle is on disk
+2026-12-22 16:48 {"step": "Ergo is re-authoring (cap $5.00)"}
+dd58c3b571c4ca178fd2abd72d4d28de0ff08814531b7f739c35fd2df4ceae7f
+started pi_pi_mnt_next_rfix1 with us.amazon.ergo-1.0 on mnt_next_rfix1

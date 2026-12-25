@@ -1,0 +1,39 @@
+RUN fill_china_cynthion_usbc1_opus56_xhigh_r1_opus56_xhigh | status=pass | main_turns=15 handin_turns=0 stop_main=completed stop_handin=none wall_s=279 flags=2 leak=none
+TOKENS in=36 out=30055 max_reply=7215 cache_w5m=0 cache_w1h=91553 cache_read=713976
+COST api_equivalent_usd=$1.4765 reported_total_cost_usd=$1.4765
+GRADE passed=True reward=1.0
+    board_integrity value=None passed=True | only the two target nets' copper and regenerated zone fill differ
+    connectivity_target_TARGET_C_D+ value=None passed=True | FL4 and both USB-C rows joined by one tree
+    max_width_target_TARGET_C_D+ value=0.127 passed=True | 
+    length_target_TARGET_C_D+ value=27.6737 passed=True | 
+    connectivity_target_TARGET_C_D- value=None passed=True | FL4 and both USB-C rows joined by one tree
+    max_width_target_TARGET_C_D- value=0.127 passed=True | 
+    length_target_TARGET_C_D- value=27.3797 passed=True | 
+    coupled_fraction_target value=0.9198 passed=True | 
+    min_edge_gap_target value=0.127 passed=True | 
+    skew_target value=0.29409 passed=True | 
+    return_vias_TARGET_C_D+ value=None passed=True | no vias on this net
+    return_vias_TARGET_C_D- value=None passed=True | no vias on this net
+    reference_plane_TARGET_C_D+ value=0.0 passed=True | 
+    reference_plane_TARGET_C_D- value=0.0 passed=True | 
+    impedance_diff_error_target_F.Cu value=9.4352 passed=True | 
+    impedance_se_error_target_F.Cu value=13.9432 passed=True | 
+    impedance_detail_target_F.Cu value=None passed=True | {"layer": "F.Cu", "width": 0.127, "gap": 0.127, "below": 0.0994, "above": 0.0, "epsilon_r": 4.05, "structure": "microstrip", "z_diff": 99.43516, "z_odd": 49.71758, "z_eve
+    drc_new_errors value=0 passed=True | 
+    drc_new_detail value=None passed=True | []
+    drc_unconnected value=0 passed=True | 
+    drc_unconnected_detail value=None passed=True | {"kicad_unconnected": [], "nets_without_complete_path": []}
+    review_note value=None passed=True | Judgement-only items (reported, never graded): via-stub back-drilling, plane-void compensation, exact taper/arc aesthetics, USB-C plug-orientation mechanics, general rout
+FINAL: The TARGET port's USB 2.0 pair is now routed from FL4 to both rows of J4, and the board is saved in `/sandbox/workspace/cynthion.kicad_pcb`. All six pads are connected. DRC reports the same 218 violations as the supplied board, none of them new, and the four unconnected items are gone.
+
+**Route**
+- The pair runs entirely on F.Cu with no vias. It sits over the unbroken In1 ground plane and inside the empty channel already present in the front ground pour.
+- At the connector, D+ enters B6 and wraps around the inner end of A7 to reach A6. D− enters A7 and branches around the outer end of A6 to reach B7. This serves both plug orientations without a crossing.
+
+**Signal integrity**
+
+| item | result |
+|---|---|
+| Trace width / gap | 0.127 mm / 0.127 mm |
+| Differential impedance (my 2D field solver) | about 94 Ω with the board's 10 µm solder mask, about 98 Ω with no mask |
+| Clearance to ground

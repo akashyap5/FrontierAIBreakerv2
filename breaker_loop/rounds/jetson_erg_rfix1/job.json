@@ -1,0 +1,18 @@
+{
+ "kind": "reauthor",
+ "key": "jetson_erg JETSON-ERG-1",
+ "state": "done",
+ "step": "finished",
+ "started_at": "2026-12-24 21:20",
+ "pid": 24903,
+ "ergo_cost_usd": 1.0,
+ "new_bundle": "tasks/_ergo_night/jetson_erg_rfix1/task_bundle",
+ "has_fix_report": false,
+ "regrade": {
+  "claude-opus-5-6-xhigh_20261221-141354": "FAIL 224/240: skew_m2_0, skew_fraction_m2_0, skew_module1, skew_fraction_module1, skew_m2_1, skew_fraction_m2_1 \u2026",
+  "gold": "PASS 259/259",
+  "starter": "FAIL 22/48: connectivity_module0_PCIE0_TX0_P, connectivity_module0_PCIE0_TX0_N, pair_geometry_module0, connectivity_m2_0_C_PCIE0_TX0_P, connectivity_m2_0_C_PCIE0_TX0_N, pair_geometry_m2_0 \u2026"
+ },
+ "message": "Ergo $1.00 -> tasks/_ergo_night/jetson_erg_rfix1/task_bundle. Regrade: claude-opus-5-6-xhigh_20261221-141354 FAIL 224/240: skew_m2_0, skew_fraction_m2_0, skew_module1, skew_fraction_module1, skew_m2_1, skew_fraction_m2_1 \u2026; gold PASS 259/259; starter FAIL 22/48: connectivity_module0_PCIE0_TX0_P, connectivity_module0_PCIE0_TX0_N, pair_geometry_module0, connectivity_m2_0_C_PCIE0_TX0_P, connectivity_m2_0_C_PCIE0_TX0_N, pair_geometry_m2_0 \u2026",
+ "finished_at": "2026-12-24 21:47"
+}

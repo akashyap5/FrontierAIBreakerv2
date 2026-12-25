@@ -1,0 +1,21 @@
+{
+ "kind": "reauthor",
+ "key": "kria_kiro KRIA-NETS-5",
+ "state": "done",
+ "step": "finished",
+ "started_at": "2026-12-25 02:00",
+ "pid": 37514,
+ "ergo_cost_usd": 0.31,
+ "new_bundle": "tasks/_ergo_night/kria_kiro_rfix5/task_bundle",
+ "has_fix_report": false,
+ "regrade": {
+  "claude-opus-5-6-xhigh_20261221-190137": "FAIL 86/102: connectivity_hpa05cc_HPA05_CC_N, pair_geometry_hpa05cc, connectivity_hpa07_HPA07_N, pair_geometry_hpa07, connectivity_hpa09_HPA09_P, connectivity_hpa09_HPA09_N \u2026",
+  "gemini-4-neon-xhigh_20261219-091904": "FAIL 164/169: adjacent_gnd_plane_HPA05_CC_N, adjacent_gnd_plane_HPA06_N, adjacent_gnd_plane_HPA07_N, adjacent_gnd_plane_HPA08_N, adjacent_gnd_plane_HPA09_N",
+  "gold": "PASS 170/170",
+  "gpt-6.3-astra-xhigh_20261218-170210": "FAIL 165/172: adjacent_gnd_plane_HPA05_CC_P, adjacent_gnd_plane_HPA05_CC_N, adjacent_gnd_plane_HPA07_P, adjacent_gnd_plane_HPA07_N, adjacent_gnd_plane_HPA08_P, spacing_compliant_share_hpa09_HPA09_N \u2026",
+  "gpt-6.3-astra-xhigh_20261219-115241": "FAIL 156/170: spacing_compliant_share_hpa05cc_HPA05_CC_N, spacing_signal_hpa05cc_HPA05_CC_N, spacing_compliant_share_hpa06_HPA06_P, spacing_signal_hpa06_HPA06_P, spacing_compliant_share_hpa06_HPA06_N, spacing_signal_hpa06_HPA06_N \u2026",
+  "starter": "FAIL 16/38: connectivity_hpa05cc_HPA05_CC_P, connectivity_hpa05cc_HPA05_CC_N, pair_geometry_hpa05cc, connectivity_hpa06_HPA06_P, connectivity_hpa06_HPA06_N, pair_geometry_hpa06 \u2026"
+ },
+ "message": "Ergo $0.31 -> tasks/_ergo_night/kria_kiro_rfix5/task_bundle. Regrade: claude-opus-5-6-xhigh_20261221-190137 FAIL 86/102: connectivity_hpa05cc_HPA05_CC_N, pair_geometry_hpa05cc, connectivity_hpa07_HPA07_N, pair_geometry_hpa07, connectivity_hpa09_HPA09_P, connectivity_hpa09_HPA09_N \u2026; gemini-4-neon-xhigh_20261219-091904 FAIL 164/169: adjacent_gnd_plane_HPA05_CC_N, adjacent_gnd_plane_HPA06_N, adjacent_gnd_plane_HPA07_N, adjacent_gnd_plane_HPA08_N, adjacent_gnd_plane_HPA09_N; gold PASS 170/170; gpt-6.3-astra-xhigh_20261218-170210 FAIL 165/172: adjacent_gnd_plane_HPA05_CC_P, adjacent_gnd_plane_HPA05_CC_N, adjacent_gnd_plane_HPA07_P, adjacent_gnd_plane_HPA07_N, adjacent_gnd_plane_HPA08_P, spacing_compliant_share_hpa09_HPA09_N \u2026; gpt-6.3-astra-xhigh_20261219-115241 FAIL 156/170: spacing_compliant_share_hpa05cc_HPA05_CC_N, spacing_signal_hpa05cc_HPA05_CC_N, spacing_compliant_share_hpa06_HPA06_P, spacing_signal_hpa06_HPA06_P, spacing_compliant_share_hpa06_HPA06_N, spacing_signal_hpa06_HPA06_N \u2026; starter FAIL 16/38: connectivity_hpa05cc_HPA05_CC_P, connectivity_hpa05cc_HPA05_CC_N, pair_geometry_hpa05cc, connectivity_hpa06_HPA06_P, connectivity_hpa06_HPA06_N, pair_geometry_hpa06 \u2026",
+ "finished_at": "2026-12-25 02:17"
+}

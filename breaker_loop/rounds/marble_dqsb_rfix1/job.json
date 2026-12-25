@@ -1,0 +1,11 @@
+{
+ "kind": "reauthor",
+ "key": "marble_dqsb MARBLE-DQSB-1",
+ "state": "failed",
+ "step": "stopped",
+ "started_at": "2026-12-24 21:20",
+ "pid": 25016,
+ "message": "Stopped by hand 12-24: nets skipped by name and exception tied to the gold file; relaunched with JETSON-ERG-1 as a sample.",
+ "ergo_cost_usd": 2.1,
+ "finished_at": "2026-12-24 22:34"
+}

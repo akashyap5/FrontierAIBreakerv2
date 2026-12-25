@@ -1,0 +1,52 @@
+RUN fill_china_kria_usb31_opus56_xhigh_r1_opus56_xhigh | status=pass | main_turns=18 handin_turns=0 stop_main=completed stop_handin=none wall_s=552 flags=6 leak=none
+TOKENS in=36 out=50928 max_reply=13079 cache_w5m=0 cache_w1h=118791 cache_read=1207134
+COST api_equivalent_usd=$2.2105 reported_total_cost_usd=$2.2105
+GRADE passed=True reward=1.0
+    board_integrity value=None passed=True | only the four target nets' copper and regenerated zone fill differ
+    connectivity_som_GTR_DP2_C2M_P value=None passed=True | pads joined by one tree/chain
+    max_width_som_GTR_DP2_C2M_P value=0.19 passed=True | 
+    length_som_GTR_DP2_C2M_P value=40.2892 passed=True | 
+    connectivity_som_GTR_DP2_C2M_N value=None passed=True | pads joined by one tree/chain
+    max_width_som_GTR_DP2_C2M_N value=0.19 passed=True | 
+    length_som_GTR_DP2_C2M_N value=40.2892 passed=True | 
+    coupled_fraction_som value=0.9058 passed=True | 
+    min_edge_gap_som value=0.125 passed=True | 
+    skew_som value=0.0 passed=True | 
+    connectivity_hub_GTR_DP2_C2M_C_P value=None passed=True | pads joined by one tree/chain
+    max_width_hub_GTR_DP2_C2M_C_P value=0.19 passed=True | 
+    length_hub_GTR_DP2_C2M_C_P value=2.358 passed=True | 
+    connectivity_hub_GTR_DP2_C2M_C_N value=None passed=True | pads joined by one tree/chain
+    max_width_hub_GTR_DP2_C2M_C_N value=0.19 passed=True | 
+    length_hub_GTR_DP2_C2M_C_N value=2.358 passed=True | 
+    coupled_fraction_hub value=1.0 passed=True | 
+    min_edge_gap_hub value=0.211 passed=True | 
+    skew_hub value=0.0 passed=True | 
+    return_vias_GTR_DP2_C2M_P value=None passed=True | {"count": 2, "worst_mm": 0.6140050895554575, "vias": [{"p": [92.826, 103.019], "nearest_gnd_mm": 0.614}, {"p": [122.892, 94.08], "nearest_gnd_mm": 0.5528}]}
+    return_via_distance_GTR_DP2_C2M_P value=0.614 passed=True | 
+    return_vias_GTR_DP2_C2M_N value=None passed=True | {"count": 2, "worst_mm": 0.5920540515865071, "vias": [{"p": [91.87, 103.009], "nearest_gnd_mm": 0.5921}, {"p": [123.488, 94.08], "nearest_gnd_mm": 0.5674}]}
+    return_via_distance_GTR_DP2_C2M_N value=0.5921 passed=True | 
+    return_vias_GTR_DP2_C2M_C_P value=None passed=True | no vias on this net
+    return_vias_GTR_DP2_C2M_C_N value=None passed=True | no vias on this net
+    reference_plane_GTR_DP2_C2M_P value=0.0 passed=True | 
+    reference_plane_GTR_DP2_C2M_N value=0.0 passed=True | 
+    reference_plane_GTR_DP2_C2M_C_P value=0.0 passed=True | 
+    reference_plane_GTR_DP2_C2M_C_N value=0.0 passed=True | 
+    impedance_diff_error_som_In4.Cu value=10.2108 passed=True | 
+    impedance_se_error_som_In4.Cu value=4.0587 passed=True | 
+    impedance_detail_som_In4.Cu value=None passed=True | {"layer": "In4.Cu", "width": 0.12, "gap": 0.125, "below": 0.138, "above": 0.218, "epsilon_r": 4.3, "structure": "stripline", "z_diff": 79.78925, "z_odd": 39.89462, "z_eve
+    impedance_note_hub value=None passed=True | no coupled section >= 2.0 mm: connector fan-out only; impedance is graded on longer controlled-impedance sections
+    drc_new_errors value=0 passed=True | 
+    drc_new_detail value=None passed=True | []
+    drc_unconnected value=0 passed=True | 
+    drc_unconnected_detail value=None passed=True | {"kicad_unconnected": [], "nets_without_complete_path": []}
+    review_note value=None passed=True | Judgement-only items (reported, never graded): via-stub back-drilling, plane-void compensation, exact taper/arc aesthetics, AC-cap orientation, general routing elegance. 
+FINAL: The USB 3 transmit lane is fully routed and saved in `/sandbox/workspace/kria-k26-devboard.kicad_pcb`. All four nets are connected, and DRC shows no new violations: the 27 warnings were already on the supplied board.
+
+**Please confirm the stack-up with the fabricator.** TASK.md lists dielectric 5 as 0.12 mm, but the board file has two 0.12 mm sublayers there, so 0.24 mm in total. The board's stated 1.518 mm thickness agrees with 0.24 mm. That spacing changes the In4 impedance, so I chose a width and gap that stay within about 5% of 90 Ω either way.
+
+| | SOM to capacitors | Capacitors to hub |
+|---|---|---|
+| Layers | short F.Cu breakouts, main run on In4 | F.Cu only, no vias |
+| Width / gap | 0.120 / 0.125 mm on In4 | 0.190 / 0.211 mm |
+| Differential impedance (2D field solver) | 94.8 Ω at 0.24 mm, 86.1 Ω at 0.12 mm | 87.8 Ω with solder mask, 93.9 Ω without |
+| Length, P and N | 37.843 

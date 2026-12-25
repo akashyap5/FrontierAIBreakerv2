@@ -1,0 +1,8 @@
+{
+ "package": {
+  "is_ok": true,
+  "bundle": "~/ee-rlvr-project/tasks/_ergo_night/jetson_nets_rfix3/task_bundle",
+  "title": "[BREAKER LOOP jetson_nets_rfix3] JETSON-NETS-2 (Ergo re-author from expert review 12-25)",
+  "original_failing": []
+ }
+}

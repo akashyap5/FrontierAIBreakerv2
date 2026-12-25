@@ -1,0 +1,22 @@
+{
+ "kind": "reauthor",
+ "key": "kria_kiro KRIA-NETS-3",
+ "state": "done",
+ "step": "finished",
+ "started_at": "2026-12-24 23:06",
+ "pid": 29882,
+ "ergo_cost_usd": 0.06,
+ "new_bundle": "tasks/_ergo_night/kria_kiro_rfix3/task_bundle",
+ "has_fix_report": false,
+ "regrade": {
+  "claude-opus-5-5-xhigh_20261218-132639": "FAIL 98/109: broadside_signal_HPA06_P, reference_plane_HPA06_N, broadside_signal_HPA06_N, adjacent_signal_HPA06_P, adjacent_signal_HPA06_N, adjacent_gnd_plane_HPA06_P \u2026",
+  "claude-opus-5-6-xhigh_20261221-190007": "FAIL 94/109: coupled_fraction_dp0, coupled_fraction_dp1, coupled_fraction_hpa06, reference_plane_HPA06_P, broadside_signal_HPA06_P, reference_plane_HPA06_N \u2026",
+  "gemini-4-neon-xhigh_20261218-122459": "FAIL 103/107: spacing_gap_ratio_hpa06_HPA06_P, spacing_signal_hpa06_HPA06_P, spacing_gap_ratio_hpa06_HPA06_N, spacing_signal_hpa06_HPA06_N",
+  "gpt-6.3-astra-xhigh_20261218-123602": "FAIL 104/108: spacing_gap_ratio_hpa06_HPA06_P, spacing_signal_hpa06_HPA06_P, spacing_gap_ratio_hpa06_HPA06_N, spacing_signal_hpa06_HPA06_N",
+  "gpt-6.3-astra-xhigh_20261218-132314": "FAIL 104/108: spacing_gap_ratio_hpa06_HPA06_P, spacing_signal_hpa06_HPA06_P, spacing_gap_ratio_hpa06_HPA06_N, spacing_signal_hpa06_HPA06_N",
+  "starter": "FAIL 12/26: connectivity_dp0_GTR_DP0_M2C_P, connectivity_dp0_GTR_DP0_M2C_N, pair_geometry_dp0, connectivity_dp1_GTR_DP1_M2C_P, connectivity_dp1_GTR_DP1_M2C_N, pair_geometry_dp1 \u2026",
+  "gold": "PASS 107/107"
+ },
+ "message": "Ergo $0.06 -> tasks/_ergo_night/kria_kiro_rfix3/task_bundle. Regrade: claude-opus-5-5-xhigh_20261218-132639 FAIL 98/109: broadside_signal_HPA06_P, reference_plane_HPA06_N, broadside_signal_HPA06_N, adjacent_signal_HPA06_P, adjacent_signal_HPA06_N, adjacent_gnd_plane_HPA06_P \u2026; claude-opus-5-6-xhigh_20261221-190007 FAIL 94/109: coupled_fraction_dp0, coupled_fraction_dp1, coupled_fraction_hpa06, reference_plane_HPA06_P, broadside_signal_HPA06_P, reference_plane_HPA06_N \u2026; gemini-4-neon-xhigh_20261218-122459 FAIL 103/107: spacing_gap_ratio_hpa06_HPA06_P, spacing_signal_hpa06_HPA06_P, spacing_gap_ratio_hpa06_HPA06_N, spacing_signal_hpa06_HPA06_N; gpt-6.3-astra-xhigh_20261218-123602 FAIL 104/108: spacing_gap_ratio_hpa06_HPA06_P, spacing_signal_hpa06_HPA06_P, spacing_gap_ratio_hpa06_HPA06_N, spacing_signal_hpa06_HPA06_N; gpt-6.3-astra-xhigh_20261218-132314 FAIL 104/108: spacing_gap_ratio_hpa06_HPA06_P, spacing_signal_hpa06_HPA06_P, spacing_gap_ratio_hpa06_HPA06_N, spacing_signal_hpa06_HPA06_N; starter FAIL 12/26: connectivity_dp0_GTR_DP0_M2C_P, connectivity_dp0_GTR_DP0_M2C_N, pair_geometry_dp0, connectivity_dp1_GTR_DP1_M2C_P, connectivity_dp1_GTR_DP1_M2C_N, pair_geometry_dp1 \u2026; gold PASS 107/107",
+ "finished_at": "2026-12-25 00:26"
+}

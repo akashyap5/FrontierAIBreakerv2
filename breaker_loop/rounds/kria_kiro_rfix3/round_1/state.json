@@ -1,0 +1,10 @@
+{
+ "package": {
+  "is_ok": false,
+  "bundle": "~/ee-rlvr-project/tasks/_ergo_night/kria_kiro_rfix3/task_bundle",
+  "title": "[BREAKER LOOP kria_kiro_rfix3] KRIA-NETS-3 (Ergo re-author from expert review 12-25)",
+  "original_failing": [
+   ""
+  ]
+ }
+}

@@ -1,0 +1,8 @@
+{
+ "package": {
+  "is_ok": true,
+  "bundle": "~/ee-rlvr-project/tasks/_ergo_night/mnt_next2_econ_rfix1/task_bundle",
+  "title": "[BREAKER LOOP mnt_next2_econ_rfix1] MNT-NEXT-2-ECON (Ergo re-author from expert review 12-25)",
+  "original_failing": []
+ }
+}

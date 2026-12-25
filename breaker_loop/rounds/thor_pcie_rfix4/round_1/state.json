@@ -1,0 +1,8 @@
+{
+ "package": {
+  "is_ok": true,
+  "bundle": "~/ee-rlvr-project/tasks/_ergo_night/thor_pcie_rfix4/task_bundle",
+  "title": "[BREAKER LOOP thor_pcie_rfix4] THOR-PCIE-2 (Ergo re-author from expert review 12-25)",
+  "original_failing": []
+ }
+}

@@ -1,0 +1,22 @@
+{
+ "kind": "reauthor",
+ "key": "jetson_nets JETSON-NETS-1",
+ "state": "done",
+ "step": "finished",
+ "started_at": "2026-12-25 00:17",
+ "pid": 31901,
+ "ergo_cost_usd": 0.38,
+ "new_bundle": "tasks/_ergo_night/jetson_nets_rfix2/task_bundle",
+ "has_fix_report": false,
+ "regrade": {
+  "claude-fable-5-2-xhigh_20261214-104757": "FAIL 176/198: skew_rx2, skew_fraction_rx2, skew_rx3, skew_fraction_rx3, skew_clk, skew_fraction_clk \u2026",
+  "claude-opus-5-6-xhigh_20261221-143912": "FAIL 180/198: skew_rx0, skew_fraction_rx0, skew_rx2, skew_fraction_rx2, skew_clk, skew_fraction_clk \u2026",
+  "claude-opus-5-6-xhigh_20261223-093258": "FAIL 155/171: connectivity_rx0_PCIE0_RX0_N, pair_geometry_rx0, spacing_gap_ratio_rx1_PCIE0_RX1_P, spacing_signal_rx1_PCIE0_RX1_P, spacing_gap_ratio_rx1_PCIE0_RX1_N, spacing_signal_rx1_PCIE0_RX1_N \u2026",
+  "gemini-4-neon-xhigh_20261214-120640": "FAIL 186/198: skew_rx2, skew_fraction_rx2, spacing_gap_ratio_rx1_PCIE0_RX1_N, spacing_signal_rx1_PCIE0_RX1_N, spacing_gap_ratio_rx2_PCIE0_RX2_P, spacing_signal_rx2_PCIE0_RX2_P \u2026",
+  "gold": "PASS 198/198",
+  "gpt-6.3-astra-xhigh_20261214-112939": "FAIL 180/198: spacing_gap_ratio_rx0_PCIE0_RX0_P, spacing_signal_rx0_PCIE0_RX0_P, spacing_gap_ratio_rx0_PCIE0_RX0_N, spacing_signal_rx0_PCIE0_RX0_N, spacing_gap_ratio_rx1_PCIE0_RX1_P, spacing_signal_rx1_PCIE0_RX1_P \u2026",
+  "starter": "FAIL 16/33: connectivity_rx0_PCIE0_RX0_P, connectivity_rx0_PCIE0_RX0_N, pair_geometry_rx0, connectivity_rx1_PCIE0_RX1_P, connectivity_rx1_PCIE0_RX1_N, pair_geometry_rx1 \u2026"
+ },
+ "message": "Ergo $0.38 -> tasks/_ergo_night/jetson_nets_rfix2/task_bundle. Regrade: claude-fable-5-2-xhigh_20261214-104757 FAIL 176/198: skew_rx2, skew_fraction_rx2, skew_rx3, skew_fraction_rx3, skew_clk, skew_fraction_clk \u2026; claude-opus-5-6-xhigh_20261221-143912 FAIL 180/198: skew_rx0, skew_fraction_rx0, skew_rx2, skew_fraction_rx2, skew_clk, skew_fraction_clk \u2026; claude-opus-5-6-xhigh_20261223-093258 FAIL 155/171: connectivity_rx0_PCIE0_RX0_N, pair_geometry_rx0, spacing_gap_ratio_rx1_PCIE0_RX1_P, spacing_signal_rx1_PCIE0_RX1_P, spacing_gap_ratio_rx1_PCIE0_RX1_N, spacing_signal_rx1_PCIE0_RX1_N \u2026; gemini-4-neon-xhigh_20261214-120640 FAIL 186/198: skew_rx2, skew_fraction_rx2, spacing_gap_ratio_rx1_PCIE0_RX1_N, spacing_signal_rx1_PCIE0_RX1_N, spacing_gap_ratio_rx2_PCIE0_RX2_P, spacing_signal_rx2_PCIE0_RX2_P \u2026; gold PASS 198/198; gpt-6.3-astra-xhigh_20261214-112939 FAIL 180/198: spacing_gap_ratio_rx0_PCIE0_RX0_P, spacing_signal_rx0_PCIE0_RX0_P, spacing_gap_ratio_rx0_PCIE0_RX0_N, spacing_signal_rx0_PCIE0_RX0_N, spacing_gap_ratio_rx1_PCIE0_RX1_P, spacing_signal_rx1_PCIE0_RX1_P \u2026; starter FAIL 16/33: connectivity_rx0_PCIE0_RX0_P, connectivity_rx0_PCIE0_RX0_N, pair_geometry_rx0, connectivity_rx1_PCIE0_RX1_P, connectivity_rx1_PCIE0_RX1_N, pair_geometry_rx1 \u2026",
+ "finished_at": "2026-12-25 00:45"
+}

@@ -1,0 +1,21 @@
+{
+ "kind": "reauthor",
+ "key": "kria_kiro KRIA-NETS-4",
+ "state": "done",
+ "step": "finished",
+ "started_at": "2026-12-25 01:27",
+ "pid": 35733,
+ "ergo_cost_usd": 0.31,
+ "new_bundle": "tasks/_ergo_night/kria_kiro_rfix4/task_bundle",
+ "has_fix_report": false,
+ "regrade": {
+  "claude-opus-5-5-xhigh_20261218-162540": "FAIL 135/139: skew_hpa09, skew_fraction_hpa09, spacing_compliant_share_hpa09_HPA09_N, spacing_tier_hpa09_HPA09_N",
+  "claude-opus-5-6-xhigh_20261221-132206": "FAIL 137/139: skew_hpa09, skew_fraction_hpa09",
+  "gemini-4-neon-xhigh_20261218-171229": "FAIL 137/139: spacing_compliant_share_hpa09_HPA09_N, spacing_tier_hpa09_HPA09_N",
+  "gold": "PASS 140/140",
+  "gpt-6.3-astra-xhigh_20261219-094017": "FAIL 127/139: adjacent_gnd_plane_HPA06_P, adjacent_gnd_plane_HPA06_N, adjacent_gnd_plane_HPA07_P, adjacent_gnd_plane_HPA07_N, adjacent_gnd_plane_HPA08_P, adjacent_gnd_plane_HPA08_N \u2026",
+  "starter": "FAIL 14/32: connectivity_hpa06_HPA06_P, connectivity_hpa06_HPA06_N, pair_geometry_hpa06, connectivity_hpa07_HPA07_P, connectivity_hpa07_HPA07_N, pair_geometry_hpa07 \u2026"
+ },
+ "message": "Ergo $0.31 -> tasks/_ergo_night/kria_kiro_rfix4/task_bundle. Regrade: claude-opus-5-5-xhigh_20261218-162540 FAIL 135/139: skew_hpa09, skew_fraction_hpa09, spacing_compliant_share_hpa09_HPA09_N, spacing_tier_hpa09_HPA09_N; claude-opus-5-6-xhigh_20261221-132206 FAIL 137/139: skew_hpa09, skew_fraction_hpa09; gemini-4-neon-xhigh_20261218-171229 FAIL 137/139: spacing_compliant_share_hpa09_HPA09_N, spacing_tier_hpa09_HPA09_N; gold PASS 140/140; gpt-6.3-astra-xhigh_20261219-094017 FAIL 127/139: adjacent_gnd_plane_HPA06_P, adjacent_gnd_plane_HPA06_N, adjacent_gnd_plane_HPA07_P, adjacent_gnd_plane_HPA07_N, adjacent_gnd_plane_HPA08_P, adjacent_gnd_plane_HPA08_N \u2026; starter FAIL 14/32: connectivity_hpa06_HPA06_P, connectivity_hpa06_HPA06_N, pair_geometry_hpa06, connectivity_hpa07_HPA07_P, connectivity_hpa07_HPA07_N, pair_geometry_hpa07 \u2026",
+ "finished_at": "2026-12-25 01:43"
+}

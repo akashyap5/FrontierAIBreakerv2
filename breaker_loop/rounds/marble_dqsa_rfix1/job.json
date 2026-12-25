@@ -1,0 +1,19 @@
+{
+ "kind": "reauthor",
+ "key": "marble_dqsa MARBLE-DQSA-1",
+ "state": "done",
+ "step": "finished",
+ "started_at": "2026-12-25 01:33",
+ "pid": 36134,
+ "ergo_cost_usd": 0.83,
+ "new_bundle": "tasks/_ergo_night/marble_dqsa_rfix1/task_bundle",
+ "has_fix_report": false,
+ "regrade": {
+  "claude-opus-5-6-xhigh_20261221-190707": "FAIL 114/124: adjacent_gnd_plane_DDR3_DQS0_P, adjacent_gnd_plane_DDR3_DQS0_N, spacing_min_gap_dqs0_DDR3_DQS0_P_F.Cu, spacing_signal_dqs0_DDR3_DQS0_P, spacing_min_gap_dqs0_DDR3_DQS0_N_F.Cu, spacing_signal_dqs0_DDR3_DQS0_N \u2026",
+  "gpt-6.3-astra-xhigh_20261215-124008": "FAIL 112/126: adjacent_gnd_plane_DDR3_DQS0_P, adjacent_gnd_plane_DDR3_DQS0_N, spacing_share_dqs1_DDR3_DQS1_P, spacing_share_ok_dqs1_DDR3_DQS1_P, spacing_min_gap_dqs1_DDR3_DQS1_P_F.Cu, spacing_signal_dqs1_DDR3_DQS1_P \u2026",
+  "starter": "FAIL 12/23: connectivity_dqs0_DDR3_DQS0_P, connectivity_dqs0_DDR3_DQS0_N, pair_geometry_dqs0, connectivity_dqs1_DDR3_DQS1_P, connectivity_dqs1_DDR3_DQS1_N, pair_geometry_dqs1 \u2026",
+  "gold": "PASS 124/124"
+ },
+ "message": "Ergo $0.83 -> tasks/_ergo_night/marble_dqsa_rfix1/task_bundle. Regrade: claude-opus-5-6-xhigh_20261221-190707 FAIL 114/124: adjacent_gnd_plane_DDR3_DQS0_P, adjacent_gnd_plane_DDR3_DQS0_N, spacing_min_gap_dqs0_DDR3_DQS0_P_F.Cu, spacing_signal_dqs0_DDR3_DQS0_P, spacing_min_gap_dqs0_DDR3_DQS0_N_F.Cu, spacing_signal_dqs0_DDR3_DQS0_N \u2026; gpt-6.3-astra-xhigh_20261215-124008 FAIL 112/126: adjacent_gnd_plane_DDR3_DQS0_P, adjacent_gnd_plane_DDR3_DQS0_N, spacing_share_dqs1_DDR3_DQS1_P, spacing_share_ok_dqs1_DDR3_DQS1_P, spacing_min_gap_dqs1_DDR3_DQS1_P_F.Cu, spacing_signal_dqs1_DDR3_DQS1_P \u2026; starter FAIL 12/23: connectivity_dqs0_DDR3_DQS0_P, connectivity_dqs0_DDR3_DQS0_N, pair_geometry_dqs0, connectivity_dqs1_DDR3_DQS1_P, connectivity_dqs1_DDR3_DQS1_N, pair_geometry_dqs1 \u2026; gold PASS 124/124",
+ "finished_at": "2026-12-25 01:55"
+}

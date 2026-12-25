@@ -1,0 +1,22 @@
+RUN fill_china_nano_hdmi11_opus56_xhigh_r1_opus56_xhigh | status=infra_error | main_turns=20 handin_turns=0 stop_main=completed stop_handin=none wall_s=464 flags=8 leak=none
+TOKENS in=40 out=48624 max_reply=9727 cache_w5m=0 cache_w1h=124341 cache_read=1299474
+COST api_equivalent_usd=$2.2273 reported_total_cost_usd=$2.2273
+GRADE passed=False reward=0.0
+FINAL: HDMI lane D2 is fully routed from J15 to J1, and the board is saved at `/sandbox/workspace/jetson-nano-baseboard.kicad_pcb`. DRC shows no new errors, and all six nets are connected. The one unconnected item left, on the `IC3-~{FAULT}` LED net, was already in the supplied board.
+
+| Section | Path | P length (mm) | N length (mm) |
+|---|---|---|---|
+| J15 to C73/C74 | F.Cu, via, In3, via, F.Cu | 69.945 | 69.945 |
+| C73/C74 through IC18 to R1/R2 | F.Cu only | 7.458 | 7.458 |
+| R1/R2 to J1 | F.Cu only | 3.992 | 3.992 |
+
+**Impedance**
+
+| Layer | Width / gap (mm) | Differential impedance (my 2D field solver) |
+|---|---|---|
+| In3 | 0.12 / 0.25 | about 100 Ω (93 Ω if In2 above were solid copper) |
+| F.Cu | 0.17 / 0.15 | 105 Ω bare, 95 Ω under solder mask |
+
+I didn't copy the other lanes' 0.18/0.125 mm geometry, because it solves to only about 74 Ω on In3.
+
+- **Reference plane:** the In3 run sits

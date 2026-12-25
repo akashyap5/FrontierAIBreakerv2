@@ -1,0 +1,51 @@
+RUN fill_china_jetson_pcie11_opus56_xhigh_r1_opus56_xhigh | status=pass | main_turns=31 handin_turns=0 stop_main=completed stop_handin=none wall_s=4140 flags=7 leak=none
+TOKENS in=66 out=68858 max_reply=14829 cache_w5m=0 cache_w1h=165046 cache_read=3400966
+COST api_equivalent_usd=$3.3780 reported_total_cost_usd=$3.6817
+GRADE passed=True reward=1.0
+    board_integrity value=None passed=True | only the four target nets changed
+    connectivity_module_PCIE0_TX0_P value=None passed=True | one unbranched chain
+    length_module_PCIE0_TX0_P value=71.8521 passed=True | 
+    connectivity_module_PCIE0_TX0_N value=None passed=True | one unbranched chain
+    length_module_PCIE0_TX0_N value=71.8532 passed=True | 
+    coupled_fraction_module value=1.0 passed=True | 
+    min_edge_gap_module value=0.15 passed=True | 
+    skew_module value=0.00105 passed=True | 
+    connectivity_m2_C_PCIE0_TX0_P value=None passed=True | one unbranched chain
+    length_m2_C_PCIE0_TX0_P value=2.0555 passed=True | 
+    connectivity_m2_C_PCIE0_TX0_N value=None passed=True | one unbranched chain
+    length_m2_C_PCIE0_TX0_N value=2.0539 passed=True | 
+    coupled_fraction_m2 value=1.0 passed=True | 
+    min_edge_gap_m2 value=0.15 passed=True | 
+    skew_m2 value=0.00166 passed=True | 
+    reference_plane_PCIE0_TX0_P value=0.0 passed=True | 
+    reference_plane_PCIE0_TX0_N value=0.0 passed=True | 
+    reference_plane_C_PCIE0_TX0_P value=0.0603 passed=True | 
+    reference_plane_detail_C_PCIE0_TX0_P value=None passed=True | [{"start": 0.01, "end": 0.0703, "layer": "B.Cu", "references": ["In6.Cu"], "samples": 84}]
+    reference_plane_C_PCIE0_TX0_N value=0.0606 passed=True | 
+    reference_plane_detail_C_PCIE0_TX0_N value=None passed=True | [{"start": 0.0101, "end": 0.0707, "layer": "B.Cu", "references": ["In6.Cu"], "samples": 84}]
+    impedance_diff_module_F.Cu value=95.8324 passed=True | 
+    impedance_se_module_F.Cu value=58.694 passed=True | 
+    impedance_detail_module_F.Cu value=None passed=True | {"layer": "F.Cu", "width": 0.2, "gap": 0.15, "below": 0.155, "above": 0.0, "epsilon_r": 4.3, "structure": "microstrip", "z_diff": 95.83242, "z_odd": 47.91621, "z_even": 6
+    impedance_diff_module_In3.Cu value=81.7098 passed=True | 
+    impedance_se_module_In3.Cu value=48.0201 passed=True | 
+    impedance_detail_module_In3.Cu value=None passed=True | {"layer": "In3.Cu", "width": 0.14, "gap": 0.16, "below": 0.235, "above": 0.155, "epsilon_r": 4.39, "structure": "stripline", "z_diff": 81.70976, "z_odd": 40.85488, "z_eve
+    impedance_note_m2 value=None passed=True | no coupled section >= 2.0 mm: connector fan-out only; impedance is graded on longer controlled-impedance sections
+    drc_target_errors value=0 passed=True | 
+    drc_target_detail value=None passed=True | {"count": 0, "violations": [], "unconnected": [], "incomplete_nets": []}
+    drc_board_other_errors value=None passed=True | {"count": 19, "note": "pre-existing unrelated errors on the supplied board", "examples": [{"type": "hole_clearance", "severity": "error", "description": "Hole clearance v
+    drc_unconnected value=0 passed=True | 
+    drc_unconnected_detail value=None passed=True | {"kicad_unconnected": [], "nets_without_complete_path": []}
+    review_note value=None passed=True | {"note": "Judgement-only items (reported, never graded): return-via spacing, via-stub back-drilling, plane-void compensation, exact taper/arc aesthetics, AC-cap orientati
+FINAL: All four PCIE0_TX0 nets are routed as one continuous 85 Ω differential pair, and the finished board is saved in `/sandbox/workspace`. DRC reports the same 276 violations as the starter, none of them new, and nothing is left unconnected. The result is the same after a full zone refill.
+
+**Route**
+
+| Section | Layer | Width / gap | Length (P / N) | Reference |
+|---|---|---|---|---|
+| J15 to first via pair | F.Cu | 0.20 / 0.15 mm | 5.86 / 6.15 mm | In1 GND |
+| Main run | In3 | 0.14 / 0.16 mm | 61.68 / 61.39 mm | GND on In2 and In4 |
+| Second via pair to C13 / C17 | B.Cu | 0.20 / 0.15 mm | 1.67 / 1.67 mm | In6 GND |
+| C13 / C17 to J2 | B.Cu | 0.20 / 0.15 mm | 2.06 / 2.05 mm | In6 GND |
+
+- **Impedance:** the field solve gives 85.0 Ω on In3 and about 84 Ω on the outer layers. I sized for 85 Ω rather than copying the other lanes, whose In3 geometry solves to about 78.5 Ω.
+- **Skew and length:**

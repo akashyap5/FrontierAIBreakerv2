@@ -1,0 +1,20 @@
+{
+ "kind": "reauthor",
+ "key": "marble MARBLE-1",
+ "state": "done",
+ "step": "finished",
+ "started_at": "2026-12-25 01:10",
+ "pid": 34872,
+ "ergo_cost_usd": 0.44,
+ "new_bundle": "tasks/_ergo_night/marble_rfix1/task_bundle",
+ "has_fix_report": false,
+ "regrade": {
+  "claude-opus-5-6-xhigh_20261221-183809": "FAIL 214/233: spacing_signal_ha15_FMC2_HA15_N, spacing_share_2h_ha15_FMC2_HA15_N, spacing_closest_ha15_FMC2_HA15_N, spacing_closest_detail_ha15_FMC2_HA15_N, spacing_signal_ha16_FMC2_HA16_N, spacing_closest_ha16_FMC2_HA16_N \u2026",
+  "gemini-4-neon-xhigh_20261215-100256": "FAIL 188/234: spacing_signal_ha15_FMC2_HA15_P, spacing_share_2h_ha15_FMC2_HA15_P, spacing_closest_ha15_FMC2_HA15_P, spacing_closest_detail_ha15_FMC2_HA15_P, spacing_signal_ha15_FMC2_HA15_N, spacing_share_2h_ha15_FMC2_HA15_N \u2026",
+  "gold": "PASS 235/235",
+  "starter": "FAIL 15/35: connectivity_ha15_FMC2_HA15_P, connectivity_ha15_FMC2_HA15_N, pair_geometry_ha15, connectivity_ha16_FMC2_HA16_P, connectivity_ha16_FMC2_HA16_N, pair_geometry_ha16 \u2026",
+  "gpt-6.3-astra-xhigh_20261219-150519": "FAIL 225/233: adjacent_gnd_plane_FMC2_HA20_P, adjacent_gnd_plane_FMC2_HA20_N, spacing_signal_ha20_FMC2_HA20_P, spacing_closest_ha20_FMC2_HA20_P, spacing_closest_detail_ha20_FMC2_HA20_P, spacing_signal_ha20_FMC2_HA20_N \u2026"
+ },
+ "message": "Ergo $0.44 -> tasks/_ergo_night/marble_rfix1/task_bundle. Regrade: claude-opus-5-6-xhigh_20261221-183809 FAIL 214/233: spacing_signal_ha15_FMC2_HA15_N, spacing_share_2h_ha15_FMC2_HA15_N, spacing_closest_ha15_FMC2_HA15_N, spacing_closest_detail_ha15_FMC2_HA15_N, spacing_signal_ha16_FMC2_HA16_N, spacing_closest_ha16_FMC2_HA16_N \u2026; gemini-4-neon-xhigh_20261215-100256 FAIL 188/234: spacing_signal_ha15_FMC2_HA15_P, spacing_share_2h_ha15_FMC2_HA15_P, spacing_closest_ha15_FMC2_HA15_P, spacing_closest_detail_ha15_FMC2_HA15_P, spacing_signal_ha15_FMC2_HA15_N, spacing_share_2h_ha15_FMC2_HA15_N \u2026; gold PASS 235/235; starter FAIL 15/35: connectivity_ha15_FMC2_HA15_P, connectivity_ha15_FMC2_HA15_N, pair_geometry_ha15, connectivity_ha16_FMC2_HA16_P, connectivity_ha16_FMC2_HA16_N, pair_geometry_ha16 \u2026; gpt-6.3-astra-xhigh_20261219-150519 FAIL 225/233: adjacent_gnd_plane_FMC2_HA20_P, adjacent_gnd_plane_FMC2_HA20_N, spacing_signal_ha20_FMC2_HA20_P, spacing_closest_ha20_FMC2_HA20_P, spacing_closest_detail_ha20_FMC2_HA20_P, spacing_signal_ha20_FMC2_HA20_N \u2026",
+ "finished_at": "2026-12-25 01:28"
+}

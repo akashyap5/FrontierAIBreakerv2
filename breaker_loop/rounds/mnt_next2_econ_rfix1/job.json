@@ -1,0 +1,20 @@
+{
+ "kind": "reauthor",
+ "key": "mnt_next2_econ MNT-NEXT-2-ECON",
+ "state": "done",
+ "step": "finished",
+ "started_at": "2026-12-25 01:23",
+ "pid": 35487,
+ "ergo_cost_usd": 0.34,
+ "new_bundle": "tasks/_ergo_night/mnt_next2_econ_rfix1/task_bundle",
+ "has_fix_report": false,
+ "regrade": {
+  "claude-fable-5-2-xhigh_20261218-002735": "FAIL 134/140: reference_plane_HDMI_TX0P, reference_plane_HDMI_TX1P, reference_plane_HDMI_TX2P, reference_plane_HDMI_CLKP, spacing_gap_ratio_hdmi0_HDMI_TX0P, spacing_signal_hdmi0_HDMI_TX0P",
+  "claude-opus-5-6-xhigh_20261221-133809": "PASS 136/136",
+  "gemini-4-neon-xhigh_20261219-100036": "PASS 136/136",
+  "gold": "PASS 137/137",
+  "starter": "FAIL 14/28: connectivity_hdmi0_HDMI_TX0P, connectivity_hdmi0_HDMI_TX0N, pair_geometry_hdmi0, connectivity_hdmi1_HDMI_TX1P, connectivity_hdmi1_HDMI_TX1N, pair_geometry_hdmi1 \u2026"
+ },
+ "message": "Ergo $0.34 -> tasks/_ergo_night/mnt_next2_econ_rfix1/task_bundle. Regrade: claude-fable-5-2-xhigh_20261218-002735 FAIL 134/140: reference_plane_HDMI_TX0P, reference_plane_HDMI_TX1P, reference_plane_HDMI_TX2P, reference_plane_HDMI_CLKP, spacing_gap_ratio_hdmi0_HDMI_TX0P, spacing_signal_hdmi0_HDMI_TX0P; claude-opus-5-6-xhigh_20261221-133809 PASS 136/136; gemini-4-neon-xhigh_20261219-100036 PASS 136/136; gold PASS 137/137; starter FAIL 14/28: connectivity_hdmi0_HDMI_TX0P, connectivity_hdmi0_HDMI_TX0N, pair_geometry_hdmi0, connectivity_hdmi1_HDMI_TX1P, connectivity_hdmi1_HDMI_TX1N, pair_geometry_hdmi1 \u2026",
+ "finished_at": "2026-12-25 01:35"
+}

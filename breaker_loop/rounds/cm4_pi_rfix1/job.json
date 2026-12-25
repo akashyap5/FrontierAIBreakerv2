@@ -1,0 +1,20 @@
+{
+ "kind": "reauthor",
+ "key": "cm4_pi CM4-NETS-1",
+ "state": "done",
+ "step": "finished",
+ "started_at": "2026-12-25 01:05",
+ "pid": 34581,
+ "ergo_cost_usd": 0.42,
+ "new_bundle": "tasks/_ergo_night/cm4_pi_rfix1/task_bundle",
+ "has_fix_report": false,
+ "regrade": {
+  "claude-opus-5-5-xhigh_20261219-135407": "FAIL 181/183: spacing_compliant_fraction_d3_CSI1.D3_N, spacing_signal_d3_CSI1.D3_N",
+  "claude-opus-5-6-xhigh_20261221-123545": "FAIL 179/183: spacing_compliant_fraction_d1_CSI1.D1_N, spacing_signal_d1_CSI1.D1_N, spacing_compliant_fraction_d2_CSI1.D2_P, spacing_signal_d2_CSI1.D2_P",
+  "gold": "PASS 183/183",
+  "gpt-6.3-astra-xhigh_20261219-200508": "FAIL 175/183: spacing_compliant_fraction_d0_CSI1.D0_P, spacing_signal_d0_CSI1.D0_P, spacing_compliant_fraction_d1_CSI1.D1_N, spacing_signal_d1_CSI1.D1_N, spacing_compliant_fraction_d2_CSI1.D2_P, spacing_signal_d2_CSI1.D2_P \u2026",
+  "starter": "FAIL 16/38: connectivity_d0_CSI1.D0_P, connectivity_d0_CSI1.D0_N, pair_geometry_d0, connectivity_d1_CSI1.D1_P, connectivity_d1_CSI1.D1_N, pair_geometry_d1 \u2026"
+ },
+ "message": "Ergo $0.42 -> tasks/_ergo_night/cm4_pi_rfix1/task_bundle. Regrade: claude-opus-5-5-xhigh_20261219-135407 FAIL 181/183: spacing_compliant_fraction_d3_CSI1.D3_N, spacing_signal_d3_CSI1.D3_N; claude-opus-5-6-xhigh_20261221-123545 FAIL 179/183: spacing_compliant_fraction_d1_CSI1.D1_N, spacing_signal_d1_CSI1.D1_N, spacing_compliant_fraction_d2_CSI1.D2_P, spacing_signal_d2_CSI1.D2_P; gold PASS 183/183; gpt-6.3-astra-xhigh_20261219-200508 FAIL 175/183: spacing_compliant_fraction_d0_CSI1.D0_P, spacing_signal_d0_CSI1.D0_P, spacing_compliant_fraction_d1_CSI1.D1_N, spacing_signal_d1_CSI1.D1_N, spacing_compliant_fraction_d2_CSI1.D2_P, spacing_signal_d2_CSI1.D2_P \u2026; starter FAIL 16/38: connectivity_d0_CSI1.D0_P, connectivity_d0_CSI1.D0_N, pair_geometry_d0, connectivity_d1_CSI1.D1_P, connectivity_d1_CSI1.D1_N, pair_geometry_d1 \u2026",
+ "finished_at": "2026-12-25 01:19"
+}

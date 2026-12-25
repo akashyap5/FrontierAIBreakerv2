@@ -1,0 +1,21 @@
+{
+ "kind": "reauthor",
+ "key": "kria_kiro KRIA-NETS-1",
+ "state": "done",
+ "step": "finished",
+ "started_at": "2026-12-25 02:17",
+ "pid": 38117,
+ "ergo_cost_usd": 0.43,
+ "new_bundle": "tasks/_ergo_night/kria_kiro_rfix6/task_bundle",
+ "has_fix_report": false,
+ "regrade": {
+  "claude-opus-5-6-xhigh_20261221-165824": "FAIL 119/131: coupled_fraction_pcie_m2c_c, min_edge_gap_pcie_m2c_c, impedance_within_1pct_pcie_m2c_GTR_DP3_M2C_P, impedance_tiers_pcie_m2c_GTR_DP3_M2C_P, impedance_within_1pct_pcie_m2c_GTR_DP3_M2C_N, impedance_tiers_pcie_m2c_GTR_DP3_M2C_N \u2026",
+  "claude-opus-5-6-xhigh_20261221-183913": "FAIL 119/131: coupled_fraction_pcie_m2c_c, min_edge_gap_pcie_m2c_c, impedance_within_1pct_pcie_m2c_GTR_DP3_M2C_P, impedance_tiers_pcie_m2c_GTR_DP3_M2C_P, impedance_within_1pct_pcie_m2c_GTR_DP3_M2C_N, impedance_tiers_pcie_m2c_GTR_DP3_M2C_N \u2026",
+  "gemini-4-neon-xhigh_20261218-024907": "FAIL 120/134: coupled_fraction_pcie_m2c_c, min_edge_gap_pcie_m2c_c, impedance_within_1pct_pcie_c2m_GTR_DP3_C2M_P, impedance_tiers_pcie_c2m_GTR_DP3_C2M_P, impedance_within_1pct_pcie_c2m_GTR_DP3_C2M_N, impedance_tiers_pcie_c2m_GTR_DP3_C2M_N \u2026",
+  "gold": "PASS 133/133",
+  "gpt-6.3-astra-xhigh_20261218-031507": "FAIL 114/131: coupled_fraction_pcie_m2c_c, min_edge_gap_pcie_m2c_c, reference_plane_GTR_REFCLK3_C2M_N, impedance_within_1pct_pcie_m2c_GTR_DP3_M2C_P, impedance_tiers_pcie_m2c_GTR_DP3_M2C_P, impedance_within_1pct_pcie_m2c_GTR_DP3_M2C_N \u2026",
+  "starter": "FAIL 18/32: connectivity_pcie_m2c_GTR_DP3_M2C_P, connectivity_pcie_m2c_GTR_DP3_M2C_N, pair_geometry_pcie_m2c, connectivity_pcie_m2c_c_GTR_DP3_M2C_C_P, connectivity_pcie_m2c_c_GTR_DP3_M2C_C_N, pair_geometry_pcie_m2c_c \u2026"
+ },
+ "message": "Ergo $0.43 -> tasks/_ergo_night/kria_kiro_rfix6/task_bundle. Regrade: claude-opus-5-6-xhigh_20261221-165824 FAIL 119/131: coupled_fraction_pcie_m2c_c, min_edge_gap_pcie_m2c_c, impedance_within_1pct_pcie_m2c_GTR_DP3_M2C_P, impedance_tiers_pcie_m2c_GTR_DP3_M2C_P, impedance_within_1pct_pcie_m2c_GTR_DP3_M2C_N, impedance_tiers_pcie_m2c_GTR_DP3_M2C_N \u2026; claude-opus-5-6-xhigh_20261221-183913 FAIL 119/131: coupled_fraction_pcie_m2c_c, min_edge_gap_pcie_m2c_c, impedance_within_1pct_pcie_m2c_GTR_DP3_M2C_P, impedance_tiers_pcie_m2c_GTR_DP3_M2C_P, impedance_within_1pct_pcie_m2c_GTR_DP3_M2C_N, impedance_tiers_pcie_m2c_GTR_DP3_M2C_N \u2026; gemini-4-neon-xhigh_20261218-024907 FAIL 120/134: coupled_fraction_pcie_m2c_c, min_edge_gap_pcie_m2c_c, impedance_within_1pct_pcie_c2m_GTR_DP3_C2M_P, impedance_tiers_pcie_c2m_GTR_DP3_C2M_P, impedance_within_1pct_pcie_c2m_GTR_DP3_C2M_N, impedance_tiers_pcie_c2m_GTR_DP3_C2M_N \u2026; gold PASS 133/133; gpt-6.3-astra-xhigh_20261218-031507 FAIL 114/131: coupled_fraction_pcie_m2c_c, min_edge_gap_pcie_m2c_c, reference_plane_GTR_REFCLK3_C2M_N, impedance_within_1pct_pcie_m2c_GTR_DP3_M2C_P, impedance_tiers_pcie_m2c_GTR_DP3_M2C_P, impedance_within_1pct_pcie_m2c_GTR_DP3_M2C_N \u2026; starter FAIL 18/32: connectivity_pcie_m2c_GTR_DP3_M2C_P, connectivity_pcie_m2c_GTR_DP3_M2C_N, pair_geometry_pcie_m2c, connectivity_pcie_m2c_c_GTR_DP3_M2C_C_P, connectivity_pcie_m2c_c_GTR_DP3_M2C_C_N, pair_geometry_pcie_m2c_c \u2026",
+ "finished_at": "2026-12-25 02:35"
+}
