@@ -77,6 +77,8 @@ pre { font: 12px/1.45 var(--mono); background: var(--soft); border-radius: 8px; 
 .ctab.ok { color: var(--ok, #1a7f37); } .ctab.bad { color: var(--bad); } .ctab.mixed { color: var(--warn, #9a6700); }
 .ctab.on { background: var(--bg); border-color: var(--line); font-weight: 700; }
 .segb:last-child { border-right: 0; } .segb.on { background: var(--accent); color: #fff; font-weight: 600; } .tasksel { min-width: 320px; max-width: 760px; }
+.regradeopen { width: auto; margin: 0; padding: 3px 10px; font-size: 12px; font-weight: 500; background: var(--bg); color: var(--accent); border: 1px solid var(--line); }
+.versionsel { max-width: 420px; font-size: 12px; } .versionbox { padding: 10px 12px; border-top: 1px solid var(--line); }
 .famhead { font-size: 15px; margin: 18px 0 10px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
 .legitnote { font-size: 12.5px; color: var(--muted); margin: 2px 0 8px; }
 .group { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px 2px; margin-bottom: 14px; }
@@ -147,13 +149,18 @@ ul.tl { list-style: none; margin: 0; padding: 0; font-size: 12.5px; } ul.tl li {
 .jobrow .rid { font: 11.5px var(--mono); color: var(--muted); } .jobmsg { white-space: pre-wrap; margin: 4px 0; }
 .revactions button[disabled] { opacity: .5; cursor: not-allowed; }
 .fetchbox { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; } .fetchbox button { width: auto; margin: 0; }
+/* on the website: nothing there starts runs, and Claude (the owner's subscription) is for the owner only */
+.on-site .machine-only, .as-copy .own-list, .as-guest .owner-only, body:not(.as-guest) .guest-only { display: none !important; }
+.on-site .wrap { grid-template-columns: minmax(0, 1fr); }
+.signedin { margin-left: auto; font-size: 12px; color: var(--muted); } .signedin a { color: inherit; }
 .fsize { color: var(--muted); } .flist .fsec .fpath { font: 11px var(--mono); text-transform: none; letter-spacing: 0; padding: 2px 0 0; cursor: default; }
 </style>
+<link rel="stylesheet" href="/board_viewer.css">
 </head>
 <body>
-<header><h1>EE RLVR Engine</h1><span id="sub">loading…</span></header>
+<header><h1>EE RLVR Engine</h1><span id="sub">loading…</span><span id="signedIn" class="signedin" hidden></span></header>
 <div class="wrap">
-  <aside>
+  <aside class="machine-only">
     <div class="panel">
       <h2>Launch a run</h2>
       <label for="tool">Tool / solver</label><select id="tool"></select>
@@ -182,8 +189,10 @@ ul.tl { list-style: none; margin: 0; padding: 0; font-size: 12.5px; } ul.tl li {
   <div class="diaglog" id="diagLog"></div>
   <form class="diagform" id="diagForm"><textarea id="diagInput" placeholder="Ask about this attempt (Enter sends, Shift+Enter for a new line)"></textarea><button id="diagSend">Send</button></form>
 </aside>
+<script src="/board_viewer.js"></script>
 <script>
 // ---- constants ---------------------------------------------------------------------------------------------
+const SIGN_OUT_PATH = "/cdn-cgi/access/logout";   // served by Cloudflare Access on the website
 const REFRESH_INTERVAL_MS = 3000;                 // how often the page polls /api/state
 const COPY_FEEDBACK_MS = 1500;                    // how long "Copied" shows on the copy button
 const TOO_EASY_PASS_RATE = 0.625;                 // the ladder stops once a model passes more than this fraction
@@ -254,6 +263,7 @@ let detailTab = "overview", selectedFileName = null, isToolMenuFilled = false;
 let currentView = "runs";                         // "runs" (every run) or "lookup" (one task across runs)
 let lookupSelection = { filter: "all", task: null };   // also .model; saved in browser storage
 const openAttemptKeys = new Set();                // attempts the user expanded, kept open across refreshes
+const reviewVersionPick = {};                     // per review entry key: which version its drop-down shows
 const cardModelTab = {};                          // per task card: which model tab is open
 let cardModelTabsForGlobalModel = null;           // the global model tab cardModelTab was chosen under
 let selectedFamily = ALL_FAMILIES;                // task family filter, shared by both views
@@ -261,6 +271,7 @@ let reviewList = { tasks: [] };                   // last /api/review response
 const reviewDrafts = {};                          // improvement notes typed but not saved yet, by review key
 const bundleListings = {};                        // outside run id -> /api/bundle reply, or LOADING while it is asked for
 const bundleFileTexts = {};                       // "<run id>/<bundle path>" -> file text, or LOADING
+const boardViewers = {};                          // outside run id -> its BoardViewer, or the text of why there is none
 const LOADING = "loading";
 try { selectedFamily = localStorage.getItem(STORAGE_KEY_FAMILY) || ALL_FAMILIES; } catch (e) {}
 try { currentView = localStorage.getItem(STORAGE_KEY_VIEW) || "runs"; lookupSelection = Object.assign(lookupSelection, JSON.parse(localStorage.getItem(STORAGE_KEY_LOOKUP) || "{}")); } catch (e) {}
@@ -481,16 +492,24 @@ function viewTabs(taskGroupCount) {
   return element("div", { class: "tabs" }, views.map(([viewId, label]) => element("div", { class: "tab" + (currentView === viewId ? " on" : ""),
     on: { click: () => { currentView = viewId; saveToStorage(STORAGE_KEY_VIEW, viewId); render(); } } }, label)));
 }
-/** Every run, newest first within one section per task family: click a task to debug that run. With a breaker tab
+let isShowingOlderRuns = false;                    // "All runs" starts with the newest ones only
+/** How many runs are listed, with the button that lists the older ones too (or hides them again). */
+function olderRunsRow(matchCount) {
+  const recentCount = dashboardState.recent_run_count;
+  return element("div", { class: "revhead" }, element("span", { class: "hint" }, isShowingOlderRuns ? `All ${matchCount} runs.` : `The newest ${recentCount} of ${matchCount} runs.`),
+    element("button", { type: "button", class: "linkbtn", on: { click: () => { isShowingOlderRuns = !isShowingOlderRuns; render(); } } },
+      isShowingOlderRuns ? `Show only the newest ${recentCount}` : `Show all ${matchCount}`));
+}
+/** The newest runs (or all of them), newest first within one section per task family: click a task to debug that run. With a breaker tab
  *  selected, only runs of the tasks it lists. */
 function renderRunsView(main, taskGroups) {
   if (!dashboardState.runs.length) { main.append(element("div", { class: "empty" }, "No runs yet. Start one on the left.")); return; }
   const shownGroupKeys = new Set(taskGroups.filter(isGroupShown).map(group => group.key));
+  const matches = dashboardState.runs.flatMap(run => run.tasks.map(task => [run, task])).filter(([run, task]) => shownGroupKeys.has(taskGroupKey(run, task)));
+  const shownMatches = isShowingOlderRuns ? matches : matches.slice(0, dashboardState.recent_run_count);
+  if (matches.length > dashboardState.recent_run_count) main.append(olderRunsRow(matches.length));
   for (const [familyId] of TASK_FAMILIES.filter(([id]) => isFamilyShown(id))) {
-    const familyCards = [];
-    for (const run of dashboardState.runs) for (const task of run.tasks) {
-      if (taskFamily(task) === familyId && shownGroupKeys.has(taskGroupKey(run, task))) familyCards.push(runCard(run, task, true));
-    }
+    const familyCards = shownMatches.filter(([, task]) => taskFamily(task) === familyId).map(([run, task]) => runCard(run, task, true));
     if (familyCards.length) main.append(familyHeading(familyId, `${familyCards.length} run${familyCards.length > 1 ? "s" : ""}`), ...familyCards);
   }
 }
@@ -601,26 +620,105 @@ function renderReviewView(main, taskGroups, isApprovedView) {
   const hint = isApprovedView ? "Tasks the expert submitted. Open a run's \u201cExpert review\u201d tab to read the notes or move a task back to review."
     : "Open a run and switch to its \u201cExpert review\u201d tab for the fairness notes and your review; Submit moves the task to Expert approved. "
       + "Add tasks from Task lookup with \u201cMove to expert review\u201d.";
+  if (reviewList.copy_of) main.append(element("div", { class: "legitnote" }, "Reviews are edited on the website. This is a copy: ", reviewSiteLink()));
   main.append(element("div", { class: "revhead" }, element("b", {}, isApprovedView ? `${entries.length} approved tasks` : `${entries.length} tasks · ${reviewedCount} reviewed`),
     element("span", { class: "hint" }, hint)));
   if (!entries.length) { main.append(element("div", { class: "empty" }, isApprovedView ? "No approved tasks yet." : "No tasks in review yet.")); return; }
   for (const entry of entries) main.append(taskGroupCard(reviewGroupFor(entry, taskGroups)));
 }
-/** Every run of the entry's task (its key and aliases), as one task group with per-model tallies. */
+const reviewSiteLink = () => element("a", { href: "https://" + reviewList.copy_of, target: "_blank", rel: "noopener" }, "open " + reviewList.copy_of);
+/** The runs of one version of the entry's task (the one picked in its drop-down, else the newest) as a task group
+ *  with per-model tallies. */
 function reviewGroupFor(entry, taskGroups) {
-  const keys = [entry.key, ...(entry.aliases || [])];
-  const groups = taskGroups.filter(group => keys.includes(reviewKeyForTitle(group.title || group.key)));
-  const merged = { key: "review:" + entry.key, title: entry.label || entry.key, family: "ergo", items: groups.flatMap(group => group.items), reviewEntry: entry };
+  const versions = reviewVersions(entry);
+  const version = versions.find(candidate => candidate.id === reviewVersionPick[entry.key]) || versions[versions.length - 1];
+  const groups = taskGroups.filter(group => version.key === reviewKeyForTitle(group.title || group.key));
+  const merged = { key: `review:${entry.key}|${version.id}`, title: entry.label || entry.key, family: "ergo",
+    items: groups.flatMap(group => group.items), reviewEntry: entry, reviewVersions: versions, reviewVersion: version };
   Object.assign(merged, tallyTaskGroup(merged));
   merged.externalAttempts = groups.flatMap(group => group.externalAttempts || []);
   return merged;
+}
+/** The task's versions, oldest first: the original (the entry's key), each later key (an Ergo re-author's loop, or an
+ *  earlier hand-made fix), and re-author jobs that have not produced their loop yet. */
+function reviewVersions(entry) {
+  const jobsByLoop = new Map((entry.jobs || []).filter(job => REAUTHOR_KINDS.includes(job.kind)).map(job => [pathBaseName(job.job_dir), job]));
+  const versions = [entry.key, ...(entry.aliases || [])].map(key => ({ id: key, key, loop: key.split(" ")[0] }));
+  for (const loop of jobsByLoop.keys()) if (!versions.some(version => version.loop === loop)) versions.push({ id: loop, key: null, loop });
+  return versions.map((version, i) => ({ ...version, job: jobsByLoop.get(version.loop), number: i + 1 }));
+}
+const pathBaseName = path => (path || "").replace(/\/+$/, "").split("/").pop();
+/** "v2 · kria_kiro_rfix1 · Ergo re-author 12-23 (running)" for the drop-down. */
+function reviewVersionLabel(version) {
+  if (version.number === 1) return `v1 · original (${version.loop})`;
+  const job = version.job, state = job && job.status && job.status.state;
+  const jobText = job ? ` · ${JOB_LABELS[job.kind] || job.kind} ${(job.started_at || "").slice(MONTH_DAY_START, MONTH_DAY_END)}` + (state && state !== "done" ? ` (${state})` : "") : "";
+  return `v${version.number} · ${version.loop}${jobText}`;
+}
+/** The version drop-down of a review card (only when the task has more than one version). */
+function reviewVersionSelect(group) {
+  const versions = group.reviewVersions;
+  if (!versions || versions.length < 2) return null;
+  return element("select", { class: "versionsel", title: "Versions of this task: the original and each re-author",
+    on: { click: event => event.stopPropagation(), change: event => { reviewVersionPick[group.reviewEntry.key] = event.target.value; render(); } } },
+    versions.map(version => element("option", { value: version.id, selected: version.id === group.reviewVersion.id ? "" : null }, reviewVersionLabel(version))));
+}
+/** A version with no solver runs yet (still being re-authored, or regraded only): its job's state and regrade. */
+function reviewVersionWithoutRuns(group) {
+  const version = group.reviewVersion, job = version.job, status = (job && job.status) || {};
+  return element("div", { class: "versionbox" },
+    element("div", {}, job ? element("b", {}, JOB_LABELS[job.kind] || job.kind) : null, job ? " " : null,
+      job ? element("span", { class: "chip " + (JOB_STATE_CLASSES[status.state] || "") }, status.state || "?") : null,
+      element("span", { class: "hint" }, " No solver runs on this version yet" + (job && job.kind === "reauthor_rerun" && isJobLive(job) ? "; the rerun starts after the regrade." : "."))),
+    isJobLive(job) && status.step ? element("div", { class: "hint" }, status.step + "…") : null,
+    ...jobResultNodes(status), job ? regradeTable(job) : null,
+    status.new_bundle ? element("div", { class: "rid" }, "bundle: " + status.new_bundle) : null);
+}
+/** What a job reported, without the regrade results that its message repeats. */
+function jobResultNodes(status) {
+  if (!status.regrade) return status.message ? [element("div", { class: "jobmsg" }, status.message)] : [];
+  const rerun = RERUN_REPORT.exec(status.message || "");
+  return [status.ergo_cost_usd != null ? element("div", { class: "hint" }, `Ergo cost $${status.ergo_cost_usd}.`) : null, rerun ? element("div", { class: "jobmsg" }, rerun[0]) : null];
+}
+/** The boards a re-author job graded again with the new grader. A failed hand-in opens in the board viewer. */
+function regradeTable(job) {
+  const loop = pathBaseName(job.job_dir), lines = Object.entries((job.status || {}).regrade || {});
+  if (!lines.length) return null;
+  const order = ([control]) => control === "gold" ? 0 : control === "starter" ? 2 : 1;
+  const rows = lines.sort((a, b) => order(a) - order(b)).flatMap(([control, line]) => regradeRows(loop, control, line));
+  return element("table", { class: "runs" }, element("tr", {}, ["Board graded again", "Result", "Checks", ""].map(heading => element("th", {}, heading))), rows);
+}
+function regradeRows(loop, control, line) {
+  const [, result, passed, total] = REGRADE_LINE.exec(line) || [null, "?", 0, 0], hasPassed = result === "PASS", isHandin = !(control in REGRADE_CONTROLS);
+  const boardId = `regrade.${loop}.${control}`, canOpen = isHandin && result === "FAIL", isOpen = openRegradeBoard === boardId;
+  const toggle = () => { openRegradeBoard = isOpen ? null : boardId; render(); };
+  const row = element("tr", canOpen ? { class: "runrow" + (isOpen ? " sel" : ""), on: { click: toggle } } : {},
+    element("td", {}, isHandin ? regradeHandinName(control) : REGRADE_CONTROLS[control]),
+    element("td", {}, element("span", { class: "chip " + (hasPassed ? "ok" : control === "starter" ? "" : "bad") }, hasPassed ? "pass" : result === "FAIL" ? "fail" : line)),
+    element("td", {}, hasPassed ? `all ${total} passed` : `${total - passed} of ${total} failed`),
+    element("td", {}, canOpen ? element("button", { type: "button", class: "regradeopen" }, isOpen ? "Hide board" : "Show board") : null));
+  if (!isOpen) return [row];
+  const viewer = boardViewer(boardId, null, null);
+  return [row, element("tr", {}, element("td", { colspan: 4 }, viewer instanceof BoardViewer ? viewer.root : element("div", { class: "hint" }, `No interactive view: ${viewer}.`)))];
+}
+/** "gpt-6.3-astra-xhigh_20261214-203159" -> model and the hand-in's date. */
+function regradeHandinName(control) {
+  const split = control.lastIndexOf("_"), date = runStartDate({ run_id: control.slice(split + 1) + "-" });
+  return control.slice(0, split) + (date ? ", run of " + formatDate(date) : "");
+}
+/** How the upload of a task's files to R2 stands, when it is under way or failed. */
+function uploadChip(key) {
+  const upload = (reviewList.uploads || {})[key];
+  if (!upload) return null;
+  return upload.state === "failed" ? element("span", { class: "chip bad", title: upload.message }, "upload failed, will retry")
+    : element("span", { class: "chip run", title: upload.message }, "uploading files");
 }
 /** Header chips of a card in the review view: verdict, reviewed state, and a button to take it off the list. */
 function reviewEntryChips(entry) {
   const stateChip = entry.approved ? element("span", { class: "chip ok", title: "submitted " + (entry.approved_at || "") }, "expert approved")
     : entry.reviewed ? element("span", { class: "chip ok" }, "reviewed") : element("span", { class: "chip" }, "not reviewed");
-  return [verdictChip(entry), stateChip,
-    element("button", { type: "button", class: "linkbtn danger", title: "Take this task out of the review list (its notes are deleted)",
+  return [verdictChip(entry), stateChip, uploadChip(entry.key),
+    element("button", { type: "button", class: "linkbtn danger owner-only own-list", title: "Take this task out of the review list (its notes are deleted)",
       on: { click: event => { event.stopPropagation(); if (confirm(`Remove ${entry.key} from expert review? Its notes are deleted.`)) changeReview("remove", { key: entry.key }); } } }, "Remove")];
 }
 const verdictChip = entry => entry.verdict ? element("span", { class: "chip " + (VERDICT_CLASSES[entry.verdict] || ""), title: "Claude's fairness verdict" }, entry.verdict) : null;
@@ -630,16 +728,16 @@ function reviewTab(entry, run) {
   const analysisJob = latestJob(entry, ["analysis"]);
   return [element("div", { class: "revpanel" },
     element("div", { class: "grouphead" }, element("b", {}, entry.label || entry.key), verdictChip(entry),
-      element("button", { type: "button", class: "linkbtn", on: { click: () => openReviewChat(entry) } }, "Discuss with Claude"),
+      element("button", { type: "button", class: "linkbtn owner-only own-list", on: { click: () => openReviewChat(entry) } }, "Discuss with Claude"),
       isJobLive(analysisJob) ? element("span", { class: "chip run" }, "Claude is analysing…")
-        : element("button", { type: "button", class: "linkbtn", title: "Claude re-reads the task, grader, gold and hand-ins and rewrites the verdict and notes",
+        : element("button", { type: "button", class: "linkbtn owner-only own-list", title: "Claude re-reads the task, grader, gold and hand-ins and rewrites the verdict and notes",
             on: { click: () => startReviewJob(entry, "analysis", run, "Re-run Claude's analysis? It replaces the verdict and fairness notes.") } },
             entry.fairness_notes ? "Redo Claude analysis" : "Run Claude analysis")),
     element("div", { class: "sec" }, "Fairness notes (Claude's grader critique)" + (entry.analysed_at ? " · " + entry.analysed_at : "")),
     entry.fairness_notes ? element("div", { class: "revnotes" }, entry.fairness_notes)
       : element("div", { class: "revnotes empty" }, isJobLive(analysisJob) ? "Claude is writing them (a few minutes)…" : "No fairness notes yet."),
     element("div", { class: "sec" }, "Expert review"), ...reviewExpertCell(entry),
-    element("div", { class: "sec" }, "Re-author"), reauthorButtons(entry, run),
+    element("div", { class: "sec owner-only own-list" }, "Re-author"), reauthorButtons(entry, run),
     ...reviewJobNodes(entry))];
 }
 const REAUTHOR_KINDS = ["reauthor", "reauthor_rerun"];
@@ -654,7 +752,7 @@ function reauthorButtons(entry, run) {
     : isJobLive(latestJob(entry, REAUTHOR_KINDS)) ? "A re-author job is running on this task." : null;
   const button = (kind, label, question) => element("button", { type: "button", disabled: blocker ? "" : null,
     on: { click: () => startReviewJob(entry, kind, run, question) } }, label);
-  return element("div", { class: "revactions" },
+  return element("div", { class: "revactions owner-only own-list" },
     button("reauthor", "Re-author with Ergo and regrade only",
       `Start Ergo on ${bundle} with your improvement notes ($${reviewList.reauthor_cap_usd} cap on Bedrock), then regrade gold, the starter and the earlier hand-ins in pods?`),
     button("reauthor_rerun", "Re-author with Ergo, rerun Opus 5.6 and regrade",
@@ -671,6 +769,10 @@ async function startReviewJob(entry, kind, run, question) {
   }
   await changeReview("job", { key: entry.key, kind, run: run.run_id });
 }
+const MONTH_DAY_START = 5, MONTH_DAY_END = 10;   // "12-23" out of a "2026-12-23 16:35" stamp
+const REGRADE_LINE = /^(PASS|FAIL) (\d+)\/(\d+)/, RERUN_REPORT = /Rerun[: ][\s\S]*$/;
+const REGRADE_CONTROLS = { gold: "Original routing (gold)", starter: "Starter board (unrouted, so it should fail)" };
+let openRegradeBoard = null;                       // the regraded board whose viewer is open
 const JOB_LABELS = { analysis: "Claude analysis", reauthor: "Ergo re-author + regrade", reauthor_rerun: "Ergo re-author + Opus 5.6 rerun + regrade" };
 const JOB_STATE_CLASSES = { starting: "run", running: "run", done: "ok", failed: "bad", stopped: "bad", missing: "bad" };
 /** The task's review jobs, newest first: what each did, where it stands, and its results. */
@@ -679,16 +781,17 @@ function reviewJobNodes(entry) {
   if (!jobs.length) return [];
   return [element("div", { class: "sec" }, "Jobs"), ...jobs.map(job => {
     const status = job.status || {};
-    const regrade = Object.entries(status.regrade || {}).map(([control, line]) => element("div", { class: "rid" }, control + ": " + line));
     return element("div", { class: "jobrow" }, element("div", {}, element("b", {}, JOB_LABELS[job.kind] || job.kind), " ",
         element("span", { class: "chip " + (JOB_STATE_CLASSES[status.state] || "") }, status.state || "?"),
         element("span", { class: "rid" }, " started " + job.started_at + (status.ergo_cost_usd != null ? ` · Ergo $${status.ergo_cost_usd}` : ""))),
       isJobLive(job) && status.step ? element("div", { class: "hint" }, status.step + "…") : null,
-      status.message ? element("div", { class: "jobmsg" }, status.message) : null, ...regrade,
+      ...jobResultNodes(status), ...Object.entries(status.regrade || {}).map(([control, line]) => element("div", { class: "rid" }, control + ": " + line)),
       element("div", { class: "rid" }, job.job_dir + (status.new_bundle ? " → " + status.new_bundle : "")));
   })];
 }
 function reviewExpertCell(entry) {
+  if (reviewList.copy_of) return [element("div", { class: "revnotes" + (entry.improvement_notes ? "" : " empty") }, entry.improvement_notes || "No improvement notes yet."),
+    element("div", { class: "hint" }, entry.approved ? "Expert approved. " : entry.reviewed ? "Reviewed. " : "Not reviewed. ", reviewSiteLink())];
   const status = element("div", { class: "savestate" }, reviewDrafts[entry.key] !== undefined ? "not saved yet" : (entry.updated_at ? "saved " + entry.updated_at : ""));
   const checkbox = element("input", { type: "checkbox", checked: entry.reviewed ? "" : null,
     on: { change: event => changeReview("update", { key: entry.key, changes: { reviewed: event.target.checked } }) } });
@@ -739,9 +842,13 @@ function taskGroupCard(group, globalModel = ALL_MODELS) {
   resetCardTabsOnGlobalModelChange(globalModel);
   const models = Object.keys(group.tallyByModel).sort();
   const cardModel = cardModelFor(group, models, globalModel);
-  const card = element("section", { class: "group open" }, taskGroupHeader(group), cardModelTabs(group, models, cardModel));
+  const card = element("section", { class: "group open" }, taskGroupHeader(group));
+  if (!group.items.length && group.reviewVersion) { card.append(reviewVersionWithoutRuns(group)); return card; }
+  card.append(cardModelTabs(group, models, cardModel));
   for (const [run] of group.items) if (run.legit && runHasModel(run, cardModel)) card.append(element("div", { class: "legitnote" }, run.run_id + ": " + run.legit));
   card.append(attemptsTable(attemptRowsByModel(group, cardModel)));
+  const job = group.reviewVersion && group.reviewVersion.job;
+  if (job) card.append(regradeTable(job) || "");
   return card;
 }
 function resetCardTabsOnGlobalModelChange(globalModel) {
@@ -759,17 +866,18 @@ function cardModelFor(group, models, globalModel) {
 }
 const runHasModel = (run, model) => model === ALL_MODELS || (run.tasks || []).some(task => (task.attempts || []).some(attempt => modelTabKey(attempt.model) === model));
 function taskGroupHeader(group) {
-  const lastRunDate = runStartDate(group.items[0][0]), runCount = group.items.length;
-  return element("div", { class: "grouphead" }, element("span", { class: "gtitle" }, group.title || "(no title)"),
+  const lastRunDate = group.items.length ? runStartDate(group.items[0][0]) : null, runCount = group.items.length;
+  return element("div", { class: "grouphead" }, element("span", { class: "gtitle" }, group.title || "(no title)"), reviewVersionSelect(group),
     group.live && element("span", { class: "chip run" }, "running"), group.legit && element("span", { class: "chip legit" }, "legit failure"),
-    element("span", { class: "rid" }, `${runCount} run${runCount > 1 ? "s" : ""}` + (lastRunDate ? " · last " + formatDate(lastRunDate) : "")),
+    element("span", { class: "rid" }, `${runCount} run${runCount === 1 ? "" : "s"}` + (lastRunDate ? " · last " + formatDate(lastRunDate) : "")),
     ...(group.reviewEntry ? reviewEntryChips(group.reviewEntry) : [reviewMoveButton(group)]));
 }
 /** "Move to expert review", or a chip once the task (by its review key) is listed there. */
 function reviewMoveButton(group) {
   const key = reviewKeyForTitle(group.title || group.key);
   if (findReviewEntry(key)) return element("span", { class: "chip ok", title: "listed in the Expert review tab as " + key }, "in expert review");
-  return element("button", { type: "button", class: "linkbtn", title: "List this task (all models' runs on it) in the Expert review tab",
+  if ((reviewList.requested || []).includes(key)) return uploadChip(key) || element("span", { class: "chip run", title: "its files are uploaded first" }, "sending to the website");
+  return element("button", { type: "button", class: "linkbtn owner-only", title: "List this task (all models' runs on it) in the Expert review tab",
     on: { click: async event => {
       event.stopPropagation();
       if (await changeReview("add", { key, label: reviewLabelForKey(key) })) fetchBundles(group.items.map(([run]) => run).filter(isBundleMissing));
@@ -866,7 +974,7 @@ function bundleChip(run) {
   const fetch = bundle.fetch || {};
   if (fetch.state === "running") return element("span", { class: "chip run", title: fetch.message }, "fetching files…");
   const label = fetch.state === "failed" ? "Fetch failed: retry" : "Fetch files from R2";
-  return element("button", { type: "button", class: "linkbtn" + (fetch.state === "failed" ? " danger" : ""),
+  return element("button", { type: "button", class: "linkbtn owner-only" + (fetch.state === "failed" ? " danger" : ""),
     title: fetch.message || "The task bundle (starter, grader, gold) is kept in R2, not on this machine. Download it.",
     on: { click: event => { event.stopPropagation(); fetchBundles([run]); } } }, label);
 }
@@ -910,7 +1018,7 @@ function taskDetailPanel(run) {
   const detail = selectedTaskDetail;
   if (!detail) { panel.append("loading…"); return panel; }
   const tabs = [["overview", "Overview"], ["prompt", "Task prompt"], ["files", `Files (${filesCount(detail, run)})`], ["gates", `Gates (${detail.gates.length})`], ["rollouts", `Solver attempts (${detail.rollouts.length})`]];
-  if (detail.board_render) tabs.push(["board", "Board"]);
+  if (detail.board_render || run.bundle) tabs.push(["board", "Board"]);
   const reviewEntry = selectedReviewEntry(run);
   if (reviewEntry) tabs.push(["review", "Expert review"]);
   if (!tabs.some(([tabId]) => tabId === detailTab)) detailTab = "overview";
@@ -988,7 +1096,7 @@ function bundleFetchBox(run) {
   if (fetch.state === "running") return element("div", { class: "fetchbox hint" }, "Fetching from R2: " + fetch.message);
   return element("div", { class: "fetchbox" }, element("div", { class: "hint" }, "Not on this machine (kept in R2)."),
     fetch.state === "failed" ? element("div", { class: "hint", style: "color: var(--bad)" }, fetch.message) : null,
-    element("button", { type: "button", on: { click: () => fetchBundles([run]) } }, "Fetch files from R2"));
+    element("button", { type: "button", class: "owner-only", on: { click: () => fetchBundles([run]) } }, "Fetch files from R2"));
 }
 function selectedFileText(detail, run) {
   if (!selectedFileName) return "(no files)";
@@ -1012,9 +1120,37 @@ async function loadBundleFile(runId, path) {
 }
 const BYTES_PER_KB = 1024;
 const formatBytes = bytes => bytes < BYTES_PER_KB ? bytes + " B" : bytes < BYTES_PER_KB ** 2 ? (bytes / BYTES_PER_KB).toFixed(0) + " KB" : (bytes / BYTES_PER_KB ** 2).toFixed(1) + " MB";
+/** The board viewer for a failed outside run whose files can be found; else the KiCad plots kept with the run. */
+function boardTab(detail, run) {
+  const hasFailed = detail.rollouts.some(rollout => !rollout.passed);
+  const viewer = run.bundle && hasFailed ? boardViewer(run.run_id, detail.board_render) : null;
+  if (viewer instanceof BoardViewer) return [viewer.root];
+  const reason = viewer ? [element("div", { class: "hint" }, `No interactive view: ${viewer}.`)] : [];
+  return [...reason, ...boardPlots(detail)];
+}
+/** The BoardViewer of a run or regraded board (made on first use), or the reason it has none. */
+function boardViewer(runId, render, taskId = selectedTaskKey.split("/")[1]) {
+  if (!(runId in boardViewers)) {
+    const plots = render ? render.images : [];
+    const plotUrl = layer => { const plot = plots.find(image => image.layer === layer); return plot ? renderUrl(runId, taskId, plot.file) : null; };
+    const viewer = boardViewers[runId] = new BoardViewer(runId, plotUrl, (problem, explanation) => openProblemChat(runId, problem, explanation));
+    viewer.ready.catch(error => { boardViewers[runId] = error.message; window.render(); });
+  }
+  return boardViewers[runId];
+}
+/** The viewer on screen, or null. */
+function shownBoardViewer() {
+  const root = document.querySelector("main .bviewer");
+  return root && Object.values(boardViewers).find(viewer => viewer.root === root) || null;
+}
+addEventListener("keydown", event => {
+  const isInField = ["TEXTAREA", "INPUT", "SELECT"].includes(event.target.tagName), viewer = isInField ? null : shownBoardViewer();
+  if (viewer && viewer.handleKey(event.key)) event.preventDefault();
+});
 /** KiCad plots of each copper layer the solver added tracks to, cropped to that copper, which is highlighted. */
-function boardTab(detail) {
+function boardPlots(detail) {
   const render = detail.board_render, [runId, taskId] = selectedTaskKey.split("/");
+  if (!render) return [element("div", { class: "hint" }, "No board plots were kept for this run.")];
   const nodes = [element("p", {}, `Handed-in board: ${render.added_tracks} track pieces and ${render.added_vias} vias added `
     + `on ${render.nets.length} nets (${render.nets.join(", ")}). Added copper is highlighted yellow; open an image for full size.`)];
   if (render.failures) nodes.push(...boardFailureNodes(render.failures));
@@ -1118,7 +1254,7 @@ function attemptDetails(rollout) {
 function attemptSummary(rollout) {
   return element("summary", {}, element("b", {}, "Attempt " + ((rollout.idx ?? 0) + 1)), " ",
     element("span", { class: "chip " + attemptChipClass(rollout) }, attemptChipText(rollout)), attemptFacts(rollout),
-    rollout.live ? null : element("button", { class: "diagbtn", title: "Chat with Claude about this attempt",
+    rollout.live ? null : element("button", { class: "diagbtn owner-only", title: "Chat with Claude about this attempt",
       on: { click: event => { event.preventDefault(); event.stopPropagation(); openDiagnose(rollout); } } }, "Diagnose"));
 }
 const attemptChipClass = rollout => rollout.live ? "run" : rollout.error || rollout.is_grader_fail ? "warn" : rollout.passed ? "ok" : "bad";
@@ -1158,21 +1294,40 @@ function toolCallBlock(call) {
 
 // ---- polling and launcher buttons --------------------------------------------------------------------------
 /** Poll the server and redraw, unless the user is mid-interaction (a dropdown or an expanded section) that a redraw would undo. */
+/** On the website: say who is signed in, and mark the page so buttons this visitor cannot use are hidden. */
+function showVisitor(visitor) {
+  document.body.classList.toggle("on-site", visitor.is_site);
+  document.body.classList.toggle("as-guest", !visitor.is_owner);
+  byId("signedIn").hidden = !visitor.is_site;
+  byId("signedIn").replaceChildren(visitor.email + " · ", element("a", { href: SIGN_OUT_PATH }, "Sign out"));
+}
+let isRedrawPending = false;                       // something changed that the page does not show yet
+let reviewListText = "";                           // the last /api/review reply, to notice changes
+/** Ask the server for what changed since the last poll; returns whether anything did. */
+async function loadChanges() {
+  const newState = await (await fetch("/api/state?have=" + (dashboardState ? dashboardState.version : ""))).json();
+  const newReviewText = await (await fetch("/api/review")).text();
+  const isChanged = !newState.unchanged || newReviewText !== reviewListText;
+  if (!newState.unchanged) { dashboardState = newState; showVisitor(newState.visitor); }
+  reviewListText = newReviewText;
+  reviewList = JSON.parse(newReviewText);
+  document.body.classList.toggle("as-copy", Boolean(reviewList.copy_of));
+  return isChanged;
+}
 let isRefreshing = false;                          // a poll still waiting for the server: skip the next tick
 async function refresh() {
-  if (isRefreshing) return;
+  if (isRefreshing || (document.hidden && dashboardState)) return;     // a tab nobody is looking at need not poll
   isRefreshing = true;
   try {
-    dashboardState = await (await fetch("/api/state")).json();
-    reviewList = await (await fetch("/api/review")).json();
+    isRedrawPending = await loadChanges() || isRedrawPending;
     const scrollPosition = scrollY;
     const openSection = document.querySelector("main details[open]:not(.keep)");
     const isPickingFromDropdown = document.activeElement && document.activeElement.tagName === "SELECT" && document.activeElement.closest("main");
     const isTyping = document.activeElement && document.activeElement.tagName === "TEXTAREA" && document.activeElement.closest("main");
-    const isRedrawSafe = (!openSection || detailTab === "rollouts") && !isTyping;  // attempt sections keep their open state themselves
-    if (!isPickingFromDropdown && isRedrawSafe) { render(); scrollTo(0, scrollPosition); }
+    const isRedrawSafe = (!openSection || detailTab === "rollouts") && !isTyping && !shownBoardViewer();  // attempt sections keep their open state themselves
+    if (isRedrawPending && !isPickingFromDropdown && isRedrawSafe) { render(); scrollTo(0, scrollPosition); isRedrawPending = false; }
     if (dashboardState.launcher.started) byId("log").textContent = (await (await fetch("/api/log")).json()).log || "(starting…)";
-    if (selectedTaskKey && detailTab !== "files" && detailTab !== "prompt" && isRedrawSafe) { await loadSelectedTaskDetail(); scrollTo(0, scrollPosition); }
+    if (selectedTaskKey && dashboardState.runs.some(run => run.live && selectedTaskKey.startsWith(run.run_id)) && detailTab !== "files" && detailTab !== "prompt" && isRedrawSafe) { await loadSelectedTaskDetail(); scrollTo(0, scrollPosition); }
   } catch (e) { byId("sub").textContent = "dashboard server not reachable"; }
   finally { isRefreshing = false; }
 }
@@ -1194,7 +1349,20 @@ refresh(); setInterval(refresh, REFRESH_INTERVAL_MS);
 // ---- Diagnose chat (Claude Code, read-only, on the local subscription) -------------------------------------
 const DIAGNOSE_FIRST_QUESTION = "Why did this attempt fail? For each failed check, is it a real engineering problem or a grader artifact, and what evidence shows it?";
 const DIAGNOSE_PASSED_QUESTION = "Summarize how this attempt solved the task and anything a reviewer should double-check.";
-let diagnoseChat = null;   // { run, task, attempt, label, sessionId, messages: [{ who, text }], isBusy, reviewKey? }
+const ANSWER_POLL_MS = 2000;                      // how often the page asks whether Claude's answer is there
+/** Ask Claude something and wait for the answer; throws with the server's reason when there is none. */
+async function askClaude(url, body) {
+  let response = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+  let reply = await response.json();
+  while (response.status === 202) {
+    await new Promise(resolve => setTimeout(resolve, ANSWER_POLL_MS));
+    response = await fetch("/api/answer?id=" + reply.answer_id);
+    reply = await response.json();
+  }
+  if (!response.ok) throw new Error(reply.error || "request failed");
+  return reply;
+}
+let diagnoseChat = null;   // { run, task, attempt, label, sessionId, messages: [{ who, text }], isBusy, reviewKey?, problemId? }
 const REVIEW_CHAT_FIRST_QUESTION = "Is each model's fail on this task real? What should I check first?";
 /** Open the chat panel on a review task: Claude is primed with the task, its notes, runs and files. */
 function openReviewChat(entry) {
@@ -1202,6 +1370,15 @@ function openReviewChat(entry) {
     diagnoseChat = { reviewKey: entry.key, label: entry.label || entry.key, sessionId: null, messages: [], isBusy: false };
   byId("diagnose").hidden = false;
   if (!diagnoseChat.messages.length) byId("diagInput").value = REVIEW_CHAT_FIRST_QUESTION;
+  renderDiagnose();
+  byId("diagInput").focus();
+}
+/** Open the chat panel on one board problem, carrying on from Claude's explanation of it. */
+function openProblemChat(run, problem, explanation) {
+  if (!diagnoseChat || diagnoseChat.run !== run || diagnoseChat.problemId !== problem.id)
+    diagnoseChat = { run, problemId: problem.id, label: problem.title, sessionId: explanation.session_id, messages: [{ who: "claude", text: explanation.reply }], isBusy: false };
+  byId("diagnose").hidden = false;
+  byId("diagInput").value = "";
   renderDiagnose();
   byId("diagInput").focus();
 }
@@ -1217,7 +1394,8 @@ function openDiagnose(rollout) {
 }
 function renderDiagnose() {
   if (!diagnoseChat) return;
-  byId("diagTitle").textContent = diagnoseChat.reviewKey ? `Discuss · ${diagnoseChat.label}` : `Diagnose · ${diagnoseChat.label} · ${diagnoseChat.run}`;
+  byId("diagNew").hidden = !!diagnoseChat.problemId;     // a problem's chat always follows its explanation
+  byId("diagTitle").textContent = diagnoseChat.problemId ? diagnoseChat.label : diagnoseChat.reviewKey ? `Discuss · ${diagnoseChat.label}` : `Diagnose · ${diagnoseChat.label} · ${diagnoseChat.run}`;
   const log = byId("diagLog");
   log.replaceChildren(...diagnoseChat.messages.map(message => element("div", { class: "diagmsg " + message.who }, message.text)),
     diagnoseChat.isBusy ? element("div", { class: "hint" }, "Claude is reading the attempt's files… (a first answer can take a few minutes)") : "",
@@ -1235,12 +1413,11 @@ async function sendDiagnose(event) {
   chat.messages.push({ who: "user", text }); chat.isBusy = true; byId("diagInput").value = ""; renderDiagnose();
   try {
     const [url, body] = chat.reviewKey ? ["/api/review/chat", { key: chat.reviewKey, message: text, session_id: chat.sessionId }]
+      : chat.problemId ? ["/api/board/explain", { run: chat.run, problem: chat.problemId, message: text, session_id: chat.sessionId }]
       : ["/api/diagnose", { run: chat.run, task: chat.task, attempt: chat.attempt, message: text, session_id: chat.sessionId }];
-    const response = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
-    const result = await response.json();
-    if (!response.ok) chat.messages.push({ who: "error", text: result.error || "request failed" });
-    else { chat.sessionId = result.session_id; chat.messages.push({ who: "claude", text: result.reply }); }
-  } catch (error) { chat.messages.push({ who: "error", text: String(error) }); }
+    const result = await askClaude(url, body);
+    chat.sessionId = result.session_id; chat.messages.push({ who: "claude", text: result.reply });
+  } catch (error) { chat.messages.push({ who: "error", text: error.message }); }
   chat.isBusy = false;
   if (chat === diagnoseChat) renderDiagnose();
 }

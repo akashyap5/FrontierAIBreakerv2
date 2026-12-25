@@ -24,11 +24,7 @@ Solvers run through their own CLIs, each signed in by you:
 | Astra | Codex CLI | |
 | Neon | `agy` | |
 
-`data/runs.db` (the dashboard's database) is not in git. To get it, do one of the following:
-
-- copy it from a backup;
-- download `backups/runs.db.<date>` from the bucket;
-- rebuild it from fetched run folders with `scripts/index_runs.py`.
+The dashboard gets its list of runs from the bucket by itself when the `R2_*` keys are set; nothing has to be copied.
 
 **Fetch the task data a run needs.** Task bundles and run folders live in R2:
 
@@ -109,7 +105,7 @@ flowchart LR
         PI["pi agent (Docker)<br/>Ergo fix and authoring jobs"]
         DASH["orchestrator/dashboard.py<br/>localhost:8787"]
         RUNS[("runs/ folders<br/>live and recent runs")]
-        DB[("data/runs.db<br/>SQLite run store")]
+        CACHE[("data/r2_cache<br/>copies of what was read")]
         SYNC["scripts/run_store_sync.py"]
     end
 
@@ -119,7 +115,7 @@ flowchart LR
     end
 
     ERGO["Ergo on Amazon Bedrock<br/>(OpenRouter or pi)"]
-    R2[("Cloudflare R2<br/>blobs + manifests")]
+    R2[("Cloudflare R2<br/>blobs, manifests, run summaries, review list")]
 
     LOOP -->|author prompt| ERGO
     PI --> ERGO
@@ -128,9 +124,8 @@ flowchart LR
     CLIS -->|tool calls through a bridge| SOLVE
     SOLVE -->|hand-in| GRADE
     GRADE -->|grade.json| RUNS
-    RUNS -->|scripts/index_runs.py| DB
     RUNS --> DASH
-    DB --> DASH
+    R2 --> CACHE --> DASH
     RUNS <-->|push / fetch| SYNC
     SYNC <--> R2
 ```
@@ -179,8 +174,24 @@ saves its result to `rounds/<loop>/round_<n>/state.json`, and a re-run skips ste
 **Dashboard** (`orchestrator/dashboard.py`).
 
 - `main()` serves `dashboard.html` from a stdlib HTTP server.
-- The page polls `/api/state` every 3 s. That merges live `runs/` folders with `data/runs.db`, and
-  `/api/task` returns one task's checks, rollouts and board renders.
+- `--site` also serves it to a short list of people over the web, behind an emailed sign-in code; only the owner can use
+  the Claude buttons there, including re-authoring and reruns; the run launcher stays on the machine. Setup: [docs/WEBSITE.md](docs/WEBSITE.md).
+- The page polls `/api/state` every 3 s. That merges live `runs/` folders with the runs in R2
+  (`orchestrator/run_archive.py`) and answers "unchanged" when nothing is new. "All runs" starts with the newest
+  `RECENT_RUNS`; `/api/task` returns one task's checks, rollouts and board renders.
+- The Board tab of a failed outside run is an interactive viewer (`orchestrator/board_viewer.js`). It groups the
+  failing checks into problems; clicking one zooms every layer to it, boxes it and shows the original routing beside
+  it.
+  - `/api/board` builds the data on first use (`board_view.py`) and keeps it in `data/board_views/`. It measures the
+    boards again (`board_copper.py`, `board_measure.py`, `board_problems.py`), because grades keep only the first few
+    points of a violation. Files that are only in R2 are downloaded one by one (`board_files.py`).
+  - "Explain failure" asks Claude about one problem (`explain_failure.py`, settings `EXPLAIN_*`) on the subscription
+    and keeps the answer.
+  - Passed runs, and runs whose files were kept outside the repo, show the KiCad plots instead.
+  - Only layers with problems are shown at first; "Show all layers" adds the rest. Copper areas (planes) are named, not
+    drawn.
+  - A review card's re-authored version lists the boards its job graded again, and each failed hand-in opens in the
+    same viewer (board id `regrade.<loop>.<control>`).
 - The Expert review list is `breaker_loop/expert_review.json`, read and written through `/api/review*` by
   `orchestrator/expert_review.py`.
 - Review jobs: `/api/review/job` starts `scripts/review_job.py` in its own process
@@ -191,6 +202,9 @@ saves its result to `rounds/<loop>/round_<n>/state.json`, and a re-run skips ste
     `tasks/_ergo_night/`);
   - the same plus a rerun with `REVIEW_RERUN_RUNG`.
 - `/api/review/chat` is the "Discuss with Claude" panel (`orchestrator/review_claude.py`).
+- A re-author adds its loop to the entry's `aliases`, and each alias is one version of the task. The review card's
+  drop-down switches between versions (the newest is shown first); a version with no runs yet shows its job's state
+  and regrade.
 
 ## Where run data lives
 
@@ -198,42 +212,52 @@ saves its result to `rounds/<loop>/round_<n>/state.json`, and a re-run skips ste
 `status.json`, its prompt and bundle, and per-model rollouts with every turn. A breaker loop writes its raw
 outputs under `breaker_loop/rounds/<loop>/`. Each round's `state.json`, ledgers, notes and logs stay in git.
 
-**SQLite (`data/runs.db`).** `scripts/index_runs.py` copies each finished run folder into one SQLite file. The
-dashboard reads a run from its folder while that folder exists, and from SQLite afterwards. It calls R2 only
-when you press **Fetch files from R2** on an outside run (or move a task to Expert review). That restores the run's
-task bundle (starter, grader, gold) into its own place, so the Files tab can list it
-(`orchestrator/run_bundle.py`). Start the dashboard from a shell that has the `R2_*` keys for this to work.
-The file holds, per run:
+**Run summaries and the local cache.** Pushing a run to R2 also writes `summaries/<run_id>.json`: its `run.json`, each
+task's status and attempt summaries, and the hashes of the files its detail view opens. The dashboard
+(`orchestrator/run_archive.py`) reads a run from its folder while that folder exists, and from its summary afterwards.
+It keeps copies of what it read in `data/r2_cache/`, which can be deleted at any time. The files of the newest
+`RECENT_RUNS` runs are downloaded ahead of time and open at once; an older run's download on the first click. Start the
+dashboard from a shell that has the `R2_*` keys; without them it shows what is in the cache.
 
-- `run.json`;
-- each task's status, summary and bundle metadata;
-- attempt summaries and rollouts (zlib-compressed JSON);
-- the bundle files the dashboard shows;
-- gate reports and board renders.
+**Fetch files from R2** on an outside run (or moving its task to Expert review) restores the run's task bundle (starter,
+grader, gold) into its own place, so the Files tab can list it (`orchestrator/run_bundle.py`).
 
-Full boards, transcripts and checkpoints are not stored in it.
+**Several machines.** Every machine shows the runs that any of them pushed, within `R2_REFRESH_S`
+(`orchestrator/review_sync.py`):
+
+- "Move to review" uploads the task from the machine that has it: bundle, solver outputs, regraded boards, then the
+  runs. Later regrades of a task in review are uploaded too. The review card shows "uploading files" meanwhile.
+- One machine owns the review list: the last one that started the website (`--site`). It takes over the list as it was
+  in R2 and keeps its own earlier list under `data/`. The other machines show a copy that is edited on the website, and
+  their "Move to review" sends the owner a request.
+- Two machines cannot replace each other's folder of the same name: the second push is refused.
 
 **Cloudflare R2.** `orchestrator/r2_store.py` keeps each distinct file once, as a content-addressed object:
 
 | Key | What it holds |
 |---|---|
 | `blobs/<sha256>.zst` | one zstd-compressed object per distinct file content (KiCad boards compress about 5x, transcripts about 15x) |
-| `manifests/<folder path>.json` | one per archived folder: `{"folder", "pushed_at", "files"}`; each file entry is `{"sha256", "size_bytes", "is_executable"}` or `{"symlink": target}` |
-| `backups/<name>` | whole files kept as they are, such as a `runs.db` snapshot |
+| `manifests/<folder path>.json` | one per archived folder: `{"folder", "pushed_at", "machine", "files"}`; each file entry is `{"sha256", "size_bytes", "is_executable"}` or `{"symlink": target}` |
+| `verified/<folder path>.json` | the folder was downloaded back and matched its manifest |
+| `summaries/<run_id>.json` | what the run list shows of one run, written after its files |
+| `reviews/list/current.json`, `reviews/requests/` | the expert review list with the machine that owns it, and requests to add tasks |
+| `backups/<name>` | whole files kept as they are, such as a database snapshot |
 
 Identical files across runs and bundles are stored once: about 18 GB of distinct content takes about 4 GB.
 Empty directories are not recorded.
 
 `scripts/run_store_sync.py` moves folders between disk and R2:
 
-- `push` uploads new blobs and the folder's manifest.
+- `push` uploads new blobs, the folder's manifest and a run's summary. It leaves out files that hold an API key
+  (`orchestrator/key_check.py`): a model that prints its environment writes the key into its log.
 - `verify` downloads every blob back and checks its hash.
-- `clean --yes` deletes verified local folders that are unchanged since the push.
+- `clean --yes` deletes verified local folders whose files are the same as in R2.
 - `fetch` restores folders, into their own place or `--into DIR`.
+- `summarize` writes missing run summaries from what is in R2.
 
-The local ledger `data/r2_sync.db` records what was pushed and verified. The archived folders are:
+What was pushed and verified is recorded in R2 itself. The archived folders (`orchestrator/archive_layout.py`) are:
 
 - every `runs/<run_id>`;
-- each breaker loop's raw outputs;
+- each breaker loop's raw outputs, and each finished re-author round (`*_rfix<n>`) as a whole;
 - the task bundles under `tasks/_ergo_night/`;
 - the data folders listed in `configs/r2_data_folders.txt`.

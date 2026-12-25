@@ -7,6 +7,7 @@ Kinds (each runs scripts/review_job.py in its own process, so it outlives a dash
   reauthor_rerun  the same, then the rerun rung (Opus 5.6 xhigh) attempts the re-authored task
 A job folder holds context.json (what the job is about), job.json (its status) and job.log.
 """
+import itertools
 import json
 import os
 import re
@@ -15,9 +16,12 @@ import sys
 import threading
 import time
 
+from botocore.exceptions import BotoCoreError, ClientError
+
 from orchestrator import expert_review, review_context
 from orchestrator.config import Cfg
-from orchestrator.errors import ExpertReviewError
+from orchestrator.errors import ExpertReviewError, RunStoreSyncError
+from orchestrator.r2_cache import R2Cache
 
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 JOB_SCRIPT = os.path.join(PROJECT_ROOT, "scripts", "review_job.py")
@@ -55,10 +59,21 @@ def new_job_dir(kind, key):
     loop, code = review_context.split_key(key)
     if kind not in REAUTHOR_KINDS:
         return os.path.join(ANALYSIS_JOBS_DIR, f"{time.strftime(JOB_STAMP_FORMAT)}-{folder_slug(key)}")
-    number = 1
-    while os.path.exists(os.path.join(PROJECT_ROOT, ROUNDS_DIR, REAUTHOR_LOOP_FORMAT.format(loop=loop, number=number))):
-        number += 1
-    return os.path.join(ROUNDS_DIR, REAUTHOR_LOOP_FORMAT.format(loop=loop, number=number))
+    archived = archived_folders_now()
+    for number in itertools.count(1):
+        round_dir = os.path.join(ROUNDS_DIR, REAUTHOR_LOOP_FORMAT.format(loop=loop, number=number))
+        if round_dir not in archived and not os.path.exists(os.path.join(PROJECT_ROOT, round_dir)):
+            return round_dir
+
+
+def archived_folders_now():
+    """The folders any machine has archived in R2, listed now so that a new round never reuses a name."""
+    try:
+        return set(R2Cache().refresh_archived_folders())
+    except RunStoreSyncError:                # without the R2 keys only this machine's rounds can clash
+        return set()
+    except (BotoCoreError, ClientError) as e:
+        raise ExpertReviewError(f"R2 did not answer, so the new version cannot be named safely: {e}") from e
 
 
 def folder_slug(key):
@@ -134,6 +149,8 @@ def attach_job_status(review):
     """The review list with each job's status filled in, and the re-author dollar cap, for the page."""
     for entry in review["tasks"]:
         for job in entry.get("jobs", []):
-            job["status"] = read_status(job["job_dir"])
+            status = read_status(job["job_dir"])
+            if status["state"] != "missing" or "status" not in job:     # a job that ran elsewhere came with its status
+                job["status"] = status
     review["reauthor_cap_usd"] = Cfg.load().REVIEW_REAUTHOR_CAP_USD
     return review

@@ -1,0 +1,28 @@
+/* The board viewer in the dashboard's Board tab (board_viewer.js). Board colours stay the same in light and dark. */
+.bviewer { --mark: #ff4d4d; --track: #ff9f43; --other: #58a6ff; --copper: #ffd400; --stage: #101418; }
+.bviewer button { width: auto; margin: 0; font-weight: 500; }
+.bv-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; }
+.bv-bar button, .bv-overlay { background: var(--bg); color: var(--ink); border: 1px solid var(--line); padding: 5px 11px; font-size: 13px; }
+.bv-bar .bv-sum { flex: 1 1 160px; color: var(--muted); font-size: 13px; }
+.bv-main { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 14px; align-items: start; }
+.bv-list { position: sticky; top: 10px; max-height: calc(100vh - 20px); overflow: auto; display: grid; gap: 6px; padding: 2px; }
+.bviewer .bv-item { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 8px; width: 100%; text-align: left; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 7px 9px; font-weight: 400; }
+.bv-item:hover { border-color: var(--accent); } .bviewer .bv-item[aria-pressed=true] { border-color: var(--mark); background: var(--badbg); }
+.bv-item b { display: block; font-weight: 600; font-size: 13.5px; } .bv-item small { color: var(--muted); font-size: 12px; }
+.bv-item ul { margin: 6px 0 0; padding-left: 14px; font: 11px/1.5 var(--mono); overflow-wrap: anywhere; }
+.bv-number { width: 23px; height: 23px; border-radius: 5px; border: 2px solid var(--mark); display: grid; place-items: center; font-weight: 700; font-size: 12px; }
+.bv-number.track { border-color: var(--track); } .bv-number.none { border-color: var(--line); }
+.bv-layer { border: 1px solid var(--line); border-radius: 10px; margin-bottom: 14px; overflow: hidden; scroll-margin-top: 10px; } .bv-layer.on { border-color: var(--mark); }
+.bv-layerhead { padding: 7px 12px; display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; } .bv-layerhead span, .bv-layerhead a { color: var(--muted); font-size: 12.5px; }
+.bv-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; } .bv-solo .bv-pair { grid-template-columns: 1fr; } .bv-solo .bv-original { display: none; }
+.bv-pair > div { min-width: 0; } .bv-caption { font-size: 12.5px; color: var(--muted); padding: 0 12px 4px; min-height: 23px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .bv-caption b { color: var(--ink); font-weight: 600; }
+.bv-stage { position: relative; background: var(--stage); } .bv-stage svg { display: block; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
+.bviewer .bv-overlay { position: absolute; right: 8px; bottom: 8px; background: #1d252dee; color: #fff; border-color: #55626f; font-weight: 600; }
+.bv-lines { fill: none; stroke: #46525e; stroke-linecap: round; stroke-linejoin: round; } .bv-pads { fill: #5a6875; stroke: none; } .bv-edge { fill: none; stroke: #9aa7b4; vector-effect: non-scaling-stroke; }
+.bv-net { fill: none; stroke: var(--copper); stroke-linecap: round; stroke-linejoin: round; } .bv-dimmed .bv-net:not(.on) { stroke: #6d6630; } .bv-problem { cursor: pointer; }
+.bv-note { padding: 10px 12px; } .bv-facts { display: flex; gap: 18px; align-items: center; flex-wrap: wrap; } .bv-facts p { margin: 0; flex: 1 1 260px; } .bv-facts svg { flex: none; }
+.bv-explain { margin-top: 10px; } .bviewer .bv-explain > button { padding: 6px 14px; font-weight: 600; } .bv-explain p { margin: 0 0 8px; max-width: 78ch; }
+.bv-answer { background: var(--soft); border-radius: 8px; padding: 10px 12px; } .bv-answer .hint { margin: 0; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; } .bv-error { color: var(--bad); }
+.bviewer .bv-answer button { background: transparent; color: var(--accent); border: 1px solid var(--line); padding: 2px 9px; font-size: 12px; }
+@media (max-width: 1100px) { .bv-main { grid-template-columns: minmax(0, 1fr); } .bv-list { position: static; max-height: none; } }
+@media (max-width: 700px) { .bv-pair { grid-template-columns: 1fr; } }

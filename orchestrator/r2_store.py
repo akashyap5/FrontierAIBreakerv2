@@ -4,7 +4,11 @@ Layout in the bucket:
   blobs/<sha256>.zst              one object per distinct file content, zstd-compressed
   manifests/<folder path>.json    {"folder", "pushed_at", "files": {path in the folder: entry}}, where an entry is
                                   {"sha256", "size_bytes", "is_executable"} for a file or {"symlink": target}
-  backups/<file name>             whole files kept as they are (a git bundle, a runs.db snapshot)
+  verified/<folder path>.json     {"machine", "verified_at", "files_digest"}: the folder was downloaded back and matched
+  summaries/<run id>.json         what the run list shows of one run, written last (orchestrator/run_summary.py)
+  reviews/...                     the expert review list and requests to add to it (orchestrator/review_sync.py)
+  backups/<file name>             whole files kept as they are (a git bundle, a database snapshot)
+A manifest also names the "machine" that pushed it, so that two machines cannot replace each other's folder.
 Credentials come from R2_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY and R2_BUCKET (set in ~/.zshrc).
 """
 import hashlib
@@ -25,6 +29,7 @@ BLOB_PREFIX = "blobs/"
 BLOB_SUFFIX = ".zst"
 MANIFEST_PREFIX = "manifests/"
 MANIFEST_SUFFIX = ".json"
+VERIFIED_PREFIX = "verified/"
 BACKUP_PREFIX = "backups/"
 COMPRESSION_LEVEL = 9           # zstd: about 5x on KiCad boards and 15x on transcripts, still quick to write
 MAX_POOL_CONNECTIONS = 32       # at least the most worker threads the sync script runs at once
@@ -62,31 +67,62 @@ class R2Store:
 
     def get_blob(self, sha256):
         """The file bytes stored under a hash, decompressed; raises if they do not hash back to it."""
-        compressed = self.client.get_object(Bucket=self.bucket, Key=blob_key(sha256))["Body"].read()
-        content = zstandard.ZstdDecompressor().decompress(compressed)
-        if hashlib.sha256(content).hexdigest() != sha256:
+        return zstandard.ZstdDecompressor().decompress(self.get_compressed_blob(sha256))
+
+    def get_compressed_blob(self, sha256):
+        """The stored (zstd) bytes of a file; raises if what they hold does not hash back to it."""
+        compressed = self.get_bytes(blob_key(sha256))
+        if hashlib.sha256(zstandard.ZstdDecompressor().decompress(compressed)).hexdigest() != sha256:
             raise RunStoreSyncError(f"blob {sha256} came back with different content")
-        return content
+        return compressed
 
     # ---- manifests -----------------------------------------------------------------------------------------
     def put_manifest(self, manifest):
         """Upload one folder's manifest."""
-        body = json.dumps(manifest, indent=1, sort_keys=True).encode()
-        self.client.put_object(Bucket=self.bucket, Key=manifest_key(manifest["folder"]), Body=body)
+        self.put_json(manifest_key(manifest["folder"]), manifest)
 
     def get_manifest(self, folder):
         """The folder's manifest, or None when it was never pushed."""
-        try:
-            body = self.client.get_object(Bucket=self.bucket, Key=manifest_key(folder))["Body"].read()
-        except ClientError as e:
-            if e.response.get("Error", {}).get("Code") in NOT_FOUND_CODES:
-                return None
-            raise
-        return json.loads(body)
+        return self.get_json(manifest_key(folder))
 
     def list_manifest_folders(self):
         """Every folder with a manifest in the bucket."""
         return sorted(key[len(MANIFEST_PREFIX):-len(MANIFEST_SUFFIX)] for key in self.list_keys(MANIFEST_PREFIX))
+
+    # ---- verified marks ------------------------------------------------------------------------------------
+    def put_verified_mark(self, folder, mark):
+        """Note that a folder was downloaded back and matched."""
+        self.put_json(verified_key(folder), mark)
+
+    def get_verified_mark(self, folder):
+        """The folder's mark, or None when it was not checked since its last push."""
+        return self.get_json(verified_key(folder))
+
+    def list_verified_folders(self):
+        """Every folder with a verified mark."""
+        return sorted(key[len(VERIFIED_PREFIX):-len(MANIFEST_SUFFIX)] for key in self.list_keys(VERIFIED_PREFIX))
+
+    # ---- JSON documents ------------------------------------------------------------------------------------
+    def put_json(self, key, value):
+        """Store one JSON document."""
+        self.client.put_object(Bucket=self.bucket, Key=key, Body=json.dumps(value, indent=1, sort_keys=True).encode())
+
+    def get_json(self, key):
+        """One JSON document, or None when there is none under this key."""
+        try:
+            return json.loads(self.get_bytes(key))
+        except ClientError as e:
+            if e.response.get("Error", {}).get("Code") in NOT_FOUND_CODES:
+                return None
+            raise
+
+    def get_bytes(self, key):
+        """One object's bytes."""
+        return self.client.get_object(Bucket=self.bucket, Key=key)["Body"].read()
+
+    def delete_key(self, key):
+        """Remove one object (a mark or a request; never a blob)."""
+        self.client.delete_object(Bucket=self.bucket, Key=key)
 
     # ---- backups and listing -------------------------------------------------------------------------------
     def put_backup(self, path, backup_name):
@@ -101,10 +137,22 @@ class R2Store:
 
     def list_keys(self, prefix):
         """Every object key under a prefix."""
-        keys = []
+        return [item["Key"] for item in self.list_objects(prefix)]
+
+    def list_versions(self, prefix):
+        """{object key: a tag that changes whenever the object does} under a prefix."""
+        return {item["Key"]: item["ETag"] for item in self.list_objects(prefix)}
+
+    def stored_bytes(self, prefix):
+        """How much the objects under a prefix take up."""
+        return sum(item["Size"] for item in self.list_objects(prefix))
+
+    def list_objects(self, prefix):
+        """R2's listing entry of every object under a prefix."""
+        entries = []
         for page in self.client.get_paginator("list_objects_v2").paginate(Bucket=self.bucket, Prefix=prefix):
-            keys.extend(item["Key"] for item in page.get("Contents", []))
-        return keys
+            entries.extend(page.get("Contents", []))
+        return entries
 
 
 def blob_key(sha256):
@@ -115,6 +163,16 @@ def blob_key(sha256):
 def manifest_key(folder):
     """The object key of one folder's manifest."""
     return MANIFEST_PREFIX + folder + MANIFEST_SUFFIX
+
+
+def verified_key(folder):
+    """The object key of one folder's verified mark."""
+    return VERIFIED_PREFIX + folder + MANIFEST_SUFFIX
+
+
+def files_digest(manifest):
+    """A hash of a manifest's file list: which version of the folder a verified mark is about."""
+    return hashlib.sha256(json.dumps(manifest["files"], sort_keys=True).encode()).hexdigest()
 
 
 def hash_file(path):

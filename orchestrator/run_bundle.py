@@ -13,12 +13,11 @@ import tempfile
 import threading
 
 from orchestrator.errors import RunBundleError, RunStoreSyncError
-from orchestrator.r2_ledger import R2Ledger
+from orchestrator.r2_cache import R2Cache
 
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO_FOLDER_NAMES = ("ee-rlvr-project", os.path.basename(PROJECT_ROOT))   # stored paths were written on the Mac
 BUNDLE_DIR_FILE = "bundle_dir.txt"
-LEDGER_PATH = os.path.join(PROJECT_ROOT, "data", "r2_sync.db")
 BUNDLE_DIRS_CACHE_PATH = os.path.join(PROJECT_ROOT, "data", "run_bundle_dirs.json")   # run id -> bundle, read from R2
 SYNC_SCRIPT = os.path.join(PROJECT_ROOT, "scripts", "run_store_sync.py")
 FETCH_STAGING_DIR = os.path.join(PROJECT_ROOT, "data")   # downloads land here first, then move into place whole
@@ -44,14 +43,15 @@ def bundle_status(run_id, run_info):
 
 
 def known_bundle_dir(run_id, run_info):
-    """The bundle named by the run's bundle_dir.txt when its output folder is on disk, else the one cached from R2."""
+    """The bundle named by the run's bundle_dir.txt when its output folder is on disk, else the one its summary in R2
+    names, else the one cached from R2."""
     output_dir = repo_relative_path(run_info.get("source"))
     if output_dir:
         bundle_dir_file = os.path.join(PROJECT_ROOT, output_dir, BUNDLE_DIR_FILE)
         if os.path.isfile(bundle_dir_file):
             with open(bundle_dir_file) as handle:
                 return repo_relative_path(handle.read().strip())
-    return read_bundle_dir_cache().get(run_id)
+    return run_info.get("bundle_dir") or read_bundle_dir_cache().get(run_id)
 
 
 def repo_relative_path(path):
@@ -177,23 +177,39 @@ def read_bundle_dir_from_r2(run_id, run_info):
         store = R2Store()
     except RunStoreSyncError as e:
         raise RunBundleError(f"{e} ({MISSING_KEYS_HINT})") from e
-    entry = store.get_manifest(folder)["files"].get(f"{output_dir}/{BUNDLE_DIR_FILE}"[len(folder) + 1:])
-    if not entry:
+    sha256 = stored_hashes(store.get_manifest(folder)).get(f"{output_dir}/{BUNDLE_DIR_FILE}"[len(folder) + 1:])
+    if not sha256:
         raise RunBundleError(f"{output_dir} has no {BUNDLE_DIR_FILE} in R2")
-    bundle_dir = repo_relative_path(store.get_blob(entry["sha256"]).decode().strip())
+    bundle_dir = repo_relative_path(store.get_blob(sha256).decode().strip())
     cache_bundle_dir(run_id, bundle_dir)
     return bundle_dir
 
 
 def pushed_folder_holding(path):
-    """The archived folder (in the local R2 ledger) that contains this repo path."""
-    if not os.path.isfile(LEDGER_PATH):
-        raise RunBundleError(f"no R2 ledger at {os.path.relpath(LEDGER_PATH, PROJECT_ROOT)}")
-    folders = R2Ledger(LEDGER_PATH).pushed_folders()
-    holders = [folder for folder in folders if path == folder or path.startswith(folder + "/")]
-    if not holders:
-        raise RunBundleError(f"{path} was never pushed to R2")
-    return max(holders, key=len)
+    """The folder archived in R2 that contains this repo path (listed again when another machine may have added it)."""
+    cache = R2Cache()
+    try:
+        for list_folders in (cache.archived_folders, cache.refresh_archived_folders):
+            holders = [folder for folder in list_folders() if path == folder or path.startswith(folder + "/")]
+            if holders:
+                return max(holders, key=len)
+    except RunStoreSyncError as e:
+        raise RunBundleError(f"{e} ({MISSING_KEYS_HINT})") from e
+    raise RunBundleError(f"{path} was never pushed to R2")
+
+
+def stored_hashes(manifest):
+    """{path in the folder: content hash} of an archived folder, with links to its own files and folders followed (a
+    resumed run's merged output links to its parts)."""
+    files = manifest["files"]
+    hashes = {path: entry["sha256"] for path, entry in files.items() if "sha256" in entry}
+    for link_path, entry in files.items():
+        target = (repo_relative_path(entry.get("symlink")) or "") + "/"
+        if target.startswith(manifest["folder"] + "/"):
+            inner_target = target[len(manifest["folder"]) + 1:]
+            hashes |= {(link_path + "/" + path[len(inner_target):]).rstrip("/"): entry["sha256"] for path, entry in files.items()
+                       if (path + "/").startswith(inner_target) and "sha256" in entry}
+    return hashes
 
 
 def cache_bundle_dir(run_id, bundle_dir):

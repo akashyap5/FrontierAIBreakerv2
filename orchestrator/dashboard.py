@@ -1,20 +1,28 @@
 """Local dashboard for the EE RLVR engine.
 
-  python -m orchestrator.dashboard [--port 8787] [--env configs/local.env]
+  python -m orchestrator.dashboard [--port 8787] [--env configs/local.env] [--site]
 
-Shows every run under ./runs (and, for runs whose folder is gone, the SQLite run store filled by
-scripts/index_runs.py), each task's live pipeline stage (from status.json written by main.py),
+Shows every run under ./runs and every finished run kept in R2 (orchestrator/run_archive.py), each task's live pipeline stage (from status.json written by main.py),
 gate results, the task bundle and solver rollouts — and can launch a new run for a chosen tool,
-difficulty and mode. Binds to 127.0.0.1 only; it starts local processes, so do not expose it.
+difficulty and mode. Binds to 127.0.0.1 only; it starts local processes, so do not expose this port.
+
+--site also serves the page for the web on a second local port, for a Cloudflare tunnel to forward to. There every
+request needs a valid Cloudflare Access sign-in and the launcher is off (orchestrator/site_access.py).
 """
-import argparse, glob, json, os, re, signal, subprocess, sys, threading, time
+import argparse, glob, gzip, hashlib, json, os, re, signal, subprocess, sys, threading, time
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
-from orchestrator import diagnose, expert_review, review_claude, review_context, review_jobs, run_bundle
-from orchestrator.errors import DiagnoseError, ExpertReviewError, RunBundleError
-from orchestrator.run_store import RunStore
+from orchestrator import background_answers, board_view, diagnose, expert_review, explain_failure, job_readiness, review_claude, review_context, review_jobs, run_bundle
+from orchestrator.config import Cfg
+from orchestrator.errors import DiagnoseError, ExpertReviewError, RunBundleError, RunStoreSyncError, SiteAccessError
+from orchestrator.run_archive import RunArchive
+from orchestrator.run_files import (BOARD_RENDER_DIR, BOARD_RENDER_FILE_PATTERN, BOARD_RENDER_INFO_FILE, BUNDLE_META_FILE,
+                                    ROLLOUT_FILE_GLOB, RUN_INFO_FILE, TASK_STATUS_FILE, TASK_SUMMARY_FILE, read_json, shown_text,
+                                    strip_json_suffix, summarize_attempt)
+from orchestrator.review_sync import ReviewSync, read_pending
+from orchestrator.site_access import LOCAL_VISITOR, SiteAccess
 
 # ---- paths -------------------------------------------------------------------------------------------------
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -22,17 +30,9 @@ RUNS_DIR = os.path.join(PROJECT_ROOT, "runs")
 CURATION_PATH = os.path.join(RUNS_DIR, "curation.json")       # hand curation: hidden runs, legit failures, voids
 LEVERS_PATH = os.path.join(PROJECT_ROOT, "configs", "levers.json")
 PAGE_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "dashboard.html")
+PAGE_PARTS = {"/board_viewer.js": "text/javascript; charset=utf-8", "/board_viewer.css": "text/css; charset=utf-8"}   # files beside it
 DEFAULT_ENV_FILE = "configs/local.env"
-RUN_INFO_FILE = "run.json"
-TASK_STATUS_FILE = "status.json"
-TASK_SUMMARY_FILE = "summary.json"
-BUNDLE_META_FILE = os.path.join("bundle", "meta.json")
-BOARD_RENDER_DIR = "board_render"           # KiCad renders of a handed-in board (scripts/render_board.py)
-BOARD_RENDER_INFO_FILE = "render.json"
-BOARD_RENDER_FILE_PATTERN = re.compile(r"^[A-Za-z0-9_]+\.svg$")
 SVG_CONTENT_TYPE = "image/svg+xml"
-ROLLOUT_FILE_GLOB = os.path.join("rollouts", "*_[0-9]*.json")  # <ladder step>_<attempt index>.json
-JSON_SUFFIX = ".json"
 LAUNCH_LOG_NAME_FORMAT = "ui_%Y%m%d-%H%M%S.log"                # time.strftime format, under runs/
 
 # ---- pipeline and curation vocabulary ----------------------------------------------------------------------
@@ -45,13 +45,11 @@ VOID_NOTE_PREFIXES = ("VOID", "NOT RUN")    # curation.json notes that void an a
 # curation.json note on an attempt whose rollout was graded fail by a grader bug since fixed, and passes on regrade
 REGRADED_PASS_NOTE_PREFIX = "REGRADED PASS"
 GRADER_FAIL_NOTE_PREFIX = "GRADER FAIL"     # graded fail caused by the grader, not the board: left out of the tallies
-INFRA_ERROR_LABEL = "infra_error"
 EXTERNAL_RUN_KEY = "run"                    # curation.json external entry -> run folder it was imported as
 BROKEN_TASK_STATES = ("interrupted", "error")
 LEGACY_TRANSCRIPT_PREAMBLE = 2              # old transcripts start with the system prompt and the task prompt
 
 # ---- size limits on what is sent to the browser ------------------------------------------------------------
-BUNDLE_FILE_MAX_CHARS = 200_000
 CHECK_DETAIL_MAX_CHARS = 1500
 REASONING_MAX_CHARS = 8000
 TURN_TEXT_MAX_CHARS = 4000                  # a turn's reply, a tool call's arguments or its result
@@ -74,9 +72,15 @@ BIND_HOST = "127.0.0.1"
 DEFAULT_PORT = 8787
 LOCAL_ORIGIN_HOSTS = ("127.0.0.1", "localhost")
 SAFE_ID_PATTERN = re.compile(r"^[\w.-]+$")  # run and task ids: no slashes, so no path traversal
+PROBLEM_ID_MAX_CHARS = 300
 SESSION_ID_PATTERN = re.compile(r"^[0-9a-f-]{8,64}$")   # Claude Code session ids (UUIDs)
 DIAGNOSE_MESSAGE_MAX_CHARS = 8000
+COMPRESS_ABOVE_BYTES = 10_000               # the run list and board drawings are megabytes, too slow for the website
+COMPRESSION_LEVEL = 5
+BODY_MAX_BYTES = 1_000_000                  # far above the longest notes; keeps one request from filling the memory
+SITE_HEADERS = {"X-Frame-Options": "DENY", "X-Content-Type-Options": "nosniff", "Referrer-Policy": "same-origin"}
 JSON_CONTENT_TYPE = "application/json"
+VERSION_LENGTH = 16
 STATE_REUSE_S = 2.0                         # a state built this recently is served again instead of rebuilt
 HTML_CONTENT_TYPE = "text/html; charset=utf-8"
 
@@ -97,15 +101,6 @@ class LaunchedRun:
 
 
 # ---- small readers -----------------------------------------------------------------------------------------
-def read_json(path, default=None):
-    """The parsed JSON file at `path`, or `default` when it is missing or unreadable."""
-    try:
-        with open(path) as handle:
-            return json.load(handle)
-    except (OSError, ValueError):
-        return default
-
-
 def is_process_alive(pid):
     """Whether a process with this id exists (signal 0 only checks)."""
     try:
@@ -115,38 +110,26 @@ def is_process_alive(pid):
         return False
 
 
-def strip_json_suffix(file_name):
-    """'pilot_0.json' -> 'pilot_0'."""
-    return file_name[:-len(JSON_SUFFIX)]
+run_archive = RunArchive()                 # finished runs kept in R2, for those without a folder here
+review_sync = None                          # shares runs and reviews with other machines; set once by main
 
 
 def list_run_names():
-    """Run folder names under runs/ plus runs kept only in the run store, newest first."""
+    """Run folder names under runs/ plus runs kept only in R2, newest first."""
     folder_names = os.listdir(RUNS_DIR) if os.path.isdir(RUNS_DIR) else []
-    return sorted(set(folder_names) | set(open_run_store().run_ids()), reverse=True)
-
-
-_open_store = {"store": None}
-
-
-def open_run_store():
-    """The SQLite run store (an empty stand-in until scripts/index_runs.py has created it)."""
-    store = _open_store["store"]
-    if store is None or not store.exists:
-        store = _open_store["store"] = RunStore()
-    return store
+    return sorted(set(folder_names) | set(run_archive.run_ids()), reverse=True)
 
 
 def has_run_folder(run_name):
-    """Whether the run still has its folder under runs/ (folders win over the store)."""
+    """Whether the run has its folder under runs/ (folders win over the copy in R2)."""
     return os.path.isdir(os.path.join(RUNS_DIR, run_name))
 
 
 def read_run_info(run_name):
-    """The run's run.json, from its folder or else from the run store (None if neither has it)."""
+    """The run's run.json, from its folder or else from its summary in R2 (None if neither has it)."""
     if has_run_folder(run_name):
         return read_json(os.path.join(RUNS_DIR, run_name, RUN_INFO_FILE))
-    return open_run_store().run_info(run_name)
+    return run_archive.run_info(run_name)
 
 
 def load_curation():
@@ -210,13 +193,13 @@ def task_status(run_dir, task_id, is_run_live, is_run_closed=False, void_notes=N
                               is_run_live, is_run_closed, void_notes)
 
 
-def stored_task_status(store, run_id, task_id, is_run_live, is_run_closed, void_notes):
-    """task_status for a run kept only in the run store."""
-    record = store.task_record(run_id, task_id)
+def archived_task_status(run_id, task_id, is_run_live, is_run_closed, void_notes):
+    """task_status for a run kept only in R2."""
+    record = run_archive.task_record(run_id, task_id)
     status = record["status"]
     if status is None:
         status = status_from_summary(task_id, record["summary"] or {}, record["meta"] or {})
-    return finish_task_status(status, run_id, store.attempt_summaries(run_id, task_id),
+    return finish_task_status(status, run_id, run_archive.attempt_summaries(run_id, task_id),
                               is_run_live, is_run_closed, void_notes)
 
 
@@ -289,17 +272,6 @@ def list_attempts(task_dir):
     return attempts
 
 
-def summarize_attempt(rollout_path):
-    """{"model", "harness", "passed", "void", "done", "turns", "cost_usd", "stop", "name"} for one rollout file.
-    harness is set only on attempts made in a model's own agent CLI (imported outside runs)."""
-    rollout = read_json(rollout_path, {}) or {}
-    is_finished = rollout.get("stop_reason") is not None and not rollout.get("live")   # live: still being graded
-    return {"model": rollout.get("model"), "harness": rollout.get("harness"), "passed": bool(rollout.get("passed")),
-            "void": bool(rollout.get("error")) or rollout.get("label") == INFRA_ERROR_LABEL, "done": bool(is_finished),
-            "turns": rollout.get("turns"), "cost_usd": rollout.get("cost_usd"), "stop": rollout.get("stop_reason"),
-            "name": strip_json_suffix(os.path.basename(rollout_path))}
-
-
 def interrupted(info, tasks):
     """A run that ended without one graded attempt because it was killed, crashed or hit an infrastructure error
     (e.g. a pod 503 at the gates) is noise: hidden automatically. Runs rejected by the gates finish normally and stay."""
@@ -310,7 +282,7 @@ def interrupted(info, tasks):
 
 def load_run(run_name, curation):
     """A run's run.json plus live/legit/closed flags and its tasks' status, or None if it should be hidden.
-    Read from the run's folder when it has one, else from the run store."""
+    Read from the run's folder when it has one, else from its summary in R2."""
     run_dir = os.path.join(RUNS_DIR, run_name)
     if has_run_folder(run_name):
         if not os.path.isdir(os.path.join(run_dir, "tasks")):
@@ -320,11 +292,10 @@ def load_run(run_name, curation):
         def read_task(task_id, is_live, is_closed, void_notes):
             return task_status(run_dir, task_id, is_live, is_closed, void_notes)
     else:
-        store = open_run_store()
-        info = store.run_info(run_name) or default_run_info(run_name)
-        task_ids = store.task_ids(run_name)
+        info = run_archive.run_info(run_name) or default_run_info(run_name)
+        task_ids = run_archive.task_ids(run_name)
         def read_task(task_id, is_live, is_closed, void_notes):
-            return stored_task_status(store, run_name, task_id, is_live, is_closed, void_notes)
+            return archived_task_status(run_name, task_id, is_live, is_closed, void_notes)
     return assemble_run(run_name, info, task_ids, read_task, curation)
 
 
@@ -351,16 +322,35 @@ def default_run_info(run_name):
 
 
 _state_lock = threading.Lock()
-_last_state = {"built_at": 0.0, "body": None}
+_last_state = {"built_at": 0.0, "body": None, "version": None}
 
 
 def state():
-    """The polled state, built by one request at a time: requests that arrive while it is being built (the first
-    build after a start reads every attempt file and takes about a minute) wait and get the same result."""
+    """Everything the page shows (see build_state), at most STATE_REUSE_S old."""
+    return state_and_version()[0]
+
+
+def state_and_version():
+    """The polled state and the name of its content, built by one request at a time: requests that arrive while it is being built wait and get the
+    same result."""
     with _state_lock:
         if _last_state["body"] is None or time.time() - _last_state["built_at"] > STATE_REUSE_S:
-            _last_state["body"], _last_state["built_at"] = build_state(), time.time()
-        return _last_state["body"]
+            body = build_state()
+            _last_state.update(body=body, built_at=time.time(), version=content_version(body))
+        return _last_state["body"], _last_state["version"]
+
+
+def content_version(body):
+    """A short name for this content of the polled state, so the page can ask for it only when it has changed."""
+    return hashlib.sha256(json.dumps(body, default=str, sort_keys=True).encode()).hexdigest()[:VERSION_LENGTH]
+
+
+def polled_state(visitor, known_version):
+    """What the page gets when it polls: the whole state, or just that nothing changed since the version it has."""
+    body, version = state_and_version()
+    if known_version == version:
+        return {"version": version, "unchanged": True}
+    return {**body, "version": version, "visitor": visitor.page_facts()}
 
 
 def build_state():
@@ -371,7 +361,7 @@ def build_state():
     for run in runs:
         run["bundle"] = run_bundle.bundle_status(run["run_id"], run)
     return {"runs": runs, "external": external, "tools": tool_options(), "stages": PIPELINE_STAGES,
-            "now": time.time(), "ladder": default_ladder(), "launcher": launcher_status()}
+            "ladder": default_ladder(), "launcher": launcher_status(), "recent_run_count": Cfg.load().RECENT_RUNS}
 
 
 def external_attempts_not_in_runs(external_by_title, shown_run_ids):
@@ -392,7 +382,7 @@ def launcher_status():
 def task_detail(run, task):
     """One task's status, summary, bundle files, gate reports and solver rollouts, for the detail panel."""
     if not has_run_folder(run):
-        return stored_task_detail(run, task)
+        return archived_task_detail(run, task)
     task_dir = os.path.join(RUNS_DIR, run, "tasks", task)
     return {"status": read_json(os.path.join(task_dir, TASK_STATUS_FILE)),
             "summary": read_json(os.path.join(task_dir, TASK_SUMMARY_FILE)),
@@ -402,14 +392,13 @@ def task_detail(run, task):
             "rollouts": attach_attempt_notes(read_rollouts(os.path.join(task_dir, "rollouts")), run)}
 
 
-def stored_task_detail(run, task):
-    """task_detail for a run kept only in the run store."""
-    store = open_run_store()
-    record = store.task_record(run, task)
-    rollouts = [summarize_rollout(strip_json_suffix(file_name), rollout) for file_name, rollout in store.rollouts(run, task)]
-    return {"status": record["status"], "summary": record["summary"], "files": store.bundle_files(run, task),
+def archived_task_detail(run, task):
+    """task_detail for a run kept only in R2 (its files are downloaded the first time)."""
+    record = run_archive.task_record(run, task)
+    rollouts = [summarize_rollout(strip_json_suffix(file_name), rollout) for file_name, rollout in run_archive.rollouts(run, task)]
+    return {"status": record["status"], "summary": record["summary"], "files": run_archive.bundle_files(run, task),
             "gates": [gate_report_entry(strip_json_suffix(file_name), report)
-                      for file_name, report in store.gate_reports(run, task)],
+                      for file_name, report in run_archive.gate_reports(run, task)],
             "board_render": record["board_render"], "rollouts": attach_attempt_notes(rollouts, run)}
 
 
@@ -429,8 +418,8 @@ def read_bundle_files(bundle_dir):
         for file_name in sorted(file_names):
             path = os.path.join(folder, file_name)
             try:
-                with open(path, errors="replace") as handle:
-                    files[os.path.relpath(path, bundle_dir)] = handle.read(BUNDLE_FILE_MAX_CHARS)
+                with open(path, "rb") as handle:
+                    files[os.path.relpath(path, bundle_dir)] = shown_text(handle)
             except OSError:
                 pass
     return files
@@ -533,9 +522,9 @@ def pretty_args(tool, raw):
 
 
 def read_board_render(run_id, task_id, file_name):
-    """The bytes of one board render from the run's folder, or else the run store; None if neither has it."""
+    """The bytes of one board render from the run's folder, or else R2; None if neither has it."""
     if not has_run_folder(run_id):
-        return open_run_store().render_file(run_id, task_id, file_name)
+        return run_archive.render_file(run_id, task_id, file_name)
     path = os.path.join(RUNS_DIR, run_id, "tasks", task_id, BOARD_RENDER_DIR, file_name)
     if not os.path.isfile(path):
         return None
@@ -646,6 +635,32 @@ def diagnose_reply(body):
         return HTTPStatus.BAD_GATEWAY, {"error": str(e)}
 
 
+# ---- board viewer ------------------------------------------------------------------------------------------
+def board_view_reply(run_id):
+    """(HTTP status, an outside run's board view with the explanations given so far)."""
+    try:
+        view = board_view.load_view(run_id, read_run_info(run_id) or {})
+    except (RunBundleError, RunStoreSyncError) as e:
+        return HTTPStatus.NOT_FOUND, {"error": str(e)}
+    return HTTPStatus.OK, view | {"explanations": explain_failure.read_explanations(run_id)}
+
+
+def explain_reply(body):
+    """(HTTP status, Claude's explanation of one problem on a board, or its answer to a question about it)."""
+    run_id, problem_id = str(body.get("run", "")), str(body.get("problem", ""))
+    message, session_id = str(body.get("message") or "").strip(), body.get("session_id")
+    if not SAFE_ID_PATTERN.match(run_id) or not 0 < len(problem_id) <= PROBLEM_ID_MAX_CHARS or len(message) > DIAGNOSE_MESSAGE_MAX_CHARS:
+        return HTTPStatus.BAD_REQUEST, {"error": "bad run, problem or message"}
+    if message and not (isinstance(session_id, str) and SESSION_ID_PATTERN.match(session_id)):
+        return HTTPStatus.BAD_REQUEST, {"error": "bad session id"}
+    try:
+        if message:
+            return HTTPStatus.OK, explain_failure.follow_up(message, session_id)
+        return HTTPStatus.OK, explain_failure.explain(run_id, read_run_info(run_id) or {}, problem_id)
+    except (DiagnoseError, RunBundleError, RunStoreSyncError) as e:
+        return HTTPStatus.BAD_GATEWAY, {"error": str(e)}
+
+
 # ---- expert review ----------------------------------------------------------------------------------------
 REVIEW_ACTIONS = {
     "/api/review/add": lambda body: expert_review.add_task(body.get("key"), body.get("label")),
@@ -684,14 +699,28 @@ def fetch_reply(body):
 
 def review_reply(path, body):
     """Apply one change to the expert review list: (HTTP status, the whole list with job states, or an error). A task
-    newly moved into review without fairness notes gets a Claude analysis job."""
+    newly moved into review without fairness notes gets a Claude analysis job; on a machine that only shows the website's
+    list, the task is uploaded and a request is sent instead."""
     try:
-        review = REVIEW_ACTIONS[path](body)
+        if path == "/api/review/add" and expert_review.is_copy():
+            review_sync.request_review(body.get("key"), str(body.get("label") or body.get("key")))
+            return HTTPStatus.OK, review_list()
+        REVIEW_ACTIONS[path](body)
         if path == "/api/review/add":
             start_analysis_if_missing(body.get("key"))
-        return HTTPStatus.OK, review_jobs.attach_job_status(expert_review.load_review())
+            review_sync.wake.set()          # upload its files now
+        return HTTPStatus.OK, review_list()
     except ExpertReviewError as e:
         return HTTPStatus.BAD_REQUEST, {"error": str(e)}
+
+
+def review_list():
+    """The review list for the page: with each job's status, how the tasks' uploads stand, and the tasks that wait to
+    be added on the website's machine."""
+    review = expert_review.load_review()
+    if not expert_review.is_copy():         # a copy came with the statuses its owner saw
+        review_jobs.attach_job_status(review)
+    return {**review, "uploads": review_sync.upload_states if review_sync else {}, "requested": list(read_pending())}
 
 
 def start_analysis_if_missing(key):
@@ -705,6 +734,8 @@ def review_job_reply(body):
     """(HTTP status, the review list) after starting an analysis or re-author job on one review task."""
     entry = expert_review.find_entry(expert_review.load_review(), str(body.get("key", "")))
     run_id = body.get("run")
+    if expert_review.is_copy():
+        return HTTPStatus.BAD_REQUEST, {"error": "this is a copy of the review list; start jobs on the website"}
     if entry is None:
         return HTTPStatus.BAD_REQUEST, {"error": "not in the review list"}
     if run_id is not None and not (isinstance(run_id, str) and SAFE_ID_PATTERN.match(run_id)):
@@ -713,7 +744,7 @@ def review_job_reply(body):
         review_jobs.start_job(body.get("kind"), review_context.build_context(entry, state()["runs"], run_id))
     except ExpertReviewError as e:
         return HTTPStatus.BAD_REQUEST, {"error": str(e)}
-    return HTTPStatus.OK, review_jobs.attach_job_status(expert_review.load_review())
+    return HTTPStatus.OK, review_list()
 
 
 def review_chat_reply(body):
@@ -732,9 +763,13 @@ def review_chat_reply(body):
         return HTTPStatus.BAD_GATEWAY, {"error": str(e)}
 
 
+CLAUDE_QUESTIONS = {"/api/diagnose": diagnose_reply, "/api/board/explain": explain_reply, "/api/review/chat": review_chat_reply}
+
+
 # ---- HTTP server -------------------------------------------------------------------------------------------
 class DashboardRequestHandler(BaseHTTPRequestHandler):
     """Serves the page and its JSON API."""
+    visitor = LOCAL_VISITOR
 
     def log_message(self, *args):
         """Silence the per-request access log."""
@@ -742,7 +777,12 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
     def send_body(self, status, body, content_type=JSON_CONTENT_TYPE):
         """Send bytes as-is, or anything else as JSON, uncached."""
         payload = body if isinstance(body, bytes) else json.dumps(body, default=str).encode()
+        is_compressed = len(payload) > COMPRESS_ABOVE_BYTES and "gzip" in self.headers.get("Accept-Encoding", "")
+        if is_compressed:
+            payload = gzip.compress(payload, COMPRESSION_LEVEL)
         self.send_response(status)
+        if is_compressed:
+            self.send_header("Content-Encoding", "gzip")
         self.send_header("Content-Type", content_type)
         self.send_header("Content-Length", str(len(payload)))
         self.send_header("Cache-Control", "no-store")
@@ -750,15 +790,19 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
         self.wfile.write(payload)
 
     def do_GET(self):
-        """/ (the page), /api/state, /api/task?run=&task=, /api/render?run=&task=&file=, /api/log, /api/review,
+        """/ (the page and its parts), /api/state?have= (the version the page already has), /api/task?run=&task=, /api/render?run=&task=&file=, /api/log,
+        /api/review, /api/answer?id= (Claude's answer to a question asked by POST), /api/board?run= (the board viewer's data; built on first use, which takes some seconds),
         /api/bundle?run= and /api/bundle/file?run=&path= (an outside run's task bundle)."""
         url = urlparse(self.path)
         query = {key: values[0] for key, values in parse_qs(url.query).items()}
         if url.path == "/":
             with open(PAGE_PATH, "rb") as handle:
                 return self.send_body(HTTPStatus.OK, handle.read(), HTML_CONTENT_TYPE)
+        if url.path in PAGE_PARTS:
+            with open(os.path.join(os.path.dirname(PAGE_PATH), url.path[1:]), "rb") as handle:
+                return self.send_body(HTTPStatus.OK, handle.read(), PAGE_PARTS[url.path])
         if url.path == "/api/state":
-            return self.send_body(HTTPStatus.OK, state())
+            return self.send_body(HTTPStatus.OK, polled_state(self.visitor, query.get("have")))
         if url.path == "/api/task":
             return self.send_task_detail(query.get("run", ""), query.get("task", ""))
         if url.path == "/api/render":
@@ -766,7 +810,11 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
         if url.path == "/api/log":
             return self.send_body(HTTPStatus.OK, {"log": launch_log_tail()})
         if url.path == "/api/review":
-            return self.send_body(HTTPStatus.OK, review_jobs.attach_job_status(expert_review.load_review()))
+            return self.send_body(HTTPStatus.OK, review_list())
+        if url.path == "/api/answer":
+            return self.send_answer(query.get("id", ""))
+        if url.path == "/api/board":
+            return self.send_board_view(query.get("run", ""))
         if url.path in ("/api/bundle", "/api/bundle/file"):
             return self.send_bundle(url.path, query.get("run", ""), query.get("path", ""))
         self.send_body(HTTPStatus.NOT_FOUND, {"error": "not found"})
@@ -785,6 +833,18 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
             return self.send_body(*bundle_files_reply(run_id))
         self.send_body(*bundle_file_reply(run_id, relative_path))
 
+    def send_answer(self, answer_id):
+        """Claude's answer once it is there, for the owner only."""
+        if not self.visitor.is_owner:
+            return self.send_body(HTTPStatus.FORBIDDEN, {"error": "not available to you on the website"})
+        self.send_body(*background_answers.collect(answer_id))
+
+    def send_board_view(self, run_id):
+        """An outside run's board view, after checking the run id is a plain name."""
+        if not SAFE_ID_PATTERN.match(run_id):
+            return self.send_body(HTTPStatus.BAD_REQUEST, {"error": "bad id"})
+        self.send_body(*board_view_reply(run_id))
+
     def send_board_render(self, run_id, task_id, file_name):
         """One SVG from a task's board_render folder, after checking every part of the path is a plain name."""
         if not (SAFE_ID_PATTERN.match(run_id) and SAFE_ID_PATTERN.match(task_id)
@@ -796,11 +856,15 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
         self.send_body(HTTPStatus.OK, content, SVG_CONTENT_TYPE)
 
     def do_POST(self):
-        """/api/launch, /api/stop, /api/diagnose, /api/fetch, the /api/review/* edits, /api/review/job (analysis or
+        """/api/launch, /api/stop, /api/diagnose, /api/board/explain, /api/fetch, the /api/review/* edits, /api/review/job (analysis or
         re-author job) and /api/review/chat, from this page only."""
         if self.is_cross_origin():
             return self.send_body(HTTPStatus.FORBIDDEN, {"error": "cross-origin request refused"})
+        if not self.visitor.may_post(self.path):
+            return self.send_body(HTTPStatus.FORBIDDEN, {"error": "not available to you on the website"})
         body_length = int(self.headers.get("Content-Length") or 0)
+        if not 0 <= body_length <= BODY_MAX_BYTES:
+            return self.send_body(HTTPStatus.REQUEST_ENTITY_TOO_LARGE, {"error": "request too large"})
         try:
             body = json.loads(self.rfile.read(body_length) or b"{}")
         except ValueError:
@@ -809,14 +873,13 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
             return self.send_body(*launch(body))
         if self.path == "/api/stop":
             return self.send_body(*stop())
-        if self.path == "/api/diagnose":
-            return self.send_body(*diagnose_reply(body))
+        if self.path in CLAUDE_QUESTIONS:
+            ask = CLAUDE_QUESTIONS[self.path]
+            return self.send_body(HTTPStatus.ACCEPTED, {"answer_id": background_answers.start(lambda: ask(body))})
         if self.path == "/api/fetch":
             return self.send_body(*fetch_reply(body))
         if self.path == "/api/review/job":
             return self.send_body(*review_job_reply(body))
-        if self.path == "/api/review/chat":
-            return self.send_body(*review_chat_reply(body))
         if self.path in REVIEW_ACTIONS:
             return self.send_body(*review_reply(self.path, body))
         self.send_body(HTTPStatus.NOT_FOUND, {"error": "not found"})
@@ -827,14 +890,66 @@ class DashboardRequestHandler(BaseHTTPRequestHandler):
         return bool(origin) and urlparse(origin).hostname not in LOCAL_ORIGIN_HOSTS
 
 
+class SiteRequestHandler(DashboardRequestHandler):
+    """The same page for the web: every request must carry a valid sign-in, which decides what it may do."""
+    access = None                           # the SiteAccess that checks sign-ins; set once by serve_site
+
+    def do_GET(self):
+        """As on the machine, for signed-in visitors only."""
+        if self.sign_in():
+            super().do_GET()
+
+    def do_POST(self):
+        """As on the machine, for signed-in visitors only and limited to what each may do."""
+        if self.sign_in():
+            super().do_POST()
+
+    def sign_in(self):
+        """Set the visitor from the request's signed identity; answers 403 and returns False when there is none."""
+        try:
+            self.visitor = self.access.visitor(self.headers)
+            return True
+        except SiteAccessError as e:
+            self.send_body(HTTPStatus.FORBIDDEN, {"error": str(e)})
+            return False
+
+    def is_cross_origin(self):
+        """Whether the request came from anywhere but the site's own page (browsers name the page on every POST)."""
+        return urlparse(self.headers.get("Origin") or "").hostname != self.access.hostname
+
+    def end_headers(self):
+        """Add the headers that keep other sites from framing the page."""
+        for name, value in SITE_HEADERS.items():
+            self.send_header(name, value)
+        super().end_headers()
+
+
+def serve_site():
+    """Serve the website's port beside the local one, in this process so both share the same file locks."""
+    SiteRequestHandler.access = SiteAccess.load()
+    site_server = ThreadingHTTPServer((BIND_HOST, SiteRequestHandler.access.port), SiteRequestHandler)
+    threading.Thread(target=site_server.serve_forever, daemon=True).start()
+    print(f"Website for {SiteRequestHandler.access.hostname}: port {SiteRequestHandler.access.port}, sign-in required", flush=True)
+    threading.Thread(target=job_readiness.print_report, daemon=True).start()    # its checks can take a while
+
+
 def main():
-    """Parse --port/--env and serve the dashboard on 127.0.0.1 until interrupted."""
-    global env_file
+    """Parse the options and serve the dashboard on 127.0.0.1 until interrupted."""
+    global env_file, review_sync
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--port", type=int, default=DEFAULT_PORT)
     parser.add_argument("--env", default=DEFAULT_ENV_FILE)
+    parser.add_argument("--site", action="store_true", help="also serve the website (settings in configs/site.env)")
     args = parser.parse_args()
     env_file = args.env
+    if args.site:
+        try:
+            serve_site()
+        except SiteAccessError as e:
+            parser.error(str(e))
+    review_sync = ReviewSync(Cfg.load(), run_archive, lambda: state()["runs"], start_analysis_if_missing,
+                             SiteRequestHandler.access.hostname if args.site else None)
+    review_sync.start()
     print(f"EE RLVR dashboard: http://{BIND_HOST}:{args.port}", flush=True)
     threading.Thread(target=state, daemon=True).start()    # read every attempt file now, not on the first page load
     ThreadingHTTPServer((BIND_HOST, args.port), DashboardRequestHandler).serve_forever()

@@ -1,6 +1,8 @@
 """The expert review list: breaker tasks handed to a human expert, with Claude's fairness notes and the
 expert's reviewed flag, improvement notes and approval (Submit moves a task to the Expert approved tab). Stored as breaker_loop/expert_review.json (kept in git);
-the dashboard's Expert review tab reads and edits it."""
+the dashboard's Expert review tab reads and edits it. Only one machine owns the list at a time; on the others the tab
+shows a copy that cannot be edited (orchestrator/review_sync.py)."""
+import copy
 import json
 import os
 import threading
@@ -19,14 +21,44 @@ NOTES_MAX_CHARS = 20_000
 EXPERT_FIELDS = {"reviewed": bool, "improvement_notes": str, "approved": bool}   # what the page may change on an entry
 VERDICTS = ("fair", "fair with caveats", "questionable", "unfair")   # Claude's fairness verdicts, as the page colours them
 _file_lock = threading.Lock()
+_shown_copy = {"review": None}              # the owner's list, while this machine only shows it
 
 
 def load_review():
-    """The review file's content, or an empty list when it does not exist yet."""
+    """The review file's content, or an empty list when it does not exist yet; the owner's list on a machine that only
+    shows it, with the website it is edited on as "copy_of"."""
+    if is_copy():
+        return copy.deepcopy(_shown_copy["review"])
+    return load_own_list()
+
+
+def load_own_list():
+    """This machine's own review file."""
     if not os.path.exists(REVIEW_PATH):
         return {"_doc": REVIEW_DOC, "tasks": []}
     with open(REVIEW_PATH, encoding="utf-8") as review_file:
         return json.load(review_file)
+
+
+def show_copy(review, site_hostname):
+    """From now on show this list, owned by the machine behind that website, instead of the file."""
+    _shown_copy["review"] = {**review, "copy_of": site_hostname}
+
+
+def show_own_list():
+    """Show and edit this machine's own file (again)."""
+    _shown_copy["review"] = None
+
+
+def is_copy():
+    """Whether this machine only shows another machine's list."""
+    return _shown_copy["review"] is not None
+
+
+def replace_list(review):
+    """Make a list taken over from another machine this machine's own."""
+    with _file_lock:
+        save_review(review)
 
 
 def add_task(key, label):
@@ -133,6 +165,8 @@ def checked_changes(changes):
 
 def save_review(review):
     """Write the file whole and swap it in, so a reader never sees half of it."""
+    if is_copy():
+        raise ExpertReviewError(f"this is a copy; edit reviews on {_shown_copy['review']['copy_of']}")
     temporary_path = REVIEW_PATH + ".tmp"
     with open(temporary_path, "w", encoding="utf-8") as review_file:
         json.dump(review, review_file, indent=1, ensure_ascii=False)

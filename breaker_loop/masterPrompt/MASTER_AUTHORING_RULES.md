@@ -110,4 +110,5 @@ the run that taught it is in brackets. Put this page, not long guides, into an a
     and below the trace on the adjacent copper layers (for a trace on an outer layer, the plane below). A checked
     point without them fails. [user added 12-23]
 40. No signal may overlap another signal on an adjacent layer: check along the whole route that no other net's track
-    runs directly over or under the target nets' copper on the next copper layer. [user added 12-23]
+    runs directly over or under the target nets' copper on the next copper layer. Count every net except GND, power
+    tracks included, and never skip a net because of its name: VSYNC_CAM2_3V3 is a signal. [user added 12-23, 12-24]

@@ -6,6 +6,8 @@ runs/telemetry.db
 runs/*.log
 tasks/hs_route/cases/
 .env
+# the website's settings hold visitors' email addresses
+configs/site.env
 tasks/*/dev*/
 third_party/
 tasks/eda_lift/bundle_*/
@@ -29,10 +31,10 @@ tasks/pcbworld_lift/controls_*/
 runs/20261124-outside-pcbworld-*/
 # EDA Bench outside runs (no licence on the source): kept local
 runs/*-outside-edabench-*/
-# SQLite run store (scripts/index_runs.py): rebuilt from run folders, backed up to object storage
+# this machine's cache of what it read from R2, its id, and job folders
 data/
 # Run data lives in Cloudflare R2 (scripts/run_store_sync.py push / fetch); the dashboard and the history scripts
-# read finished runs from data/runs.db. Run folders, raw breaker-loop outputs and night task bundles stay local.
+# read finished runs from there (orchestrator/run_archive.py). Run folders, raw breaker-loop outputs and night task bundles stay local.
 runs/*/
 breaker_loop/rounds/*/runs/
 breaker_loop/rounds/*/checkpoints/

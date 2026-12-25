@@ -2,7 +2,8 @@
 
 The dashboard's Diagnose button sends a message here with the run, task and attempt it is about. The first message
 starts a headless Claude Code session primed with where the attempt's files are; later messages resume that session.
-Claude may only read files (no shell, no edits, no web), and no API key is passed, so it runs on the local login.
+Claude may only read files inside the project (no shell, no edits, no web), and no API key is passed, so it runs on
+the local login.
 """
 import glob
 import json
@@ -18,7 +19,10 @@ RUNS_DIR = os.path.join(PROJECT_ROOT, "runs")
 CLAUDE_APP_SEARCH_DIR = os.path.expanduser("~/Library/Application Support/Claude/claude-code")
 CLAUDE_BINARY_NAME = "claude"
 READ_ONLY_TOOLS = "Read Grep Glob"
-BLOCKED_TOOLS = "Bash Edit Write NotebookEdit WebFetch WebSearch Task"
+BLOCKED_TOOLS = "Bash Edit Write NotebookEdit WebFetch WebSearch Task Read(./.git/**) Read(./configs/site.env)"
+# --restricted keeps the file tools inside the project folder (without it Read opens any file on the machine, keys
+# included); --safe-mode leaves out the user's own memory notes, plugins and hooks
+CONFINED_MODE = ["--restricted", "--safe-mode", "--strict-mcp-config", "--tools", "Read,Grep,Glob"]
 API_KEY_ENVS = ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN")   # removed so the CLI uses the subscription login
 FAILED_CHECKS_IN_BRIEF = 25
 TASK_DIR_SUFFIX = "-t000"
@@ -105,7 +109,7 @@ def task_folder(run_id, task_id):
 def claude_command(model, effort, session_id):
     """The headless, read-only Claude Code command line (the prompt is sent on stdin)."""
     command = [find_claude_binary(), "-p", "--output-format", "json", "--model", model,
-               "--effort", effort, "--allowedTools", READ_ONLY_TOOLS, "--disallowedTools", BLOCKED_TOOLS]
+               "--effort", effort, *CONFINED_MODE, "--allowedTools", READ_ONLY_TOOLS, "--disallowedTools", BLOCKED_TOOLS]
     if session_id:
         command += ["--resume", session_id]
     return command

@@ -1,6 +1,6 @@
 """Build MODEL_HISTORY.md: pass/fail of the frontier models on the routing frontier-breaker tasks, for task authors.
 
-Reads every run (its folder under runs/, or the run store once the folder has moved to R2) and keeps only the frontier breakers:
+Reads every run (its folder under runs/, or its copy in R2 once the folder has moved there) and keeps only the frontier breakers:
 outside runs (Fable, Opus, Astra, Neon through their subscription CLIs) on high-speed routing tasks. Analog
 tasks, harness-model runs, authoring jobs and the non-breaker boards (motor driver, PCBWorld, ...) are left out.
 It writes one markdown file with
@@ -96,7 +96,7 @@ def write_break_levers(results, versions, catalog):
 
 def collect_results(runs_dir):
     """One record per rollout: model, result, task version, title, run id, failed check categories.
-    Runs whose folder has moved to R2 are read from the run store; records keep the on-disk path order."""
+    Runs whose folder has moved to R2 are read from R2; records keep the on-disk path order."""
     keyed_records = []
     for run_id in run_records.list_run_ids(runs_dir):
         for task in run_records.read_run_tasks(runs_dir, run_id):

@@ -5,3 +5,4 @@ fsspec>=2024.2
 # cloud extras: s3fs / gcsfs (artifact store), psycopg[binary] (Postgres telemetry)
 boto3>=1.34        # Cloudflare R2 (S3 API) for run data: scripts/run_store_sync.py
 zstandard>=0.22    # compression of R2 blobs
+PyJWT[crypto]>=2.10 # checks Cloudflare Access sign-ins on the dashboard's website (orchestrator/site_access.py)
