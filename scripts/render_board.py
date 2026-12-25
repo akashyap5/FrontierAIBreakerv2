@@ -22,7 +22,7 @@ import sys
 import tempfile
 
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-RENDER_IMAGE = os.environ.get("EE_RENDER_IMAGE", "ee-worker:local-adb46")   # any image with pcbnew + kicad-cli
+RENDER_IMAGE = os.environ.get("EE_RENDER_IMAGE", "ee-worker:build")   # any image with pcbnew + kicad-cli; `make image` builds this one
 IN_CONTAINER_SCRIPT = "board_render_in_container.py"
 DELIVERABLE_DIR, GRADE_FILE, BUNDLE_DIR_FILE = "deliverable", "grade.json", "bundle_dir.txt"
 STARTER_DIR = os.path.join("workspace", "starter")

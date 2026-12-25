@@ -2,48 +2,68 @@
 
 ## Quick start
 
-**Clone and set up.** You need macOS or Linux, Docker Desktop with Kubernetes turned on, and Python 3.11 or newer.
+Start with step 1; it is enough to look at runs, boards and reviews. Add steps 2 and 3 on a machine that also grades,
+runs solvers or re-authors tasks. `make check` says at any time what is still missing, feature by feature.
+
+**1. Clone, install, look at runs.** You need macOS or Linux (on Windows: WSL) and Python 3.11 or newer.
 
 ```bash
 git clone git@github.com:akashyap5/FrontierAIBreakerv2.git ~/ee-rlvr-project && cd ~/ee-rlvr-project
-make venv                 # .venv with requirements.txt
-make image deploy         # KiCad worker image and the sandbox pod pool on the docker-desktop context
+make venv                 # .venv with the pinned packages of requirements.lock
 ```
 
-Set these keys in your shell profile (for example `~/.zshrc`). Never put them in the repository.
+The runs live in Cloudflare R2. Put the bucket's four values in your shell profile (for example `~/.zshrc`), never in
+the repository, and open a new terminal:
 
-- `R2_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY` and `R2_BUCKET`: run data in Cloudflare R2.
-- `OPENROUTER_API_KEY`: Ergo authoring, pinned to the Amazon Bedrock provider.
-- `AWS_BEARER_TOKEN_BEDROCK`: Ergo through the pi agent.
+```bash
+export R2_ACCOUNT_ID=... R2_ACCESS_KEY_ID=... R2_SECRET_ACCESS_KEY=... R2_BUCKET=...
+```
 
-Solvers run through their own CLIs, each signed in by you:
+Then start the dashboard and open http://localhost:8787. It gets the list of runs from the bucket by itself; without
+the keys the list is empty.
+
+```bash
+make dashboard
+```
+
+"Explain failure" and the other Claude buttons use this machine's Claude Code login (`claude auth login`).
+
+**2. Grade boards and run solvers.** You need Docker Desktop with Kubernetes turned on (8 GB of memory or more).
+
+```bash
+make image deploy         # KiCad worker image (about 5 minutes, 5.6 GB) and the sandbox pods, on the docker-desktop context
+make smoke                # one pod: claimed, tools found, network blocked, released
+```
+
+The clone has to be at `~/ee-rlvr-project`, because the solver scripts look for it there. Solvers run through their
+own CLIs, each signed in by you (`make check` sees whether Codex and `agy` are installed, not whether they are signed in):
 
 | Model | CLI | Note |
 |---|---|---|
 | Opus / Fable | Claude Code (`claude auth login`) | runs with `ANTHROPIC_API_KEY` unset |
-| Astra | Codex CLI | |
+| Astra | Codex CLI | the ChatGPT app's copy, else `codex` on PATH |
 | Neon | `agy` | |
 
-The dashboard gets its list of runs from the bucket by itself when the `R2_*` keys are set; nothing has to be copied.
-
-**Fetch the task data a run needs.** Task bundles and run folders live in R2:
+**3. Author and re-author with Ergo.** Re-author jobs run Ergo in Docker on Amazon Bedrock; the authoring loop reaches it
+through OpenRouter. Set `AWS_BEARER_TOKEN_BEDROCK` for the first and `OPENROUTER_API_KEY` for the second, like the R2 keys.
 
 ```bash
-.venv/bin/python scripts/run_store_sync.py status
+make ergo-image           # the worker image plus the pi coding agent; after make image
+```
+
+**Fetch task data.** Task bundles and run folders live in R2. A breaker-loop config needs its board, starting grader
+and example task; a single bundle can be fetched by its folder:
+
+```bash
+make task-data CONFIG=kria_nets                                                  # what breaker_loop/tasks/kria_nets.json needs
 .venv/bin/python scripts/run_store_sync.py fetch tasks/_ergo_night/<TASK_FOLDER>
 ```
 
 For example, `<TASK_FOLDER>` = `jetson_erg_any_fix` restores the fixed JETSON-ERG-1-ANY bundle.
 `breaker_loop/rounds/<loop>/round_1/state.json` names the bundle folder a round uses.
 
-**Start the UI**, which serves http://localhost:8787:
-
-```bash
-make dashboard
-```
-
 **Start an authoring run.** In each round, Ergo authors a harder variant of a task and a solver ladder attempts
-it. The settings are in `breaker_loop/tasks/*.json`.
+it. The settings are in `breaker_loop/tasks/*.json`; fetch the config's task data first (`make task-data`).
 
 ```bash
 .venv/bin/python breaker_loop/run_breaker_loop.py --task breaker_loop/tasks/<TASK_CONFIG>.json --rounds 1

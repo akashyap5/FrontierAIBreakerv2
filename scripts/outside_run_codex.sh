@@ -8,6 +8,7 @@
 # Environment:
 #   OUTSIDE_HELPERS_DIR  folder holding watchdog_eda.py and limiter.py (default: this scripts/ folder, if both are there)
 #   OUTSIDE_RUNS_DIR     folder for the run folders (default: $OUTSIDE_HELPERS_DIR/runs)
+#   CODEX_BIN            Codex CLI to run (default: the ChatGPT app's, else `codex` on PATH)
 #   CODEX_RESUME_SESSION Codex session id of a void attempt in the same TAG folder: continue that conversation on a
 #                        fresh pod with the last saved deliverable uploaded, instead of starting over (12-18)
 #   CODEX_RESUME_PROMPT  message sent on resume (default: DEFAULT_RESUME_PROMPT below)
@@ -29,7 +30,9 @@ REPO_ROOT="$(dirname "$SCRIPTS_DIR")"
 REPO_PYTHON=".venv/bin/python"                     # relative to REPO_ROOT
 WATCHDOG_HELPER="watchdog_eda.py"                  # copied per run with this run's own folders allowed
 LIMITER_HELPER="limiter.py"                        # same arguments as outside_limiter.py
-CODEX_BIN_PATH="/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex"
+CODEX_BIN_PATH="${CODEX_BIN:-/Applications/ChatGPT.app/Contents/Resources/codex-cli/bin/codex}"
+[ -x "$CODEX_BIN_PATH" ] || CODEX_BIN_PATH="$(command -v codex || true)"      # no ChatGPT app: the installed Codex CLI
+[ -n "$CODEX_BIN_PATH" ] || { echo "ERROR: Codex CLI not found (install it, or set CODEX_BIN)" >&2; exit 1; }
 BRIDGE_URL="http://127.0.0.1:$PORT"
 POD_EXEC_CURL_TIMEOUT_S=340                        # a little over the bridge's 300 s per-command cap
 POD_PUT_CURL_TIMEOUT_S=60

@@ -103,7 +103,8 @@ class ProblemFinder:
         """One problem per bunch of signals crossing a pair on the neighbouring layer."""
         found = {}
         for check in self.checks.failed:
-            layer_pairs = {(record["layer"], record["adjacent"]) for record in detail_records(check) if record.get("adjacent")}
+            layer_pairs = {(record["layer"], record["adjacent"]) for record in detail_records(check)
+                           if isinstance(record.get("adjacent"), str)}      # a missing-ground record lists several layers here
             for net in self.checks.nets_of(check["name"]) if layer_pairs else []:
                 for layer, adjacent in layer_pairs:
                     for overlap in self.overlaps_of(net, layer, adjacent):

@@ -20,10 +20,9 @@ the notes before starting one.
 ## Set up once
 
 1. **Machine.** Clone the repo to `~/ee-rlvr-project` (the Opus rerun looks for it there) and install it
-   (`pip install -r requirements.txt`), and sign in to Claude Code there. Runs and reviews come from R2 by themselves. On Windows use WSL.
-   Re-author jobs also need the worker pods (`make image`, `make deploy`), the Ergo image `ee-pi:trial`
-   (`breaker_loop/rounds/pi_trial/image`), and the Bedrock and R2 keys in the shell that starts the dashboard. To see
-   what is still missing: `.venv/bin/python -m orchestrator.job_readiness` (the website prints the same when it starts).
+   (`make venv`), and sign in to Claude Code there. Runs and reviews come from R2 by themselves. On Windows use WSL.
+   Re-author jobs also need the worker pods (`make image deploy`), the Ergo image (`make ergo-image`), and the Bedrock and R2 keys in the shell that starts the dashboard. To see
+   what is still missing: `make check` (the website prints the part about review jobs when it starts).
 2. **Sign-in page.** In Cloudflare Zero Trust, add the one-time PIN login method. Then add a self-hosted Access
    application for the address (for example `review.<your domain>`), with an Allow policy naming each email. Do this
    before the tunnel, so the address is never open. The domain has to be on your Cloudflare account.
